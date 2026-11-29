@@ -579,6 +579,36 @@ ENGINES: dict[str, EngineSpec] = {
                   "one would leak or fake the ask); word boxes are a paid add-on "
                   "left off; hosted model versions cannot be pinned",
     ),
+    "google_form_parser": EngineSpec(
+        name="google_form_parser", kind="cloud", engine_type="document_api",
+        runner="runners.google_docai_runner:GoogleFormParserRunner",
+        default_limits={"requests_per_minute": 120, "basis": "estimate: Document AI's default online-processing quota is shown per project in the console; 120 requests/min is the commonly documented default", "source": "https://cloud.google.com/document-ai/quotas"},
+        # A service account, not an API key: GOOGLE_APPLICATION_CREDENTIALS
+        # points at the JSON key file; the other three identify the processor
+        # the user creates once in the console.
+        required_env=("GOOGLE_APPLICATION_CREDENTIALS", "DOCAI_PROJECT_ID",
+                      "DOCAI_LOCATION", "DOCAI_PROCESSOR_ID"),
+        cost_per_page=0.03,
+        cost_notes="Form Parser $30/1K pages for the first 1M "
+                   "(cloud.google.com/document-ai/pricing, 2026-11-29); one "
+                   "process call covers all four legs",
+        default=False, supports_pdf=True,
+        # Textract_structured's leg profile exactly: untargeted form fields
+        # (native key_value, scored through the registry-derived native-forms
+        # branch), plain text, simple tables (vendor cell structure
+        # serialised to HTML mechanically), and word tokens with normalised
+        # polys for geometry. No markdown view exists; no schema path without
+        # processor training (the zero-shot schemaOverride route is
+        # undocumented per-version and was judged out of scope). The runner
+        # fetches defaultProcessorVersion once and calls that version
+        # explicitly, so one run executes one recorded version.
+        accepts_task=False,
+        native_legs=("text", "tables", "key_value", "geometry"),
+        leg_notes="no prompt and no markdown view; key_value from untargeted "
+                  "form fields; schema not applicable (extraction requires a "
+                  "trained/configured processor); geometry is word tokens "
+                  "with normalised polys",
+    ),
     "azure_di": EngineSpec(
         name="azure_di", kind="cloud", engine_type="document_api",
         runner="runners.azure_di_runner:AzureDIRunner",

@@ -48,6 +48,7 @@ CONTRACTS = {
     "nanonets_ocr_3": ("text markdown tables", "key_value schema"),
     "extend_parse_2_5": ("text markdown tables key_value", "schema"),
     "azure_di": ("text markdown tables key_value geometry", ""),
+    "google_form_parser": ("text tables key_value geometry", ""),
 }
 SCHEMA = {"type": "object", "properties": {"Invoice number": {"type": "string"}}}
 
@@ -958,6 +959,52 @@ class CloudPreflightTest(unittest.TestCase):
         self.assertIn("failed", runner.run_safe(Path("page.png")).error)
         with self.assertRaises(ValueError):
             runner.run(Path("page.png"), OCRTask("schema", "x", SCHEMA))
+
+    def test_google_form_parser_anchors_tables_and_tokens(self):
+        from runners.base import OCRTask
+        from runners.google_docai_runner import GoogleFormParserRunner
+
+        runner = GoogleFormParserRunner.__new__(GoogleFormParserRunner)
+        runner._pinned_version = Mock(
+            return_value="projects/p/locations/eu/processors/x/processorVersions/pretrained-form-parser-v2.1")
+        text = "Invoice number 123 Amount 9"
+        anchor = lambda a, b: {"textSegments": [{"startIndex": a, "endIndex": b}]}
+        runner._process = Mock(return_value={"document": {
+            "text": text,
+            "pages": [{
+                "pageNumber": 1,
+                "formFields": [{"fieldName": {"textAnchor": anchor(0, 14),
+                                              "confidence": .97},
+                                "fieldValue": {"textAnchor": anchor(15, 18)}}],
+                "tables": [{"headerRows": [{"cells": [
+                                {"layout": {"textAnchor": anchor(19, 25)}}]}],
+                            "bodyRows": [{"cells": [
+                                {"layout": {"textAnchor": anchor(26, 27)},
+                                 "colSpan": 2}]}]}],
+                "tokens": [{"layout": {"textAnchor": anchor(0, 7), "confidence": .99,
+                                       "boundingPoly": {"normalizedVertices": [
+                                           {"x": .1, "y": .1}, {"x": .4, "y": .1},
+                                           {"x": .4, "y": .2}, {"x": .1, "y": .2}]}}}],
+            }],
+        }})
+        result = runner.run(Path("page.png"))
+        self.assertEqual(result.raw_text, text)
+        self.assertEqual(result.structured_output["forms"][0],
+                         {"key": "Invoice number", "value": "123", "confidence": .97})
+        self.assertEqual(result.structured_output["tables"][0]["html"],
+                         '<table><tr><th>Amount</th></tr><tr><td colspan="2">9</td></tr></table>')
+        self.assertEqual(result.structured_output["words"][0],
+                         {"text": "Invoice", "bbox": [.1, .1, .4, .2], "confidence": .99})
+        self.assertIn("pretrained-form-parser", result.model_version)
+        self.assertIsNone(result.error)
+        self.assertEqual(result.cost_per_page, .03)
+        # Scored through the shared native-forms branch; tasks are refused.
+        from evaluation.kv_schema_code import engine_pairs
+        pairs, how = engine_pairs("google_form_parser", "", result.structured_output)
+        self.assertIn(["Invoice number", "123"], pairs)
+        self.assertIn("native form pairs", how)
+        with self.assertRaises(ValueError):
+            runner.run(Path("page.png"), OCRTask("key_value", "extract"))
 
     def test_mathpix_multipart_options_separate_layout_from_words(self):
         from runners.base import OCRTask
