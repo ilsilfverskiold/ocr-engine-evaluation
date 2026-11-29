@@ -39,6 +39,7 @@ CONTRACTS = {
     "apple_vision": ("text geometry", ""),
     "indra_ocr": ("text markdown tables geometry", ""),
     "ocria_nano_1": ("text markdown tables geometry", ""),
+    "ovisocr3": ("text markdown tables", "key_value schema"),
 }
 SCHEMA = {"type": "object", "properties": {"Invoice number": {"type": "string"}}}
 
@@ -81,6 +82,25 @@ class ExpansionContractsTest(unittest.TestCase):
         self.assertEqual(payload["response_format"], fmt)
         self.assertLessEqual(payload["max_tokens"] + 2000 + 6144 + 512, VLLM_MAX_MODEL_LEN)
         self.assertEqual(payload["messages"][0]["content"][1]["text"], "extract")
+
+    def test_ovisocr3_registry_prompts_match_the_shipped_files(self):
+        from modal_apps.ovisocr2_app import OCR_PROMPT as V2_PROMPT
+        from modal_apps.ovisocr3_app import (
+            KIE_OPEN_PROMPT, KIE_SCHEMA_PROMPT, OCR_PROMPT as V3_PROMPT)
+
+        spec = ENGINES["ovisocr3"]
+        self.assertEqual(spec.leg_prompts["key_value"], KIE_OPEN_PROMPT)
+        self.assertEqual(spec.leg_prompts["schema"],
+                         KIE_SCHEMA_PROMPT.replace("{schema_json}", "{schema}"))
+        # The card wants an empty example object, not the JSON Schema document.
+        task = LEGS["schema"].task_for(SCHEMA, engine="ovisocr3")
+        self.assertIn('"Invoice number": ""', task.prompt)
+        self.assertNotIn('"type"', task.prompt)
+        self.assertTrue(task.wants_json)
+        self.assertEqual(LEGS["key_value"].task_for(engine="ovisocr3").prompt,
+                         KIE_OPEN_PROMPT)
+        # v3's conversion prompt is v2's without the leading newline.
+        self.assertEqual(V2_PROMPT.strip(), V3_PROMPT)
 
     def test_ovis_json_cannot_spend_budget_on_unbounded_formatting_whitespace(self):
         from modal_apps.ovisocr2_app import _structured_outputs, JSON_DECODING_CONFIG

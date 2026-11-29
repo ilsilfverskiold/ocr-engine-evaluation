@@ -903,6 +903,55 @@ ENGINES: dict[str, EngineSpec] = {
                   "interface; geometry is per-word sub-boxes; tables are "
                   "Markdown pipes (HTML when cells span); headers/footers kept",
     ),
+    "ovisocr3": EngineSpec(
+        name="ovisocr3", kind="modal", engine_type="ocr_model",
+        runner="runners.modal_runner:ModalRunner",
+        default_limits=_MODAL_STARTER,
+        cost_per_page=0.000785,
+        cost_notes="unmeasured; analog: ovisocr2 (same 0.8B Qwen3.5 base, same "
+                   "card settings, A10) measured ~$0.0008 default / ~$0.0012 "
+                   "key_value / ~$0.0017 schema per page",
+        modal_app="ocr-bench-ovisocr3", modal_class="OvisOCR3Inference",
+        modal_app_file="modal_apps/ovisocr3_app.py",
+        gpu_type="A10", batch_size=24,
+        model_size="853M params, ~1.7 GB BF16 (Qwen3.5-0.8B base; HF "
+                   "@5b252386)",
+        default=False,
+        # A NEW engine beside ovisocr2, never a swap: v3 adds documented KIE
+        # routes v2 does not have. Conversion is the card's document_markdown
+        # prompt (the app's default pass, with the card's postprocessing).
+        accepts_task=True,
+        native_legs=("text", "markdown", "tables"),
+        prompted_legs=("key_value", "schema"),
+        table_format="html",
+        # The card's schema mode takes "an example of the desired JSON output,
+        # not a formal JSON Schema"; empty strings are the placeholders -
+        # exactly what instance_template renders (GLM-OCR precedent).
+        schema_render="instance_template",
+        leg_prompts={
+            # Verbatim prompts/kie_open.txt and prompts/kie_schema.txt
+            # @5b252386 (the repo ships its task prompts as files; the app
+            # verifies the snapshot copies at startup and refuses on drift).
+            # {schema_json} is spelled {schema}, the harness's substitution
+            # token; the harness indents the example by 2 where the card's
+            # snippet uses compact JSON - a formatting difference only.
+            "key_value": (
+                "Extract all key-value pairs from the image and return them "
+                "as a JSON object. Keep the values exactly as shown, use "
+                "empty strings for empty values, and use arrays for repeated "
+                "values. Output JSON only."
+            ),
+            "schema": (
+                "Extract the information from the image using exactly this "
+                "JSON schema:\n{schema}\nKeep the values exactly as shown "
+                "and use empty strings for missing values. Output JSON only."
+            ),
+        },
+        leg_notes="0.8B OCR specialist with documented untargeted key-value "
+                  "and schema-template routes; the card's contract returns "
+                  "empty strings for blanks and arrays for repeated labels, "
+                  "scored as emitted",
+    ),
     "apple_vision": EngineSpec(
         name="apple_vision", kind="local", engine_type="pipeline",
         runner="runners.apple_vision_runner:AppleVisionRunner",
