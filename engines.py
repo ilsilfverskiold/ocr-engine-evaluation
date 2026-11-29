@@ -480,7 +480,7 @@ ENGINES: dict[str, EngineSpec] = {
     # Restored from future-engine-integrations@f84bd30d; all default=False and
     # not part of the published run. Each is a separate engine row.
     "mathpix": EngineSpec(
-        name="mathpix", kind="cloud",
+        name="mathpix", kind="cloud", engine_type="document_api",
         runner="runners.mathpix_runner:MathpixRunner",
         required_env=("MATHPIX_APP_ID", "MATHPIX_APP_KEY"),
         cost_per_page=0.002,
@@ -509,7 +509,7 @@ ENGINES: dict[str, EngineSpec] = {
                   "re-encoded; those still above 5 MB fail without downscaling",
     ),
     "datalab_ocr": EngineSpec(
-        name="datalab_ocr", kind="cloud",
+        name="datalab_ocr", kind="cloud", engine_type="document_api",
         runner="runners.datalab_runner:DatalabRunner",
         required_env=("DATALAB_API_KEY",),
         cost_per_page=0.01,
@@ -533,7 +533,7 @@ ENGINES: dict[str, EngineSpec] = {
                   "left off; hosted model versions cannot be pinned",
     ),
     "paddleocr_vl_1_6": EngineSpec(
-        name="paddleocr_vl_1_6", kind="modal",
+        name="paddleocr_vl_1_6", kind="modal", engine_type="ocr_model",
         runner="runners.modal_runner:ModalRunner",
         cost_per_page=0.000421,  # default-pass mean, corpus run 20261030T094932Z
         cost_notes="unmeasured; Modal A10 GPU-seconds (fit probe; L40S next). "
@@ -560,7 +560,7 @@ ENGINES: dict[str, EngineSpec] = {
         leg_prompts={"geometry": "Spotting:"},
     ),
     "opendoc": EngineSpec(
-        name="opendoc", kind="modal",
+        name="opendoc", kind="modal", engine_type="ocr_model",
         runner="runners.modal_runner:ModalRunner",
         cost_per_page=0.001389,  # default-pass mean, corpus run 20261030T094932Z
         cost_notes="unmeasured; Modal CPU container (4 cores + 8 GiB) per "
@@ -582,7 +582,7 @@ ENGINES: dict[str, EngineSpec] = {
                   "headers, footers, footnotes and charts",
     ),
     "deepseek_ocr_2": EngineSpec(
-        name="deepseek_ocr_2", kind="modal",
+        name="deepseek_ocr_2", kind="modal", engine_type="ocr_model",
         runner="runners.modal_runner:ModalRunner",
         cost_per_page=0.000838,  # default-pass mean, corpus run 20261030T094932Z
         cost_notes="unmeasured; Modal L4 GPU-seconds, 4 active requests",
@@ -624,7 +624,7 @@ ENGINES: dict[str, EngineSpec] = {
         },
     ),
     "dots_mocr": EngineSpec(
-        name="dots_mocr", kind="modal",
+        name="dots_mocr", kind="modal", engine_type="ocr_model",
         runner="runners.modal_runner:ModalRunner",
         cost_per_page=0.003041,  # default-pass mean, corpus run 20261030T122558Z
         cost_notes="unmeasured; Modal L4 GPU-seconds, 4 active requests",
@@ -654,7 +654,7 @@ ENGINES: dict[str, EngineSpec] = {
         },
     ),
     "surya_ocr_2": EngineSpec(
-        name="surya_ocr_2", kind="modal",
+        name="surya_ocr_2", kind="modal", engine_type="ocr_model",
         runner="runners.modal_runner:ModalRunner",
         cost_per_page=0.002730,  # default-pass mean, corpus run 20261030T094932Z
         cost_notes="unmeasured; Modal L4 GPU-seconds; Surya's own client pool "
@@ -683,7 +683,7 @@ ENGINES: dict[str, EngineSpec] = {
         },
     ),
     "chandra_ocr_2": EngineSpec(
-        name="chandra_ocr_2", kind="modal",
+        name="chandra_ocr_2", kind="modal", engine_type="ocr_model",
         runner="runners.modal_runner:ModalRunner",
         cost_per_page=0.006177,  # default-pass mean, corpus run 20261030T094932Z
         cost_notes="Modal A10 GPU-seconds at active concurrency 4; "
@@ -709,7 +709,7 @@ ENGINES: dict[str, EngineSpec] = {
         },
     ),
     "mineru_4_standard": EngineSpec(
-        name="mineru_4_standard", kind="modal",
+        name="mineru_4_standard", kind="modal", engine_type="ocr_model",
         runner="runners.modal_runner:ModalRunner",
         cost_per_page=0.000406,  # default-pass mean, corpus run 20261030T094932Z
         cost_notes="unmeasured; Modal A10 fit probe, whole Standard pipeline "
@@ -742,7 +742,7 @@ ENGINES: dict[str, EngineSpec] = {
         },
     ),
     "teleocr": EngineSpec(
-        name="teleocr", kind="modal",
+        name="teleocr", kind="modal", engine_type="ocr_model",
         runner="runners.modal_runner:ModalRunner",
         cost_per_page=0.001415,  # default-pass mean, corpus run 20261030T094932Z
         cost_notes="unmeasured; Modal A10 probe (then L4, L40S); one 1.2B VLM "
@@ -770,7 +770,7 @@ ENGINES: dict[str, EngineSpec] = {
         },
     ),
     "rapidocr": EngineSpec(
-        name="rapidocr", kind="modal",
+        name="rapidocr", kind="modal", engine_type="pipeline",
         runner="runners.modal_runner:ModalRunner",
         cost_per_page=0.000138,  # default-pass mean, corpus run 20261030T094932Z
         cost_notes="unmeasured; Modal CPU container (4 cores + 8 GiB) per "
@@ -789,7 +789,7 @@ ENGINES: dict[str, EngineSpec] = {
                   "table structure, no prompt",
     ),
     "ovisocr2": EngineSpec(
-        name="ovisocr2", kind="modal",
+        name="ovisocr2", kind="modal", engine_type="ocr_model",
         runner="runners.modal_runner:ModalRunner",
         cost_per_page=0.000785,  # default-pass mean, corpus run 20261030T094932Z
         cost_notes="unmeasured; Modal A10 GPU-seconds from one batched "
@@ -827,7 +827,7 @@ ENGINES: dict[str, EngineSpec] = {
         },
     ),
     "lighton_ocr_2": EngineSpec(
-        name="lighton_ocr_2", kind="modal",
+        name="lighton_ocr_2", kind="modal", engine_type="ocr_model",
         runner="runners.modal_runner:ModalRunner",
         cost_per_page=0.000614,  # default-pass mean, corpus run 20261030T094932Z
         cost_notes="unmeasured; Modal A10 GPU-seconds, vLLM server, 16 active "
@@ -848,7 +848,7 @@ ENGINES: dict[str, EngineSpec] = {
                   "geometry",
     ),
     "apple_vision": EngineSpec(
-        name="apple_vision", kind="local",
+        name="apple_vision", kind="local", engine_type="pipeline",
         runner="runners.apple_vision_runner:AppleVisionRunner",
         cost_notes="on-device Apple Vision (Neural Engine), no API charge. "
                    "OPT-IN: it is local inference on this Mac",
