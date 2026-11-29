@@ -38,6 +38,7 @@ CONTRACTS = {
     "lighton_ocr_2": ("text markdown tables", ""),
     "apple_vision": ("text geometry", ""),
     "indra_ocr": ("text markdown tables geometry", ""),
+    "ocria_nano_1": ("text markdown tables geometry", ""),
 }
 SCHEMA = {"type": "object", "properties": {"Invoice number": {"type": "string"}}}
 
@@ -182,7 +183,7 @@ class ExpansionContractsTest(unittest.TestCase):
                     self.assertIn("response_format", args)
                 if name == "opendoc":
                     self.assertEqual(module._resources, {"cpu": 4.0, "memory": 8192})
-                if name in ("rapidocr", "indra_ocr"):
+                if name in ("rapidocr", "indra_ocr", "ocria_nano_1"):
                     self.assertEqual((module.CPU_CORES, module.MEMORY_MB), (4.0, 8192))
 
     def test_modal_audit_counts_failed_work_and_actual_gpu_without_hiding_nan(self):
@@ -835,6 +836,45 @@ class ModalOutputAdaptersTest(unittest.TestCase):
         out = _page_to_item(failed, 100, 200, "pinned-test")
         self.assertIn("broken", out["error"])
         self.assertEqual(out["raw_text"], "")
+
+    def test_ocria_page_frame_words_and_error_paths(self):
+        from modal_apps.ocria_nano_app import _result_to_item
+
+        word = SimpleNamespace(text="Invoice", x=10, y=20, width=30, height=20)
+        item = SimpleNamespace(text="Invoice 123", x=10, y=20, width=70, height=20,
+                               confidence=.9,
+                               words=[word, SimpleNamespace(text="123", x=50, y=20,
+                                                            width=30, height=20)])
+        page = SimpleNamespace(width=100.0, height=200.0, text="Invoice 123",
+                               markdown="## Invoice\n\n| a | b |\n|---|---|\n| 1 | 2 |",
+                               text_items=[item])
+        result = SimpleNamespace(pages=[page], text="Invoice 123", page_errors=[])
+        out = _result_to_item(result, "pinned-test")
+        self.assertEqual(out["raw_text"], "Invoice 123")
+        self.assertEqual(out["structured_output"]["markdown"], page.markdown)
+        self.assertEqual(out["structured_output"]["words"][0]["bbox"], [.1, .1, .4, .2])
+        self.assertEqual(out["structured_output"]["geometry_granularity"], "word")
+        self.assertNotIn("tables", out["structured_output"])  # pipe tables stay in markdown
+        self.assertIsNone(out["error"])
+        # A spanning-cells table comes out as embedded HTML and is collected.
+        table = "<table><tr><td>Amount</td><td>9</td></tr></table>"
+        page.markdown = "## Invoice\n\n" + table
+        out = _result_to_item(result, "pinned-test")
+        self.assertEqual(out["structured_output"]["tables"][0]["html"], table)
+        # An item without words demotes geometry to the line fallback.
+        page.text_items = [item, SimpleNamespace(text="No words", x=10, y=60,
+                                                 width=70, height=20,
+                                                 confidence=None, words=[])]
+        out = _result_to_item(result, "pinned-test")
+        self.assertEqual(out["structured_output"]["geometry_granularity"], "line")
+        # Page errors surface; no pages is an error item.
+        result.page_errors = [SimpleNamespace(page_num=1, message="render failed")]
+        out = _result_to_item(result, "pinned-test")
+        self.assertIn("render failed", out["error"])
+        self.assertTrue(out["raw_text"])  # partial content is kept with the error
+        out = _result_to_item(SimpleNamespace(pages=[], text="", page_errors=[]),
+                              "pinned-test")
+        self.assertIn("no pages", out["error"])
 
     def test_rapid_word_boxes_and_line_fallback(self):
         from PIL import Image

@@ -875,6 +875,34 @@ ENGINES: dict[str, EngineSpec] = {
                   "is word boxes (x from character positions, y the line's); "
                   "headers/footers kept",
     ),
+    "ocria_nano_1": EngineSpec(
+        name="ocria_nano_1", kind="modal", engine_type="pipeline",
+        runner="runners.modal_runner:ModalRunner",
+        default_limits=_MODAL_STARTER,
+        cost_per_page=0.000028,
+        cost_notes="unmeasured; Modal CPU container (cpu=4.0, memory=8192) at "
+                   "the _shared.py CPU rate; vendor reports 426 ms/page on one "
+                   "core (OCRia-nano-1 technical report, 2026-11-29)",
+        modal_app="ocr-bench-ocria-nano", modal_class="OCRiaNanoInference",
+        modal_app_file="modal_apps/ocria_nano_app.py",
+        gpu_type="CPU", batch_size=24,
+        model_size="8.1M params across det/router/4 CTC recognizers/LayoutNet "
+                   "ONNX models, ~60-75 MB with runtime (vendor report)",
+        default=False,
+        # Fixed CPU pipeline (LlamaIndex's LiteParse + OCRia-nano-1; weights
+        # under a modified OpenRAIL license that explicitly permits publishing
+        # benchmark results). liteparse==2.21.4 sha256-pins every model file of
+        # OCRia-nano v1.0.0. No prompt interface -> no key_value/schema.
+        # LiteParse converts images to a one-page PDF internally (250 dpi,
+        # 150 dpi assumed for images without DPI metadata - the documented
+        # default path); word boxes from emit_word_boxes feed geometry.
+        accepts_task=False,
+        native_legs=("text", "markdown", "tables", "geometry"),
+        table_format="markdown",
+        leg_notes="CPU ONNX pipeline in LiteParse: no prompt or schema "
+                  "interface; geometry is per-word sub-boxes; tables are "
+                  "Markdown pipes (HTML when cells span); headers/footers kept",
+    ),
     "apple_vision": EngineSpec(
         name="apple_vision", kind="local", engine_type="pipeline",
         runner="runners.apple_vision_runner:AppleVisionRunner",
