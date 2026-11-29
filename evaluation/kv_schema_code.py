@@ -181,25 +181,14 @@ def engine_pairs(engine: str, text: str, structured_output: dict | None, pair_co
                     if pair_context is not None:
                         pair_context.extend([None] * len(grid))
                 elif len(grid) > 1:
-                    # Read the table as printed: the header is the first row
-                    # with text above the value columns (blank and title-only
-                    # rows above it are skipped). Every cell below it is
-                    # labelled "<first-column text> — <column header>". The
-                    # first column is also a value when it has a header of
-                    # its own ("Consultant Name"); under a blank corner it
-                    # is only the row label.
-                    h = next((i for i, r in enumerate(grid[:-1]) if any(str(c).strip() for c in r[1:])), 0)
-                    hdr = grid[h]
-                    first = 0 if hdr and str(hdr[0]).strip() else 1
-                    for ri, row in enumerate(grid[h + 1:], h + 1):
-                        row_key = str(row[0]).strip() if row else ''
-                        for j, cell in enumerate(row[first:], first):
-                            column = str(hdr[j]).strip() if j < len(hdr) else f"col{j+1}"
-                            pairs.append([" — ".join(p for p in (row_key, column) if p), cell])
+                    hdr = grid[0]
+                    for ri, row in enumerate(grid[1:], 1):
+                        for j, cell in enumerate(row):
+                            pairs.append([hdr[j] if j < len(hdr) else f"col{j+1}", cell])
                             if pair_context is not None:
                                 pair_context.append({'kind': 'native_table', 'table': ti, 'row': ri,
-                                    'column': j, 'row_key': row_key,
-                                    'row_header': hdr[0], 'column_header': column,
+                                    'column': j, 'row_key': row[0] if row else '',
+                                    'row_header': hdr[0], 'column_header': hdr[j] if j < len(hdr) else '',
                                     **({'selection_status': t['cell_selections'][f'{ri+1},{j+1}']}
                                        if f'{ri+1},{j+1}' in t.get('cell_selections', {}) else {})})
         return pairs, "Textract FORMS pairs + table cells (no JSON interface)"
@@ -517,6 +506,25 @@ def value_equal(expected: Any, got: Any, names: list[str] | None = None, shared_
     # whitespace is formatting: the invoice_002 reference holds "WV79662"
     # where the page prints "WV 79662" and every engine reads it so
     return e == g or e.replace(" ", "") == g.replace(" ", "")
+
+
+def is_number_field(expected: Any, names: list[str] | None = None) -> bool:
+    """Whether value_equal compares this reference value as a number: not blank or a
+    checkbox, not an identifier field, and a complete numeric value (a rate may be
+    printed @6). Dates and identifiers such as invoice numbers are compared as text."""
+    if expected is None or is_blank_value(expected) or is_bool_expected(expected) or is_identifier_key(names):
+        return False
+    if "rate" in {token for n in names or [] for token in norm_label(n).split()}:
+        expected = re.sub(r"^@\s*", "", str(expected))
+    return as_number(expected) is not None
+
+
+def number_counts(verdicts) -> dict[str, int]:
+    """Reference values compared as numbers, and how many came back wrong or not at
+    all. Shared scoring compares each field under its path alone, so that is its name."""
+    numbers = [v for v in verdicts if not v.is_blank and is_number_field(v.expected, [v.path])]
+    return {"total": len(numbers), "wrong": sum(v.verdict == "wrong" for v in numbers),
+            "missing": sum(v.verdict == "missing" for v in numbers)}
 
 
 @dataclass

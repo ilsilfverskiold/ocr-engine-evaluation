@@ -1,5 +1,5 @@
 """Shared, deterministic reporting diagnostics; never changes saved scores."""
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 import math
 
@@ -63,9 +63,9 @@ METRICS = {
     'text': [('CER', 'cer', False), ('WER', 'wer', False), ('Word F1', 'word_f1', True)],
     'markdown': [('Text CER', 'markdown_cer', False), ('Text WER', 'markdown_wer', False), ('Block F1', 'element_f1', True), ('Order', 'order_score', True)],
     'tables': [('Numbers', 'numeric_accuracy', True), ('Invented', 'invented_number_rate', False), ('Strict F1', 'cell_f1', True), ('Extra rate', 'extra_cell_rate', False), ('Structure', 'structure_similarity', True)],
-    'geometry': [('Precision', 'geometry_precision', True), ('F1', 'geometry_f1', True), ('Box CER', 'geometry_cer', False), ('Box WER', 'geometry_wer', False)],
-    'key_value': [('Missing', 'missing_rate', False), ('Wrong', 'wrong_rate', False), ('Unmapped', 'kv_unresolved_keys', False)],
-    'schema': [('Missing', 'missing_rate', False), ('Wrong', 'wrong_rate', False), ('Extra/page', 'schema_extra_fields', False), ('Valid JSON', 'schema_valid_json', True)],
+    'geometry': [('Line', 'geometry_line_score', True), ('Block cov', 'geometry_block_score', True), ('Words/box', 'geometry_words_per_box', False), ('Precision', 'geometry_precision', True), ('F1', 'geometry_f1', True), ('Box CER', 'geometry_cer', False), ('Box WER', 'geometry_wer', False)],
+    'key_value': [('Wrong numbers', 'numbers_wrong_rate', False), ('Missing numbers', 'numbers_missing_rate', False), ('Missing', 'missing_rate', False), ('Wrong', 'wrong_rate', False), ('Unmapped', 'kv_unresolved_keys', False)],
+    'schema': [('Wrong numbers', 'numbers_wrong_rate', False), ('Missing numbers', 'numbers_missing_rate', False), ('Missing', 'missing_rate', False), ('Wrong', 'wrong_rate', False), ('Extra/page', 'schema_extra_fields', False), ('Valid JSON', 'schema_valid_json', True)],
 }
 EXTRA_METRICS = {
     'key_value': [('Populated fields', 'kv_populated_accuracy', True), ('Blank fields', 'kv_blank_accuracy', True)],
@@ -76,10 +76,10 @@ EXTRA_METRICS = {
 METHOD = {
     'text': 'Distinct-token coverage; CER/WER measure sequence errors separately.',
     'markdown': 'Correct structure + half partial credit per reference element; text fidelity is separate.',
-    'tables': 'Reference value credit, including blanks and partial text matches. Labels and headers align supported split, merged or reordered fields; identical physical grids are not required. Extras, strict F1 and structure are separate diagnostics.',
-    'key_value': 'Correct values / printed-label fields. Unmapped is a count of returned keys per page.',
-    'schema': 'Correct values / (requested fields + unexpected fields). Same frozen field sample.',
-    'geometry': 'Located reference-unit recall. Word/line units and layout-only predictions remain distinct.',
+    'tables': 'Reference value credit, including returned blanks, checkbox states and partial text matches; gold blanks with no returned slot and unprinted header rows are not counted. Labels and headers align supported split, merged or reordered fields; identical physical grids are not required. Numbers = gold numeric cells correct in place; Invented = returned numeric cells printed nowhere on the page. Extras, strict F1 and structure are separate diagnostics.',
+    'key_value': 'Correct values / counted printed-label fields; unreturned reference blanks are excluded. Unmapped is a count of returned keys per page. Wrong/Missing numbers: share of the fields compared as numbers (amounts, totals, quantities, rates; not dates or identifiers) returned wrong or not returned.',
+    'schema': 'Correct values / (requested fields + unexpected fields). Same frozen field sample. Wrong/Missing numbers: share of the fields compared as numbers (amounts, totals, quantities, rates; not dates or identifiers) returned wrong or not returned.',
+    'geometry': 'Full = Word: located reference-unit recall (words; line segments on receipts). Line: both sides merged into visual lines, fuzzy text, mutual centre containment. Block cov: reference words inside a returned block that contains their text; block engines only, read with Words/box. Boxes are never invented at a finer unit than returned.',
 }
 
 
@@ -92,6 +92,11 @@ def metric_value(row, key):
         total = m.get(prefix + ('_pairs_total' if prefix == 'kv' else '_fields_total'))
         name = prefix + ('_pairs_' if prefix == 'kv' else '_fields_')
         count = m.get(name + ('missing' if key == 'missing_rate' else 'wrong_value'))
+        return count / total if total and count is not None else None
+    if key in ('numbers_wrong_rate', 'numbers_missing_rate'):
+        prefix = 'kv' if row['leg'] == 'key_value' else 'schema'
+        total = m.get(prefix + '_numbers_total')
+        count = m.get(prefix + '_numbers_' + ('wrong' if key == 'numbers_wrong_rate' else 'missing'))
         return count / total if total and count is not None else None
     return m.get(key)
 
@@ -122,6 +127,7 @@ def _operations(records, inference):
     index = {(r['engine_name'], r['document_path'], r.get('pass_name') or 'default'): r
              for r in inference if not r.get('error')}
     costs, times = defaultdict(list), defaultdict(list)
+    tokens_in, tokens_out = defaultdict(list), defaultdict(list)
     for row in records:
         if not valid(row):
             continue
@@ -129,20 +135,56 @@ def _operations(records, inference):
         call = index.get((engine, row['document_path'], row.get('pass_name') or 'default'))
         if call is None:
             continue
-        from evaluation.modal_metrics import observed_latency
-        latency = observed_latency(call)
-        if latency is not None:
-            times[engine].append(latency)
-        for target, steady, fallback in [(costs, 'steady_cost_per_page', 'cost_per_page')]:
+        for target, steady, fallback in [(costs, 'steady_cost_per_page', 'cost_per_page'),
+                                         (times, 'steady_latency_seconds', 'latency_seconds')]:
             value = call.get(steady)
             if value is None:
                 value = call.get(fallback)
             if isinstance(value, (int, float)) and math.isfinite(value):
                 target[engine].append(value)
-    return {e: {'cost': sum(costs[e])/len(costs[e]) if costs[e] else None,
-                'latency': sum(times[e])/len(times[e]) if times[e] else None,
-                'cost_n': len(costs[e]), 'latency_n': len(times[e])}
+        for target, key in [(tokens_in, 'input_tokens'), (tokens_out, 'output_tokens')]:
+            if isinstance(call.get(key), (int, float)):
+                target[engine].append(call[key])
+    mean = lambda xs: sum(xs)/len(xs) if xs else None
+    return {e: {'cost': mean(costs[e]), 'latency': mean(times[e]),
+                'cost_n': len(costs[e]), 'latency_n': len(times[e]),
+                'input_tokens': mean(tokens_in[e]), 'output_tokens': mean(tokens_out[e])}
             for e in {r['engine_name'] for r in records}}
+
+
+def parallel_rate(limits, seconds_per_page, input_tokens=None, output_tokens=None):
+    """(pages per second, binding limit) at an engine's default limits
+    (EngineSpec.default_limits), or (None, None) when it declares none.
+
+    A request or token rate caps throughput directly; concurrent jobs or GPUs
+    each process one page per recorded second-per-page. A daily request cap is
+    applied by parallel_seconds, since it only binds beyond one day's allowance.
+    """
+    limits = limits or {}
+    if limits.get('requests_per_second'):
+        return float(limits['requests_per_second']), 'requests_per_second'
+    if limits.get('requests_per_minute'):
+        caps = [(limits['requests_per_minute'] / 60, 'requests_per_minute')]
+        for key, used in (('input_tokens_per_minute', input_tokens), ('output_tokens_per_minute', output_tokens)):
+            if limits.get(key) and used:
+                caps.append((limits[key] / 60 / used, key))
+        return min(caps)
+    for key in ('concurrent_jobs', 'concurrent_gpus'):
+        if limits.get(key) and seconds_per_page:
+            return limits[key] / seconds_per_page, key
+    return None, None
+
+
+def parallel_seconds(limits, pages, seconds_per_page, input_tokens=None, output_tokens=None):
+    """(seconds, binding limit) to run `pages` at the default limits, or (None, None)."""
+    rate, by = parallel_rate(limits, seconds_per_page, input_tokens, output_tokens)
+    if not rate:
+        return None, None
+    seconds = pages / rate
+    per_day = (limits or {}).get('requests_per_day')
+    if per_day and pages > per_day and pages / per_day * 86400 > seconds:
+        return pages / per_day * 86400, 'requests_per_day'
+    return seconds, by
 
 
 def print_report(rows, inference, log, legs, *, sort_by='score', details=False):
@@ -197,6 +239,16 @@ def print_report(rows, inference, log, legs, *, sort_by='score', details=False):
             log.info('  Outlier comparison excludes: ' + '; '.join(f"{c['page']} ({c['doc_type']}, {c['engines']} engines, max {c['max']:.3f})" for c in cases))
         else:
             log.info('  No outlier exclusions in this leg; Full and No outl are identical.')
+        # Recorded reply usability (metrics.reply_condition, see scoring-design); rows are scored as returned.
+        unusable = sorted((r['engine_name'], Path(r['document_path']).stem, (r.get('metrics') or {}).get('reply_condition'))
+                          for r in records if (r.get('metrics') or {}).get('reply_condition') not in (None, 'ok', 'no_table', 'no_pairs'))
+        if unusable:
+            log.info('  Unusable replies, scored as returned: ' + '; '.join(f'{e} {p} ({c})' for e, p, c in unusable))
+        for condition, label in (('no_table', 'Readable reply without a table (scored 0)'),
+                                 ('no_pairs', 'Readable reply without field pairs (scored as returned)')):
+            without = Counter(r['engine_name'] for r in records if valid(r) and (r.get('metrics') or {}).get('reply_condition') == condition)
+            if without:
+                log.info(f'  {label}: ' + ', '.join(f'{e} {n}' for e, n in sorted(without.items())))
         tiers = [t for t in ('easy', 'medium', 'hard') if any(valid(r) and r['tier'] == t for r in records)]
         split = len(scored_pages) >= 24 and len(tiers) > 1
         scopes = [('Overall', records)]
@@ -263,10 +315,7 @@ def print_report(rows, inference, log, legs, *, sort_by='score', details=False):
                 time_values = {e: ops[e]['latency'] for e in participants}
                 cost_rank, time_rank = _ranks(cost_values, False), _ranks(time_values, False)
                 order = _order(time_values if sort_by == 'latency' else cost_values, False)
-                log.info('\n  Recorded inference cost & observed completion latency — actual pass; ' + ('fastest' if sort_by == 'latency' else 'cheapest') + ' first')
-                log.info('  Modal costs exclude startup/idle; GPU rows also exclude CPU/RAM. CPU rows are allocation floors. Not invoice totals.')
-                log.info('  Mixed Modal batches allocate cost equally to pass items; this is not a measured cost for each leg in isolation.')
-                log.info('  Latency includes measured client wait; historical Modal G/N is excluded (N/A). A batched item completes when the whole batch returns.')
+                log.info('\n  Cost & latency — actual pass for this leg; ' + ('fastest' if sort_by == 'latency' else 'cheapest') + ' first')
                 table(['Cost #', 'Engine', '$/page ↓', 'Time #', 's/page ↓', 'Cost/time N'],
                       [[cost_rank.get(e,'—'), e, 'N/A' if ops[e]['cost'] is None else f"{ops[e]['cost']:.6f}",
                         time_rank.get(e,'—'), 'N/A' if ops[e]['latency'] is None else f"{ops[e]['latency']:.2f}",
