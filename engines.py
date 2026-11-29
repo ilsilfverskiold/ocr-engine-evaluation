@@ -579,6 +579,35 @@ ENGINES: dict[str, EngineSpec] = {
                   "one would leak or fake the ask); word boxes are a paid add-on "
                   "left off; hosted model versions cannot be pinned",
     ),
+    "azure_di": EngineSpec(
+        name="azure_di", kind="cloud", engine_type="document_api",
+        runner="runners.azure_di_runner:AzureDIRunner",
+        default_limits={"requests_per_minute": 15, "basis": "estimate: Azure S0 default transactions-per-second quotas vary by region and are shown per resource in the portal; 15 req/min assumed conservative, raisable on request", "source": "https://learn.microsoft.com/azure/ai-services/document-intelligence/service-limits"},
+        required_env=("AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT",
+                      "AZURE_DOCUMENT_INTELLIGENCE_KEY"),
+        cost_per_page=0.01,
+        cost_notes="prebuilt-layout $10/1K pages; the keyValuePairs add-on is "
+                   "documented as free (Azure retail price API, East US, "
+                   "2026-11-29); markdown output and word polygons come from "
+                   "the same call, so one $0.01 call covers five legs",
+        default=False, supports_pdf=True,
+        # The Textract-class peer: one prebuilt-layout analyze per page with
+        # api-version 2024-11-30 pinned (the version string IS the pin;
+        # analyzeResult echoes apiVersion and modelId, persisted per call).
+        # key_value is native untargeted pairs, scored through the same
+        # registry-derived native-forms branch as textract_structured and
+        # extend. Geometry is word polygons normalised by the page's own
+        # width/height (unit "pixel" for images - the input frame). Schema
+        # is not applicable: no schema-at-request-time path exists without
+        # training, and Azure Content Understanding would run a linked GPT
+        # model inside (it would measure GPT, not Azure).
+        accepts_task=False,
+        native_legs=("text", "markdown", "tables", "key_value", "geometry"),
+        table_format="html",
+        leg_notes="no prompt; key_value from the free keyValuePairs feature; "
+                  "schema not applicable (no untrained schema path in "
+                  "Document Intelligence); geometry is word polygons",
+    ),
     "extend_parse_2_5": EngineSpec(
         name="extend_parse_2_5", kind="cloud", engine_type="document_api",
         runner="runners.extend_runner:ExtendRunner",

@@ -47,6 +47,7 @@ CONTRACTS = {
     "gpt_6_2_sol_low": ("text", "markdown tables key_value schema geometry"),
     "nanonets_ocr_3": ("text markdown tables", "key_value schema"),
     "extend_parse_2_5": ("text markdown tables key_value", "schema"),
+    "azure_di": ("text markdown tables key_value geometry", ""),
 }
 SCHEMA = {"type": "object", "properties": {"Invoice number": {"type": "string"}}}
 
@@ -910,6 +911,53 @@ class CloudPreflightTest(unittest.TestCase):
         self.assertIn("OCR_ERROR", runner.run(Path("page.png")).error)
         with self.assertRaises(ValueError):
             runner.run(Path("page.png"), OCRTask("key_value", "extract"))
+
+    def test_azure_layout_reply_feeds_five_legs_from_one_call(self):
+        from runners.base import OCRTask
+        from runners.azure_di_runner import AzureDIRunner
+
+        runner = AzureDIRunner.__new__(AzureDIRunner)
+        runner._submit = Mock(return_value="https://r.cognitiveservices.azure.com/op/1")
+        table = "<table><tr><td>Amount</td><td>9</td></tr></table>"
+        runner._poll = Mock(return_value={
+            "status": "succeeded",
+            "analyzeResult": {
+                "apiVersion": "2024-11-30", "modelId": "prebuilt-layout",
+                "content": "# Invoice\n\n" + table,
+                "keyValuePairs": [
+                    {"key": {"content": "Invoice number"},
+                     "value": {"content": "123"}, "confidence": .98},
+                    {"key": {"content": "PO number"}},   # no value block = blank
+                ],
+                "pages": [{"pageNumber": 1, "unit": "pixel", "angle": 0.1,
+                           "width": 100, "height": 200,
+                           "words": [{"content": "Invoice",
+                                      "polygon": [10, 20, 80, 20, 80, 40, 10, 40],
+                                      "confidence": .99}]}],
+            },
+        })
+        result = runner.run(Path("page.png"))
+        self.assertTrue(result.raw_text.startswith("# Invoice"))
+        self.assertEqual(result.structured_output["tables"][0]["html"], table)
+        self.assertEqual(result.structured_output["forms"][0],
+                         {"key": "Invoice number", "value": "123", "confidence": .98})
+        self.assertEqual(result.structured_output["forms"][1]["value"], "")
+        self.assertEqual(result.structured_output["words"][0]["bbox"], [.1, .1, .8, .2])
+        self.assertEqual(result.structured_output["geometry_granularity"], "word")
+        self.assertIsNone(result.error)
+        self.assertEqual(result.cost_per_page, .01)
+        # The native-forms scorer branch picks these up via the registry.
+        from evaluation.kv_schema_code import engine_pairs
+        pairs, how = engine_pairs("azure_di", "", result.structured_output)
+        self.assertIn(["Invoice number", "123"], pairs)
+        self.assertIn(["Amount", "9"], pairs)
+        self.assertIn("native form pairs", how)
+        # Failure states and task refusal.
+        runner._poll = Mock(return_value={"status": "failed",
+                                          "error": {"code": "InvalidImage"}})
+        self.assertIn("failed", runner.run_safe(Path("page.png")).error)
+        with self.assertRaises(ValueError):
+            runner.run(Path("page.png"), OCRTask("schema", "x", SCHEMA))
 
     def test_mathpix_multipart_options_separate_layout_from_words(self):
         from runners.base import OCRTask
