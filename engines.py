@@ -579,6 +579,46 @@ ENGINES: dict[str, EngineSpec] = {
                   "one would leak or fake the ask); word boxes are a paid add-on "
                   "left off; hosted model versions cannot be pinned",
     ),
+    "nanonets_ocr_3": EngineSpec(
+        name="nanonets_ocr_3", kind="cloud", engine_type="document_api",
+        runner="runners.nanonets_ocr3_runner:NanonetsOCR3Runner",
+        default_limits={"concurrent_jobs": 4, "basis": "estimate: no published paid-tier limit; the vendor's own benchmark harness runs max_workers 4", "source": "https://github.com/NanoNets/idp-leaderboard-benchmarks benchmarks/idp/config.yaml"},
+        required_env=("NANONETS_API_KEY",),
+        cost_per_page=0.01,
+        cost_notes="pay-as-you-go $1 = 100 credits, 1 credit/page, all output "
+                   "formats (docstrange.nanonets.com pricing bundle, "
+                   "2026-11-29); runs record pages_processed; the free tier "
+                   "is personal/non-commercial only - use paid credits",
+        default=False, supports_pdf=True,
+        # Hosted document API (35B-MoE hybrid service behind the Docstrange
+        # extraction endpoint). Three documented configurations, selected by
+        # sentinels, never prompt text: markdown conversion; the API's flat
+        # key-value JSON mode with NO schema supplied (output_format=json,
+        # no json_options - the Textract-FORMS-class path that makes
+        # key_value applicable, unlike Datalab's Extract); and JSON-Schema
+        # extraction via json_options. custom_instructions exists but is
+        # deliberately unused. No version pin exists below the model name;
+        # the request_config echo is persisted per call.
+        accepts_task=True,
+        native_legs=("text", "markdown", "tables"),
+        # geometry deliberately NOT declared: word boxes exist
+        # (include_metadata=bounding_boxes_word) but vendor code is ambiguous
+        # about the coordinate frame (normalised 0-1 vs pixels with
+        # page_dimensions). Add "geometry" after probe P1 confirms the frame
+        # and that box requests change neither the markdown nor the billing.
+        prompted_legs=("key_value", "schema"),
+        table_format="markdown",
+        leg_prompts={
+            "key_value": "__nanonets_flat_json__",
+            "schema": "__nanonets_json_schema__",
+        },
+        leg_notes="hosted API, model_type=nanonets-ocr-3 (family name only, "
+                  "no snapshot pin); OCR hinting, agentic mode, chart "
+                  "extraction and fast_mode all off; the vendor caps "
+                  "inference at 1,280 image tokens, so the service "
+                  "downscales/crops our pages internally - part of what the "
+                  "row measures",
+    ),
     "paddleocr_vl_1_6": EngineSpec(
         name="paddleocr_vl_1_6", kind="modal", engine_type="ocr_model",
         runner="runners.modal_runner:ModalRunner",

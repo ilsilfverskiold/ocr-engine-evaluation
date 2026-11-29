@@ -45,6 +45,7 @@ CONTRACTS = {
     "nuextract3": ("text markdown tables", "schema"),
     "gpt_6_luna_low": ("text", "markdown tables key_value schema geometry"),
     "gpt_6_2_sol_low": ("text", "markdown tables key_value schema geometry"),
+    "nanonets_ocr_3": ("text markdown tables", "key_value schema"),
 }
 SCHEMA = {"type": "object", "properties": {"Invoice number": {"type": "string"}}}
 
@@ -709,6 +710,90 @@ class CloudPreflightTest(unittest.TestCase):
         self.assertEqual(result.raw_response, body)
         self.assertEqual(result.metadata["http_status"], 503)
         runner._session.post.assert_called_once()
+
+    def nanonets(self):
+        import requests
+        from runners.nanonets_ocr3_runner import NanonetsOCR3Runner
+        runner = NanonetsOCR3Runner.__new__(NanonetsOCR3Runner)
+        runner._requests = requests
+        runner._api_key = "test-only-key"
+        runner._session = Mock()
+        return runner
+
+    def test_nanonets_three_configurations_and_request_fields(self):
+        from runners.base import OCRTask
+        from runners.nanonets_ocr3_runner import KV_SENTINEL, SCHEMA_SENTINEL
+
+        runner = self.nanonets()
+        body = {"success": True, "status": "completed", "pages_processed": 1,
+                "record_id": "r1", "request_config": {"model_type": "nanonets-ocr-3"},
+                "result": {"markdown": {"content": "# Invoice\n\n<table><tr><td>9</td></tr></table>"},
+                           "json": {"content": {"Invoice number": "123"},
+                                    "metadata": {"schema_validation": {"error_count": 0}}}}}
+        runner._session.post.return_value = self.response(body)
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "page.png"
+            path.write_bytes(b"test only")
+            native = runner.run(path)
+            sent = runner._session.post.call_args
+            self.assertEqual(sent.args[0],
+                             "https://extraction-api.nanonets.com/api/v1/extract/sync")
+            self.assertEqual(sent.kwargs["data"]["output_format"], "markdown")
+            self.assertEqual(sent.kwargs["data"]["model_type"], "nanonets-ocr-3")
+            self.assertEqual(sent.kwargs["data"]["use_ocr_hinting"], "false")
+            self.assertNotIn("json_options", sent.kwargs["data"])
+            self.assertNotIn("custom_instructions", sent.kwargs["data"])
+            self.assertEqual(sent.kwargs["headers"]["Authorization"], "Bearer test-only-key")
+            self.assertFalse(sent.kwargs["allow_redirects"])
+            self.assertEqual(native.structured_output["tables"][0]["html"],
+                             "<table><tr><td>9</td></tr></table>")
+            self.assertTrue(native.raw_text.startswith("# Invoice"))
+
+            kv = runner.run(path, OCRTask("key_value", KV_SENTINEL))
+            sent = runner._session.post.call_args
+            self.assertEqual(sent.kwargs["data"]["output_format"], "json")
+            self.assertNotIn("json_options", sent.kwargs["data"])
+            self.assertEqual(json.loads(kv.raw_text), {"Invoice number": "123"})
+            self.assertIn("selector", json.dumps(kv.metadata["sent"]))
+
+            extraction = runner.run(path, OCRTask("schema", SCHEMA_SENTINEL, SCHEMA))
+            sent = runner._session.post.call_args
+            self.assertEqual(json.loads(sent.kwargs["data"]["json_options"]), SCHEMA)
+            self.assertTrue(extraction.metadata["sent"]["schema_separately"])
+            self.assertEqual(extraction.structured_output["schema_validation"],
+                             {"error_count": 0})
+            # Free text is refused, never silently answered by conversion.
+            with self.assertRaises(ValueError):
+                runner.run(path, OCRTask("key_value", "extract the labels"))
+        self.assertEqual(native.cost_per_page, .01)
+        self.assertIn("nanonets-ocr-3", native.model_version)
+
+    def test_nanonets_failures_keep_evidence_and_missing_views_are_errors(self):
+        from runners.nanonets_ocr3_runner import KV_SENTINEL
+        from runners.base import OCRTask
+
+        runner = self.nanonets()
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "page.png"
+            path.write_bytes(b"test only")
+            # Incomplete status keeps partial content with the error.
+            runner._session.post.return_value = self.response(
+                {"success": False, "status": "failed", "error": "page too noisy",
+                 "result": {"markdown": {"content": "partial"}}})
+            result = runner.run_safe(path)
+            self.assertIn("page too noisy", result.error)
+            self.assertEqual(result.raw_text, "partial")
+            # A completed reply without the requested view is an error.
+            runner._session.post.return_value = self.response(
+                {"success": True, "status": "completed", "result": {}})
+            self.assertIn("missing", runner.run_safe(path).error)
+            self.assertIn("missing",
+                          runner.run_safe(path, OCRTask("key_value", KV_SENTINEL)).error)
+            # HTTP errors keep the body and status.
+            runner._session.post.return_value = self.response({"detail": "bad key"}, 401)
+            result = runner.run_safe(path)
+            self.assertIn("HTTP 401", result.error)
+            self.assertEqual(result.metadata["http_status"], 401)
 
     def test_mathpix_multipart_options_separate_layout_from_words(self):
         from runners.base import OCRTask
