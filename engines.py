@@ -847,6 +847,34 @@ ENGINES: dict[str, EngineSpec] = {
                   "schema; the bbox variants box embedded images only, so no "
                   "geometry",
     ),
+    "indra_ocr": EngineSpec(
+        name="indra_ocr", kind="modal", engine_type="pipeline",
+        runner="runners.modal_runner:ModalRunner",
+        default_limits=_MODAL_STARTER,
+        cost_per_page=0.000035,
+        cost_notes="unmeasured; Modal CPU container (cpu=4.0, memory=8192) at "
+                   "the _shared.py CPU rate; vendor reports 3.77 pages/s on 4 "
+                   "cores with math on (github.com/datalab-to/indra README, "
+                   "2026-11-29)",
+        modal_app="ocr-bench-indra-ocr", modal_class="IndraOCRInference",
+        modal_app_file="modal_apps/indra_ocr_app.py",
+        gpu_type="CPU", batch_size=24,
+        model_size="~114 MB of ONNX models with math: line det, script router, "
+                   "4 CTC recognizers, layout/order, table structure, math "
+                   "readers (HF repo @b49cce01)",
+        default=False,
+        # Fixed CPU pipeline (Datalab's open engine, indra-ocr==1.2.0, weights
+        # modified OpenRAIL-M): no prompt interface, so key_value/schema are
+        # not applicable. Geometry is word boxes from load(words=True); the
+        # markdown view keeps page furniture (furniture=True, the vendor's own
+        # benchmark setting).
+        accepts_task=False,
+        native_legs=("text", "markdown", "tables", "geometry"),
+        table_format="html",
+        leg_notes="CPU ONNX pipeline: no prompt or schema interface; geometry "
+                  "is word boxes (x from character positions, y the line's); "
+                  "headers/footers kept",
+    ),
     "apple_vision": EngineSpec(
         name="apple_vision", kind="local", engine_type="pipeline",
         runner="runners.apple_vision_runner:AppleVisionRunner",

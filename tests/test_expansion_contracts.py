@@ -37,6 +37,7 @@ CONTRACTS = {
     "ovisocr2": ("text markdown tables", "key_value schema"),
     "lighton_ocr_2": ("text markdown tables", ""),
     "apple_vision": ("text geometry", ""),
+    "indra_ocr": ("text markdown tables geometry", ""),
 }
 SCHEMA = {"type": "object", "properties": {"Invoice number": {"type": "string"}}}
 
@@ -181,7 +182,7 @@ class ExpansionContractsTest(unittest.TestCase):
                     self.assertIn("response_format", args)
                 if name == "opendoc":
                     self.assertEqual(module._resources, {"cpu": 4.0, "memory": 8192})
-                if name == "rapidocr":
+                if name in ("rapidocr", "indra_ocr"):
                     self.assertEqual((module.CPU_CORES, module.MEMORY_MB), (4.0, 8192))
 
     def test_modal_audit_counts_failed_work_and_actual_gpu_without_hiding_nan(self):
@@ -796,6 +797,44 @@ class ModalOutputAdaptersTest(unittest.TestCase):
         request = json.loads(send.call_args.args[0].data)
         self.assertEqual([p["type"] for p in request["messages"][0]["content"]], ["image_url"])
         self.assertEqual(result["structured_output"]["tables"][0]["html"], table)
+
+    def test_indra_word_boxes_views_and_rotation_refusal(self):
+        from modal_apps.indra_ocr_app import _page_to_item
+
+        table = "<table><tr><td>Amount</td><td>9</td></tr></table>"
+        word = SimpleNamespace(box=[10, 20, 40, 40], text="Invoice")
+        line = SimpleNamespace(box=[10, 20, 80, 40], text="Invoice 123",
+                               conf=.9, words=[word, SimpleNamespace(box=[50, 20, 80, 40], text="123")])
+        page = SimpleNamespace(
+            source="ocr", note="", rotation=0, skew=0.0, vertical=False,
+            timings={"total_ms": 212.0}, markdown="## Invoice\n\n" + table,
+            blocks=[{"label": "Page-Header", "bbox": [0, 0, 100, 10], "text": "ACME Corp"}],
+            lines=[line], text="Invoice 123")
+        out = _page_to_item(page, 100, 200, "pinned-test")
+        self.assertEqual(out["raw_text"], "Invoice 123")       # plain view
+        self.assertEqual(out["structured_output"]["markdown"], page.markdown)
+        self.assertEqual(out["structured_output"]["tables"][0]["html"], table)
+        self.assertEqual(out["structured_output"]["words"][0]["bbox"], [.1, .1, .4, .2])
+        self.assertEqual(out["structured_output"]["geometry_granularity"], "word")
+        self.assertEqual(out["structured_output"]["blocks"][0]["text"], "ACME Corp")
+        self.assertIsNone(out["error"])
+        # A line without words demotes geometry to the line fallback.
+        page.lines = [line, SimpleNamespace(box=[10, 60, 80, 80], text="No words",
+                                            conf=.8, words=None)]
+        out = _page_to_item(page, 100, 200, "pinned-test")
+        self.assertEqual(out["structured_output"]["geometry_granularity"], "line")
+        self.assertEqual(len(out["structured_output"]["partial_word_boxes"]), 2)
+        # A turned page's boxes are in the wrong frame: geometry refused.
+        page.rotation = 90
+        out = _page_to_item(page, 100, 200, "pinned-test")
+        self.assertIn("geometry_error", out["structured_output"])
+        self.assertNotIn("words", out["structured_output"])
+        self.assertNotIn("text_regions", out["structured_output"])
+        # A failed page keeps its note as the error.
+        failed = SimpleNamespace(source="error", note="PdfiumError: broken")
+        out = _page_to_item(failed, 100, 200, "pinned-test")
+        self.assertIn("broken", out["error"])
+        self.assertEqual(out["raw_text"], "")
 
     def test_rapid_word_boxes_and_line_fallback(self):
         from PIL import Image
