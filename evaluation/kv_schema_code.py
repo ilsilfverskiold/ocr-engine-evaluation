@@ -197,9 +197,21 @@ def pair_eligible(index: int, pairs: list, containers: set[str], pair_context: l
     return normalize_label(str(pairs[index][0])) not in containers
 
 
+def _answers_key_value_natively(engine: str) -> bool:
+    """Engines whose key_value leg is native (declared in the registry, the
+    single source of eligibility): their runners store untargeted pairs as
+    structured_output["forms"] = [{"key", "value"}] plus tables as
+    [{"html"|"cell_html"}], the shape the textract_structured branch below
+    has always read. Derived, never restated: adding such an engine to
+    engines.py routes it here with no scorer edit."""
+    from engines import ENGINES
+    spec = ENGINES.get(engine)
+    return spec is not None and "key_value" in spec.native_legs
+
+
 def engine_pairs(engine: str, text: str, structured_output: dict | None, pair_context: list | None = None) -> tuple[list[list[str]], str]:
     """(label, value) pairs from what the engine returned, and how."""
-    if engine == "textract_structured":
+    if _answers_key_value_natively(engine):
         so = structured_output or {}
         pairs = [[str(p.get("key", "")), str(p.get("value", ""))] for p in so.get("forms", [])]
         if pair_context is not None:
@@ -227,7 +239,7 @@ def engine_pairs(engine: str, text: str, structured_output: dict | None, pair_co
                                     'row_header': hdr[0], 'column_header': hdr[j] if j < len(hdr) else '',
                                     **({'selection_status': t['cell_selections'][f'{ri+1},{j+1}']}
                                        if f'{ri+1},{j+1}' in t.get('cell_selections', {}) else {})})
-        return pairs, "Textract FORMS pairs + table cells (no JSON interface)"
+        return pairs, "native form pairs + table cells (no JSON interface)"
     obj, how = parse_json_answer(text or "")
     return (flatten(obj) if obj is not None else []), how
 

@@ -579,6 +579,46 @@ ENGINES: dict[str, EngineSpec] = {
                   "one would leak or fake the ask); word boxes are a paid add-on "
                   "left off; hosted model versions cannot be pinned",
     ),
+    "extend_parse_2_5": EngineSpec(
+        name="extend_parse_2_5", kind="cloud", engine_type="document_api",
+        runner="runners.extend_runner:ExtendRunner",
+        default_limits={"requests_per_minute": 80, "concurrent_jobs": 60, "basis": "Extend Pay As You Go: 80 files/minute processor throughput, 10 requests/s per category, 60 documents / 500 pages in flight", "source": "https://docs.extend.ai/general/rate-limits + extend.ai/pricing, 2026-11-29"},
+        required_env=("EXTEND_API_KEY",),
+        cost_per_page=0.01,
+        cost_notes="parse_performance 2.5.0 at the new-versions price "
+                   "$0.01/page (legacy versions 2 credits = $0.02; probe E1 "
+                   "confirms which applies); schema via extract_performance "
+                   "4.11.0 at 3 credits + its own parse = ~$0.04/page; runs "
+                   "record usage.totalCredits and breakdown (docs.extend.ai "
+                   "how-credits-work, 2026-11-29); 10K free credits on a new "
+                   "account",
+        default=False, supports_pdf=True,
+        # Hosted document platform (first-party layout/OCR models + unnamed
+        # fine-tuned/third-party VLMs; Anthropic and OpenAI are listed
+        # subprocessors). The ONLY candidate API with version pinning: parse
+        # engineVersion and extract baseVersion are both pinned in the
+        # runner. key_value is native - parse 2.x form blocks with
+        # structuredOutputEnabled return a typed tree, flattened to
+        # Textract-shaped pairs by a rule fixed before any reply (see
+        # runners/extend_runner.py); the registry-derived native-forms branch
+        # in evaluation/kv_schema_code.py scores it exactly as
+        # textract_structured.
+        accepts_task=True,
+        native_legs=("text", "markdown", "tables", "key_value"),
+        # geometry deliberately NOT declared: word boxes are requested and
+        # persisted raw on every parse, but the coordinate frame (page points
+        # vs dpi-scaled via output.metadata.pages[].dpi) is unverified until
+        # probe E1; a rescore can add the leg from saved calls after it.
+        prompted_legs=("schema",),
+        table_format="html",
+        leg_notes="parse takes no prompt; key_value from the parse run's "
+                  "structured form tree (untargeted, Textract-class); schema "
+                  "via an extract run with the literal JSON Schema - Extend's "
+                  "documented key charset excludes every corpus schema's "
+                  "keys, so rejections are the recorded answer until probe "
+                  "E3/E4 settles the documented extend:name aliasing; word "
+                  "boxes persisted raw, geometry pending probe E1",
+    ),
     "nanonets_ocr_3": EngineSpec(
         name="nanonets_ocr_3", kind="cloud", engine_type="document_api",
         runner="runners.nanonets_ocr3_runner:NanonetsOCR3Runner",

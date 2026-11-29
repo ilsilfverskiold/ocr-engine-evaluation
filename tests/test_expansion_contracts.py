@@ -46,6 +46,7 @@ CONTRACTS = {
     "gpt_6_luna_low": ("text", "markdown tables key_value schema geometry"),
     "gpt_6_2_sol_low": ("text", "markdown tables key_value schema geometry"),
     "nanonets_ocr_3": ("text markdown tables", "key_value schema"),
+    "extend_parse_2_5": ("text markdown tables key_value", "schema"),
 }
 SCHEMA = {"type": "object", "properties": {"Invoice number": {"type": "string"}}}
 
@@ -794,6 +795,121 @@ class CloudPreflightTest(unittest.TestCase):
             result = runner.run_safe(path)
             self.assertIn("HTTP 401", result.error)
             self.assertEqual(result.metadata["http_status"], 401)
+
+    def test_extend_form_flattening_rule(self):
+        from runners.extend_runner import _flatten_form
+
+        node = lambda type_, content="", children=(), **kw: {
+            "type": type_, "content": content, "children": list(children), **kw}
+        form = [node("key", "Invoice number", [node("text_field", "INV-001")]),
+                node("key", "PO number", [node("empty_field", "$ <blank />")]),
+                node("key", "Shipping method", [node("selection_group", "", [
+                    node("key", "Air", [node("selection", selected=True)]),
+                    node("key", "Sea", [node("selection", selected=False)]),
+                ])]),
+                node("key", "Seller", [
+                    node("key", "Name", [node("text_field", "ACME Corp")]),
+                    node("key", "Signature", [node("signature_field", "J. Doe")]),
+                ]),
+                node("table", "<table><tr><td>Qty</td><td>2</td></tr></table>")]
+        pairs, tables = _flatten_form(form)
+        self.assertEqual(pairs, [
+            {"key": "Invoice number", "value": "INV-001"},
+            {"key": "PO number", "value": ""},           # printed blank stays blank
+            {"key": "Shipping method", "value": "Air"},  # selected option label
+            {"key": "Name", "value": "ACME Corp"},       # innermost-key rule
+            {"key": "Signature", "value": "J. Doe"},
+        ])
+        self.assertEqual(tables, ["<table><tr><td>Qty</td><td>2</td></tr></table>"])
+
+    def test_native_forms_scorer_branch_is_registry_derived(self):
+        from evaluation.kv_schema_code import engine_pairs
+
+        so = {"forms": [{"key": "Invoice number", "value": "123"},
+                        {"key": "Total", "value": ""}],
+              "tables": [{"html": "<table><tr><td>Date</td><td>2026-11-29</td></tr></table>"}]}
+        for engine in ("textract_structured", "extend_parse_2_5"):
+            with self.subTest(engine=engine):
+                pairs, how = engine_pairs(engine, "ignored free text", so)
+                self.assertIn(["Invoice number", "123"], pairs)
+                self.assertIn(["Total", ""], pairs)
+                self.assertIn(["Date", "2026-11-29"], pairs)  # 2-col table cells
+                self.assertIn("native form pairs", how)
+        # A prompted-KV engine still parses its JSON answer, never forms.
+        pairs, _ = engine_pairs("nanonets_ocr_3", '{"Invoice number": "123"}', so)
+        self.assertEqual(pairs, [["Invoice number", "123"]])
+
+    def test_extend_parse_and_extract_requests_and_outputs(self):
+        from runners.base import OCRTask
+        from runners.extend_runner import ExtendRunner
+
+        runner = ExtendRunner.__new__(ExtendRunner)
+        runner._upload = Mock(return_value={"id": "file_1"})
+        captured = {}
+
+        def create_run(endpoint, payload):
+            captured[endpoint] = payload
+            return {"id": "run_1"}
+
+        runner._create_run = Mock(side_effect=create_run)
+        form = [{"type": "key", "content": "Invoice number",
+                 "children": [{"type": "text_field", "content": "123", "children": []}]}]
+        parse_run = {
+            "id": "run_1", "status": "PROCESSED", "cacheHit": False,
+            "metrics": {"pageCount": 1, "processingTimeMs": 900},
+            "usage": {"credits": 1, "totalCredits": 1},
+            "output": {
+                "chunks": [{"content": "# Invoice", "blocks": [
+                    {"type": "table", "id": "b1",
+                     "content": "<table><tr><td>9</td></tr></table>"},
+                    {"type": "key_value", "id": "b2",
+                     "details": {"form": form}},
+                ]}],
+                "ocr": {"words": [{"content": "Invoice",
+                                   "boundingBox": {"left": 1, "top": 2,
+                                                   "right": 3, "bottom": 4}}]},
+                "metadata": {"pages": [{"number": 1, "rotationApplied": 0,
+                                        "originalPageWidth": 612,
+                                        "originalPageHeight": 792, "dpi": 200}]},
+            },
+        }
+        runner._poll = Mock(return_value=parse_run)
+        result = runner.run(Path("page.png"))
+        config = captured["parse_runs"]["config"]
+        self.assertEqual(config["engineVersion"], "2.5.0")
+        self.assertTrue(config["blockOptions"]["keyValue"]["structuredOutputEnabled"])
+        self.assertEqual(config["blockOptions"]["tables"]["targetFormat"], "html")
+        self.assertTrue(config["advancedOptions"]["returnOcr"]["words"])
+        self.assertFalse(config["useCache"])
+        self.assertEqual(result.raw_text, "# Invoice")
+        self.assertEqual(result.structured_output["forms"],
+                         [{"key": "Invoice number", "value": "123"}])
+        self.assertEqual(result.structured_output["tables"][0]["html"],
+                         "<table><tr><td>9</td></tr></table>")
+        # Raw word boxes persisted, no normalised geometry until probe E1.
+        self.assertIn("ocr_words_raw", result.structured_output)
+        self.assertNotIn("words", result.structured_output)
+        self.assertEqual(result.cost_per_page, .01)
+        self.assertIsNone(result.error)
+
+        extract_run = {"id": "run_1", "status": "PROCESSED",
+                       "usage": {"totalCredits": 4},
+                       "output": {"value": {"Invoice number": "123"},
+                                  "metadata": {"citations": []}}}
+        runner._poll = Mock(return_value=extract_run)
+        result = runner.run(Path("page.png"), OCRTask("schema", "ignored", SCHEMA))
+        self.assertEqual(captured["extract_runs"]["config"]["schema"], SCHEMA)
+        self.assertEqual(captured["extract_runs"]["config"]["baseVersion"], "4.11.0")
+        self.assertEqual(json.loads(result.raw_text), {"Invoice number": "123"})
+        self.assertTrue(result.metadata["sent"]["schema_separately"])
+        self.assertEqual(result.cost_per_page, .04)
+        # A failed run keeps its reason; free-text tasks are refused.
+        runner._poll = Mock(return_value={"id": "run_1", "status": "FAILED",
+                                          "failureReason": "OCR_ERROR",
+                                          "failureMessage": "could not read"})
+        self.assertIn("OCR_ERROR", runner.run(Path("page.png")).error)
+        with self.assertRaises(ValueError):
+            runner.run(Path("page.png"), OCRTask("key_value", "extract"))
 
     def test_mathpix_multipart_options_separate_layout_from_words(self):
         from runners.base import OCRTask
