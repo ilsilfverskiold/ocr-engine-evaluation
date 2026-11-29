@@ -672,11 +672,22 @@ def _strip_html_regions(regions: list[dict]) -> list[dict]:
 
 
 def _repo_path(path) -> str:
-    """A document path as stored in result files: relative to the repository."""
-    try:
-        return Path(path).resolve().relative_to(ROOT.resolve()).as_posix()
-    except ValueError:
-        return str(path)
+    """A document path as stored in result files: relative to the repository.
+
+    Lexical first: resolving symlinks first can carry a path under a linked
+    documents/ tree outside the repository root, leaving it absolute and
+    machine-local in published rows (and splitting one page into two case
+    groups when runs are reported together).
+    """
+    p = Path(path)
+    if not p.is_absolute():
+        return p.as_posix()
+    for candidate, root in ((p, ROOT), (p.resolve(), ROOT.resolve())):
+        try:
+            return candidate.relative_to(root).as_posix()
+        except ValueError:
+            continue
+    return str(path)
 
 
 def _base_record(engine: str, doc_path: Path, gt, timestamp: str) -> dict:
@@ -1342,7 +1353,6 @@ def engine_operational(inference: list[dict]) -> dict[str, dict]:
     per_pass_cost: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
     per_pass_latency: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
     passes: dict[str, set[str]] = defaultdict(set)
-    seen_latency_batches = set()
 
     for r in unique_inference_calls(inference):
         if r.get("error") or r.get("measurement_scope") == "replayed_saved_call":
@@ -1351,14 +1361,13 @@ def engine_operational(inference: list[dict]) -> dict[str, dict]:
         cost = r.get("steady_cost_per_page")
         if cost is None:
             cost = r.get("cost_per_page")
-        from evaluation.modal_metrics import observed_latency
-        latency = observed_latency(r)
+        latency = r.get("steady_latency_seconds")
+        if latency is None:
+            latency = r.get("latency_seconds")
         if cost is not None:
             per_doc_cost[engine][doc] += float(cost)
-        batch_key = (engine, doc, r.get("batch_id"))
-        if latency is not None and (not r.get("batch_id") or batch_key not in seen_latency_batches):
+        if latency is not None:
             per_doc_latency[engine][doc] += float(latency)
-            seen_latency_batches.add(batch_key)
         pass_name = r.get("pass_name") or DEFAULT_PASS
         passes[engine].add(pass_name)
         if cost is not None:
