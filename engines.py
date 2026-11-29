@@ -1012,6 +1012,42 @@ ENGINES: dict[str, EngineSpec] = {
                   "which the card calls out of distribution - they score "
                   "what they score",
     ),
+    "nuextract3": EngineSpec(
+        name="nuextract3", kind="modal", engine_type="ocr_model",
+        runner="runners.modal_runner:ModalRunner",
+        default_limits=_MODAL_STARTER,
+        cost_per_page=0.0016,
+        cost_notes="unmeasured; decode-bound estimate 2-4 s/page on L40S "
+                   "($0.0011-0.0022); schema passes are shorter",
+        modal_app="ocr-bench-nuextract3", modal_class="NuExtract3Inference",
+        modal_app_file="modal_apps/nuextract3_app.py",
+        gpu_type="L40S", batch_size=24,
+        model_size="4.54B params, 9.08 GB BF16 + 0.24 GB MTP draft (Qwen3.5 "
+                   "architecture; HF safetensors @c99dc8f5)",
+        default=False,
+        # Extraction-tuned multimodal 4B (Apache-2.0). It has NO free-prompt
+        # channel: the chat template wraps user text inside document markers
+        # and the model reads it as page content, so the app refuses free
+        # text. Conversion = the card's markdown mode (image-only request);
+        # schema = the card's structured mode, where the app converts the
+        # document's JSON Schema into the typed-leaf template with the pinned
+        # vendor SDK (numind==0.4.5) and sends it via chat_template_kwargs.
+        # schema_render stays json_schema: the harness hands the schema over
+        # and the app owns the documented conversion. Known, documented gap:
+        # the template format drops the schema's field descriptions (38/65
+        # corpus schemas carry them); card-verbatim template-only is the
+        # scored configuration.
+        accepts_task=True,
+        native_legs=("text", "markdown", "tables"),
+        prompted_legs=("schema",),
+        table_format="html",
+        leg_prompts={"schema": "__nuextract_template__"},
+        leg_notes="no free-prompt channel (user text is transcribed as page "
+                  "content): key_value has no recipe without supplying keys, "
+                  "geometry has no coordinate output - both not applicable; "
+                  "schema via the card's template contract (typed leaves: "
+                  "dates normalise to ISO-8601, scored as emitted)",
+    ),
     "apple_vision": EngineSpec(
         name="apple_vision", kind="local", engine_type="pipeline",
         runner="runners.apple_vision_runner:AppleVisionRunner",

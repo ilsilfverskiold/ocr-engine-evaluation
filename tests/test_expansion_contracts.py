@@ -42,6 +42,7 @@ CONTRACTS = {
     "ovisocr3": ("text markdown tables", "key_value schema"),
     "lighton_ocr_3_0_8b": ("text markdown tables", "key_value schema geometry"),
     "lighton_ocr_3_4b": ("text markdown tables", "key_value schema geometry"),
+    "nuextract3": ("text markdown tables", "schema"),
 }
 SCHEMA = {"type": "object", "properties": {"Invoice number": {"type": "string"}}}
 
@@ -84,6 +85,32 @@ class ExpansionContractsTest(unittest.TestCase):
         self.assertEqual(payload["response_format"], fmt)
         self.assertLessEqual(payload["max_tokens"] + 2000 + 6144 + 512, VLLM_MAX_MODEL_LEN)
         self.assertEqual(payload["messages"][0]["content"][1]["text"], "extract")
+
+    def test_nuextract_refuses_free_text_and_routes_the_two_card_modes(self):
+        from modal_apps.nuextract3_app import SCHEMA_SENTINEL, _chat_template_kwargs
+
+        self.assertEqual(_chat_template_kwargs(None, None),
+                         {"mode": "markdown", "enable_thinking": False})
+        fmt = {"type": "json_schema", "json_schema": {"schema": SCHEMA}}
+        kwargs = _chat_template_kwargs(SCHEMA_SENTINEL, fmt)
+        self.assertIn("template", kwargs)
+        self.assertFalse(kwargs["enable_thinking"])
+        # The sentinel without the schema, and any free text, are refused:
+        # the chat template would transcribe user text as page content.
+        with self.assertRaises(ValueError):
+            _chat_template_kwargs(SCHEMA_SENTINEL, {"type": "json_object"})
+        with self.assertRaises(ValueError):
+            _chat_template_kwargs("Extract every printed label", None)
+        # Registry routing: one conversion pass + one schema pass, sentinel
+        # prompt, schema carried separately (the mathpix sentinel pattern).
+        plans = plan_passes("nuextract3", list(ALL_LEGS))
+        self.assertEqual(len(plans), 2)
+        task = LEGS["schema"].task_for(SCHEMA, engine="nuextract3")
+        self.assertEqual(task.prompt, SCHEMA_SENTINEL)
+        self.assertEqual(task.json_schema, SCHEMA)
+        runner = ModalRunner("nuextract3")
+        sent = runner._sent(SCHEMA_SENTINEL, {"type": "json_schema"}, {})
+        self.assertIn("selector", json.dumps(sent))
 
     def test_lighton3_grounding_blocks_and_prompt_routing(self):
         from modal_apps.lighton_ocr_3_0_8b_app import (
