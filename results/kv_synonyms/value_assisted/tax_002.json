@@ -32,6 +32,20 @@
           ],
           "reason": "Output contains the tax year as part of the form number.",
           "request_id": "f478f7e2ac58638a27d683288f26d4f9bb91aa49413ec1f2fcd18807d6ee42e3"
+        },
+        {
+          "engine": "chandra_ocr_2",
+          "output": "8c702fc94a25a6e95a8bbcf96bc005442bdf3ac3469bd38a5012dbbd02415e98",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "year",
+              "value": "2024"
+            }
+          ],
+          "reason": "Output ID 3 provides the complete tax year value. Key is not a synonym.",
+          "request_id": "1f39175f9c376e4ee6c800c0c267aedb5a8a252658ffc9792d069da7f10975c4"
         }
       ]
     },
@@ -1820,6 +1834,20 @@
           ],
           "reason": "Output contains the year for \"other tax year beginning\".",
           "request_id": "f478f7e2ac58638a27d683288f26d4f9bb91aa49413ec1f2fcd18807d6ee42e3"
+        },
+        {
+          "engine": "chandra_ocr_2",
+          "output": "8c702fc94a25a6e95a8bbcf96bc005442bdf3ac3469bd38a5012dbbd02415e98",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "year",
+              "value": "2024"
+            }
+          ],
+          "reason": "Output ID 3 is already used for 'Tax year'. No other candidate available.",
+          "request_id": "1f39175f9c376e4ee6c800c0c267aedb5a8a252658ffc9792d069da7f10975c4"
         }
       ]
     },
@@ -1980,6 +2008,20 @@
               "value": "12/31 , 2024"
             }
           ]
+        },
+        {
+          "engine": "chandra_ocr_2",
+          "output": "8c702fc94a25a6e95a8bbcf96bc005442bdf3ac3469bd38a5012dbbd02415e98",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "year",
+              "value": "2024"
+            }
+          ],
+          "reason": "Output ID 3 is already used for 'Tax year'. No other candidate available.",
+          "request_id": "1f39175f9c376e4ee6c800c0c267aedb5a8a252658ffc9792d069da7f10975c4"
         }
       ]
     },
@@ -25093,6 +25135,72 @@
           "key": "$21,900 — Income",
           "value": "$21,900",
           "request_id": "906ac6d65dccf5f5601ec1c2e2e023b105874e65d69e9873778663b56d52cd11"
+        }
+      ]
+    },
+    "Form": {
+      "expected": "1040",
+      "output_rulings": [
+        {
+          "engine": "deepseek_ocr_2",
+          "output": "4deec45e3f83d30f11f8bab5e630565c5da8a18015471058ea6e5e48e49103b8",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 2,
+              "key": "label",
+              "value": "1040"
+            }
+          ],
+          "reason": "Output ID 2 provides the complete form number. Output ID 3 is redundant.",
+          "request_id": "98793b7e225cbb62c3170c24df1eb74459081aabeb0844e8e981d1b7955eb194"
+        },
+        {
+          "engine": "chandra_ocr_2",
+          "output": "8c702fc94a25a6e95a8bbcf96bc005442bdf3ac3469bd38a5012dbbd02415e98",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "form",
+              "value": "Form 1040"
+            }
+          ],
+          "reason": "Output ID 1 contains the complete form number and its key is a synonym.",
+          "request_id": "1f39175f9c376e4ee6c800c0c267aedb5a8a252658ffc9792d069da7f10975c4"
+        },
+        {
+          "engine": "dots_mocr",
+          "output": "7b6833f6a0471d93221e6b4325d5270b346a97a8511b34cf1be9613d70342503",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "text",
+              "value": "Form 1040"
+            }
+          ],
+          "reason": "Output \"Form 1040\" contains extra text \"Form\"; does not solely represent \"1040\".",
+          "request_id": "1dce2ef233412a5abfd5c03194750f6077d7d471a5b5767c6cc660c321da7fae"
+        }
+      ]
+    },
+    "OMB No.": {
+      "expected": "1545-0074",
+      "output_rulings": [
+        {
+          "engine": "chandra_ocr_2",
+          "output": "8c702fc94a25a6e95a8bbcf96bc005442bdf3ac3469bd38a5012dbbd02415e98",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "omb",
+              "value": "OMB No. 1545-0074"
+            }
+          ],
+          "reason": "Output ID 4 contains the complete OMB number. Key is a synonym.",
+          "request_id": "1f39175f9c376e4ee6c800c0c267aedb5a8a252658ffc9792d069da7f10975c4"
         }
       ]
     }

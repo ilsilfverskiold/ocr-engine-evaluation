@@ -171,9 +171,16 @@ class JudgeResult:
         return counts
 
 
+# Per-request ceiling. Without one a dropped connection hangs the call forever:
+# the 2026-10-30 scoring run sat 40 minutes on a single verdict request.
+REQUEST_TIMEOUT_MS = 180_000
+
+
 def make_client():
     from google import genai
-    return genai.Client(api_key=os.environ["GOOGLE_API_KEY"])
+    from google.genai import types
+    return genai.Client(api_key=os.environ["GOOGLE_API_KEY"],
+                        http_options=types.HttpOptions(timeout=REQUEST_TIMEOUT_MS))
 
 
 def _thinking_config(model: str):

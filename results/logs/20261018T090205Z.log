@@ -1,0 +1,83 @@
+11:02:05  Log file: /Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/results/logs/20261018T090205Z.log
+11:02:05  Found 3 documents  |  tiers: ['easy', 'medium', 'hard']  |  engines: 1  |  legs: ['text', 'markdown', 'tables', 'key_value', 'schema', 'geometry']
+11:02:05  Collect-only run: outputs are persisted, nothing is scored, no judge is called. Score later with: --score 20261018T090205Z
+11:02:05  
+Run ID: 20261018T090205Z
+11:02:05  Engines: 1  |  Documents: 3  |  Inference calls: 3
+11:02:05  Local CPU engines (sequential): ['apple_vision']
+11:02:05  Cloud/Modal engines (parallel): 0
+11:02:05  
+11:02:05  Phase 1: local CPU engines (sequential)
+11:02:14  [3/3] apple_vision pass 'default' -> legs text+geometry (3 docs)
+11:02:17    [apple_vision/default] sroie_001.jpg  collected (text+geometry)  3.2s  $0.00000
+11:02:18    [apple_vision/default] fintab_000.png  collected (text+geometry)  0.8s  $0.00000
+11:02:19    [apple_vision/default] funsd_003.png  collected (text+geometry)  0.9s  $0.00000
+11:02:19  
+Total spend this run: $0.0000
+11:02:19  Collection complete. Outputs: /Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/results/ocr_outputs/20261018T090205Z
+11:02:19  Score them with:  python run_benchmark.py --score 20261018T090205Z
+11:06:05  Log file: /Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/results/logs/20261018T090205Z.log
+11:06:05  Scoring stored run 20261018T090205Z from its persisted outputs (no judge)
+11:06:05    [apple_vision/default] sroie_001.jpg  text=0.815  geometry=0.975
+11:06:06    [apple_vision/default] fintab_000.png  text=0.981  geometry=0.983
+11:06:06    [apple_vision/default] funsd_003.png  text=0.802  geometry=0.866
+11:06:06  
+Scored 6 leg row(s); 0 pass(es) already scored; 0 pass(es) without stored output
+11:06:06  
+OCR BENCHMARK — ENGINE COMPARISON
+11:06:06  1 engines/configurations · 3 recorded pages · 6 legs
+11:06:06  ↑ higher is better; ↓ lower is better; * best value (ties included). N/A ranks last.
+11:06:06  Full = all scored pages. No outl = same scores without the listed low-scoring page/leg cases.
+11:06:06  Means weight document families equally. Read coverage alongside rankings; no cross-leg blended score.
+11:06:06  
+AT A GLANCE — full scores; column winners marked *
+11:06:06  ──────────────────────────────────────────────────
+11:06:06    Engine       | Text ↑  | Markdown ↑ | Tables ↑ | KV ↑ | Schema ↑ | Geometry ↑
+11:06:06    -------------+---------+------------+----------+------+----------+-----------
+11:06:06    apple_vision | 0.8660* |        N/A |      N/A |  N/A |      N/A |    0.9415*
+11:06:06    Ordered by Text full score. Each leg is ranked independently below.
+11:06:06  
+TEXT — 3 scored pages
+11:06:06  ─────────────────────
+11:06:06    Distinct-token coverage; CER/WER measure sequence errors separately.
+11:06:06    No outlier exclusions in this leg; Full and No outl are identical.
+11:06:06    Small/single-tier leg: shown together rather than split into sparse tier tables.
+11:06:06  
+  Overall — ranked by Full (highest first)
+11:06:06    # | Engine       |  Full ↑ | No outl ↑ | Pages→kept |   CER ↓ |   WER ↓ | Word F1 ↑ | Err
+11:06:06    --+--------------+---------+-----------+------------+---------+---------+-----------+----
+11:06:06    1 | apple_vision | 0.8660* |   0.8660* |        3→3 | 0.4633* | 0.6244* |   0.8637* |   0
+11:06:06  
+  Cost & latency — actual pass for this leg; cheapest first
+11:06:06    Cost # | Engine       | $/page ↓ | Time # | s/page ↓ | Cost/time N
+11:06:06    -------+--------------+----------+--------+----------+------------
+11:06:06    1      | apple_vision | 0.000000 |      1 |     1.65 |         3/3
+11:06:06  
+GEOMETRY — 3 scored pages
+11:06:06  ─────────────────────────
+11:06:06    Located reference-unit recall. Word/line units and layout-only predictions remain distinct.
+11:06:06    No outlier exclusions in this leg; Full and No outl are identical.
+11:06:06    Small/single-tier leg: shown together rather than split into sparse tier tables.
+11:06:06  
+  Overall — ranked by Full (highest first)
+11:06:06    # | Engine       |  Full ↑ | No outl ↑ | Pages→kept | Precision ↑ |    F1 ↑ | Box CER ↓ | Box WER ↓ | Err
+11:06:06    --+--------------+---------+-----------+------------+-------------+---------+-----------+-----------+----
+11:06:06    1 | apple_vision | 0.9415* |   0.9415* |        3→3 |     0.9423* | 0.9414* |   0.0940* |   0.3231* |   0
+11:06:06  
+  Cost & latency — actual pass for this leg; cheapest first
+11:06:06    Cost # | Engine       | $/page ↓ | Time # | s/page ↓ | Cost/time N
+11:06:06    -------+--------------+----------+--------+----------+------------
+11:06:06    1      | apple_vision | 0.000000 |      1 |     1.65 |         3/3
+11:06:06  
+HOW TO READ THIS COMPARISON
+11:06:06  ───────────────────────────
+11:06:06    Tiers split only with ≥24 scored pages and more than one represented tier. Families appear with --report-details.
+11:06:06    Outliers: ≥3 scored engines, all ≤0.25, no failed/pending participant. Same excluded cases for all engines.
+11:06:06    Low scores may reflect hard pages, reference errors or scorer limits; Full remains the primary result.
+11:06:06    Costs/times use successful scored pages and their saved serving pass; steady-state where recorded.
+11:06:06    Shared calls are paid once; do not sum costs across legs. Failed-call, startup and judge spend are excluded.
+11:06:06    Supporting metrics use Full pages; a parenthesized count indicates fewer metric-reference pages.
+11:06:06    No outl can decrease: exclusions change family means. Local $0 excludes machine expense.
+11:06:06    Errors and N/A are excluded from means, not scored as zeros. Unequal page coverage can change rankings.
+11:06:06    --report-sort cer|wer|f1|without-outliers|cost|latency changes ordering; unsupported metrics fall back to Full.
+11:06:06    --report-details adds family breakdowns, other metrics, diagnostics and local CSV exports.

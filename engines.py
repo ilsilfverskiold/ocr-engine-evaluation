@@ -31,6 +31,9 @@ class EngineSpec:
     modal_app_file: str | None = None   # app file path relative to project root
     # GPU_TYPE in the app/response is authoritative; this registry value is a cost fallback.
     gpu_type: str | None = None
+    # Declared model size (params / weight bytes), with its source beside each
+    # value. Display only — never used in scoring or cost math.
+    model_size: str | None = None
     # Documents per run_ocr_batch call. Every Modal engine is measured through
     # one explicit batch on one container; see runners/modal_runner.py for why.
     batch_size: int = 0
@@ -368,7 +371,7 @@ ENGINES: dict[str, EngineSpec] = {
     "paddleocr_ppocrv5": EngineSpec(
         name="paddleocr_ppocrv5", kind="modal",
         runner="runners.modal_runner:ModalRunner",
-        cost_per_page=0.0,
+        cost_per_page=0.000268,  # default-pass mean, corpus run 20261017T065717Z
         cost_notes="unmeasured; Modal A10 GPU-seconds, sequential pages",
         modal_app="ocr-bench-paddleocr-ppocrv5", modal_class="PaddleOCRv5Inference",
         modal_app_file="modal_apps/paddleocr_ppocrv5_app.py",
@@ -383,7 +386,7 @@ ENGINES: dict[str, EngineSpec] = {
     "mineru_pipeline": EngineSpec(
         name="mineru_pipeline", kind="modal",
         runner="runners.modal_runner:ModalRunner",
-        cost_per_page=0.0,
+        cost_per_page=0.000430,  # default-pass mean, corpus run 20261017T065717Z
         cost_notes="unmeasured; Modal T4 GPU-seconds, one pipeline_doc_analyze "
                    "call per chunk",
         modal_app="ocr-bench-mineru-pipeline", modal_class="MinerUPipelineInference",
@@ -396,6 +399,389 @@ ENGINES: dict[str, EngineSpec] = {
         table_format="html",
         leg_notes="MinerU 2.5 pipeline backend (layout + text-line OCR + "
                   "formula + table models), lang=en, method=ocr; no prompt",
+    ),
+    # --- Later-article expansion (worktree engine-expansion) ---------------
+    # Restored from future-engine-integrations@f84bd30d; all default=False and
+    # not part of the published run. Each is a separate engine row.
+    "mathpix": EngineSpec(
+        name="mathpix", kind="cloud",
+        runner="runners.mathpix_runner:MathpixRunner",
+        required_env=("MATHPIX_APP_ID", "MATHPIX_APP_KEY"),
+        cost_per_page=0.002,
+        cost_notes="$0.002/image, >12 text rows may bill $0.005 (mathpix.com/"
+                   "pricing/api, 2026-09-30); geometry is a second billed call",
+        default=False,
+        accepts_task=True,
+        native_legs=("text", "markdown", "tables"),
+        # Word boxes need their own call: include_word_data cannot be combined
+        # with enable_document_layout (docs.mathpix.com/reference/post-v3-text),
+        # and the default pass uses layout mode. The "prompt" below is a
+        # configuration selector the runner switches on, never sent to
+        # Mathpix — the same device marker uses for its converters.
+        prompted_legs=("geometry",),
+        non_json_legs=("geometry",),
+        # Prefer the provider's HTML rendering over unsupported MMD LaTeX;
+        # tables are read from the `data`
+        # items the runner stores in structured_output["tables"], so no
+        # text-format converter is declared (same as textract_structured).
+        table_format=None,
+        leg_prompts={
+            "geometry": "__mathpix_word_data__",
+        },
+        leg_notes="no prompt/extraction interface; geometry is a separately "
+                  "configured word_data call. Oversized images are losslessly "
+                  "re-encoded; those still above 5 MB fail without downscaling",
+    ),
+    "datalab_ocr": EngineSpec(
+        name="datalab_ocr", kind="cloud",
+        runner="runners.datalab_runner:DatalabRunner",
+        required_env=("DATALAB_API_KEY",),
+        cost_per_page=0.01,
+        cost_notes="list Convert balanced $4/1K pages, rounded UP per request to "
+                   "the cent = $0.01 per single-image request (documentation."
+                   "datalab.to/platform/billing, 2026-09-30); schema via Extract "
+                   "$15/1K + parsing; runs record the returned cost_breakdown",
+        default=False, supports_pdf=True,
+        # schema only, through the vendor's Extract API (a documented
+        # structured path, like Mistral Annotations). Any other task raises.
+        accepts_task=True,
+        # geometry deliberately NOT declared yet: the JSON tree's block boxes
+        # are parsed into text_regions, but the shape is unverified until two
+        # paid conversions are inspected. Add "geometry" after that probe.
+        native_legs=("text", "markdown", "tables"),
+        prompted_legs=("schema",),
+        table_format="markdown",
+        leg_notes="Convert takes no prompt; schema via Datalab Extract; "
+                  "key_value not offered (Extract needs a schema, and inventing "
+                  "one would leak or fake the ask); word boxes are a paid add-on "
+                  "left off; hosted model versions cannot be pinned",
+    ),
+    "paddleocr_vl_1_6": EngineSpec(
+        name="paddleocr_vl_1_6", kind="modal",
+        runner="runners.modal_runner:ModalRunner",
+        cost_per_page=0.000421,  # default-pass mean, corpus run 20261030T094932Z
+        cost_notes="unmeasured; Modal A10 GPU-seconds (fit probe; L40S next). "
+                   "Cost/page is comparable to paddleocr_vl (billed per actual "
+                   "GPU); seconds/page are not (A100 vs A10)",
+        modal_app="ocr-bench-paddleocr-vl-1-6", modal_class="PaddleOCRVL16Inference",
+        modal_app_file="modal_apps/paddleocr_vl_1_6_app.py",
+        gpu_type="A10", batch_size=24,
+        model_size="0.9B VLM (PaddleOCR-VL-1.6-0.9B) + PP-DocLayoutV3 layout",
+        default=False,
+        # A separate row, never a MODEL_ID swap on paddleocr_vl: the saved
+        # baseline is v1 (PP-DocLayoutV2 + PaddleOCR-VL-0.9B @7fa00a8c). This
+        # is the full v1.6 pipeline (PP-DocLayoutV3 + PaddleOCR-VL-1.6-0.9B),
+        # both artifacts pinned by revision and hash in the app.
+        accepts_task=True,
+        # Document conversion owns its crop prompts. Geometry uses the
+        # documented full-page Spotting mode as a separate, measured pass.
+        native_legs=("text", "markdown", "tables"),
+        prompted_legs=("geometry",),
+        non_json_legs=("geometry",),
+        table_format="html",
+        leg_notes="v1.6 document pipeline; separate full-page Spotting: pass "
+                  "for line geometry. No arbitrary extraction interface",
+        leg_prompts={"geometry": "Spotting:"},
+    ),
+    "opendoc": EngineSpec(
+        name="opendoc", kind="modal",
+        runner="runners.modal_runner:ModalRunner",
+        cost_per_page=0.001389,  # default-pass mean, corpus run 20261030T094932Z
+        cost_notes="unmeasured; Modal CPU container (4 cores + 8 GiB) per "
+                   "occupied second; an L4 probe is a one-line GPU_TYPE change",
+        modal_app="ocr-bench-opendoc", modal_class="OpenDocInference",
+        modal_app_file="modal_apps/opendoc_app.py",
+        # openocr-python 0.1.5's task='doc' is an ONNX Runtime CPU pipeline
+        # (PP-DocLayoutV2 + UniRec-0.1B); its decoder is a per-token Python
+        # loop, so CPU is the honest first baseline. Pages run sequentially,
+        # so the outer batch is kept small to stay inside the call timeout.
+        gpu_type="CPU", batch_size=8,
+        model_size="0.1B (PP-DocLayoutV2 + UniRec-0.1B, ONNX FP32)",
+        default=False,
+        accepts_task=False,
+        native_legs=("text", "markdown", "tables", "geometry"),
+        table_format="html",
+        leg_notes="fixed OpenOCR doc pipeline; UniRec takes no prompt; geometry "
+                  "is layout-block boxes; complete Markdown export keeps "
+                  "headers, footers, footnotes and charts",
+    ),
+    "deepseek_ocr_2": EngineSpec(
+        name="deepseek_ocr_2", kind="modal",
+        runner="runners.modal_runner:ModalRunner",
+        cost_per_page=0.000838,  # default-pass mean, corpus run 20261030T094932Z
+        cost_notes="unmeasured; Modal L4 GPU-seconds, 4 active requests",
+        modal_app="ocr-bench-deepseek-ocr-2", modal_class="DeepSeekOCR2Inference",
+        modal_app_file="modal_apps/deepseek_ocr_2_app.py",
+        gpu_type="A10", batch_size=24,
+        model_size="3.39B params, 6.78 GB BF16 (safetensors @aaa02f38)",
+        default=False,
+        accepts_task=True,
+        native_legs=("text",),
+        # key_value POLICY (decided 2026-09-30, not inherited from v1): the
+        # app forwards any caller prompt, so by the interface-based rule in
+        # docs/scoring-design.md the engine competes and whatever it scores
+        # is its score. v1 dropped key_value after 0/65 JSON replies; v2 is a
+        # different checkpoint (retrained decoder), so that is a prior, not a
+        # measurement. The paper describes no instruction/chat stage, so the
+        # expectation is low — that is a result to publish, not a reason to
+        # decline the ask. 65 extra passes on L4.
+        prompted_legs=("markdown", "tables", "key_value", "schema", "geometry"),
+        # Geometry rides the grounding pass (markup, not JSON) and so merges
+        # with markdown/tables into one call, as for v1.
+        non_json_legs=("geometry",),
+        table_format="html",
+        leg_notes="OCR model with two documented prompts; extraction legs use "
+                  "the generic asks. Geometry = grounding boxes with the text "
+                  "that follows each tag (block granularity). The v1 app's "
+                  "'Parse the figure.' second stage is not documented for v2 "
+                  "and is not run",
+        leg_prompts={
+            # huggingface.co/deepseek-ai/DeepSeek-OCR-2 "Main Prompts" and
+            # DeepSeek-OCR2-vllm/config.py @2f3699eb. The image is a separate
+            # message part; vLLM's deepseek_ocr2 template renders "<image>\n".
+            "text": "Free OCR.",
+            "markdown": "<|grounding|>Convert the document to markdown.",
+            # Same documented ask -> one pass for markdown+tables+geometry.
+            "tables": "<|grounding|>Convert the document to markdown.",
+            "geometry": "<|grounding|>Convert the document to markdown.",
+            # key_value / schema: no documented prompt -> generic leg prompts.
+        },
+    ),
+    "dots_mocr": EngineSpec(
+        name="dots_mocr", kind="modal",
+        runner="runners.modal_runner:ModalRunner",
+        cost_per_page=0.003041,  # default-pass mean, corpus run 20261030T122558Z
+        cost_notes="unmeasured; Modal L4 GPU-seconds, 4 active requests",
+        modal_app="ocr-bench-dots-mocr", modal_class="DotsMOCRInference",
+        modal_app_file="modal_apps/dots_mocr_app.py",
+        gpu_type="A10", batch_size=24,
+        model_size="3.04B params, 6.08 GB BF16 (safetensors @23f3e561)",
+        default=False,
+        accepts_task=True,
+        # Default pass = the author's prompt_layout_all_en: ordered layout
+        # JSON (Markdown text, HTML tables, LaTeX, pixel boxes) that the app
+        # converts to Markdown + text_regions (block granularity). Headers and
+        # footers are kept; the author's "nohf" deletion is not used.
+        native_legs=("text", "markdown", "tables", "geometry"),
+        # The card documents general QA ("interactive dialogue", DocVQA); any
+        # non-layout prompt goes through the author's prompt_general route
+        # with its required system prompt. Generic leg asks; no extraction
+        # prompt is documented.
+        prompted_legs=("key_value", "schema"),
+        table_format="html",
+        leg_notes="layout-JSON conversion for the default pass; extraction via "
+                  "the documented general-QA route with the generic asks",
+        leg_prompts={
+            # Default pass sends no prompt: the app uses prompt_layout_all_en
+            # verbatim from dots_mocr/utils/prompts.py @23f3e561
+            # (github.com/studio-dots-ai/dots.mocr).
+        },
+    ),
+    "surya_ocr_2": EngineSpec(
+        name="surya_ocr_2", kind="modal",
+        runner="runners.modal_runner:ModalRunner",
+        cost_per_page=0.002730,  # default-pass mean, corpus run 20261030T094932Z
+        cost_notes="unmeasured; Modal L4 GPU-seconds; Surya's own client pool "
+                   "(SURYA_INFERENCE_PARALLEL=8) feeds vLLM",
+        modal_app="ocr-bench-surya-ocr-2", modal_class="SuryaOCR2Inference",
+        modal_app_file="modal_apps/surya_ocr_2_app.py",
+        gpu_type="A10", batch_size=24,
+        model_size="~686M params BF16 (model card)",
+        default=False,
+        accepts_task=True,
+        # Default = the official full-page RecognitionPredictor path (the
+        # surya_ocr CLI): one HIGH_ACCURACY_BBOX_PROMPT per page returning
+        # <div data-label data-bbox> HTML blocks -> text/markdown/tables plus
+        # block geometry. Layout+block mode is a later probe.
+        native_legs=("text", "markdown", "tables", "geometry"),
+        # BatchInputItem.prompt + guided_json are forwarded by
+        # surya/inference/backends/openai_client.py (v0.22.1).
+        prompted_legs=("key_value", "schema"),
+        table_format="html",
+        leg_notes="geometry = layout-block boxes; markdown is markdownify over "
+                  "Surya's block HTML (Surya emits HTML only); extraction "
+                  "prompts are outside the model's four trained prompts",
+        leg_prompts={
+            # No extraction prompt documented (surya/inference/prompts.py
+            # lists layout/block/table_rec/high_accuracy_bbox) -> generic asks.
+        },
+    ),
+    "chandra_ocr_2": EngineSpec(
+        name="chandra_ocr_2", kind="modal",
+        runner="runners.modal_runner:ModalRunner",
+        cost_per_page=0.006177,  # default-pass mean, corpus run 20261030T094932Z
+        cost_notes="Modal A10 GPU-seconds at active concurrency 4; "
+                   "three-document audit only; larger-corpus cost unmeasured",
+        modal_app="ocr-bench-chandra-ocr-2", modal_class="ChandraOCR2Inference",
+        modal_app_file="modal_apps/chandra_ocr_2_app.py",
+        # Eight tagged items per call, four internal workers after the fit probe.
+        gpu_type="A100-80GB", batch_size=8,
+        model_size="5.30B params, 10.59 GB BF16 (HF safetensors @af93b47d, checked 2026-10-19)",
+        default=False,
+        accepts_task=True,
+        native_legs=("text", "markdown", "tables", "geometry"),
+        # Native conversion uses the official manager. Extraction uses the same
+        # server/preprocessing directly because the manager drops response_format.
+        prompted_legs=("key_value", "schema"),
+        table_format="html",
+        leg_notes="geometry = ocr_layout block boxes; image/figure descriptions "
+                  "kept separately and excluded from geometry; extraction sends "
+                  "response_format directly to vLLM",
+        leg_prompts={
+            # Chandra documents only ocr_layout/ocr (chandra/prompts.py) ->
+            # generic extraction prompts from evaluation/legs.py.
+        },
+    ),
+    "mineru_4_standard": EngineSpec(
+        name="mineru_4_standard", kind="modal",
+        runner="runners.modal_runner:ModalRunner",
+        cost_per_page=0.000406,  # default-pass mean, corpus run 20261030T094932Z
+        cost_notes="unmeasured; Modal A10 fit probe, whole Standard pipeline "
+                   "(Torch small models + vLLM VLM) on one GPU; L40S next",
+        modal_app="ocr-bench-mineru-4-standard", modal_class="MinerU4StandardInference",
+        modal_app_file="modal_apps/mineru_4_standard_app.py",
+        gpu_type="A10", batch_size=24,
+        model_size="1.2B VLM (MinerU2.5-Pro-2605-1.2B) + small layout models",
+        default=False,
+        # A different pipeline from the `mineru` row (MinerU2.5-2509-1.2B via
+        # mineru-vl-utils two_step_extract): mineru 4.0.10, tier=standard,
+        # PP-DocLayoutV2 layout + MinerU2.5-Pro-2605-1.2B recognition + the
+        # PP-OCRv6/formula small models, all pinned by revision in the app.
+        # Licence: MinerU code is under the custom "MinerU Open Source
+        # License" (Apache-2.0 plus a commercial threshold and an attribution
+        # duty); weights are Apache-2.0.
+        accepts_task=False,
+        # raw_text is FULL-mode Markdown (keeps header/footer/page_number,
+        # which the DEFAULT view drops); tables from table_body HTML;
+        # geometry from MiddleJson block bbox+content (block granularity).
+        native_legs=("text", "markdown", "tables", "geometry"),
+        table_format="html",
+        leg_notes="fixed pipeline (tier=standard), no caller prompt; geometry "
+                  "is block-level; charts/images are analysed only in the "
+                  "Advanced tier, not here",
+        leg_prompts={
+            # No caller prompts. Region prompts ("\nText Recognition:",
+            # "\nTable Recognition:", "\nFormula Recognition:") are internal
+            # to mineru-vl-utils 2.0.5 DEFAULT_PROMPTS.
+        },
+    ),
+    "teleocr": EngineSpec(
+        name="teleocr", kind="modal",
+        runner="runners.modal_runner:ModalRunner",
+        cost_per_page=0.001415,  # default-pass mean, corpus run 20261030T094932Z
+        cost_notes="unmeasured; Modal A10 probe (then L4, L40S); one 1.2B VLM "
+                   "does both layout and crop recognition",
+        modal_app="ocr-bench-teleocr", modal_class="TeleOCRInference",
+        modal_app_file="modal_apps/teleocr_app.py",
+        gpu_type="A10", batch_size=24,
+        model_size="1.2B (model card)",
+        default=False,
+        # The official pipeline: the VLM is asked "\nAnalyze the image
+        # layout." on a 1036x1036 render, then each region crop gets a fixed
+        # per-type prompt (text/table/equation/code/seal/chart) and OTSL
+        # tables are converted to HTML. There is no whole-document
+        # caller-prompt route, so no extraction legs.
+        accepts_task=False,
+        native_legs=("text", "markdown", "tables", "geometry"),
+        table_format="html",
+        leg_notes="fixed layout->crop pipeline (LAYOUT_MODE=Detection, "
+                  "vllm-async-engine); no caller prompt; geometry is "
+                  "block-level layout regions (model 0-1000 boxes / 1000)",
+        leg_prompts={
+            # No caller prompts. Layout and per-type crop prompts are internal:
+            # github.com/caipeng328/TeleOCR@1e71f4fe
+            # TeleOCR/vlm_utils/TeleOCR_client.py LAYOUT_PROMPTS/DEFAULT_PROMPTS.
+        },
+    ),
+    "rapidocr": EngineSpec(
+        name="rapidocr", kind="modal",
+        runner="runners.modal_runner:ModalRunner",
+        cost_per_page=0.000138,  # default-pass mean, corpus run 20261030T094932Z
+        cost_notes="unmeasured; Modal CPU container (4 cores + 8 GiB) per "
+                   "occupied second — not a GPU rate",
+        modal_app="ocr-bench-rapidocr", modal_class="RapidOCRInference",
+        modal_app_file="modal_apps/rapidocr_app.py",
+        # "CPU" is a real rate in modal_apps/_shared.py, not a GPU. It runs on
+        # Modal rather than this machine because no model inference runs
+        # locally in this project.
+        gpu_type="CPU", batch_size=24,
+        default=False,
+        # Native word results (CTC column positions inside each detected line)
+        # -> "words" when every line has them, else line boxes -> text_regions.
+        native_legs=("text", "geometry"),
+        leg_notes="detection+recognition toolkit: flat lines, no markdown or "
+                  "table structure, no prompt",
+    ),
+    "ovisocr2": EngineSpec(
+        name="ovisocr2", kind="modal",
+        runner="runners.modal_runner:ModalRunner",
+        cost_per_page=0.000785,  # default-pass mean, corpus run 20261030T094932Z
+        cost_notes="unmeasured; Modal A10 GPU-seconds from one batched "
+                   "LLM.generate per call",
+        modal_app="ocr-bench-ovisocr2", modal_class="OvisOCR2Inference",
+        modal_app_file="modal_apps/ovisocr2_app.py",
+        gpu_type="A10", batch_size=24,
+        model_size="0.8B (model card)",
+        default=False,
+        # The app forwards a caller prompt through the general Qwen3.5 chat
+        # template (chat_template.jinja @ 1fc9221b). The authors claim no
+        # instruction following beyond the card's one OCR prompt, so the
+        # extraction legs are measured as candidates — whatever they score.
+        accepts_task=True,
+        # The card's single conversion prompt (the app default) yields
+        # Markdown with HTML tables: text/markdown/tables from one pass.
+        native_legs=("text", "markdown", "tables"),
+        # No documented extraction prompt: the generic leg asks are sent.
+        # No geometry: neither the card nor the report (arxiv 2607.13639)
+        # documents text grounding; its <img> bbox tags locate figures only.
+        # (The leg matrix lists geometry as a prompted candidate — that would
+        # be an invented ask, so it is not declared.)
+        prompted_legs=("key_value", "schema"),
+        table_format="html",
+        # UNVERIFIED which render this model fills better; GLM needed the
+        # instance template. Compare on the first schema probe.
+        schema_render="json_schema",
+        leg_notes="0.8B page-to-Markdown model with one documented prompt; "
+                  "extraction legs use the generic asks through the Qwen3.5 "
+                  "chat template; img-tag boxes locate figures, not text",
+        leg_prompts={
+            # None: the conversion prompt is the app's default, copied
+            # verbatim from huggingface.co/ATH-MaaS/OvisOCR2 (README @
+            # 1fc9221b); the card documents no other prompt.
+        },
+    ),
+    "lighton_ocr_2": EngineSpec(
+        name="lighton_ocr_2", kind="modal",
+        runner="runners.modal_runner:ModalRunner",
+        cost_per_page=0.000614,  # default-pass mean, corpus run 20261030T094932Z
+        cost_notes="unmeasured; Modal A10 GPU-seconds, vLLM server, 16 active "
+                   "requests",
+        modal_app="ocr-bench-lighton-ocr-2", modal_class="LightOnOCR2Inference",
+        modal_app_file="modal_apps/lighton_ocr_2_app.py",
+        gpu_type="A10", batch_size=24,
+        model_size="~1B params, ~2 GB BF16 (model card)",
+        default=False,
+        # Image-only by design ("OCR without task prompts at inference time",
+        # arxiv 2601.14251); the app raises on any prompt rather than
+        # ignoring it.
+        accepts_task=False,
+        native_legs=("text", "markdown", "tables"),
+        table_format="html",  # paper: HTML targets for tables
+        leg_notes="image-only OCR model: no prompt route, so no key_value/"
+                  "schema; the bbox variants box embedded images only, so no "
+                  "geometry",
+    ),
+    "apple_vision": EngineSpec(
+        name="apple_vision", kind="local",
+        runner="runners.apple_vision_runner:AppleVisionRunner",
+        cost_notes="on-device Apple Vision (Neural Engine), no API charge. "
+                   "OPT-IN: it is local inference on this Mac",
+        default=False,
+        # VNRecognizeTextRequest lines plus per-word boxes from
+        # boundingBox(for: wordRange) -> "words".
+        native_legs=("text", "geometry"),
+        leg_notes="lines + word boxes only; RecognizeDocumentsRequest (tables) "
+                  "needs macOS 26, this host is 15.6",
     ),
 }
 

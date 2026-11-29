@@ -1,0 +1,182 @@
+{
+ "engine": "dots_mocr",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/hard/report/report_004.png",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "Please output the layout information from the PDF image, including each layout element's bbox, its category, and the corresponding text content within the bbox.\n\n1. Bbox format: [x1, y1, x2, y2]\n\n2. Layout Categories: The possible categories are ['Caption', 'Footnote', 'Formula', 'List-item', 'Page-footer', 'Page-header', 'Picture', 'Section-header', 'Table', 'Text', 'Title'].\n\n3. Text Extraction & Formatting Rules:\n    - Picture: For the 'Picture' category, the text field should be omitted.\n    - Formula: Format its text as LaTeX.\n    - Table: Format its text as HTML.\n    - All Others (Text, Title, etc.): Format their text as Markdown.\n\n4. Constraints:\n    - The output text must be the original text from the image, with no translation.\n    - All layout elements must be sorted according to human reading order.\n\n5. Final Output: The entire output must be a single JSON object.\n",
+ "sent": {
+  "source": "app built-in default prompt",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "dots-studio/dots.mocr@e539fbb52280 vllm==0.21.0 bf16 smart_resize[3136,11289600] T=0.1 top_p=1.0 max_new_tokens=24000",
+ "latency_seconds": 434.0217314581387,
+ "cost_per_page": 0.005448472174689001,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "Proposed Budget\n\nSmoking Behavior Feasibility Study\n\n1. Purchase of small primates $400\n2. Special laboratory equipment 300\n3. Maintenance of animals 200\n4. Library research (graduate student) 700\n5. Overhead (53.72% of item 4) 376\nEstimate $1,976\nRounded $2,000\n\nCOR TI 12916",
+ "structured_output": {
+  "layout_parse": "json",
+  "preprocessing": {
+   "sent": "fitz 200-DPI re-render of the EXIF-transposed RGB page, PNG",
+   "original_size": [
+    754,
+    1000
+   ],
+   "model_input_size": [
+    1568,
+    2072
+   ],
+   "server_resize": "smart_resize factor=28 min_pixels=3136 max_pixels=11289600",
+   "expected_visual_tokens": 4144,
+   "fitz_preprocess": true,
+   "bbox_mapping": "model px / model_input_size -> 0-1 of the page as sent",
+   "fitz": {
+    "original_size": [
+     754,
+     1000
+    ],
+    "rendered_size": [
+     1571,
+     2084
+    ],
+    "zoom_vs_original_pixels": 2.0833
+   }
+  },
+  "layout_blocks": [
+   {
+    "label": "Title",
+    "bbox": [
+     0.30357142857142855,
+     0.1616795366795367,
+     0.6301020408163265,
+     0.2109073359073359
+    ],
+    "bbox_model_px": [
+     476,
+     335,
+     988,
+     437
+    ],
+    "order": 0,
+    "content": "Proposed Budget\n\nSmoking Behavior Feasibility Study"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.20982142857142858,
+     0.2828185328185328,
+     0.7161989795918368,
+     0.4864864864864865
+    ],
+    "bbox_model_px": [
+     329,
+     586,
+     1123,
+     1008
+    ],
+    "order": 1,
+    "content": "1. Purchase of small primates $400\n2. Special laboratory equipment 300\n3. Maintenance of animals 200\n4. Library research (graduate student) 700\n5. Overhead (53.72% of item 4) 376\nEstimate $1,976\nRounded $2,000"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.7551020408163265,
+     0.9213320463320464,
+     0.8941326530612245,
+     0.9343629343629344
+    ],
+    "bbox_model_px": [
+     1184,
+     1909,
+     1402,
+     1936
+    ],
+    "order": 2,
+    "content": "COR TI 12916"
+   }
+  ],
+  "text_regions": [
+   {
+    "text": "Proposed Budget\nSmoking Behavior Feasibility Study",
+    "bbox": [
+     0.30357142857142855,
+     0.1616795366795367,
+     0.6301020408163265,
+     0.2109073359073359
+    ],
+    "label": "Title"
+   },
+   {
+    "text": "1. Purchase of small primates $400\n2. Special laboratory equipment 300\n3. Maintenance of animals 200\n4. Library research (graduate student) 700\n5. Overhead (53.72% of item 4) 376\nEstimate $1,976\nRounded $2,000",
+    "bbox": [
+     0.20982142857142858,
+     0.2828185328185328,
+     0.7161989795918368,
+     0.4864864864864865
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "COR TI 12916",
+    "bbox": [
+     0.7551020408163265,
+     0.9213320463320464,
+     0.8941326530612245,
+     0.9343629343629344
+    ],
+    "label": "Text"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy",
+  "geometry_source": "prompt_layout_all_en cell bboxes (layout blocks)",
+  "raw_model_output": "[{\"bbox\": [476, 335, 988, 437], \"category\": \"Title\", \"text\": \"Proposed Budget\\n\\nSmoking Behavior Feasibility Study\"}, {\"bbox\": [329, 586, 1123, 1008], \"category\": \"Text\", \"text\": \"1. Purchase of small primates $400\\n2. Special laboratory equipment 300\\n3. Maintenance of animals 200\\n4. Library research (graduate student) 700\\n5. Overhead (53.72% of item 4) 376\\nEstimate $1,976\\nRounded $2,000\"}, {\"bbox\": [1184, 1909, 1402, 1936], \"category\": \"Text\", \"text\": \"COR TI 12916\"}]",
+  "task": "prompt_layout_all_en",
+  "generation": {
+   "finish_reason": "stop",
+   "prompt_tokens": 4360,
+   "completion_tokens": 214,
+   "max_tokens_requested": 24000,
+   "max_model_len": 40960,
+   "temperature": 0.1,
+   "top_p": 1.0,
+   "seed": 0
+  }
+ },
+ "metadata": {
+  "gpu_type": "A10",
+  "gpu_seconds": 17.80546462316667,
+  "startup_gpu_seconds": 0.0,
+  "is_cold_start": false,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 434.0217314581387,
+  "warm_batch_wall_seconds": 427.3311509560001,
+  "item_execution_seconds": 40.25384532899989,
+  "effective_compute_seconds_per_item": 17.80546462316667,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "54668caa90d34ea3a446f4efadd09a6d",
+  "batch_gpu_seconds": 427.3311509560001,
+  "batch_size": 24,
+  "batch_unique_documents": 24,
+  "batch_distinct_prompts": 2,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 17.80546462316667,
+  "gpu_rate_usd_per_second": 0.000306
+ },
+ "raw_response": {
+  "gpu_seconds": 40.25384532899989,
+  "gpu_type": "A10"
+ }
+}

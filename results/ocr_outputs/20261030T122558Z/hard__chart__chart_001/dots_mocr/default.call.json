@@ -1,0 +1,172 @@
+{
+ "engine": "dots_mocr",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/hard/chart/chart_001.png",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "Please output the layout information from the PDF image, including each layout element's bbox, its category, and the corresponding text content within the bbox.\n\n1. Bbox format: [x1, y1, x2, y2]\n\n2. Layout Categories: The possible categories are ['Caption', 'Footnote', 'Formula', 'List-item', 'Page-footer', 'Page-header', 'Picture', 'Section-header', 'Table', 'Text', 'Title'].\n\n3. Text Extraction & Formatting Rules:\n    - Picture: For the 'Picture' category, the text field should be omitted.\n    - Formula: Format its text as LaTeX.\n    - Table: Format its text as HTML.\n    - All Others (Text, Title, etc.): Format their text as Markdown.\n\n4. Constraints:\n    - The output text must be the original text from the image, with no translation.\n    - All layout elements must be sorted according to human reading order.\n\n5. Final Output: The entire output must be a single JSON object.\n",
+ "sent": {
+  "source": "app built-in default prompt",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "dots-studio/dots.mocr@e539fbb52280 vllm==0.21.0 bf16 smart_resize[3136,11289600] T=0.1 top_p=1.0 max_new_tokens=24000",
+ "latency_seconds": 206.54997958382592,
+ "cost_per_page": 0.0024699320864737494,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "2022 Education Industry Investment Analysis (Millions)\n\n![](picture_1)\n\nSource: Education Investment Report",
+ "structured_output": {
+  "layout_parse": "json",
+  "preprocessing": {
+   "sent": "fitz 200-DPI re-render of the EXIF-transposed RGB page, PNG",
+   "original_size": [
+    838,
+    641
+   ],
+   "model_input_size": [
+    1736,
+    1344
+   ],
+   "server_resize": "smart_resize factor=28 min_pixels=3136 max_pixels=11289600",
+   "expected_visual_tokens": 2976,
+   "fitz_preprocess": true,
+   "bbox_mapping": "model px / model_input_size -> 0-1 of the page as sent",
+   "fitz": {
+    "original_size": [
+     838,
+     641
+    ],
+    "rendered_size": [
+     1746,
+     1336
+    ],
+    "zoom_vs_original_pixels": 2.0833
+   }
+  },
+  "layout_blocks": [
+   {
+    "label": "Caption",
+    "bbox": [
+     0.06105990783410138,
+     0.1480654761904762,
+     0.8940092165898618,
+     0.2552083333333333
+    ],
+    "bbox_model_px": [
+     106,
+     199,
+     1552,
+     343
+    ],
+    "order": 0,
+    "content": "2022 Education Industry Investment Analysis (Millions)"
+   },
+   {
+    "label": "Picture",
+    "bbox": [
+     0.10714285714285714,
+     0.3177083333333333,
+     0.8127880184331797,
+     0.8534226190476191
+    ],
+    "bbox_model_px": [
+     186,
+     427,
+     1411,
+     1147
+    ],
+    "order": 1,
+    "content": ""
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.05587557603686636,
+     0.8623511904761905,
+     0.5478110599078341,
+     0.9114583333333334
+    ],
+    "bbox_model_px": [
+     97,
+     1159,
+     951,
+     1225
+    ],
+    "order": 2,
+    "content": "Source: Education Investment Report"
+   }
+  ],
+  "text_regions": [
+   {
+    "text": "2022 Education Industry Investment Analysis (Millions)",
+    "bbox": [
+     0.06105990783410138,
+     0.1480654761904762,
+     0.8940092165898618,
+     0.2552083333333333
+    ],
+    "label": "Caption"
+   },
+   {
+    "text": "Source: Education Investment Report",
+    "bbox": [
+     0.05587557603686636,
+     0.8623511904761905,
+     0.5478110599078341,
+     0.9114583333333334
+    ],
+    "label": "Text"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy",
+  "geometry_source": "prompt_layout_all_en cell bboxes (layout blocks)",
+  "raw_model_output": "[{\"bbox\": [106, 199, 1552, 343], \"category\": \"Caption\", \"text\": \"2022 Education Industry Investment Analysis (Millions)\"}, {\"bbox\": [186, 427, 1411, 1147], \"category\": \"Picture\"}, {\"bbox\": [97, 1159, 951, 1225], \"category\": \"Text\", \"text\": \"Source: Education Investment Report\"}]",
+  "task": "prompt_layout_all_en",
+  "generation": {
+   "finish_reason": "stop",
+   "prompt_tokens": 3192,
+   "completion_tokens": 121,
+   "max_tokens_requested": 24000,
+   "max_model_len": 40960,
+   "temperature": 0.1,
+   "top_p": 1.0,
+   "seed": 0
+  }
+ },
+ "metadata": {
+  "gpu_type": "A10",
+  "gpu_seconds": 8.071673485208331,
+  "startup_gpu_seconds": 0.0,
+  "is_cold_start": false,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 206.54997958382592,
+  "warm_batch_wall_seconds": 193.72016364499996,
+  "item_execution_seconds": 142.10540935899996,
+  "effective_compute_seconds_per_item": 8.071673485208331,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "645e2f8ba75f4d2696506858a9bf08a8",
+  "batch_gpu_seconds": 193.72016364499996,
+  "batch_size": 24,
+  "batch_unique_documents": 24,
+  "batch_distinct_prompts": 1,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 8.071673485208331,
+  "gpu_rate_usd_per_second": 0.000306
+ },
+ "raw_response": {
+  "gpu_seconds": 142.10540935899996,
+  "gpu_type": "A10"
+ }
+}

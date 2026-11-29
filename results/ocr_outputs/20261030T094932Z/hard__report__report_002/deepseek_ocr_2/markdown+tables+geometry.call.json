@@ -1,0 +1,209 @@
+{
+ "engine": "deepseek_ocr_2",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/hard/report/report_002.png",
+ "pass_name": "markdown+tables+geometry",
+ "legs_fed": [
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "<|grounding|>Convert the document to markdown.",
+ "sent": {
+  "source": "task prompt",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "deepseek-ai/DeepSeek-OCR-2@aaa02f381194 vllm==0.21.0 base1024+<=6x768crops bf16 ngram40/90 max_new_tokens<=7029",
+ "latency_seconds": 164.62736020796,
+ "cost_per_page": 0.0012163631179905004,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "ADVERTISING EXP. = RORHARY RY BRAND.\n\nMay 19.73\n\nSCHEDULE No. 402\n\n<table><tr><td colspan=\"4\">THIS MONTH</td></tr></table>",
+ "structured_output": {
+  "generation": {
+   "finish_reason": "stop",
+   "eos_emitted": true,
+   "prompt_tokens": 1131,
+   "completion_tokens": 118,
+   "max_tokens_requested": 7029,
+   "max_model_len": 8192,
+   "temperature": 0.0,
+   "ngram": {
+    "ngram_size": 40,
+    "window_size": 90,
+    "whitelist_token_ids": [
+     128821,
+     128822
+    ]
+   }
+  },
+  "image_size": [
+   754,
+   1000
+  ],
+  "rendered_prompt": "<image>\n<|grounding|>Convert the document to markdown.",
+  "layout_blocks": [
+   {
+    "label": "text",
+    "order": 0,
+    "content": "ADVERTISING EXP. = RORHARY RY BRAND.",
+    "bbox": [
+     0.035035035035035036,
+     0.12512512512512514,
+     0.3713713713713714,
+     0.14014014014014015
+    ],
+    "boxes": [
+     [
+      0.035035035035035036,
+      0.12512512512512514,
+      0.3713713713713714,
+      0.14014014014014015
+     ]
+    ],
+    "raw_det": "[[35, 125, 371, 140]]"
+   },
+   {
+    "label": "text",
+    "order": 1,
+    "content": "May 19.73",
+    "bbox": [
+     0.6906906906906907,
+     0.12012012012012012,
+     0.8508508508508509,
+     0.14114114114114115
+    ],
+    "boxes": [
+     [
+      0.6906906906906907,
+      0.12012012012012012,
+      0.8508508508508509,
+      0.14114114114114115
+     ]
+    ],
+    "raw_det": "[[690, 120, 850, 141]]"
+   },
+   {
+    "label": "text",
+    "order": 2,
+    "content": "SCHEDULE No. 402",
+    "bbox": [
+     0.6926926926926927,
+     0.14714714714714713,
+     0.8508508508508509,
+     0.16316316316316315
+    ],
+    "boxes": [
+     [
+      0.6926926926926927,
+      0.14714714714714713,
+      0.8508508508508509,
+      0.16316316316316315
+     ]
+    ],
+    "raw_det": "[[692, 147, 850, 163]]"
+   },
+   {
+    "label": "table",
+    "order": 3,
+    "content": "<table><tr><td colspan=\"4\">THIS MONTH</td></tr></table>",
+    "bbox": [
+     0.0,
+     0.16016016016016016,
+     0.9309309309309309,
+     0.978978978978979
+    ],
+    "boxes": [
+     [
+      0.0,
+      0.16016016016016016,
+      0.9309309309309309,
+      0.978978978978979
+     ]
+    ],
+    "raw_det": "[[0, 160, 930, 978]]"
+   }
+  ],
+  "text_regions": [
+   {
+    "text": "ADVERTISING EXP. = RORHARY RY BRAND.",
+    "bbox": [
+     0.035035035035035036,
+     0.12512512512512514,
+     0.3713713713713714,
+     0.14014014014014015
+    ],
+    "label": "text"
+   },
+   {
+    "text": "May 19.73",
+    "bbox": [
+     0.6906906906906907,
+     0.12012012012012012,
+     0.8508508508508509,
+     0.14114114114114115
+    ],
+    "label": "text"
+   },
+   {
+    "text": "SCHEDULE No. 402",
+    "bbox": [
+     0.6926926926926927,
+     0.14714714714714713,
+     0.8508508508508509,
+     0.16316316316316315
+    ],
+    "label": "text"
+   },
+   {
+    "text": "THIS MONTH",
+    "bbox": [
+     0.0,
+     0.16016016016016016,
+     0.9309309309309309,
+     0.978978978978979
+    ],
+    "label": "table"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy",
+  "geometry_source": "grounding <|det|> boxes, 0-999 of the original page, /999; region-level layout blocks, not words or lines",
+  "raw_model_output": "<|ref|>text<|/ref|><|det|>[[35, 125, 371, 140]]<|/det|>\nADVERTISING EXP. = RORHARY RY BRAND.\n\n<|ref|>text<|/ref|><|det|>[[690, 120, 850, 141]]<|/det|>\nMay 19.73\n\n<|ref|>text<|/ref|><|det|>[[692, 147, 850, 163]]<|/det|>\nSCHEDULE No. 402\n\n<|ref|>table<|/ref|><|det|>[[0, 160, 930, 978]]<|/det|>\n<table><tr><td colspan=\"4\">THIS MONTH</td></tr></table>",
+  "tables": [
+   {
+    "html": "<table><tr><td colspan=\"4\">THIS MONTH</td></tr></table>"
+   }
+  ]
+ },
+ "metadata": {
+  "gpu_type": "A10",
+  "gpu_seconds": 3.9750428692500015,
+  "startup_gpu_seconds": 0.0,
+  "is_cold_start": false,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 164.62736020796,
+  "warm_batch_wall_seconds": 95.40102886200003,
+  "item_execution_seconds": 1.5986669449999908,
+  "effective_compute_seconds_per_item": 3.9750428692500015,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "ce1aecdc7b4041a4af612b61ee96fc98",
+  "batch_gpu_seconds": 95.40102886200003,
+  "batch_size": 24,
+  "batch_unique_documents": 24,
+  "batch_distinct_prompts": 2,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 3.9750428692500015,
+  "gpu_rate_usd_per_second": 0.000306
+ },
+ "raw_response": {
+  "gpu_seconds": 1.5986669449999908,
+  "gpu_type": "A10"
+ }
+}

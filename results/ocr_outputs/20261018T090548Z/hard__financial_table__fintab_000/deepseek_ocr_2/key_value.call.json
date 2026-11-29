@@ -1,0 +1,43 @@
+{
+ "engine": "deepseek_ocr_2",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/hard/financial_table/fintab_000.png",
+ "pass_name": "key_value",
+ "legs_fed": [
+  "key_value"
+ ],
+ "prompt_sent": "Extract every printed label and its value from this document as a flat JSON object of label -> value. Use the label exactly as printed. Use null where a printed field is blank. Output only JSON.",
+ "sent": {
+  "source": "task prompt",
+  "constraint": "JSON mode passed to the app (json_object)",
+  "schema_separately": false
+ },
+ "response_format": "json",
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "deepseek-ai/DeepSeek-OCR-2@aaa02f381194 vllm==0.21.0 base1024+<=6x768crops bf16 ngram20/90 max_new_tokens<=7029",
+ "latency_seconds": 0.03762293066666681,
+ "cost_per_page": 8.352290608000032e-06,
+ "page_count": 1,
+ "error": "RuntimeError: DeepSeek-OCR-2 request failed: HTTP 400: {\"error\":{\"message\":\"1 validation error:\\n  {'type': 'value_error', 'loc': ('body', 'structured_outputs'), 'msg': \\\"Value error, You must use one kind of structured outputs constraint but none are specified: {'json': None, 'regex': None, 'choice': None, 'grammar': None, 'json_object': None, 'disable_any_whitespace': True, 'disable_additional_properties': False, 'whitespace_pattern': None, 'structural_tag': None, '_backend': None, '_backend_was_auto': False}\\\", 'input': {'disable_any_whitespace': True}, 'ctx': {'error': ValueError(\\\"You must use one kind of structured outputs constraint but none are specified: {'json': None, 'regex': None, 'choice': None, 'grammar': None, 'json_object': None, 'disable_any_whitespace': True, 'disable_additional_properties': False, 'whitespace_pattern': None, 'structural_tag': None, '_backend': None, '_backend_was_auto': False}\\\")}}\\n\\n  File \\\"/usr/local/lib/python3.11/site-packages/vllm/entrypoints/utils.py\\\", line 40, in create_chat_completion\\n    POST /v1/chat/completions [{'type': 'value_error', 'loc': ('body', 'structured_outputs'), 'msg': \\\"Value error, You must use one kind of structured outputs constraint but none are specified: {'json': None, 'regex': None, 'choice': None, 'grammar': None, 'json_object': None, 'disable_any_whitespace': True, 'disable_additional_properties': False, 'whitespace_pattern': None, 'structural_tag': None, '_backend': None, '_backend_was_auto': False}\\\", 'input': {'disable_any_whitespace': True}, 'ctx': {'error': ValueError(\\\"You must use one kind of structured outputs constraint but none are specified: {'json': None, 'regex': None, 'choice': None, 'grammar': None, 'json_object': None, 'disable_any_whitespace': True, 'disable_additional_properties': False, 'whitespace_pattern': None, 'structural_tag': None, '_backend': None, '_backend_was_auto': False}\\\")}}]\",\"type\":\"Bad Request\",\"param\":null,\"code\":400}}",
+ "raw_text": "",
+ "structured_output": {},
+ "metadata": {
+  "gpu_type": "L4",
+  "gpu_seconds": 0.03762293066666681,
+  "startup_gpu_seconds": 132.08943261299999,
+  "is_cold_start": true,
+  "startup_excluded": true,
+  "measurement_scope": "modal_batch",
+  "batch_id": "d2b5fa148d264d37a2fb0f5a515dce88",
+  "batch_gpu_seconds": 0.22573758400000088,
+  "batch_size": 6,
+  "effective_gpu_seconds_per_document": 0.03762293066666681,
+  "gpu_rate_usd_per_second": 0.000222
+ },
+ "raw_response": {
+  "gpu_seconds": 0.03762293066666681,
+  "gpu_type": "L4",
+  "startup_gpu_seconds": 132.08943261299999,
+  "is_cold_start": true
+ }
+}

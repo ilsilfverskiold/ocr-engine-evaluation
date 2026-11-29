@@ -9,7 +9,10 @@ from evaluation.modal_metrics import audit_modal_records
 from modal_apps.mineru_pipeline_app import _complete_views
 from modal_apps.paddleocr_vl_app import _complete_markdown, _plain_text_from_blocks
 from runners.docling_runner import DoclingRunner, _complete_export
+from runners.base import OCRResult, OCRRunner, OCRTask, sent_record
 from runners.llamaparse_runner import LlamaParseRunner
+from runners.mistral_runner import MistralOCRRunner
+from runners.modal_runner import ModalRunner
 
 
 OUTPUTS = (Path(__file__).resolve().parents[1]
@@ -134,6 +137,75 @@ class CompleteViewsTest(unittest.TestCase):
         self.assertNotIn("<table", text.lower())
         self.assertTrue(any(item["source"] == "discarded_blocks" and footer in item["text"]
                             for item in supplements))
+
+
+class SentRecordTest(unittest.TestCase):
+    """The call log records what reached the engine, never an unsent task prompt."""
+
+    def test_unsent_task_prompt_is_not_logged(self):
+        result = SimpleNamespace(metadata={"sent": sent_record(None, "endpoint takes no prompt")},
+                                 raw_response={})
+        self.assertIsNone(rb.sent_text(result))
+
+    def test_app_reported_prompt_is_still_read(self):
+        result = SimpleNamespace(metadata={}, raw_response={"prompt_used": "Free OCR."})
+        self.assertEqual(rb.sent_text(result), "Free OCR.")
+
+    def test_call_record_keeps_one_copy_of_prompt_reply_and_schema(self):
+        schema = {"type": "object", "properties": {"Total": {"type": "string"}}}
+        prompt = "Extract:\n" + json.dumps(schema)
+        sent = sent_record(prompt, "leg prompt", "response_format json_schema")
+        echo = {"response_format": {"type": "json_schema", "json_schema": schema},
+                "response_format_applied": True}
+        call = {"document": "page.png", "prompt_sent": prompt, "sent": sent, "json_schema": schema,
+                "model_version": "m", "error": None, "raw_text": '{"Total": "1"}',
+                "structured_output": dict(echo), "metadata": {"gpu_type": "A10", "sent": sent},
+                "raw_response": {"raw_text": '{"Total": "1"}', "structured_output": dict(echo),
+                                 "prompt_used": prompt, "model_version": "m", "document_path": "page.png",
+                                 "error": None, "gpu_seconds": 2.0}}
+        compact = rb.compact_call_record(call)
+        # the schema is in the prompt text and in json_schema, nowhere else
+        self.assertEqual(json.dumps(compact).count("properties"), 2)
+        self.assertEqual(compact["prompt_sent"], prompt)
+        self.assertEqual(compact["sent"], {"source": "leg prompt", "constraint": "response_format json_schema",
+                                           "schema_separately": False})
+        self.assertNotIn("sent", compact["metadata"])
+        self.assertEqual(compact["raw_response"], {"gpu_seconds": 2.0})
+        self.assertEqual(compact["structured_output"],
+                         {"response_format": {"type": "json_schema"}, "response_format_applied": True})
+        # a reply that differs from what was scored stays
+        call["raw_response"]["raw_text"] = "before repair"
+        self.assertEqual(rb.compact_call_record(call)["raw_response"]["raw_text"], "before repair")
+        # an older file whose prompt lives only in metadata.sent keeps it
+        old = {"prompt_sent": None, "metadata": {"sent": sent_record("Free OCR.", "model card")},
+               "raw_response": {}}
+        self.assertEqual(rb.compact_call_record(old)["prompt_sent"], "Free OCR.")
+
+    def test_runner_without_task_records_no_instruction(self):
+        class Fixed(OCRRunner):
+            def run(self, document_path, task=None):
+                return OCRResult("fixed", str(document_path), "text", {}, 0.0, 0.0, 1, "v")
+        sent = Fixed().run_safe(Path("page.png")).metadata["sent"]
+        self.assertIsNone(sent["text"])
+
+    def test_mistral_schema_sends_schema_not_prompt(self):
+        runner = object.__new__(MistralOCRRunner)
+        response = SimpleNamespace(pages=[SimpleNamespace(markdown="page")],
+                                   document_annotation='{"Total": "1.00"}', model="mistral-ocr")
+        sent = runner._parse_response(response, Path("page.png"), annotated=True).metadata["sent"]
+        self.assertIsNone(sent["text"])
+        self.assertTrue(sent["schema_separately"])
+
+    def test_modal_selector_fixed_pipeline_and_task_prompt(self):
+        runner = object.__new__(ModalRunner)
+        runner.accepts_task = True
+        selector = runner._sent("__marker_ocr_converter__", None, {})
+        self.assertIsNone(selector["text"])
+        prompted = runner._sent("Read all the text.", {"type": "json_object"}, {})
+        self.assertEqual(prompted["text"], "Read all the text.")
+        self.assertIn("json_object", prompted["constraint"])
+        runner.accepts_task = False
+        self.assertIsNone(runner._sent(None, None, {})["text"])
 
 
 if __name__ == "__main__":

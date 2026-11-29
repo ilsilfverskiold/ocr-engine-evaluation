@@ -416,6 +416,64 @@ def read_jsonl(path: Path) -> list[dict]:
     return records
 
 
+def sent_text(result) -> str | None:
+    """The instruction text a result's engine actually received.
+
+    Runners record it in metadata["sent"]; an app that only reports the prompt
+    it used is still read. A task prompt is never assumed to have been sent.
+    """
+    metadata = getattr(result, "metadata", None) or {}
+    if "sent" in metadata:
+        return (metadata["sent"] or {}).get("text")
+    return ((getattr(result, "raw_response", None) or {}).get("prompt_used")
+            or metadata.get("prompt_used"))
+
+
+# Keys a Modal app echoes in its reply that the call file already holds under
+# its own name.
+_ECHOED_REPLY_FIELDS = {"raw_text": "raw_text", "structured_output": "structured_output",
+                        "prompt_used": "prompt_sent", "model_version": "model_version",
+                        "document_path": "document", "error": "error"}
+
+
+def compact_call_record(call: dict) -> dict:
+    """One copy of each thing in a call file.
+
+    Each layer used to record its own copy: the prompt sat in `prompt_sent`,
+    `sent.text`, `metadata.sent.text` and `raw_response.prompt_used`, the
+    reply in `raw_text` and `raw_response.raw_text`, and a schema in all of
+    those plus `json_schema` and `structured_output.response_format`. The
+    prompt text lives in `prompt_sent` only, `sent` keeps its provenance
+    fields, `raw_response` keeps only what the envelope does not already
+    hold, and the app's echo of the schema it applied is reduced to its type.
+    Nothing a scorer reads changes; files already on disk are rewritten by
+    the same rule.
+    """
+    call = dict(call)
+    metadata = dict(call.get("metadata") or {})
+    sent = call.get("sent") or metadata.get("sent")
+    if sent:
+        sent = dict(sent)
+        if call.get("prompt_sent") is None:
+            call["prompt_sent"] = sent.get("text")
+        if sent.get("text") == call.get("prompt_sent"):
+            sent.pop("text", None)
+        call["sent"] = sent
+    metadata.pop("sent", None)
+    call["metadata"] = metadata
+    raw = call.get("raw_response")
+    if isinstance(raw, dict):
+        call["raw_response"] = {
+            k: v for k, v in raw.items()
+            if not (k in _ECHOED_REPLY_FIELDS and v == call.get(_ECHOED_REPLY_FIELDS[k]))}
+    so = call.get("structured_output")
+    fmt = so.get("response_format") if isinstance(so, dict) else None
+    if (isinstance(fmt, dict) and call.get("json_schema") is not None
+            and fmt.get("json_schema") == call["json_schema"]):
+        call["structured_output"] = {**so, "response_format": {k: v for k, v in fmt.items() if k != "json_schema"}}
+    return call
+
+
 def _write_ocr_output(
     engine: str, doc_path: Path, gt, text: str, timestamp: str,
     pass_name: str, structured_output: dict | None = None,
@@ -433,14 +491,10 @@ def _write_ocr_output(
             "document": str(doc_path),
             "pass_name": pass_name,
             "legs_fed": list(legs),
-            # The exact ask. An app that falls back to its own default reports
-            # the prompt it actually used, because a stored `null` becomes
-            # unreadable as soon as that default changes.
-            "prompt_sent": (
-                ((getattr(result, "raw_response", None) or {}).get("prompt_used"))
-                or ((getattr(result, "metadata", None) or {}).get("prompt_used"))
-                or getattr(task, "prompt", None)
-            ),
+            # The exact instruction the engine received, as the runner reports
+            # it; never the task prompt, which a runner may not send.
+            "prompt_sent": sent_text(result),
+            "sent": (getattr(result, "metadata", None) or {}).get("sent"),
             "response_format": getattr(task, "response_format", None),
             "json_schema_sent": getattr(task, "json_schema", None) is not None,
             "json_schema": getattr(task, "json_schema", None),
@@ -455,6 +509,7 @@ def _write_ocr_output(
             "metadata": getattr(result, "metadata", None) or {},
             "raw_response": getattr(result, "raw_response", None) or {},
         }
+        envelope = compact_call_record(envelope)
         try:
             payload = json.dumps(envelope, ensure_ascii=False, indent=1, default=str)
         except Exception as exc:  # never lose a run over an exotic payload
@@ -1077,6 +1132,7 @@ def unique_inference_calls(records: list[dict]) -> list[dict]:
         key = (record.get("engine_name"), record.get("document_path"),
                record.get("pass_name") or DEFAULT_PASS,
                record.get("source_timestamp") or record.get("timestamp"),
+               record.get("batch_id"),
                bool(record.get("error")))
         if key not in calls:
             calls[key] = dict(record)
@@ -1086,11 +1142,32 @@ def unique_inference_calls(records: list[dict]) -> list[dict]:
     return list(calls.values())
 
 
+def _modal_timing_fields(metadata: dict) -> dict:
+    """Persist measurement boundaries on failed as well as successful calls."""
+    fields = ("measurement_scope", "batch_id", "batch_gpu_seconds", "batch_size",
+              "effective_gpu_seconds_per_document", "gpu_type", "gpu_rate_usd_per_second",
+              "startup_excluded", "latency_kind", "client_wall_seconds",
+              "warm_batch_wall_seconds", "warm_execution_seconds", "item_execution_seconds",
+              "effective_compute_seconds_per_item", "cost_scope", "billing_status",
+              "batch_unique_documents", "batch_distinct_prompts", "cost_allocation")
+    return {key: metadata[key] for key in fields if key in metadata}
+
+
+def _failed_call_cost(result):
+    """Keep metered/estimated partial results; exception placeholders are unknown."""
+    if result is None:
+        return None
+    if ((result.metadata or {}).get("measurement_scope") == "modal_batch"
+            or result.page_count > 0):
+        return result.cost_per_page
+    return None
+
+
 def engine_operational(inference: list[dict]) -> dict[str, dict]:
-    """Per-engine cost and latency, document-weighted, cold starts excluded.
+    """Successful-call cost and observed latency, document-weighted.
 
     Returns both the default-pass cost (one call — what production deployment
-    costs) and the all-passes total (the benchmark's full spend).  The scale
+    costs) and the all-passes estimate. Failed work is audited separately. The scale
     projection and per-engine summary use the default-pass figure so engines
     are compared on the same basis regardless of how many legs the benchmark
     asked each one.
@@ -1101,6 +1178,7 @@ def engine_operational(inference: list[dict]) -> dict[str, dict]:
     per_pass_cost: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
     per_pass_latency: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
     passes: dict[str, set[str]] = defaultdict(set)
+    seen_latency_batches = set()
 
     for r in unique_inference_calls(inference):
         if r.get("error") or r.get("measurement_scope") == "replayed_saved_call":
@@ -1109,13 +1187,14 @@ def engine_operational(inference: list[dict]) -> dict[str, dict]:
         cost = r.get("steady_cost_per_page")
         if cost is None:
             cost = r.get("cost_per_page")
-        latency = r.get("steady_latency_seconds")
-        if latency is None:
-            latency = r.get("latency_seconds")
+        from evaluation.modal_metrics import observed_latency
+        latency = observed_latency(r)
         if cost is not None:
             per_doc_cost[engine][doc] += float(cost)
-        if latency is not None:
+        batch_key = (engine, doc, r.get("batch_id"))
+        if latency is not None and (not r.get("batch_id") or batch_key not in seen_latency_batches):
             per_doc_latency[engine][doc] += float(latency)
+            seen_latency_batches.add(batch_key)
         pass_name = r.get("pass_name") or DEFAULT_PASS
         passes[engine].add(pass_name)
         if cost is not None:
@@ -1160,13 +1239,14 @@ def engine_operational(inference: list[dict]) -> dict[str, dict]:
             pass_stats[pn] = {
                 "cost_per_page": avg_c,
                 "latency_s": avg_l,
-                "pages_per_hour": (3600 / avg_l) if avg_l else None,
+                # Throughput is not the reciprocal of overlapping request latency.
+                "pages_per_hour": None if engine in MODAL_ENGINES else (3600 / avg_l) if avg_l else None,
                 "documents": len(ppc) or len(ppl),
             }
         stats[engine] = {
             "cost_per_page": single_cost,
             "latency_s": single_lat,
-            "pages_per_hour": (3600 / single_lat) if single_lat else None,
+            "pages_per_hour": None if engine in MODAL_ENGINES else (3600 / single_lat) if single_lat else None,
             "cost_all_passes": sum(costs) / len(costs) if costs else None,
             "latency_all_passes": latency_all,
             "passes": len(passes[engine]),
@@ -1725,14 +1805,18 @@ def report(timestamp: str | list[str], log: logging.Logger,
         )
     if used_batches and detailed:
         log.info("Modal timing/cost audit: PASS")
-        log.info("  Engine                     GPU          Docs  Batches  "
-                 "GPU s/doc   Docs/s      $/doc")
+        log.info("  Physical document/pass items; G/N is amortized occupied time, not request latency.")
+        log.info("  Engine                     Resource    Items  Batches  "
+                 "Compute s/item Items/s  $/item")
         for row in summaries:
             log.info(
                 f"  {row['engine']:<26} {row['gpu_type']:<11} {row['documents']:>5} "
                 f"{row['batches']:>8} {row['gpu_seconds_per_document']:>10.6f} "
                 f"{row['documents_per_second']:>8.6f} ${row['cost_per_document']:.7f}"
             )
+            log.info(f"    Completed={row['successful_items']} failed={row['failed_items']} "
+                     f"unmetered failures={row['unmetered_failed_calls']}; scope={row['cost_scope']}; "
+                     f"cost/completed={row['cost_per_successful_item']}; accuracy checked separately")
 
     manifest: dict = {}
     for ts in timestamps:
@@ -2246,9 +2330,23 @@ def main() -> None:
                 _write_ocr_output(engine, doc_path, gt, result.raw_text or "", ts,
                                   plan.name, result.structured_output,
                                   result=result, task=task, legs=plan.legs)
+            failed_metadata = result.metadata or {} if result else {}
+            failed_cost = _failed_call_cost(result)
+            if failed_cost is not None:
+                with spend_lock:
+                    total_spend += failed_cost
             log_record({
                 **base, "pass_name": plan.name, "legs": list(plan.legs),
-                "latency_seconds": None, "cost_per_page": None,
+                "latency_seconds": result.latency_seconds if result else None,
+                "cost_per_page": failed_cost,
+                "steady_cost_per_page": failed_cost,
+                "steady_latency_seconds": failed_metadata.get("effective_compute_seconds_per_item"),
+                "startup_seconds": failed_metadata.get("startup_gpu_seconds"),
+                "is_cold_start": failed_metadata.get("is_cold_start"),
+                **_modal_timing_fields(failed_metadata),
+                "billing_status": failed_metadata.get("billing_status", "recorded_cost_with_failed_output" if failed_cost is not None else "unknown_after_error"),
+                "billing_basis": failed_metadata.get("billing_basis"),
+                "cost_source": failed_metadata.get("cost_source"),
                 "model_version": result.model_version if result else "unknown",
                 "error": error or "no result returned",
             }, inference_jsonl)
@@ -2267,7 +2365,13 @@ def main() -> None:
         startup = float(metadata.get("startup_gpu_seconds") or 0.0)
         latency = float(result.latency_seconds)
         cost = float(result.cost_per_page)
-        if is_batch or metadata.get("startup_excluded"):
+        if metadata.get("latency_kind") == "client_batch_completion":
+            # Per-item share of the warm batch: the same basis as steady_cost. The
+            # whole-batch wall stays in warm_batch_wall_seconds / batch_gpu_seconds.
+            steady_latency, steady_cost = metadata["effective_compute_seconds_per_item"], cost
+        elif metadata.get("latency_kind") == "client_single_completion":
+            steady_latency, steady_cost = metadata["warm_execution_seconds"], cost
+        elif is_batch or metadata.get("startup_excluded"):
             # The processing timer already excludes model startup.
             steady_latency, steady_cost = latency, cost
         else:
@@ -2294,7 +2398,7 @@ def main() -> None:
             "legs": list(plan.legs),
             # docs/scoring-design.md rule 2: a result whose prompt cannot be
             # reproduced is not a result. None = the engine's own default ask.
-            "prompt_used": metadata.get("prompt_used") or (task.prompt if task is not None else None),
+            "prompt_used": sent_text(result),
             "latency_seconds": latency if is_batch else round(latency, 3),
             "cost_per_page": cost if is_batch else round(cost, 6),
             "startup_seconds": round(startup, 3),
@@ -2320,6 +2424,7 @@ def main() -> None:
             "startup_excluded": metadata.get("startup_excluded"),
             "gpu_type": metadata.get("gpu_type"),
             "gpu_rate_usd_per_second": metadata.get("gpu_rate_usd_per_second"),
+            **_modal_timing_fields(metadata),
             "model_version": result.model_version,
             "error": None,
         }, inference_jsonl)
@@ -2511,7 +2616,8 @@ def main() -> None:
                 if future.exception():
                     log.error(f"[{futures[future]}] thread failed: {future.exception()}")
 
-    log.info(f"\nTotal spend this run: ${total_spend:.4f}")
+    log.info(f"\nRecorded inference cost estimate this run: ${total_spend:.4f}; "
+             "excludes unmetered failures and Modal startup/idle/unmetered resources")
     if collect_only:
         log.info(f"Collection complete. Outputs: {OCR_OUTPUTS_DIR / ts}")
         log.info(f"Score them with:  python run_benchmark.py --score {ts}"

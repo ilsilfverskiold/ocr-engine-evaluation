@@ -1,0 +1,474 @@
+{
+ "engine": "dots_mocr",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/easy/invoice/invoice_004.png",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "Please output the layout information from the PDF image, including each layout element's bbox, its category, and the corresponding text content within the bbox.\n\n1. Bbox format: [x1, y1, x2, y2]\n\n2. Layout Categories: The possible categories are ['Caption', 'Footnote', 'Formula', 'List-item', 'Page-footer', 'Page-header', 'Picture', 'Section-header', 'Table', 'Text', 'Title'].\n\n3. Text Extraction & Formatting Rules:\n    - Picture: For the 'Picture' category, the text field should be omitted.\n    - Formula: Format its text as LaTeX.\n    - Table: Format its text as HTML.\n    - All Others (Text, Title, etc.): Format their text as Markdown.\n\n4. Constraints:\n    - The output text must be the original text from the image, with no translation.\n    - All layout elements must be sorted according to human reading order.\n\n5. Final Output: The entire output must be a single JSON object.\n",
+ "sent": {
+  "source": "app built-in default prompt",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "dots-studio/dots.mocr@e539fbb52280 vllm==0.21.0 bf16 smart_resize[3136,11289600] T=0.1 top_p=1.0 max_new_tokens=24000",
+ "latency_seconds": 509.6881014998071,
+ "cost_per_page": 0.002169247986291,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "Invoice no: 25698672\n\nDate of issue:\n\n08/01/2015\n\nSeller:\n\nGordon, Alvarado and Jones\n943 Sean Park Suite 284\nNorth Derrick, OR 67536\n\nTax Id: 936-79-2794\nIBAN: GB47JKAT88391563723291\n\nClient:\n\nManning-Ho\n92026 Michael Terrace Apt. 138\nWest Michael, IL 42693\n\nTax Id: 960-85-1578\n\nITEMS\n\n<table><thead><tr><td>No.</td><td>Description</td><td>Qty</td><td>UM</td><td>Net price</td><td>Net worth</td><td>VAT [%]</td><td>Gross worth</td></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>\n\nSUMMARY\n\n<table><thead><tr><td></td><td>VAT [%]</td><td>Net worth</td><td>VAT</td><td>Gross worth</td></tr></thead><tbody><tr><td></td><td>10%</td><td>115,45</td><td>11,55</td><td>127,00</td></tr><tr><td>Total</td><td></td><td>$ 115,45</td><td>$ 11,55</td><td>$ 127,00</td></tr></tbody></table>",
+ "structured_output": {
+  "layout_parse": "json",
+  "preprocessing": {
+   "sent": "fitz 200-DPI re-render of the EXIF-transposed RGB page, PNG",
+   "original_size": [
+    2481,
+    3508
+   ],
+   "model_input_size": [
+    1848,
+    2632
+   ],
+   "server_resize": "smart_resize factor=28 min_pixels=3136 max_pixels=11289600",
+   "expected_visual_tokens": 6204,
+   "fitz_preprocess": true,
+   "bbox_mapping": "model px / model_input_size -> 0-1 of the page as sent",
+   "fitz": {
+    "original_size": [
+     2481,
+     3508
+    ],
+    "rendered_size": [
+     1861,
+     2631
+    ],
+    "zoom_vs_original_pixels": 0.75
+   }
+  },
+  "layout_blocks": [
+   {
+    "label": "Page-header",
+    "bbox": [
+     0.07846320346320346,
+     0.02925531914893617,
+     0.3241341991341991,
+     0.04559270516717325
+    ],
+    "bbox_model_px": [
+     145,
+     77,
+     599,
+     120
+    ],
+    "order": 0,
+    "content": "Invoice no: 25698672"
+   },
+   {
+    "label": "Page-header",
+    "bbox": [
+     0.07846320346320346,
+     0.05851063829787234,
+     0.2077922077922078,
+     0.0737082066869301
+    ],
+    "bbox_model_px": [
+     145,
+     154,
+     384,
+     194
+    ],
+    "order": 1,
+    "content": "Date of issue:"
+   },
+   {
+    "label": "Page-header",
+    "bbox": [
+     0.4832251082251082,
+     0.05851063829787234,
+     0.5903679653679653,
+     0.0737082066869301
+    ],
+    "bbox_model_px": [
+     893,
+     154,
+     1091,
+     194
+    ],
+    "order": 2,
+    "content": "08/01/2015"
+   },
+   {
+    "label": "Section-header",
+    "bbox": [
+     0.07846320346320346,
+     0.18806990881458965,
+     0.15367965367965367,
+     0.2032674772036474
+    ],
+    "bbox_model_px": [
+     145,
+     495,
+     284,
+     535
+    ],
+    "order": 3,
+    "content": "Seller:"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.08279220779220779,
+     0.21504559270516718,
+     0.31926406926406925,
+     0.2594984802431611
+    ],
+    "bbox_model_px": [
+     153,
+     566,
+     590,
+     683
+    ],
+    "order": 4,
+    "content": "Gordon, Alvarado and Jones\n943 Sean Park Suite 284\nNorth Derrick, OR 67536"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.08279220779220779,
+     0.2762158054711246,
+     0.3695887445887446,
+     0.3058510638297872
+    ],
+    "bbox_model_px": [
+     153,
+     727,
+     683,
+     805
+    ],
+    "order": 5,
+    "content": "Tax Id: 936-79-2794\nIBAN: GB47JKAT88391563723291"
+   },
+   {
+    "label": "Section-header",
+    "bbox": [
+     0.49783549783549785,
+     0.18806990881458965,
+     0.573051948051948,
+     0.2032674772036474
+    ],
+    "bbox_model_px": [
+     920,
+     495,
+     1059,
+     535
+    ],
+    "order": 6,
+    "content": "Client:"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.5016233766233766,
+     0.21504559270516718,
+     0.7727272727272727,
+     0.2594984802431611
+    ],
+    "bbox_model_px": [
+     927,
+     566,
+     1428,
+     683
+    ],
+    "order": 7,
+    "content": "Manning-Ho\n92026 Michael Terrace Apt. 138\nWest Michael, IL 42693"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.5016233766233766,
+     0.2762158054711246,
+     0.6742424242424242,
+     0.28951367781155013
+    ],
+    "bbox_model_px": [
+     927,
+     727,
+     1246,
+     762
+    ],
+    "order": 8,
+    "content": "Tax Id: 960-85-1578"
+   },
+   {
+    "label": "Section-header",
+    "bbox": [
+     0.07846320346320346,
+     0.32370820668693007,
+     0.14935064935064934,
+     0.3385258358662614
+    ],
+    "bbox_model_px": [
+     145,
+     852,
+     276,
+     891
+    ],
+    "order": 9,
+    "content": "ITEMS"
+   },
+   {
+    "label": "Table",
+    "bbox": [
+     0.07846320346320346,
+     0.3518237082066869,
+     0.9177489177489178,
+     0.5144376899696048
+    ],
+    "bbox_model_px": [
+     145,
+     926,
+     1696,
+     1354
+    ],
+    "order": 10,
+    "content": "<table><thead><tr><td>No.</td><td>Description</td><td>Qty</td><td>UM</td><td>Net price</td><td>Net worth</td><td>VAT [%]</td><td>Gross worth</td></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+   },
+   {
+    "label": "Section-header",
+    "bbox": [
+     0.07846320346320346,
+     0.5345744680851063,
+     0.1975108225108225,
+     0.5497720364741642
+    ],
+    "bbox_model_px": [
+     145,
+     1407,
+     365,
+     1447
+    ],
+    "order": 11,
+    "content": "SUMMARY"
+   },
+   {
+    "label": "Table",
+    "bbox": [
+     0.07846320346320346,
+     0.5630699088145896,
+     0.9177489177489178,
+     0.6409574468085106
+    ],
+    "bbox_model_px": [
+     145,
+     1482,
+     1696,
+     1687
+    ],
+    "order": 12,
+    "content": "<table><thead><tr><td></td><td>VAT [%]</td><td>Net worth</td><td>VAT</td><td>Gross worth</td></tr></thead><tbody><tr><td></td><td>10%</td><td>115,45</td><td>11,55</td><td>127,00</td></tr><tr><td>Total</td><td></td><td>$ 115,45</td><td>$ 11,55</td><td>$ 127,00</td></tr></tbody></table>"
+   }
+  ],
+  "tables": [
+   {
+    "html": "<table><thead><tr><td>No.</td><td>Description</td><td>Qty</td><td>UM</td><td>Net price</td><td>Net worth</td><td>VAT [%]</td><td>Gross worth</td></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>",
+    "bbox": [
+     0.07846320346320346,
+     0.3518237082066869,
+     0.9177489177489178,
+     0.5144376899696048
+    ],
+    "order": 10
+   },
+   {
+    "html": "<table><thead><tr><td></td><td>VAT [%]</td><td>Net worth</td><td>VAT</td><td>Gross worth</td></tr></thead><tbody><tr><td></td><td>10%</td><td>115,45</td><td>11,55</td><td>127,00</td></tr><tr><td>Total</td><td></td><td>$ 115,45</td><td>$ 11,55</td><td>$ 127,00</td></tr></tbody></table>",
+    "bbox": [
+     0.07846320346320346,
+     0.5630699088145896,
+     0.9177489177489178,
+     0.6409574468085106
+    ],
+    "order": 12
+   }
+  ],
+  "text_regions": [
+   {
+    "text": "Invoice no: 25698672",
+    "bbox": [
+     0.07846320346320346,
+     0.02925531914893617,
+     0.3241341991341991,
+     0.04559270516717325
+    ],
+    "label": "Page-header"
+   },
+   {
+    "text": "Date of issue:",
+    "bbox": [
+     0.07846320346320346,
+     0.05851063829787234,
+     0.2077922077922078,
+     0.0737082066869301
+    ],
+    "label": "Page-header"
+   },
+   {
+    "text": "08/01/2015",
+    "bbox": [
+     0.4832251082251082,
+     0.05851063829787234,
+     0.5903679653679653,
+     0.0737082066869301
+    ],
+    "label": "Page-header"
+   },
+   {
+    "text": "Seller:",
+    "bbox": [
+     0.07846320346320346,
+     0.18806990881458965,
+     0.15367965367965367,
+     0.2032674772036474
+    ],
+    "label": "Section-header"
+   },
+   {
+    "text": "Gordon, Alvarado and Jones\n943 Sean Park Suite 284\nNorth Derrick, OR 67536",
+    "bbox": [
+     0.08279220779220779,
+     0.21504559270516718,
+     0.31926406926406925,
+     0.2594984802431611
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Tax Id: 936-79-2794\nIBAN: GB47JKAT88391563723291",
+    "bbox": [
+     0.08279220779220779,
+     0.2762158054711246,
+     0.3695887445887446,
+     0.3058510638297872
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Client:",
+    "bbox": [
+     0.49783549783549785,
+     0.18806990881458965,
+     0.573051948051948,
+     0.2032674772036474
+    ],
+    "label": "Section-header"
+   },
+   {
+    "text": "Manning-Ho\n92026 Michael Terrace Apt. 138\nWest Michael, IL 42693",
+    "bbox": [
+     0.5016233766233766,
+     0.21504559270516718,
+     0.7727272727272727,
+     0.2594984802431611
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Tax Id: 960-85-1578",
+    "bbox": [
+     0.5016233766233766,
+     0.2762158054711246,
+     0.6742424242424242,
+     0.28951367781155013
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "ITEMS",
+    "bbox": [
+     0.07846320346320346,
+     0.32370820668693007,
+     0.14935064935064934,
+     0.3385258358662614
+    ],
+    "label": "Section-header"
+   },
+   {
+    "text": "No. Description Qty UM Net price Net worth VAT [%] Gross worth 1. CCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences 5,00 each 1,99 9,95 10% 10,94\n2. Tales from the Buffalo Bills 5,00 each 5,50 27,50 10% 30,25\n3. A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook 4,00 each 19,50 78,00 10% 85,80",
+    "bbox": [
+     0.07846320346320346,
+     0.3518237082066869,
+     0.9177489177489178,
+     0.5144376899696048
+    ],
+    "label": "Table"
+   },
+   {
+    "text": "SUMMARY",
+    "bbox": [
+     0.07846320346320346,
+     0.5345744680851063,
+     0.1975108225108225,
+     0.5497720364741642
+    ],
+    "label": "Section-header"
+   },
+   {
+    "text": "VAT [%] Net worth VAT Gross worth 10% 115,45 11,55 127,00\nTotal $ 115,45 $ 11,55 $ 127,00",
+    "bbox": [
+     0.07846320346320346,
+     0.5630699088145896,
+     0.9177489177489178,
+     0.6409574468085106
+    ],
+    "label": "Table"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy",
+  "geometry_source": "prompt_layout_all_en cell bboxes (layout blocks)",
+  "raw_model_output": "[{\"bbox\": [145, 77, 599, 120], \"category\": \"Page-header\", \"text\": \"Invoice no: 25698672\"}, {\"bbox\": [145, 154, 384, 194], \"category\": \"Page-header\", \"text\": \"Date of issue:\"}, {\"bbox\": [893, 154, 1091, 194], \"category\": \"Page-header\", \"text\": \"08/01/2015\"}, {\"bbox\": [145, 495, 284, 535], \"category\": \"Section-header\", \"text\": \"Seller:\"}, {\"bbox\": [153, 566, 590, 683], \"category\": \"Text\", \"text\": \"Gordon, Alvarado and Jones\\n943 Sean Park Suite 284\\nNorth Derrick, OR 67536\"}, {\"bbox\": [153, 727, 683, 805], \"category\": \"Text\", \"text\": \"Tax Id: 936-79-2794\\nIBAN: GB47JKAT88391563723291\"}, {\"bbox\": [920, 495, 1059, 535], \"category\": \"Section-header\", \"text\": \"Client:\"}, {\"bbox\": [927, 566, 1428, 683], \"category\": \"Text\", \"text\": \"Manning-Ho\\n92026 Michael Terrace Apt. 138\\nWest Michael, IL 42693\"}, {\"bbox\": [927, 727, 1246, 762], \"category\": \"Text\", \"text\": \"Tax Id: 960-85-1578\"}, {\"bbox\": [145, 852, 276, 891], \"category\": \"Section-header\", \"text\": \"ITEMS\"}, {\"bbox\": [145, 926, 1696, 1354], \"category\": \"Table\", \"text\": \"<table><thead><tr><td>No.</td><td>Description</td><td>Qty</td><td>UM</td><td>Net price</td><td>Net worth</td><td>VAT [%]</td><td>Gross worth</td></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>\"}, {\"bbox\": [145, 1407, 365, 1447], \"category\": \"Section-header\", \"text\": \"SUMMARY\"}, {\"bbox\": [145, 1482, 1696, 1687], \"category\": \"Table\", \"text\": \"<table><thead><tr><td></td><td>VAT [%]</td><td>Net worth</td><td>VAT</td><td>Gross worth</td></tr></thead><tbody><tr><td></td><td>10%</td><td>115,45</td><td>11,55</td><td>127,00</td></tr><tr><td>Total</td><td></td><td>$ 115,45</td><td>$ 11,55</td><td>$ 127,00</td></tr></tbody></table>\"}]",
+  "task": "prompt_layout_all_en",
+  "generation": {
+   "finish_reason": "stop",
+   "prompt_tokens": 6420,
+   "completion_tokens": 1066,
+   "max_tokens_requested": 24000,
+   "max_model_len": 40960,
+   "temperature": 0.1,
+   "top_p": 1.0,
+   "seed": 0
+  }
+ },
+ "metadata": {
+  "gpu_type": "A10",
+  "gpu_seconds": 7.089045706833332,
+  "startup_gpu_seconds": 0.0,
+  "is_cold_start": false,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 509.6881014998071,
+  "warm_batch_wall_seconds": 170.13709696399997,
+  "item_execution_seconds": 92.68870481100004,
+  "effective_compute_seconds_per_item": 7.089045706833332,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "683ea88a4da44677ab39c32d688a314d",
+  "batch_gpu_seconds": 170.13709696399997,
+  "batch_size": 24,
+  "batch_unique_documents": 24,
+  "batch_distinct_prompts": 1,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 7.089045706833332,
+  "gpu_rate_usd_per_second": 0.000306
+ },
+ "raw_response": {
+  "gpu_seconds": 92.68870481100004,
+  "gpu_type": "A10"
+ }
+}

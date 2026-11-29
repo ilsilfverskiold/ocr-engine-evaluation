@@ -1,0 +1,370 @@
+{
+ "engine": "opendoc",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/medium/shipping/shipping_001.png",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": null,
+ "sent": {
+  "source": "none from us: fixed pipeline; any internal prompts are set by the library",
+  "constraint": "none (native output)",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "topdu/unirec_0_1b_onnx@e8f55f72013d + topdu/PP_DoclayoutV2_onnx@4de0e57bf2a3 openocr-python==0.1.5 task=doc layout=on (onnxruntime==1.24.1, FP32, CPU)",
+ "latency_seconds": 302.60787437530234,
+ "cost_per_page": 0.0024624991115018303,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "TAX INVOICE\nDocument Number: FPB52LLSJOGlient Number: 707903590Issue Date: 12-21-1968Page: 83 of 98\n\nPage83/98",
+ "structured_output": {
+  "markdown": "TAX INVOICE\n\nDocument Number: FPB52LLSJOGlient Number: 707903590Issue Date: 12-21-1968Page: 83 of 98\n\n<img src=\"imgs/img_in_header_image_box_1871_108_2181_211.jpg\" alt=\"Image\" width=\"12%\" />\nPage83/98\n\n",
+  "native_json": {
+   "input_path": "/tmp/tmpoi3l1f0q/0006.png",
+   "width": 2491,
+   "height": 2036,
+   "recognition_results": [
+    {
+     "label": "header_01",
+     "bbox": [
+      273.89837646484375,
+      146.85646057128906,
+      616.1207275390625,
+      195.82862854003906
+     ],
+     "score": 0.8340679407119751,
+     "text": "TAX INVOICE",
+     "text_unirec": "TAX INVOICE",
+     "is_image": false,
+     "is_merged_continuation": false
+    },
+    {
+     "label": "header_02",
+     "bbox": [
+      1082.7357177734375,
+      113.61660766601562,
+      1381.574951171875,
+      215.86709594726562
+     ],
+     "score": 0.9527996778488159,
+     "text": "Document Number: FPB52LLSJOGlient Number: 707903590Issue Date: 12-21-1968Page: 83 of 98",
+     "text_unirec": "Document Number: FPB52LLSJOGlient Number: 707903590Issue Date: 12-21-1968Page: 83 of 98",
+     "is_image": false,
+     "is_merged_continuation": false
+    },
+    {
+     "label": "header_image_03",
+     "bbox": [
+      1871.87158203125,
+      108.61653900146484,
+      2181.365234375,
+      211.3457794189453
+     ],
+     "score": 0.9577839374542236,
+     "text": "",
+     "text_unirec": "",
+     "is_image": true,
+     "img_path": "imgs/img_in_header_image_box_1871_108_2181_211.jpg",
+     "is_merged_continuation": false,
+     "in_table": false
+    },
+    {
+     "label": "table_04",
+     "bbox": [
+      56.949432373046875,
+      269.027587890625,
+      2426.70703125,
+      1867.5953369140625
+     ],
+     "score": 0.989899218082428,
+     "text": "\n\n\n",
+     "text_unirec": "\n\n\n",
+     "is_image": false,
+     "is_merged_continuation": false
+    },
+    {
+     "label": "number_05",
+     "bbox": [
+      79.07894897460938,
+      1910.115234375,
+      248.9652099609375,
+      1948.176025390625
+     ],
+     "score": 0.9416337013244629,
+     "text": "Page83/98",
+     "text_unirec": "Page83/98",
+     "is_image": false,
+     "is_merged_continuation": false
+    }
+   ],
+   "timing": {
+    "total": 45.46792697906494
+   }
+  },
+  "preprocessing": {
+   "exif_transpose": true,
+   "mode": "RGB",
+   "resize": null,
+   "coordinate_space": "original image after EXIF transpose",
+   "internal": "layout input exactly 800x800 (resize patched per upstream PR #192); crops fit to 960x1408 (boxes returned in original pixels)"
+  },
+  "pipeline_config": {
+   "task": "doc",
+   "use_layout_detection": true,
+   "layout_threshold": 0.5,
+   "markdown_ignore_labels": [],
+   "use_chart_recognition": true,
+   "merge_layout_blocks": true,
+   "max_parallel_blocks": 4,
+   "max_length": 2048,
+   "providers": {
+    "cuda_preload": null,
+    "layout": [
+     "CPUExecutionProvider"
+    ],
+    "unirec_encoder": [
+     "CPUExecutionProvider"
+    ],
+    "unirec_decoder": [
+     "CPUExecutionProvider"
+    ]
+   },
+   "assets": {
+    "unirec": {
+     "repo": "topdu/unirec_0_1b_onnx",
+     "revision": "e8f55f72013d544cbd6c27c576946ac63da247ed",
+     "files": {
+      "unirec_encoder.onnx": "eb6b5d38f16c4f1abc39bab47e8d4ec83103b3246f642bde599edf6634289392",
+      "unirec_decoder.onnx": "334326c877856d7595614424f1e15d6b1aab6ba24c26c769f09ab38901d5021c",
+      "unirec_tokenizer_mapping.json": "769c66284765415c022ec213ea7b5e5266824aef5c5ea61d72b9ef087da525cc"
+     }
+    },
+    "layout": {
+     "repo": "topdu/PP_DoclayoutV2_onnx",
+     "revision": "4de0e57bf2a3f7e818f1ad0cbf2961c33818a07b",
+     "files": {
+      "PP-DoclayoutV2.onnx": "2009fcb35e64085ab9f6f2b27aca550edc29a040a24f7d6a0f05b74a2f804860"
+     }
+    }
+   },
+   "runtime": {
+    "os_cpu_count": 20,
+    "cpu_affinity": 20
+   }
+  },
+  "generation": {
+   "max_length_per_region": 2048,
+   "regions": [
+    {
+     "index": 0,
+     "label": "header_01",
+     "max_length": 2048,
+     "raw_recognition": "TAX INVOICE",
+     "token_count_including_bos": 7,
+     "eos_emitted": true,
+     "finish_reason": "stop"
+    },
+    {
+     "index": 1,
+     "label": "header_02",
+     "max_length": 2048,
+     "raw_recognition": "Document Number: FPB52LLSJOGlient Number: 707903590Issue Date: 12-21-1968Page: 83 of 98",
+     "token_count_including_bos": 57,
+     "eos_emitted": true,
+     "finish_reason": "stop"
+    },
+    {
+     "index": 2,
+     "label": "table_04",
+     "max_length": 2048,
+     "raw_recognition": "<table>\n<tr>\n<td>Shipment Number</td>\n<td>Sender / Reference Number</td>\n<td>Date</td>\n<td>Dispatch Station / Sender</td>\n<td>Receiving Station / Receipient</td>\n<td>Type of Service / Charge</td>\n<td>Weight in Kg</td>\n<td>Number of Shipments</td>\n<td>Base Charge</td>\n<td>Description of Additional Charges</td>\n<td>Additional Charges</td>\n<td>VAT / Code</td>\n<td>Gross Value</td>\n</tr>\n<tr>\n<td>8831798696</td>\n<td>ZAULXG7W3O</td>\n<td>08-13-1961</td>\n<td></td>\n<td></td>\n<td>Economy Select</td>\n<td>46.8</td>\n<td>8</td>\n<td>69.47</td>\n<td>Holding Delivery Fe</td>\n<td>8.94</td>\n<td>3.72</td>\n<td>48.96</td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td>Urban Congestion Charge</td>\n<td>5.47</td>\n<td>4.67</td>\n<td>32.74</td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td>9472 Force Street</td>\n<td>42561 Buckingham Road</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td>Delivery Fe</td>\n<td>5.58</td>\n<td>1.4</td>\n<td>44.71</td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td>Out-Of-Hours Delivery Fe 4.31</td>\n<td>2.01</td>\n<td>40.17</td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>0875657739</td>\n<td>R70YNXSHOF</td>\n<td>07-10-1963</td>\n<td></td>\n<td></td>\n<td>Domestic Priority</td>\n<td>44.8</td>\n<td>6</td>\n<td>28.15</td>\n<td>Fuel Efficiency Levy</td>\n<td>7.13</td>\n<td>1.62</td>\n<td>34.85</td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td>Address Correction Fe</td>\n<td>2.46</td>\n<td>4.65</td>\n<td>29.37</td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td>2374 Chapel Street</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td>Address Correction Fe</td>\n<td>4.74</td>\n<td>1.59</td>\n<td>10.47</td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td>Express Handling Fe</td>\n<td>4.95</td>\n<td>4.43</td>\n<td>38.48</td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td>24669 Bubring Stravenue</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td>Storage Fee</td>\n<td>7.57</td>\n<td>4.59</td>\n<td>30.04</td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2223530766</td>\n<td></td>\n<td>04-24-1969</td>\n<td></td>\n<td></td>\n<td>Economy Select</td>\n<td>49.1</td>\n<td>10</td>\n<td>94.29</td>\n<td>Signature Conformation Fe</td>\n<td>3.04</td>\n<td>2.07</td>\n<td>39.89</td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td>Insurance Premium</td>\n<td>3.6</td>\n<td>1.06</td>\n<td>45.41</td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td>",
+     "token_count_including_bos": 2048,
+     "eos_emitted": false,
+     "finish_reason": "length"
+    },
+    {
+     "index": 3,
+     "label": "number_05",
+     "max_length": 2048,
+     "raw_recognition": "Page83/98",
+     "token_count_including_bos": 9,
+     "eos_emitted": true,
+     "finish_reason": "stop"
+    }
+   ]
+  },
+  "layout_blocks": [
+   {
+    "label": "header",
+    "raw_label": "header_01",
+    "bbox": [
+     0.10995518926729977,
+     0.07212989222558402,
+     0.24733871037296767,
+     0.09618301991161055
+    ],
+    "bbox_px": [
+     273.89837646484375,
+     146.85646057128906,
+     616.1207275390625,
+     195.82862854003906
+    ],
+    "order": 0,
+    "score": 0.8340679407119751,
+    "content": "TAX INVOICE",
+    "is_image": false,
+    "is_merged_continuation": false
+   },
+   {
+    "label": "header",
+    "raw_label": "header_02",
+    "bbox": [
+     0.4346590597243828,
+     0.055803834806490975,
+     0.5546266363596447,
+     0.1060250962412896
+    ],
+    "bbox_px": [
+     1082.7357177734375,
+     113.61660766601562,
+     1381.574951171875,
+     215.86709594726562
+    ],
+    "order": 1,
+    "score": 0.9527996778488159,
+    "content": "Document Number: FPB52LLSJOGlient Number: 707903590Issue Date: 12-21-1968Page: 83 of 98",
+    "is_image": false,
+    "is_merged_continuation": false
+   },
+   {
+    "label": "header_image",
+    "raw_label": "header_image_03",
+    "bbox": [
+     0.7514538667327378,
+     0.05334800540346996,
+     0.8756986087414693,
+     0.10380441032364701
+    ],
+    "bbox_px": [
+     1871.87158203125,
+     108.61653900146484,
+     2181.365234375,
+     211.3457794189453
+    ],
+    "order": 2,
+    "score": 0.9577839374542236,
+    "content": "",
+    "is_image": true,
+    "is_merged_continuation": false
+   },
+   {
+    "label": "table",
+    "raw_label": "table_04",
+    "bbox": [
+     0.022862076424346397,
+     0.13213535751013017,
+     0.9741898961260538,
+     0.9172865112544512
+    ],
+    "bbox_px": [
+     56.949432373046875,
+     269.027587890625,
+     2426.70703125,
+     1867.5953369140625
+    ],
+    "order": 3,
+    "score": 0.989899218082428,
+    "content": "\n\n\n",
+    "is_image": false,
+    "is_merged_continuation": false
+   },
+   {
+    "label": "number",
+    "raw_label": "number_05",
+    "bbox": [
+     0.031745864702773734,
+     0.9381705473354617,
+     0.09994588918544259,
+     0.9568644525494229
+    ],
+    "bbox_px": [
+     79.07894897460938,
+     1910.115234375,
+     248.9652099609375,
+     1948.176025390625
+    ],
+    "order": 4,
+    "score": 0.9416337013244629,
+    "content": "Page83/98",
+    "is_image": false,
+    "is_merged_continuation": false
+   }
+  ],
+  "text_regions": [
+   {
+    "text": "TAX INVOICE",
+    "bbox": [
+     0.10995518926729977,
+     0.07212989222558402,
+     0.24733871037296767,
+     0.09618301991161055
+    ],
+    "label": "header"
+   },
+   {
+    "text": "Document Number: FPB52LLSJOGlient Number: 707903590Issue Date: 12-21-1968Page: 83 of 98",
+    "bbox": [
+     0.4346590597243828,
+     0.055803834806490975,
+     0.5546266363596447,
+     0.1060250962412896
+    ],
+    "label": "header"
+   },
+   {
+    "text": "Page83/98",
+    "bbox": [
+     0.031745864702773734,
+     0.9381705473354617,
+     0.09994588918544259,
+     0.9568644525494229
+    ],
+    "label": "number"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy"
+ },
+ "metadata": {
+  "gpu_type": "CPU",
+  "gpu_seconds": 35.09833397237501,
+  "startup_gpu_seconds": 0.0,
+  "is_cold_start": false,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 302.60787437530234,
+  "warm_batch_wall_seconds": 280.7866717790001,
+  "item_execution_seconds": null,
+  "effective_compute_seconds_per_item": 35.09833397237501,
+  "cost_scope": "cpu_memory_requested_floor",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "bd72e30e4de640dfbd9ec75a01011c3f",
+  "batch_gpu_seconds": 280.7866717790001,
+  "batch_size": 8,
+  "batch_unique_documents": 8,
+  "batch_distinct_prompts": 1,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 35.09833397237501,
+  "gpu_rate_usd_per_second": 7.015999999999999e-05
+ },
+ "raw_response": {
+  "gpu_type": "CPU"
+ }
+}

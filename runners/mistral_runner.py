@@ -4,7 +4,7 @@ import base64
 import os
 from pathlib import Path
 
-from runners.base import OCRResult, OCRRunner, OCRTask, provider_payload
+from runners.base import OCRResult, OCRRunner, OCRTask, provider_payload, sent_record
 
 COST_PER_PAGE = 0.004        # $4.00 / 1000 pages (OCR)
 COST_PER_PAGE_ANNOTATION = 0.005  # $5.00 / 1000 pages (annotations / schema extraction)
@@ -114,5 +114,9 @@ class MistralOCRRunner(OCRRunner):
             cost_per_page=COST_PER_PAGE_ANNOTATION if annotated else COST_PER_PAGE,
             page_count=page_count,
             model_version=getattr(response, "model", None) or "unreported",
-            metadata={"requested_model": SCHEMA_MODEL_ID if annotated else MODEL_ID},
+            metadata={"requested_model": SCHEMA_MODEL_ID if annotated else MODEL_ID,
+                      "sent": sent_record(
+                          None, "no instruction text: the OCR endpoint takes no prompt",
+                          "JSON schema as document_annotation_format (json_schema, strict false)"
+                          if annotated else "none (native output)", schema_separately=annotated)},
         )

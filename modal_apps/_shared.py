@@ -7,7 +7,7 @@ from pathlib import Path
 from PIL import Image, ImageOps
 
 GPU_SECOND_RATES_USD = {
-    # Modal GPU Tasks pricing, verified against modal.com/pricing 2026-07-25.
+    # Modal GPU Tasks pricing, verified against modal.com/pricing 2026-10-18.
     "T4": 0.000164,
     "L4": 0.000222,
     "A10G": 0.000306,
@@ -25,7 +25,8 @@ GPU_SECOND_RATES_USD = {
     # docs/engine-leg-and-cost-matrix.md). An app that declares "CPU" as its
     # GPU_TYPE must request exactly cpu=4.0, memory=8192, or this rate is
     # wrong for it. GPU rows above exclude CPU/RAM, so this row is not
-    # directly comparable to them; it is the whole container's rate.
+    # directly comparable to them; it is the requested CPU/RAM floor.
+    # Modal bills max(requested, actual) usage; actual usage can cost more.
     "CPU": 4 * 0.0000131 + 8 * 0.00000222,
 }
 

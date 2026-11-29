@@ -32,6 +32,27 @@
           ],
           "reason": "The output value '1040 (2024)' correctly provides the tax year.",
           "request_id": "c2b8e29fe2813cdbc57d4f7e3d9d6ab79fa0b39bfdcc74cb198d6fa298b4993f"
+        },
+        {
+          "engine": "chandra_ocr_2",
+          "output": "8b9f1c37b64de26aaf02a36420c7bf150065f7281d270e57838356218a5a0c5f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "year",
+              "value": "2024"
+            }
+          ],
+          "reason": "Output value '2024' matches the complete reference value '2024'.",
+          "request_id": "5e94e9f0246bc2618c3b405626133446a803a29b7606831eca04f3d981d1e146"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "year",
+          "value": "2024",
+          "request_id": "5e94e9f0246bc2618c3b405626133446a803a29b7606831eca04f3d981d1e146"
         }
       ]
     },
@@ -146,6 +167,20 @@
               "value": "1/01 , 2024, 12/31 , 204"
             }
           ]
+        },
+        {
+          "engine": "chandra_ocr_2",
+          "output": "8b9f1c37b64de26aaf02a36420c7bf150065f7281d270e57838356218a5a0c5f",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "year",
+              "value": "2024"
+            }
+          ],
+          "reason": "Output ID 3 is already assigned to 'Tax year' and cannot be reused.",
+          "request_id": "5e94e9f0246bc2618c3b405626133446a803a29b7606831eca04f3d981d1e146"
         }
       ]
     },
@@ -313,6 +348,20 @@
               "value": "1/01 , 2024, 12/31 , 204"
             }
           ]
+        },
+        {
+          "engine": "chandra_ocr_2",
+          "output": "8b9f1c37b64de26aaf02a36420c7bf150065f7281d270e57838356218a5a0c5f",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "year",
+              "value": "2024"
+            }
+          ],
+          "reason": "Output ID 3 is already assigned to 'Tax year' and cannot be reused.",
+          "request_id": "5e94e9f0246bc2618c3b405626133446a803a29b7606831eca04f3d981d1e146"
         }
       ]
     },
@@ -3817,6 +3866,34 @@
               "value": "1040 (2024)"
             }
           ]
+        },
+        {
+          "engine": "chandra_ocr_2",
+          "output": "8b9f1c37b64de26aaf02a36420c7bf150065f7281d270e57838356218a5a0c5f",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "year",
+              "value": "2024"
+            }
+          ],
+          "reason": "No single or combined output IDs provide the complete reference value.",
+          "request_id": "5e94e9f0246bc2618c3b405626133446a803a29b7606831eca04f3d981d1e146"
+        },
+        {
+          "engine": "dots_mocr",
+          "output": "323b5391dfbebf7694e115dd7ba9487b55a0f4ffde48e39d66fa521aa2a4b3dd",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "text",
+              "value": "Form 1040"
+            }
+          ],
+          "reason": "Output 'Form 1040' is an incomplete fragment of the expected value 'Form 1040 (2024)'.",
+          "request_id": "ffe7c87eebc1aa362fed8bcc64fb0927b4931ff9ba0d5d157ad1bacf3d31e0d2"
         }
       ]
     },
@@ -19889,6 +19966,77 @@
           "evaluated_values": [
             "NOT_SELECTED"
           ]
+        }
+      ]
+    },
+    "Your first name and middle initial": {
+      "expected": "Gussie R",
+      "output_rulings": [
+        {
+          "engine": "deepseek_ocr_2",
+          "output": "188e1613c905020e263ef17349152addb4a24bc7d7de11cc3afc50746befa97c",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 2,
+              "key": "first_name",
+              "value": "Gussie"
+            }
+          ],
+          "reason": "The complete value 'Gussie R' cannot be formed as the middle initial 'R' is missing.",
+          "request_id": "8dd0c3f3511dfe2f918af925aa3c4a13302b28fc816eb1b35c7ae5cdd3adefe1"
+        }
+      ]
+    },
+    "Form": {
+      "expected": "1040",
+      "output_rulings": [
+        {
+          "engine": "chandra_ocr_2",
+          "output": "8b9f1c37b64de26aaf02a36420c7bf150065f7281d270e57838356218a5a0c5f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "form",
+              "value": "Form 1040"
+            }
+          ],
+          "reason": "Output value 'Form 1040' contains the complete reference value '1040'.",
+          "request_id": "5e94e9f0246bc2618c3b405626133446a803a29b7606831eca04f3d981d1e146"
+        },
+        {
+          "engine": "dots_mocr",
+          "output": "323b5391dfbebf7694e115dd7ba9487b55a0f4ffde48e39d66fa521aa2a4b3dd",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "text",
+              "value": "Form 1040"
+            }
+          ],
+          "reason": "The output value 'Form 1040' contains the complete expected value '1040'.",
+          "request_id": "ffe7c87eebc1aa362fed8bcc64fb0927b4931ff9ba0d5d157ad1bacf3d31e0d2"
+        }
+      ]
+    },
+    "OMB No.": {
+      "expected": "1545-0074",
+      "output_rulings": [
+        {
+          "engine": "chandra_ocr_2",
+          "output": "8b9f1c37b64de26aaf02a36420c7bf150065f7281d270e57838356218a5a0c5f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "omb",
+              "value": "OMB No. 1545-0074"
+            }
+          ],
+          "reason": "Output value 'OMB No. 1545-0074' contains the complete reference value '1545-0074'.",
+          "request_id": "5e94e9f0246bc2618c3b405626133446a803a29b7606831eca04f3d981d1e146"
         }
       ]
     }

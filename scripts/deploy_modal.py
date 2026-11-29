@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import io
+import math
 import subprocess
 import sys
 import time
@@ -108,14 +109,20 @@ def smoke_test(name: str, app_name: str, class_name: str) -> bool:
             if not isinstance(response, dict):
                 raise RuntimeError(f"Unexpected batch smoke response: {response!r}")
             results = response.get("results")
-            if not isinstance(results, list) or not results:
+            if not isinstance(results, list) or len(results) != 1:
                 raise RuntimeError(f"Unexpected batch smoke results: {response!r}")
-            if not response.get("batch_gpu_seconds", 0) > 0:
+            seconds = float(response.get("batch_gpu_seconds") or 0)
+            if not math.isfinite(seconds) or seconds <= 0:
                 raise RuntimeError(f"Missing batch GPU timing: {response!r}")
-            _ = results[0].get("raw_text", "")
+            response = results[0]
         else:
             response = cls().run_ocr.remote(ping_bytes, "image/png")
-            _ = response.get("raw_text", "")
+        if not isinstance(response, dict):
+            raise RuntimeError(f"Unexpected smoke result: {response!r}")
+        if response.get("error"):
+            raise RuntimeError(f"OCR failed: {response['error']}")
+        if not isinstance(response.get("raw_text"), str) or not response["raw_text"].strip():
+            raise RuntimeError("OCR returned no text for the synthetic text image")
         print(f"  [{name}] smoke test OK")
         return True
     except Exception as exc:

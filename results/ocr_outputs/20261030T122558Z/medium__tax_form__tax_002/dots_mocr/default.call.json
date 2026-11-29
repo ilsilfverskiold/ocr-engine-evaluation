@@ -1,0 +1,199 @@
+{
+ "engine": "dots_mocr",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/medium/tax_form/tax_002.png",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "Please output the layout information from the PDF image, including each layout element's bbox, its category, and the corresponding text content within the bbox.\n\n1. Bbox format: [x1, y1, x2, y2]\n\n2. Layout Categories: The possible categories are ['Caption', 'Footnote', 'Formula', 'List-item', 'Page-footer', 'Page-header', 'Picture', 'Section-header', 'Table', 'Text', 'Title'].\n\n3. Text Extraction & Formatting Rules:\n    - Picture: For the 'Picture' category, the text field should be omitted.\n    - Formula: Format its text as LaTeX.\n    - Table: Format its text as HTML.\n    - All Others (Text, Title, etc.): Format their text as Markdown.\n\n4. Constraints:\n    - The output text must be the original text from the image, with no translation.\n    - All layout elements must be sorted according to human reading order.\n\n5. Final Output: The entire output must be a single JSON object.\n",
+ "sent": {
+  "source": "app built-in default prompt",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "dots-studio/dots.mocr@e539fbb52280 vllm==0.21.0 bf16 smart_resize[3136,11289600] T=0.1 top_p=1.0 max_new_tokens=24000",
+ "latency_seconds": 202.8590465830639,
+ "cost_per_page": 0.002375726220111,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "![](picture_0)\n\nFor Disclosure, Privacy Act, and Paperwork Reduction Act Notice, see separate instructions.\n\nCat. No. 11320B\n\nForm 1040 (2024)",
+ "structured_output": {
+  "layout_parse": "json",
+  "preprocessing": {
+   "sent": "fitz 200-DPI re-render of the EXIF-transposed RGB page, PNG",
+   "original_size": [
+    1672,
+    2194
+   ],
+   "model_input_size": [
+    1260,
+    1652
+   ],
+   "server_resize": "smart_resize factor=28 min_pixels=3136 max_pixels=11289600",
+   "expected_visual_tokens": 2655,
+   "fitz_preprocess": true,
+   "bbox_mapping": "model px / model_input_size -> 0-1 of the page as sent",
+   "fitz": {
+    "original_size": [
+     1672,
+     2194
+    ],
+    "rendered_size": [
+     1254,
+     1646
+    ],
+    "zoom_vs_original_pixels": 0.75
+   }
+  },
+  "layout_blocks": [
+   {
+    "label": "Picture",
+    "bbox": [
+     0.04047619047619048,
+     0.04903147699757869,
+     0.95,
+     0.9467312348668281
+    ],
+    "bbox_model_px": [
+     51,
+     81,
+     1197,
+     1564
+    ],
+    "order": 0,
+    "content": ""
+   },
+   {
+    "label": "Page-footer",
+    "bbox": [
+     0.04047619047619048,
+     0.9491525423728814,
+     0.5611111111111111,
+     0.9606537530266344
+    ],
+    "bbox_model_px": [
+     51,
+     1568,
+     707,
+     1587
+    ],
+    "order": 1,
+    "content": "For Disclosure, Privacy Act, and Paperwork Reduction Act Notice, see separate instructions."
+   },
+   {
+    "label": "Page-footer",
+    "bbox": [
+     0.669047619047619,
+     0.9491525423728814,
+     0.7444444444444445,
+     0.9594430992736077
+    ],
+    "bbox_model_px": [
+     843,
+     1568,
+     938,
+     1585
+    ],
+    "order": 2,
+    "content": "Cat. No. 11320B"
+   },
+   {
+    "label": "Page-footer",
+    "bbox": [
+     0.8579365079365079,
+     0.9467312348668281,
+     0.95,
+     0.9606537530266344
+    ],
+    "bbox_model_px": [
+     1081,
+     1564,
+     1197,
+     1587
+    ],
+    "order": 3,
+    "content": "Form 1040 (2024)"
+   }
+  ],
+  "text_regions": [
+   {
+    "text": "For Disclosure, Privacy Act, and Paperwork Reduction Act Notice, see separate instructions.",
+    "bbox": [
+     0.04047619047619048,
+     0.9491525423728814,
+     0.5611111111111111,
+     0.9606537530266344
+    ],
+    "label": "Page-footer"
+   },
+   {
+    "text": "Cat. No. 11320B",
+    "bbox": [
+     0.669047619047619,
+     0.9491525423728814,
+     0.7444444444444445,
+     0.9594430992736077
+    ],
+    "label": "Page-footer"
+   },
+   {
+    "text": "Form 1040 (2024)",
+    "bbox": [
+     0.8579365079365079,
+     0.9467312348668281,
+     0.95,
+     0.9606537530266344
+    ],
+    "label": "Page-footer"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy",
+  "geometry_source": "prompt_layout_all_en cell bboxes (layout blocks)",
+  "raw_model_output": "[{\"bbox\": [51, 81, 1197, 1564], \"category\": \"Picture\"}, {\"bbox\": [51, 1568, 707, 1587], \"category\": \"Page-footer\", \"text\": \"For Disclosure, Privacy Act, and Paperwork Reduction Act Notice, see separate instructions.\"}, {\"bbox\": [843, 1568, 938, 1585], \"category\": \"Page-footer\", \"text\": \"Cat. No. 11320B\"}, {\"bbox\": [1081, 1564, 1197, 1587], \"category\": \"Page-footer\", \"text\": \"Form 1040 (2024)\"}]",
+  "task": "prompt_layout_all_en",
+  "generation": {
+   "finish_reason": "stop",
+   "prompt_tokens": 2871,
+   "completion_tokens": 184,
+   "max_tokens_requested": 24000,
+   "max_model_len": 40960,
+   "temperature": 0.1,
+   "top_p": 1.0,
+   "seed": 0
+  }
+ },
+ "metadata": {
+  "gpu_type": "A10",
+  "gpu_seconds": 7.763811176833333,
+  "startup_gpu_seconds": 0.0,
+  "is_cold_start": false,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 202.8590465830639,
+  "warm_batch_wall_seconds": 186.331468244,
+  "item_execution_seconds": 6.776410207000026,
+  "effective_compute_seconds_per_item": 7.763811176833333,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "7ed9016098974361bf2ac9fee1e431d8",
+  "batch_gpu_seconds": 186.331468244,
+  "batch_size": 24,
+  "batch_unique_documents": 24,
+  "batch_distinct_prompts": 1,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 7.763811176833333,
+  "gpu_rate_usd_per_second": 0.000306
+ },
+ "raw_response": {
+  "gpu_seconds": 6.776410207000026,
+  "gpu_type": "A10"
+ }
+}

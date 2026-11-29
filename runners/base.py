@@ -41,6 +41,15 @@ class OCRResult:
     error: str | None = None
 
 
+class ProviderResponseError(RuntimeError):
+    """A failed provider reply whose evidence must survive run_safe()."""
+
+    def __init__(self, message: str, raw_response: Any, metadata: dict | None = None):
+        super().__init__(message)
+        self.raw_response = provider_payload(raw_response)
+        self.metadata = {"billing_basis": "unknown after provider error", **(metadata or {})}
+
+
 class OCRRunner(ABC):
     name: str = "base"
     supports_pdf: bool = True
@@ -53,8 +62,13 @@ class OCRRunner(ABC):
     def run(self, document_path: Path, task: OCRTask | None = None) -> OCRResult: ...
 
     def run_safe(self, document_path: Path, task: OCRTask | None = None) -> OCRResult:
+        started = self._timer()
         try:
-            return self.run(document_path, task)
+            result = self.run(document_path, task)
+            # A runner that was handed no task and reports nothing sent no instruction.
+            if task is None and "sent" not in result.metadata:
+                result.metadata["sent"] = sent_record(None, "none: no task passed, default conversion")
+            return result
         except Exception as exc:
             message = str(exc) or repr(exc)
             return OCRResult(
@@ -62,10 +76,12 @@ class OCRRunner(ABC):
                 document_path=str(document_path),
                 raw_text="",
                 structured_output={},
-                latency_seconds=0.0,
+                latency_seconds=self._elapsed(started),
                 cost_per_page=0.0,
                 page_count=0,
                 model_version="unknown",
+                raw_response=exc.raw_response if isinstance(exc, ProviderResponseError) else {},
+                metadata=exc.metadata if isinstance(exc, ProviderResponseError) else {},
                 error=f"{exc.__class__.__name__}: {message}",
             )
 
@@ -77,6 +93,18 @@ class OCRRunner(ABC):
     @staticmethod
     def _elapsed(start: float) -> float:
         return time.perf_counter() - start
+
+
+def sent_record(text: str | None, source: str, constraint: str = "none (native output)",
+                schema_separately: bool = False) -> dict[str, Any]:
+    """What actually reached the engine on one call, stored as OCRResult.metadata["sent"].
+
+    `text` is the instruction text the engine received (None when it received
+    none); `source` says where it came from. The call log records this, never
+    the task prompt a runner may have ignored.
+    """
+    return {"text": text, "source": source, "constraint": constraint,
+            "schema_separately": schema_separately}
 
 
 def provider_payload(response: Any, max_bytes: int = 4_000_000) -> dict[str, Any]:

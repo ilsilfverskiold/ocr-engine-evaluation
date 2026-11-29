@@ -62,7 +62,7 @@ def comparison(rows):
 METRICS = {
     'text': [('CER', 'cer', False), ('WER', 'wer', False), ('Word F1', 'word_f1', True)],
     'markdown': [('Text CER', 'markdown_cer', False), ('Text WER', 'markdown_wer', False), ('Block F1', 'element_f1', True), ('Order', 'order_score', True)],
-    'tables': [('Strict F1', 'cell_f1', True), ('Extra rate', 'extra_cell_rate', False), ('Structure', 'structure_similarity', True)],
+    'tables': [('Numbers', 'numeric_accuracy', True), ('Invented', 'invented_number_rate', False), ('Strict F1', 'cell_f1', True), ('Extra rate', 'extra_cell_rate', False), ('Structure', 'structure_similarity', True)],
     'geometry': [('Precision', 'geometry_precision', True), ('F1', 'geometry_f1', True), ('Box CER', 'geometry_cer', False), ('Box WER', 'geometry_wer', False)],
     'key_value': [('Missing', 'missing_rate', False), ('Wrong', 'wrong_rate', False), ('Unmapped', 'kv_unresolved_keys', False)],
     'schema': [('Missing', 'missing_rate', False), ('Wrong', 'wrong_rate', False), ('Extra/page', 'schema_extra_fields', False), ('Valid JSON', 'schema_valid_json', True)],
@@ -70,7 +70,7 @@ METRICS = {
 EXTRA_METRICS = {
     'key_value': [('Populated fields', 'kv_populated_accuracy', True), ('Blank fields', 'kv_blank_accuracy', True)],
     'text': [('Word P', 'word_precision', True), ('Word R', 'word_recall', True)],
-    'tables': [('Strict P', 'cell_precision', True), ('Strict R', 'cell_recall', True)],
+    'tables': [('Numbers anywhere', 'numeric_found_rate', True), ('Strict P', 'cell_precision', True), ('Strict R', 'cell_recall', True)],
     'markdown': [('Block P', 'element_precision', True), ('Block R', 'element_recall', True)],
 }
 METHOD = {
@@ -129,8 +129,11 @@ def _operations(records, inference):
         call = index.get((engine, row['document_path'], row.get('pass_name') or 'default'))
         if call is None:
             continue
-        for target, steady, fallback in [(costs, 'steady_cost_per_page', 'cost_per_page'),
-                                         (times, 'steady_latency_seconds', 'latency_seconds')]:
+        from evaluation.modal_metrics import observed_latency
+        latency = observed_latency(call)
+        if latency is not None:
+            times[engine].append(latency)
+        for target, steady, fallback in [(costs, 'steady_cost_per_page', 'cost_per_page')]:
             value = call.get(steady)
             if value is None:
                 value = call.get(fallback)
@@ -260,7 +263,10 @@ def print_report(rows, inference, log, legs, *, sort_by='score', details=False):
                 time_values = {e: ops[e]['latency'] for e in participants}
                 cost_rank, time_rank = _ranks(cost_values, False), _ranks(time_values, False)
                 order = _order(time_values if sort_by == 'latency' else cost_values, False)
-                log.info('\n  Cost & latency — actual pass for this leg; ' + ('fastest' if sort_by == 'latency' else 'cheapest') + ' first')
+                log.info('\n  Recorded inference cost & observed completion latency — actual pass; ' + ('fastest' if sort_by == 'latency' else 'cheapest') + ' first')
+                log.info('  Modal costs exclude startup/idle; GPU rows also exclude CPU/RAM. CPU rows are allocation floors. Not invoice totals.')
+                log.info('  Mixed Modal batches allocate cost equally to pass items; this is not a measured cost for each leg in isolation.')
+                log.info('  Latency includes measured client wait; historical Modal G/N is excluded (N/A). A batched item completes when the whole batch returns.')
                 table(['Cost #', 'Engine', '$/page ↓', 'Time #', 's/page ↓', 'Cost/time N'],
                       [[cost_rank.get(e,'—'), e, 'N/A' if ops[e]['cost'] is None else f"{ops[e]['cost']:.6f}",
                         time_rank.get(e,'—'), 'N/A' if ops[e]['latency'] is None else f"{ops[e]['latency']:.2f}",

@@ -158,8 +158,10 @@ def _ask(request):
         json.dump(record, stream, ensure_ascii=False)
     from google import genai
     from google.genai import types
+    from evaluation.judge import REQUEST_TIMEOUT_MS
     client = genai.Client(api_key=os.environ["GOOGLE_API_KEY"],
-                         http_options=types.HttpOptions(retry_options=types.HttpRetryOptions(attempts=1)))
+                         http_options=types.HttpOptions(retry_options=types.HttpRetryOptions(attempts=1),
+                                                        timeout=REQUEST_TIMEOUT_MS))
     try:
         response = client.models.generate_content(model=MODEL, contents=request["prompt"],
             config=types.GenerateContentConfig(temperature=0, max_output_tokens=CONTROL_CONFIG["max_output_tokens"],
