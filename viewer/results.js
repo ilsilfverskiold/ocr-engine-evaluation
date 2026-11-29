@@ -263,7 +263,7 @@ const Results = (() => {
     const ranks = Object.fromEntries(ordered.map(r => [r.engine, r[sc?.key] == null ? "—" : 1 + ordered.filter(o => o[sc.key] != null && better(o[sc.key], r[sc.key])).length]));
     const best = {};
     for (const c of cols) if (c.fmt && c.higher != null) { const vs = rows.map(r => r[c.key]).filter(isNum); if (vs.length) best[c.key] = c.higher ? Math.max(...vs) : Math.min(...vs); }
-    const h = hidden.get(name), allCols = cols;
+    const h = hiddenOf(name, cols), allCols = cols;
     cols = cols.filter(c => c.key === "engine" || !h?.cols.has(c.key));
     const head = cols.map(c => `<th data-key="${c.key}" class="${c.fmt ? "sortable" : ""} ${sc?.key === c.key ? "sorted" : ""} ${c.cls || ""}" title="${esc(c.title || "")}">${esc(c.label)}${c.higher === true ? " ↑" : c.higher === false ? " ↓" : ""}${sc?.key === c.key ? (dir === "asc" ? " ▲" : " ▼") : ""}</th>`).join("");
     const body = ordered.filter(r => !h?.engines.has(r.engine)).map(r => `<tr data-e="${esc(r.engine)}">` + cols.map(c => {
@@ -282,8 +282,19 @@ const Results = (() => {
   // Show / hide per table, for screenshots. Hidden columns and engines are only not drawn: ranks and bold still count
   // every engine in the selection. Kept per table for the session.
   const hidden = new Map();
+  // Columns a leg table starts with unticked; the reader ticks them back in under Show / hide. Not under ?sweep, so
+  // the audit (checks/verify_results.py) still reads every column.
+  const START_HIDDEN = ["nofail", "pages", "errors", "m:numeric_accuracy", "m:numeric_found_rate", "m:cell_precision", "m:cell_recall"];
+  const AUDIT = new URLSearchParams(location.search).has("sweep");
+  function hiddenOf(name, cols = []) {
+    if (!hidden.has(name)) {
+      const keys = new Set(cols.map(c => c.key));
+      hidden.set(name, {cols: new Set(AUDIT || !name.startsWith("leg:") ? [] : START_HIDDEN.filter(k => keys.has(k))), engines: new Set()});
+    }
+    return hidden.get(name);
+  }
   function chooser(name, cols, rows, pickCols, extra = "") {
-    const h = hidden.get(name) || {cols: new Set(), engines: new Set()}, n = h.cols.size + h.engines.size;
+    const h = hiddenOf(name, cols), n = h.cols.size + h.engines.size;
     const chip = (kind, v, text) => `<label class="chk"><input type="checkbox" data-hide="${kind}" data-tbl="${esc(name)}" value="${esc(v)}" ${h[kind].has(v) ? "" : "checked"}> ${esc(text)}</label>`;
     return `<details class="colpick" data-k="pick:${esc(name)}"><summary>Show / hide ${pickCols ? "columns and engines" : "engines"}${n ? ` · ${n} hidden` : ""}</summary>
       ${pickCols ? `<div class="pick"><span class="lbl">Columns</span>${cols.filter(c => c.key !== "engine").map(c => chip("cols", c.key, c.key === "rank" ? "#" : c.label)).join("")}</div>` : ""}
@@ -1042,12 +1053,12 @@ const Results = (() => {
       update({ftypes: on.length === boxes.length ? "all" : on.join(",")});
     });
     c.querySelectorAll("input[data-hide]").forEach(n => n.onchange = () => {
-      const h = hidden.get(n.dataset.tbl) || {cols: new Set(), engines: new Set()};
+      const h = hiddenOf(n.dataset.tbl);
       h[n.dataset.hide][n.checked ? "delete" : "add"](n.value);
       hidden.set(n.dataset.tbl, h);
       render();
     });
-    c.querySelectorAll("[data-unhide]").forEach(n => n.onclick = () => { hidden.delete(n.dataset.unhide); render(); });
+    c.querySelectorAll("[data-unhide]").forEach(n => n.onclick = () => { hidden.set(n.dataset.unhide, {cols: new Set(), engines: new Set()}); render(); });
     c.querySelectorAll("[data-pick-set]").forEach(n => n.onclick = () => update({[n.dataset.pickSet]: n.dataset.v}));
     wireResize(c);
     c.querySelectorAll("[data-o]").forEach(n => n.onchange = () => update({[n.dataset.o]: n.type === "checkbox" ? (n.checked ? "1" : "0") : n.value}));
