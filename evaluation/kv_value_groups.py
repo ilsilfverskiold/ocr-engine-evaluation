@@ -116,7 +116,9 @@ def prepare(gt, pairs, pair_context=None, native_matches=None):
     from evaluation import kv_value_judge as cache
     record = cache._read(gt)
     synonyms = {**load_synonyms(gt), **cache._cache_maps(record)}
-    assigned, unresolved, used = match_keys(gt, pairs, 'key_value', synonyms, native_matches)
+    assigned, unresolved, used = match_keys(gt, pairs, 'key_value', synonyms, native_matches, pair_context)
+    from evaluation.kv_schema_code import container_keys, pair_eligible
+    containers = container_keys(pairs, pair_context)
     eligible = {f.path for f in reference_fields(gt, 'key_value')}
     refs = [{'id': i, 'key': f.path, 'value': f.value}
             for i, f in enumerate(reference_fields(gt), 1)]
@@ -126,6 +128,10 @@ def prepare(gt, pairs, pair_context=None, native_matches=None):
     # supersede them only for the fields and outputs they actually resolve.
     reviews = [r for r in cache.output_rulings(record, context_id) if r['reference_key'] in eligible
                and r['reference_key'] not in (native_matches or {}) and not protected.intersection(r['indices'])]
+    # An accepted ruling built on container-key pairs is inert: those pairs are
+    # output structure, not key/value answers, so that mapping was value-based.
+    reviews = [r for r in reviews
+               if not r['indices'] or all(pair_eligible(i, pairs, containers, pair_context) for i in r['indices'])]
     completed = {r['reference_key'] for r in reviews}
     approved = [r for r in reviews if r['indices']]
     used = used | {i for r in approved for i in r['indices']}
@@ -151,6 +157,8 @@ def prepare(gt, pairs, pair_context=None, native_matches=None):
                 repair_id = hit[0] + 1
         candidates = []
         for i, (key, value) in enumerate(pairs):
+            if not pair_eligible(i, pairs, containers, pair_context):
+                continue
             if i in used and i + 1 != repair_id:
                 continue
             kind = relation(ref['value'], contextual_value(ref['value'], value,

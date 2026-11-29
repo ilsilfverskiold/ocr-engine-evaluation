@@ -16,8 +16,8 @@ from pathlib import Path
 from evaluation.kv_schema_code import FieldVerdict, is_blank_value, value_equal
 from evaluation.structured_metrics import normalize_label, walk_fields
 
-VERSION = "shared-fields-v1"
-KV_VERSION = "shared-fields-v9-unreturned-blanks-not-counted"
+VERSION = "shared-fields-v2-container-keys-excluded"
+KV_VERSION = "shared-fields-v10-container-keys-excluded"
 CACHE_ROOT = Path(__file__).resolve().parents[1] / "results" / "kv_synonyms"
 
 
@@ -69,7 +69,10 @@ def _numbered_line_key(key: str) -> tuple[str, str] | None:
     return None
 
 
-def match_keys(gt, pairs, leg: str, synonyms: dict[str, str] | None = None, native_matches: dict | None = None):
+def match_keys(gt, pairs, leg: str, synonyms: dict[str, str] | None = None, native_matches: dict | None = None,
+               pair_context: list | None = None):
+    from evaluation.kv_schema_code import container_keys, pair_eligible
+    containers = container_keys(pairs, pair_context)
     fields = reference_fields(gt, leg)
     candidates = defaultdict(set)
     gold = gt.metadata.get("structured_gold_reference") or {}
@@ -88,6 +91,11 @@ def match_keys(gt, pairs, leg: str, synonyms: dict[str, str] | None = None, nati
     unresolved = []
     for i, (key, value) in enumerate(pairs):
         key = str(key)
+        if not pair_eligible(i, pairs, containers, pair_context):
+            # A container key (see kv_schema_code.container_keys) is output
+            # structure, not a printed label: its pairs are not key/value
+            # answers and never match a field, in either leg.
+            continue
         if key in gold.get("excluded_fields", []):
             # Human-excluded fields do not need a synonym decision in either leg.
             continue
@@ -140,7 +148,7 @@ def score_shared(gt, pairs: list, leg: str, confirmed_synonyms: dict | None = No
     synonyms = load_synonyms(gt) if leg == "key_value" else {}
     if leg == "key_value":
         synonyms.update(confirmed_synonyms or {})
-    assigned, unresolved, used = match_keys(gt, pairs, leg, synonyms, native_matches)
+    assigned, unresolved, used = match_keys(gt, pairs, leg, synonyms, native_matches, pair_context)
     protected = {v['index'] for v in (native_matches or {}).values()}
     groups = {g['reference_key']: g for g in (confirmed_groups or [])
               if g['reference_key'] not in (native_matches or {}) and not protected.intersection(g['indices'])} if leg == "key_value" else {}

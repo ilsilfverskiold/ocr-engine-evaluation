@@ -161,6 +161,39 @@ def textract_forms(blocks: list[dict]) -> list[dict[str, str]]:
     return pairs
 
 
+def container_keys(pairs: list, pair_context: list | None = None) -> set[str]:
+    """Normalized keys that tag swathes of one output: its structure, not printed labels.
+
+    A printed label names one value, or a handful. A key that labels eight or
+    more pairs, or at least three pairs making up a third of the output, is a
+    format field of the reply itself ("text", "type", "description" in a layout
+    dump): its pairs are raw text, not key/value answers, for every engine
+    alike. Pairs with native position context (table cells carrying their
+    printed row and column labels) are exempt, so a column header repeated down
+    a table stays a label. Identically repeated labels are also unmatchable in
+    principle: they could only be told apart by value, which is text coverage,
+    not key/value extraction.
+    """
+    from collections import Counter
+    from evaluation.structured_metrics import normalize_label
+    counts: Counter[str] = Counter()
+    for i, (key, _value) in enumerate(pairs):
+        if pair_context and i < len(pair_context) and pair_context[i]:
+            continue
+        counts[normalize_label(str(key))] += 1
+    total = sum(counts.values())
+    return {key for key, n in counts.items()
+            if not key or n >= 8 or (n >= 3 and n * 3 >= total)}
+
+
+def pair_eligible(index: int, pairs: list, containers: set[str], pair_context: list | None = None) -> bool:
+    """Whether pairs[index] is a real key/value answer (see container_keys)."""
+    from evaluation.structured_metrics import normalize_label
+    if pair_context and index < len(pair_context) and pair_context[index]:
+        return True
+    return normalize_label(str(pairs[index][0])) not in containers
+
+
 def engine_pairs(engine: str, text: str, structured_output: dict | None, pair_context: list | None = None) -> tuple[list[list[str]], str]:
     """(label, value) pairs from what the engine returned, and how."""
     if engine == "textract_structured":

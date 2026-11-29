@@ -363,6 +363,13 @@ the published evaluator is excluding unreturned blank reference fields in KV.
  answer key fields                     engine pairs (label = value)
         └──────────────┬──────────────────────┘
                        ▼
+ ⓪ container keys    a key that labels eight or more pairs, or at least three
+                     making up a third of the output, with no native position
+                     context, is the reply's own structure ("text", "type" in
+                     a layout dump), not a printed label: its pairs are raw
+                     text, never key/value answers — they match no field and
+                     are never nominated to the judge, for every engine alike
+                       ▼
  ① native position   Textract cell whose row label + column header spell the
                      field name ("<row> — <column>"), unique on the page
  ② exact key         label == field name
@@ -381,6 +388,9 @@ the published evaluator is excluding unreturned blank reference fields in KV.
  value check         correct / wrong / blank_ok / invented / missing
 ```
 
+- A stored ruling whose chosen pairs are container-key pairs (⓪) is inert: that
+  mapping was value-based, which the text leg already measures. The field scores
+  as missing unless a labeled pair matches.
 - Value overlap (⑥) means whole-value equality or complete-token containment in
   either direction; numbers must match as whole numbers (`100` never matches
   inside `1000`) and identifiers keep every digit group in order. Overlap only
@@ -516,7 +526,9 @@ returned keys ──► exact literal key match (no synonyms, no judge) ──�
 
 1. Score only against the contract the engine received; a changed or unrecorded
    contract requires new output.
-2. Keys match by exact literal name only.
+2. Keys match by exact literal name only. Container keys (⓪ in the key/value
+   ladder) never match: a key tagging swathes of the output is the reply's own
+   structure, not an answer to a schema property of the same name.
 3. A blank field is correct only when its matched key returns blank/null; a
    missing key is missing. Values use the same value check as key/value.
 4. Extras: any returned key that is not a requested field or allowed by the

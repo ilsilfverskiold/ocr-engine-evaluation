@@ -116,6 +116,68 @@ class RulingsTest(unittest.TestCase):
         self.assertEqual(maps[rulings.pair_identity("Account", "09/18/2015")], "Date of issue")
 
 
+class ContainerKeysTest(unittest.TestCase):
+    """A key that tags swathes of one output is structure, not a printed label."""
+
+    # A layout dump: the date is present, but only under the container key "text".
+    DUMP = [("text", "Invoice no: 97159829"), ("text", "Date of issue:"), ("text", "09/18/2015"),
+            ("text", "Seller:"), ("text", "Bradley-Andrade"), ("text", "9879 Elizabeth Common"),
+            ("text", "Tax Id: 985-73-8194"), ("text", "IBAN: GB81LZWO32519172531418")]
+
+    def setUp(self):
+        self.gt = GroundTruthLoader().load(INVOICE)
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = patch.object(rulings, "CACHE_ROOT", Path(self.tmp.name))
+        self.root.start()
+        os.environ.pop("GOOGLE_API_KEY", None)
+
+    def tearDown(self):
+        self.root.stop()
+        self.tmp.cleanup()
+
+    def test_repeated_keys_are_containers_unique_labels_are_not(self):
+        from evaluation.kv_schema_code import container_keys
+        self.assertEqual(container_keys(self.DUMP), {"text"})
+        labeled = [("Invoice no", "97159829"), ("Date of issue", "09/18/2015"), ("Seller", "Bradley-Andrade")]
+        self.assertEqual(container_keys(labeled), set())
+
+    def test_native_position_context_exempts_repeated_column_headers(self):
+        from evaluation.kv_schema_code import container_keys, pair_eligible
+        cells = [("Current Period", str(i)) for i in range(10)]
+        context = [{"table": 0, "row": i, "column": 1} for i in range(10)]
+        self.assertEqual(container_keys(cells, context), set())
+        self.assertTrue(pair_eligible(0, cells, container_keys(cells, context), context))
+
+    def test_container_pair_is_never_nominated_to_the_judge(self):
+        asked = []
+        with patch.object(rulings, "_ask", lambda req: asked.append(req) or ({}, 0.0)), \
+             patch.dict(os.environ, {"GOOGLE_API_KEY": "test"}):
+            res = groups.resolve(self.gt, self.DUMP, engine="engine_a")
+        self.assertEqual(asked, [])
+        self.assertEqual(res.pending, [])
+        self.assertEqual(verdicts(self.gt, self.DUMP, res)["Date of issue"].verdict, "missing")
+
+    def test_stored_ruling_over_container_pairs_is_inert(self):
+        record = rulings._read(self.gt)
+        context_id = groups._context_id(self.gt, self.DUMP)
+        record["fields"]["Date of issue"] = {
+            "expected": "09/18/2015", "synonyms": [], "output_rulings": [{
+                "engine": "engine_a", "output": context_id, "verdict": "accepted",
+                "looked_at": [{"output_id": 3, "key": "text", "value": "09/18/2015"}],
+                "reason": "legacy value-based mapping", "request_id": "r0"}]}
+        rulings._save(self.gt, record)
+        res = groups.resolve(self.gt, self.DUMP, use_judge=False)
+        self.assertEqual(res.pending, [])
+        got = verdicts(self.gt, self.DUMP, res)["Date of issue"]
+        self.assertEqual(got.verdict, "missing")
+
+    def test_labeled_pair_still_matches_beside_a_container_dump(self):
+        mixed = self.DUMP + [("Invoice no", "97159829")]
+        res = groups.resolve(self.gt, mixed, use_judge=False)
+        got = verdicts(self.gt, mixed, res)["Invoice no"]
+        self.assertEqual((got.verdict, got.value), ("correct", "97159829"))
+
+
 class CommittedRulingsTest(unittest.TestCase):
     def test_every_page_file_is_current_and_readable(self):
         loader = GroundTruthLoader()
