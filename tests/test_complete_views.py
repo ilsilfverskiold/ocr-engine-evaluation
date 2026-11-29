@@ -190,11 +190,15 @@ class SentRecordTest(unittest.TestCase):
 
     def test_mistral_schema_sends_schema_not_prompt(self):
         runner = object.__new__(MistralOCRRunner)
+        annotation, sent = MistralOCRRunner._annotation(
+            OCRTask(leg="schema", prompt="ignored", json_schema={"type": "object"}))
+        self.assertIn("document_annotation_format", annotation)
         response = SimpleNamespace(pages=[SimpleNamespace(markdown="page")],
                                    document_annotation='{"Total": "1.00"}', model="mistral-ocr")
-        sent = runner._parse_response(response, Path("page.png"), annotated=True).metadata["sent"]
-        self.assertIsNone(sent["text"])
-        self.assertTrue(sent["schema_separately"])
+        record = runner._parse_response(response, Path("page.png"),
+                                        annotated=bool(annotation), sent=sent).metadata["sent"]
+        self.assertIsNone(record["text"])
+        self.assertTrue(record["schema_separately"])
 
     def test_modal_selector_fixed_pipeline_and_task_prompt(self):
         runner = object.__new__(ModalRunner)
