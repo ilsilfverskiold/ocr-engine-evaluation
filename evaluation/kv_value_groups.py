@@ -118,7 +118,8 @@ def prepare(gt, pairs, pair_context=None, native_matches=None):
     synonyms = {**load_synonyms(gt), **cache._cache_maps(record)}
     assigned, unresolved, used = match_keys(gt, pairs, 'key_value', synonyms, native_matches, pair_context)
     from evaluation.kv_schema_code import container_keys, pair_eligible
-    containers = container_keys(pairs, pair_context)
+    from evaluation.shared_fields import reference_label_segments
+    containers = container_keys(pairs, pair_context, reference_label_segments(gt, 'key_value'))
     eligible = {f.path for f in reference_fields(gt, 'key_value')}
     refs = [{'id': i, 'key': f.path, 'value': f.value}
             for i, f in enumerate(reference_fields(gt), 1)]
@@ -286,8 +287,18 @@ def resolve(gt, pairs, use_judge=None, pair_context=None, native_matches=None, e
     with cache._locks[str(cache._path(gt))]:
         record, context, synonyms, groups, requests = prepare(gt, pairs, pair_context, native_matches)
         enabled = use_judge is not False and bool(os.environ.get('GOOGLE_API_KEY'))
+        settled_requests: set[str] = set()
         while requests:
             request = requests[0]
+            if request['id'] in settled_requests:
+                # The stored ruling for this exact request did not settle its
+                # items (for example, it names pairs a later rule disqualifies).
+                # Asking again replays the same answer forever; stop and leave
+                # the items pending instead.
+                result.errors.append(f"request {request['id'][:12]} ruled but unsettled; "
+                                     "stopping to avoid replaying the same judgment")
+                break
+            settled_requests.add(request['id'])
             if not enabled and not artifact_exists(cache.CACHE_ROOT / 'calls' / (request['id'] + '.json')):
                 break
             try:

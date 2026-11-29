@@ -177,6 +177,41 @@ class ContainerKeysTest(unittest.TestCase):
         got = verdicts(self.gt, mixed, res)["Invoice no"]
         self.assertEqual((got.verdict, got.value), ("correct", "97159829"))
 
+    def test_reference_segment_exempts_a_repeated_section_label(self):
+        from evaluation.kv_schema_code import container_keys
+        repeated = [("Sender / Reference Number", str(i)) for i in range(10)]
+        self.assertEqual(container_keys(repeated), {"sender reference number"})
+        self.assertEqual(container_keys(repeated, reference_labels={"sender reference number"}), set())
+
+    def test_exemption_never_covers_format_keys(self):
+        from evaluation.kv_schema_code import container_keys
+        from evaluation.shared_fields import reference_label_segments
+        labels = reference_label_segments(self.gt, "key_value")
+        self.assertNotIn("text", labels)
+        self.assertEqual(container_keys(self.DUMP, reference_labels=labels), {"text"})
+
+    def test_unsettling_ruling_stops_instead_of_replaying(self):
+        # The judge (via the identifier recompute) accepts a container pair the
+        # eligibility filter then drops: without a guard the same request would
+        # replay its stored answer forever.
+        dump = self.DUMP + [("Bank code", "GB81LZWO32519172531418")]
+        asked = []
+
+        def ask(request):
+            asked.append(request["id"])
+            container_id = next(i + 1 for i, (k, v) in enumerate(dump)
+                                if k == "text" and "IBAN" in str(v))
+            reply = {str(i["id"]): {"output_ids": [container_id], "synonym": False, "reason": "test"}
+                     for i in request["review_items"]}
+            return rulings.validate(request, reply), 0.0
+
+        with patch.object(rulings, "_ask", ask), patch.dict(os.environ, {"GOOGLE_API_KEY": "test"}):
+            res = groups.resolve(self.gt, dump, engine="engine_a")
+        self.assertEqual(len(asked), len(set(asked)), "a request was re-asked")
+        self.assertTrue(res.errors or not res.pending or
+                        verdicts(self.gt, dump, res)["Seller — IBAN"].verdict != "correct")
+        self.assertNotEqual(verdicts(self.gt, dump, res)["Seller — IBAN"].verdict, "correct")
+
 
 class CommittedRulingsTest(unittest.TestCase):
     def test_every_page_file_is_current_and_readable(self):

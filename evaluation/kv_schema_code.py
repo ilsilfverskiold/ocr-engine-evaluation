@@ -161,18 +161,20 @@ def textract_forms(blocks: list[dict]) -> list[dict[str, str]]:
     return pairs
 
 
-def container_keys(pairs: list, pair_context: list | None = None) -> set[str]:
+def container_keys(pairs: list, pair_context: list | None = None,
+                   reference_labels: set[str] | None = None) -> set[str]:
     """Normalized keys that tag swathes of one output: its structure, not printed labels.
 
     A printed label names one value, or a handful. A key that labels eight or
     more pairs, or at least three pairs making up a third of the output, is a
     format field of the reply itself ("text", "type", "description" in a layout
     dump): its pairs are raw text, not key/value answers, for every engine
-    alike. Pairs with native position context (table cells carrying their
-    printed row and column labels) are exempt, so a column header repeated down
-    a table stays a label. Identically repeated labels are also unmatchable in
-    principle: they could only be told apart by value, which is text coverage,
-    not key/value extraction.
+    alike. Two exemptions keep repeated printed labels intact: pairs with
+    native position context (table cells carrying their printed row and column
+    labels), and keys the reference itself prints as a field segment
+    (`reference_labels`) — a label repeated once per section of a
+    section-repeating page (ten shipments, each with "Sender / Reference
+    Number") mirrors the reference's own repetition and stays a label.
     """
     from collections import Counter
     from evaluation.structured_metrics import normalize_label
@@ -183,7 +185,8 @@ def container_keys(pairs: list, pair_context: list | None = None) -> set[str]:
         counts[normalize_label(str(key))] += 1
     total = sum(counts.values())
     return {key for key, n in counts.items()
-            if not key or n >= 8 or (n >= 3 and n * 3 >= total)}
+            if (not key or n >= 8 or (n >= 3 and n * 3 >= total))
+            and key not in (reference_labels or set())}
 
 
 def pair_eligible(index: int, pairs: list, containers: set[str], pair_context: list | None = None) -> bool:

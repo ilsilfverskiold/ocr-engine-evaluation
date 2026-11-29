@@ -69,10 +69,26 @@ def _numbered_line_key(key: str) -> tuple[str, str] | None:
     return None
 
 
+def reference_label_segments(gt, leg: str) -> set[str]:
+    """Normalized labels the reference itself prints: field path segments and
+    accepted printed aliases. A returned key equal to one of these is a label
+    even when the page repeats it once per section."""
+    gold = gt.metadata.get("structured_gold_reference") or {}
+    labels: set[str] = set()
+    for f in reference_fields(gt, leg):
+        for segment in str(f.path).split(" — "):
+            labels.add(normalize_label(segment))
+        if leg == "key_value":
+            for alias in (gold.get("kv_aliases") or {}).get(f.path, {}).get("printed_labels", []):
+                labels.add(normalize_label(alias))
+    labels.discard("")
+    return labels
+
+
 def match_keys(gt, pairs, leg: str, synonyms: dict[str, str] | None = None, native_matches: dict | None = None,
                pair_context: list | None = None):
     from evaluation.kv_schema_code import container_keys, pair_eligible
-    containers = container_keys(pairs, pair_context)
+    containers = container_keys(pairs, pair_context, reference_label_segments(gt, leg))
     fields = reference_fields(gt, leg)
     candidates = defaultdict(set)
     gold = gt.metadata.get("structured_gold_reference") or {}

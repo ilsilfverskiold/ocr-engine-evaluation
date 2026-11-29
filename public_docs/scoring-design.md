@@ -368,7 +368,11 @@ the published evaluator is excluding unreturned blank reference fields in KV.
                      context, is the reply's own structure ("text", "type" in
                      a layout dump), not a printed label: its pairs are raw
                      text, never key/value answers — they match no field and
-                     are never nominated to the judge, for every engine alike
+                     are never nominated to the judge, for every engine alike.
+                     Exempt: keys the reference itself prints as a field
+                     segment or accepted alias — a label repeated once per
+                     section of a section-repeating page mirrors the
+                     reference's own repetition and stays a label
                        ▼
  ① native position   Textract cell whose row label + column header spell the
                      field name ("<row> — <column>"), unique on the page
