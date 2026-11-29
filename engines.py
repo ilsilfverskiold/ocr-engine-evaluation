@@ -952,6 +952,66 @@ ENGINES: dict[str, EngineSpec] = {
                   "empty strings for blanks and arrays for repeated labels, "
                   "scored as emitted",
     ),
+    "lighton_ocr_3_0_8b": EngineSpec(
+        name="lighton_ocr_3_0_8b", kind="modal", engine_type="ocr_model",
+        runner="runners.modal_runner:ModalRunner",
+        default_limits=_MODAL_STARTER,
+        cost_per_page=0.0006,
+        cost_notes="unmeasured; analogs lighton_ocr_2 ($0.000614) and "
+                   "ovisocr2 ($0.000785) default-pass means on A10",
+        modal_app="ocr-bench-lighton-ocr-3-0-8b",
+        modal_class="LightOnOCR3_0_8BInference",
+        modal_app_file="modal_apps/lighton_ocr_3_0_8b_app.py",
+        gpu_type="A10", batch_size=24,
+        model_size="853M params, 1.71 GB BF16 (Qwen3.5 architecture; HF "
+                   "safetensors @36d86369)",
+        default=False,
+        # The successor line beside lighton_ocr_2, never a swap: v3 adds a
+        # prompt route (v2's app raises on any prompt). Conversion stays the
+        # image-only transcription; tables are HTML as in v2.
+        accepts_task=True,
+        native_legs=("text", "markdown", "tables"),
+        prompted_legs=("geometry", "key_value", "schema"),
+        table_format="html",
+        # Card README @36d86369 "Prompt Modes" + lightonocr/grounding.py
+        # @36755d46: the literal text "grounding" switches on layout-block
+        # markers ![label](x1,y1,x2,y2), coordinates 0-1000 -> block-level
+        # geometry (layout_block), markup not JSON.
+        leg_prompts={"geometry": "grounding"},
+        non_json_legs=("geometry",),
+        leg_notes="v3 prompt route: geometry via the card's grounding mode "
+                  "(block boxes); key_value/schema run the generic asks, "
+                  "which the card calls out of distribution - they score "
+                  "what they score",
+    ),
+    "lighton_ocr_3_4b": EngineSpec(
+        name="lighton_ocr_3_4b", kind="modal", engine_type="ocr_model",
+        runner="runners.modal_runner:ModalRunner",
+        default_limits=_MODAL_STARTER,
+        cost_per_page=0.0024,
+        cost_notes="unmeasured; scaled from the 0.8B estimate by weight bytes "
+                   "on L40S; the probe sweeps A10/L40S/A100-80GB",
+        modal_app="ocr-bench-lighton-ocr-3-4b",
+        modal_class="LightOnOCR3_4BInference",
+        modal_app_file="modal_apps/lighton_ocr_3_4b_app.py",
+        gpu_type="L40S", batch_size=24,
+        model_size="4.54B params, 9.08 GB BF16 (Qwen3.5 architecture; HF "
+                   "safetensors @b71010f0)",
+        default=False,
+        # Same contract and app code as lighton_ocr_3_0_8b (one family, two
+        # sizes - the pair measures the size/price/latency ladder); only the
+        # checkpoint, GPU and memory arithmetic differ.
+        accepts_task=True,
+        native_legs=("text", "markdown", "tables"),
+        prompted_legs=("geometry", "key_value", "schema"),
+        table_format="html",
+        leg_prompts={"geometry": "grounding"},
+        non_json_legs=("geometry",),
+        leg_notes="v3 prompt route: geometry via the card's grounding mode "
+                  "(block boxes); key_value/schema run the generic asks, "
+                  "which the card calls out of distribution - they score "
+                  "what they score",
+    ),
     "apple_vision": EngineSpec(
         name="apple_vision", kind="local", engine_type="pipeline",
         runner="runners.apple_vision_runner:AppleVisionRunner",

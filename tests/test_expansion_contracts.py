@@ -40,6 +40,8 @@ CONTRACTS = {
     "indra_ocr": ("text markdown tables geometry", ""),
     "ocria_nano_1": ("text markdown tables geometry", ""),
     "ovisocr3": ("text markdown tables", "key_value schema"),
+    "lighton_ocr_3_0_8b": ("text markdown tables", "key_value schema geometry"),
+    "lighton_ocr_3_4b": ("text markdown tables", "key_value schema geometry"),
 }
 SCHEMA = {"type": "object", "properties": {"Invoice number": {"type": "string"}}}
 
@@ -82,6 +84,36 @@ class ExpansionContractsTest(unittest.TestCase):
         self.assertEqual(payload["response_format"], fmt)
         self.assertLessEqual(payload["max_tokens"] + 2000 + 6144 + 512, VLLM_MAX_MODEL_LEN)
         self.assertEqual(payload["messages"][0]["content"][1]["text"], "extract")
+
+    def test_lighton3_grounding_blocks_and_prompt_routing(self):
+        from modal_apps.lighton_ocr_3_0_8b_app import (
+            GROUNDING_PROMPT, _grounding_structured)
+        from modal_apps import lighton_ocr_3_4b_app as l4b
+
+        raw = ("![title](10,20,500,60) Invoice 123\n"
+               "![text+](10,80,990,200)\nContinued paragraph\n"
+               "![image](0,500,999,999) a photo of a stamp\n"
+               "![table](10,210,990,400) <table><tr><td>9</td></tr></table>")
+        so = _grounding_structured(raw)
+        self.assertEqual(so["marker_count"], 4)
+        self.assertEqual(so["geometry_granularity"], "block")
+        self.assertEqual(len(so["text_regions"]), 3)
+        self.assertEqual(so["text_regions"][0]["bbox"], [.01, .02, .5, .06])
+        self.assertEqual(so["text_regions"][1]["label"], "text+")
+        self.assertEqual(so["text_regions"][1]["text"], "Continued paragraph")
+        # Visual-region descriptions are model-written, never text geometry.
+        self.assertEqual(so["visual_regions"][0]["text"], "a photo of a stamp")
+        self.assertEqual(l4b.GROUNDING_PROMPT, GROUNDING_PROMPT)
+        for engine in ("lighton_ocr_3_0_8b", "lighton_ocr_3_4b"):
+            task = LEGS["geometry"].task_for(engine=engine)
+            self.assertEqual(task.prompt, GROUNDING_PROMPT)
+            self.assertFalse(task.wants_json)   # markup output, no JSON mode
+            self.assertEqual(len(plan_passes(engine, list(ALL_LEGS))), 4)
+        # The two sizes are distinct pinned checkpoints of one family.
+        from modal_apps import lighton_ocr_3_0_8b_app as l08b
+        self.assertNotEqual(l08b.MODEL_REVISION, l4b.MODEL_REVISION)
+        self.assertEqual((l08b.TEMPERATURE, l08b.TOP_P, l08b.MAX_TOKENS),
+                         (l4b.TEMPERATURE, l4b.TOP_P, l4b.MAX_TOKENS))
 
     def test_ovisocr3_registry_prompts_match_the_shipped_files(self):
         from modal_apps.ovisocr2_app import OCR_PROMPT as V2_PROMPT
