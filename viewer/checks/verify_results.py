@@ -96,6 +96,27 @@ def kv_outside_tables(r, pages):
     return sum(v["verdict"] in ("correct", "blank_ok") for v in counted) / len(counted) if counted else None
 
 
+FAIL_LEGS, FAIL_MIN_OCR, FAIL_DOABLE = ("text", "markdown", "tables"), 3, 0.8
+FAIL_SHARE = {"third": 1 / 3, "half": 1 / 2, "twothirds": 2 / 3, "all": 1}
+
+
+def fail_cases(rows, f):
+    """results.js failCases: pages where at least the chosen share of the scored OCR models (>= 3) are below the
+    chosen score while some engine scored 0.8 or more; Text, Markdown and Tables only."""
+    below, share = float(f.get("fbelow", "0.5")), FAIL_SHARE.get(f.get("fshare", "half"), 1 / 2)
+    groups = defaultdict(list)
+    for r in rows:
+        if r["leg"] in FAIL_LEGS and R.valid(r):
+            groups[(stem(r), r["leg"])].append(r)
+    out = set()
+    for key, rs in groups.items():
+        ocr = [r for r in rs if ENGINES[r["engine_name"]].engine_type == "ocr_model"]
+        failed = [r for r in ocr if r["score"] < below]
+        if len(ocr) >= FAIL_MIN_OCR and failed and len(failed) >= share * len(ocr) - 1e-9 and max(r["score"] for r in rs) >= FAIL_DOABLE:
+            out.add(key)
+    return out
+
+
 def in_type(f, engine):
     return f.get("etype", "all") == "all" or ENGINES[engine].engine_type == f["etype"]
 
@@ -111,7 +132,7 @@ def selected_calls(data, rows, f):
 
 
 # ---------- expected tables ----------
-def leg_table(data, legrows, leg):
+def leg_table(data, legrows, leg, f):
     engines = sorted({r["engine_name"] for r in legrows})
     buckets = {e: [r for r in legrows if r["engine_name"] == e] for e in engines}
     participants = [e for e in engines if any(R.valid(r) or r.get("error") for r in buckets[e])]
@@ -119,6 +140,7 @@ def leg_table(data, legrows, leg):
     if len(tiers) < 2:
         tiers = []
     ops = R._operations(legrows, data["ledger"])
+    fails = fail_cases(data["rows"], f) if leg in FAIL_LEGS else None
     out = {}
     for e in participants:
         rs = buckets[e]
@@ -126,6 +148,8 @@ def leg_table(data, legrows, leg):
         row = {"score": R.mean_metric(rs), "noout": R.mean_metric(kept), "pages": sum(R.valid(r) for r in rs),
                "errors": sum(bool(r.get("error")) for r in rs), "unscored": sum(r.get("scoring_status") == "unscored" for r in rs),
                "pending": sum(bool((r.get("metrics") or {}).get("kv_pending_key_review")) and not r.get("error") for r in rs)}
+        if fails is not None:
+            row["nofail"] = R.mean_metric([r for r in rs if (stem(r), r["leg"]) not in fails])
         for t in tiers:
             row["tier:" + t] = R.mean_metric([r for r in rs if r["tier"] == t])
         if leg == "key_value" and data["kv_table_fields"]:
@@ -285,7 +309,7 @@ def expected(data, f):
     rows = select(data, f)
     tables = {}
     if f["leg"] == "all":
-        per_leg = {leg: leg_table(data, [r for r in rows if r["leg"] == leg], leg)[0] for leg in data["legs"]}
+        per_leg = {leg: leg_table(data, [r for r in rows if r["leg"] == leg], leg, f)[0] for leg in data["legs"]}
         engines = sorted({r["engine_name"] for r in rows if R.valid(r) or r.get("error")})
         ops = rb.engine_operational(selected_calls(data, rows, f))
         glance, opsrows = {}, {}
@@ -333,7 +357,7 @@ def expected(data, f):
     else:
         leg = f["leg"]
         legrows = [r for r in rows if r["leg"] == leg]
-        table, buckets = leg_table(data, legrows, leg)
+        table, buckets = leg_table(data, legrows, leg, f)
         if table:   # the page prints a sentence instead of an empty table
             tables["leg:" + leg] = table
             tier = {r["doc_type"]: r["tier"] for r in rows}
@@ -433,7 +457,8 @@ def compare(views, data):
             # The page shows optional columns only when they carry something; check that too.
             if name.startswith("leg:"):
                 any_noout = any(f"{r['noout']:.4f}" != f"{r['score']:.4f}" if r["noout"] is not None and r["score"] is not None else r["noout"] != r["score"] for r in exp.values())
-                for col, present in (("noout", any_noout), ("unscored", any(r["unscored"] for r in exp.values())), ("pending", any(r["pending"] for r in exp.values()))):
+                any_nofail = any(r.get("nofail") is not None and r["score"] is not None and f"{r['nofail']:.4f}" != f"{r['score']:.4f}" for r in exp.values())
+                for col, present in (("noout", any_noout), ("nofail", any_nofail), ("unscored", any(r["unscored"] for r in exp.values())), ("pending", any(r["pending"] for r in exp.values()))):
                     if present != (col in next(iter(got), {})):
                         bad.append((label, name, f"column {col} {'missing' if present else 'shown without content'}"))
                 sort_key = f.get("sort", "score") if any(f.get("sort", "score") in r for r in got) else "score"

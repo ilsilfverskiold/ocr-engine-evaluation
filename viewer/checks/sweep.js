@@ -25,6 +25,7 @@
       {leg: "all", etype: "pipeline", flegs: "geometry", fx: "rec"}, {leg: "tables", ftypes: ""}, {leg: "schema", tier: "hard", fm: "score,schema_valid_json"});
     views.push({leg: "text", fflip: "1", feng: "gemini_flash,tesseract", fm: "score,cer"}, {leg: "all", fflip: "1", feng: "mineru", flegs: "text,markdown,tables"},
       {leg: "geometry", fflip: "1"});
+    views.push({leg: "text", fbelow: "0.75", fshare: "third"}, {leg: "tables", fbelow: "0.25", fshare: "all"}, {leg: "markdown", tier: "hard", fshare: "twothirds"});
     for (const v of views) {
       const view = {filter: v};
       try {

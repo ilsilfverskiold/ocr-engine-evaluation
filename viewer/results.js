@@ -38,7 +38,15 @@ const Results = (() => {
   const YMIN = [["0", "0 (full axis)"], ["auto", "lowest point"], ["0.5", "0.5"], ["0.8", "0.8"], ["0.9", "0.9"]];
   const DEFAULTS = {leg: "all", tier: "all", type: "all", etype: "all", sort: "score", dir: "desc",
     x: "cost", xlog: "1", labels: "auto", strip: "score", color: "type", ymin: "0", vol: "1000000", near: "0.1", top: "10", sleg: "all",
-    ftypes: "all", fm: "score", flegs: "all", fx: "", fflip: "0", feng: "all"};
+    ftypes: "all", fm: "score", flegs: "all", fx: "", fflip: "0", feng: "all", fbelow: "0.5", fshare: "half"};
+  // Without OCR-model failures: page/leg cases where the specialised OCR models (engine_type ocr_model) break while
+  // another engine reads the page. At least the chosen share of the OCR models that scored the page are below the
+  // chosen score, at least FAIL_MIN_OCR of them scored it, and some engine scored FAIL_DOABLE or more. The same
+  // cases are left out for every engine. Text, Markdown and Tables only: in Key-value, Schema and Geometry the OCR
+  // models fail on most pages (their output format, not the page), so leaving pages out would leave almost none.
+  const FAIL_LEGS = ["text", "markdown", "tables"], FAIL_MIN_OCR = 3, FAIL_DOABLE = 0.8;
+  const FAIL_BELOW = [["0.25", "0.25"], ["0.5", "0.5"], ["0.75", "0.75"]];
+  const FAIL_SHARE = [["third", "a third", 1 / 3], ["half", "half", 1 / 2], ["twothirds", "two thirds", 2 / 3], ["all", "all", 1]];
   const VOLUMES = [["1000", "1,000"], ["10000", "10,000"], ["100000", "100,000"], ["1000000", "1 million"]];
   // At-scale panel: how far below a leg's best score an engine may sit, and how many of those engines to show.
   const NEAR = [["0.05", "0.05"], ["0.1", "0.10"], ["0.15", "0.15"]];
@@ -102,6 +110,21 @@ const Results = (() => {
     }
     return cases;
   }
+  // The OCR-model failure cases for the chosen threshold and share, from the run's own rows (never per filter).
+  function failCases(rows, below = +rf.fbelow, share = (FAIL_SHARE.find(s => s[0] === rf.fshare) || FAIL_SHARE[1])[2]) {
+    const groups = {};
+    for (const r of rows) if (FAIL_LEGS.includes(r.leg) && valid(r)) push(groups, r.stem + "|" + r.leg, r);
+    const cases = new Map();
+    for (const [key, rs] of Object.entries(groups)) {
+      const ocr = rs.filter(r => D.engineTypes[r.engine_name] === "ocr_model"), failed = ocr.filter(r => r.score < below);
+      const top = Math.max(...rs.map(r => r.score));
+      if (ocr.length >= FAIL_MIN_OCR && failed.length && failed.length >= share * ocr.length - 1e-9 && top >= FAIL_DOABLE)
+        cases.set(key, {page: rs[0].stem, leg: rs[0].leg, doc_type: rs[0].doc_type, ocr: ocr.length, top,
+          failed: failed.map(r => r.engine_name).sort(), best: rs.filter(r => r.score === top).map(r => r.engine_name).sort()});
+    }
+    return cases;
+  }
+  const fails = () => cached("fails", () => failCases(D.results.rows));
 
   // ---------- the recorded ledger: which call served a scored page, and what it cost ----------
   const mixedMark = r => r.mixed && r.mixed.length ? `<sup title="share of a batch that also ran: ${esc(r.mixed.join(", "))}">†</sup>` : "";
@@ -277,11 +300,13 @@ const Results = (() => {
     const present = TIERS.filter(t => legRows.some(r => valid(r) && r.tier === t));
     const tiers = present.length > 1 ? present : [];   // a single tier would only repeat the score
     const kept = e => buckets[e].filter(r => !R.cases.has(r.stem + "|" + r.leg));
+    const F = FAIL_LEGS.includes(leg) ? fails() : null;
     const ops = operations(legRows);
     const data = participants.map(e => {
       const rs = buckets[e], k = kept(e), row = {engine: e,
         score: meanMetric(rs), noout: meanMetric(k), pages: rs.filter(valid).length, kept: k.filter(valid).length,
         errors: rs.filter(r => r.error).length, unscored: rs.filter(r => r.unscored).length, pending: rs.filter(r => r.pending && !r.error).length};
+      if (F) row.nofail = meanMetric(rs.filter(r => !F.has(r.stem + "|" + r.leg)));
       for (const t of tiers) row["tier:" + t] = meanMetric(rs.filter(r => r.tier === t));
       if (leg === "key_value") { row.kvout = meanMetric(rs, KV_OUT); row.kvout_n = rs.filter(r => valid(r) && isNum(metricValue(r, KV_OUT))).length; }
       for (const [, key] of METRICS[leg]) { row["m:" + key] = meanMetric(rs, key); row["mn:" + key] = rs.filter(r => valid(r) && isNum(metricValue(r, key))).length; }
@@ -306,6 +331,8 @@ const Results = (() => {
       L.leg === "key_value" && L.data.some(r => r.kvout != null) && {key: "kvout", label: "Outside tables", fmt: f4, higher: true, tint: true, countKey: "kvout_n",
         title: "the same score over the fields that are not cells of the page's gold table (the cells the Tables leg scores); family-weighted mean over the pages that have such fields"},
       showNoOut && {key: "noout", label: "Without low", fmt: f4, higher: true, tint: true, title: "the same without the low-scoring page cases listed under Notes"},
+      L.data.some(r => r.nofail != null && f4(r.nofail) !== f4(r.score)) && {key: "nofail", label: "Without OCR-model failures", fmt: f4, higher: true, tint: true,
+        title: "the same without the pages where the specialised OCR models fail while another engine reads the page (the choices above the table; the pages are listed under Notes); the same pages for every engine"},
       ...L.tiers.map(t => ({key: "tier:" + t, label: cap(t), fmt: f4, higher: true, tint: true, title: `family-weighted mean over the ${t} tier`})),
       {key: "pages", label: "Pages", fmt: fi, title: "pages with a score"},
       {key: "errors", label: "Err", fmt: fi, title: "rows recorded with an error"},
@@ -320,6 +347,7 @@ const Results = (() => {
   const COLUMN_HELP = {
     score: "The leg's headline score, 0 to 1, higher is better, averaged per document type. How it is worked out is under How these numbers are computed, above.",
     noout: "The same score without the low-scoring page cases listed under Notes.",
+    nofail: "The same score without the pages where the specialised OCR models fail while another engine reads the page: at least the chosen share of the OCR models that scored the page are below the chosen score, at least 3 of them scored it, and some engine scored 0.8 or more. The same pages are left out for every engine, so it shows how much of a gap those pages make. A sensitivity check, not a ranking.",
     kvout: "The same score counted only over the fields that are not table cells: a field is a table cell when the page's human-reviewed gold table (the cells the Tables leg scores) holds its value under a column header or row label named in the field. Same field verdicts, fewer fields. Pages without such fields have no value; on pages without a gold table it equals Score.",
     tier: "The same score on one difficulty tier only.",
     pages: "Pages with a score for this engine.",
@@ -771,14 +799,20 @@ const Results = (() => {
           <li><b>How an engine's score is averaged.</b> Pages are averaged within each document type first, then those averages are averaged, so every type counts equally whatever its number of pages. Failed calls and pages without a reference are left out, not counted as zero; the Err and Pages columns show how many.</li>
           <li><b>Cost and time.</b> ${esc(XM.cost.label)} is the recorded cost of 1,000 pages: the provider's price for cloud APIs, and measured GPU processing time at Modal's rates for self-hosted models (container startup and idle time not included). Tesseract and Docling run on your own CPU and are unpriced. ${esc(XM.rec.label)} is the recorded time per page. A call that serves several legs is paid once, so do not add costs across legs. † on a time: the call ran in a batch with other calls, so its share includes their time.</li>
           <li><b>Without low</b> appears where it changes a figure. It leaves out page/leg cases where at least ${MIN_ENGINES} engines all scored ${LOW_THRESHOLD} or less, the same cases for every engine. It is a sensitivity check, not a ranking.</li>
+          <li><b>Without OCR-model failures</b> (Text, Markdown and Tables) leaves out the pages where the specialised OCR models fail while another engine reads the page, the same pages for every engine; the threshold and share are chosen above the leg's table and the pages are listed under Notes. In Key-value, Schema and Geometry those models fail on most pages, so it is not offered there. It is a sensitivity check, not a ranking.</li>
           <li><b>Charts</b> are drawn from the tables beside them. Hover a point for its values; click it to open that engine and page with the prompt sent, the full reply and the reference.</li>
           <li><b>Where it comes from.</b> Every value is read from the saved results of this one run; nothing is re-scored in the browser. The code, the references, every prompt sent and every reply received are public: ${link(REPO, REPO.replace("https://", ""))}. The full rules for each leg are in ${link(SCORING, "scoring-design.md")}.</li>
         </ul></details>`;
   }
   function notesPanel(legs) {
     const cases = [...D.results.cases.values()].filter(c => legs.includes(c.leg));
+    const share = (FAIL_SHARE.find(s => s[0] === rf.fshare) || FAIL_SHARE[1])[1];
+    const failed = legs.some(l => FAIL_LEGS.includes(l)) ? [...fails().values()].filter(c => legs.includes(c.leg)).sort((a, b) => a.doc_type.localeCompare(b.doc_type) || a.page.localeCompare(b.page)) : null;
     return `<details class="panel" data-k="notes"><summary>Notes · exclusions and definitions</summary>
       ${cases.length ? `<p>Low-page cases excluded in "Without low": ${cases.map(c => `${esc(c.page)} (${esc(c.doc_type)}, ${LEG_TITLES[c.leg]}, ${c.engines} engines, max ${f(c.max, 3)})`).join("; ")}.</p>` : "<p class=\"muted\">No low-page exclusion applies to this leg; Full and Without low are identical.</p>"}
+      ${failed == null ? "" : failed.length ? `<p>Pages left out in "Without OCR-model failures" (below ${esc(rf.fbelow)} for at least ${esc(share)} of the OCR models that scored the page, another engine 0.8 or more):</p>
+        <ul class="notes">${failed.map(c => `<li><b>${esc(c.page)}</b> (${esc(c.doc_type)}, ${LEG_TITLES[c.leg]}): ${c.failed.length} of ${c.ocr} OCR models below ${esc(rf.fbelow)} — ${c.failed.map(esc).join(", ")}; best ${f(c.top, 3)} by ${c.best.map(esc).join(", ")}</li>`).join("")}</ul>`
+        : `<p class="muted">No page meets the OCR-model failure choices for this leg; Full and Without OCR-model failures are identical.</p>`}
       <p class="muted">Key-value and schema: Missing and Wrong are field fractions; Unmapped and Extra are mean counts per page. A bracketed count after a metric means fewer pages record it than are scored. Unequal page coverage can change rankings; read Pages alongside every column.</p></details>`;
   }
 
@@ -790,6 +824,7 @@ const Results = (() => {
   const restorePanels = () => { for (const d of panels()) { d.open = openPanels.has(d.dataset.k); d.ontoggle = () => d.open ? openPanels.add(d.dataset.k) : openPanels.delete(d.dataset.k); } };
   function legView(rows) {
     const L = cached("leg:" + rf.leg, () => legData(rf.leg, rows));
+    const nFail = FAIL_LEGS.includes(L.leg) ? [...fails().values()].filter(c => c.leg === L.leg).length : null;
     const pagesOf = k => new Set(L.legRows.filter(r => valid(r) && r.doc_type === k.type).map(r => r.stem)).size;
     const docKinds = docTypes().filter(k => pagesOf(k) > 0);
     const scatter = scatterPanel(L, {id: "scatter"}), strip = stripPanel(L);
@@ -799,6 +834,7 @@ const Results = (() => {
       + (rf.strip === "score" ? selectHTML("ymin", YMIN, "score axis from") : "");
     return `<div class="panel"><h3>${LEG_TITLES[L.leg]} — ${L.pages} scored page${L.pages === 1 ? "" : "s"} in this selection</h3>
         <p class="muted">${esc(METHOD[L.leg])} Click a column to sort; bold marks the best value per column.</p>
+        ${nFail == null ? "" : `<div class="chart-controls" title="${esc(COLUMN_HELP.nofail)}">Without OCR-model failures: ${selectHTML("fbelow", FAIL_BELOW, "score below")}${selectHTML("fshare", FAIL_SHARE.map(([k, t]) => [k, t]), "for at least")}<span class="muted">of the OCR models that scored the page · ${nFail} page${nFail === 1 ? "" : "s"} left out, listed under Notes</span></div>`}
         ${L.data.length ? table("leg:" + L.leg, legColumns(L), L.data) : '<p class="muted">No engine has a scored or failed row here.</p>'}
         ${L.absent.length ? `<p class="muted">N/A only (not ranked): ${L.absent.map(esc).join(", ")}</p>` : ""}
         ${L.data.length ? columnHelp(L) : ""}</div>
