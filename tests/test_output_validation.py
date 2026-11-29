@@ -57,11 +57,13 @@ def test_generated_text_cannot_spoof_metadata():
 
 
 @pytest.mark.parametrize("run,engine,doc,pass_name,code", [
-    ("20261018T112217Z", "opendoc", "funsd_003", "default", "truncated"),
-    ("20261018T083910Z", "deepseek_ocr_2", "sroie_001", "key_value", "truncated"),
-    ("20261018T082035Z", "ovisocr2", "funsd_003", "schema", "truncated"),
-    ("20261018T083910Z", "chandra_ocr_2", "funsd_003", "schema", "schema_mismatch"),
-    ("20261018T084402Z", "surya_ocr_2", "sroie_001", "schema", "possible_truncation"),
+    # Live pins moved off the deleted 20261018 preflight trees (2026-11-29) to
+    # the published runs' saved calls showing the same failure classes.
+    ("20261030T094932Z", "ovisocr2", "funsd_000", "key_value", "truncated"),
+    ("20261030T094932Z", "ovisocr2", "report_005", "default", "truncated"),
+    ("20261030T094932Z", "ovisocr2", "report_002", "default", "truncated"),
+    ("reconciled_outputs", "mistral_ocr_4_1", "payslip_002", "schema", "schema_mismatch"),
+    ("20261030T094932Z", "surya_ocr_2", "tax_000", "default", "possible_truncation"),
 ])
 def test_saved_live_failures_remain_visible(run, engine, doc, pass_name, code):
     path, = (ROOT / "results/ocr_outputs" / run).glob(f"*{doc}/{engine}/{pass_name}.call.json")
