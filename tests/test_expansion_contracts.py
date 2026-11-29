@@ -43,6 +43,8 @@ CONTRACTS = {
     "lighton_ocr_3_0_8b": ("text markdown tables", "key_value schema geometry"),
     "lighton_ocr_3_4b": ("text markdown tables", "key_value schema geometry"),
     "nuextract3": ("text markdown tables", "schema"),
+    "gpt_6_luna_low": ("text", "markdown tables key_value schema geometry"),
+    "gpt_6_2_sol_low": ("text", "markdown tables key_value schema geometry"),
 }
 SCHEMA = {"type": "object", "properties": {"Invoice number": {"type": "string"}}}
 
@@ -85,6 +87,25 @@ class ExpansionContractsTest(unittest.TestCase):
         self.assertEqual(payload["response_format"], fmt)
         self.assertLessEqual(payload["max_tokens"] + 2000 + 6144 + 512, VLLM_MAX_MODEL_LEN)
         self.assertEqual(payload["messages"][0]["content"][1]["text"], "extract")
+
+    def test_openai_pair_pricing_json_routing_and_no_geometry_json_mode(self):
+        from runners.openai_runner import (
+            PRICING, OpenAILunaLowRunner, OpenAISolLowRunner)
+
+        self.assertEqual(set(PRICING), {"gpt-6.2-sol", "gpt-6-luna"})
+        self.assertEqual(OpenAISolLowRunner.name, "gpt_6_2_sol_low")
+        self.assertEqual(OpenAILunaLowRunner.name, "gpt_6_luna_low")
+        for engine in ("gpt_6_luna_low", "gpt_6_2_sol_low"):
+            with self.subTest(engine=engine):
+                self.assertEqual(len(plan_passes(engine, list(ALL_LEGS))), 6)
+                # key_value/schema ask for JSON; geometry is prompt-only JSON
+                # (json_object yields an object, the leg wants an array).
+                self.assertTrue(LEGS["key_value"].task_for(engine=engine).wants_json)
+                self.assertTrue(LEGS["schema"].task_for(SCHEMA, engine=engine).wants_json)
+                self.assertFalse(LEGS["geometry"].task_for(engine=engine).wants_json)
+                # The generic prompts, verbatim - no model-card overrides.
+                self.assertEqual(LEGS["markdown"].task_for(engine=engine).prompt,
+                                 LEGS["markdown"].prompt)
 
     def test_nuextract_refuses_free_text_and_routes_the_two_card_modes(self):
         from modal_apps.nuextract3_app import SCHEMA_SENTINEL, _chat_template_kwargs

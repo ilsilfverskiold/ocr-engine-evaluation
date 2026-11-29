@@ -247,6 +247,53 @@ ENGINES: dict[str, EngineSpec] = {
         prompted_legs=("markdown", "tables", "key_value", "schema", "geometry"),
         table_format="markdown",
     ),
+    "gpt_6_luna_low": EngineSpec(
+        name="gpt_6_luna_low", kind="cloud", engine_type="general_vlm",
+        runner="runners.openai_runner:OpenAILunaLowRunner",
+        default_limits={"requests_per_minute": 5000, "input_tokens_per_minute": 2000000, "basis": "OpenAI Build tier ($5 credit purchased, $500/month cap), Standard; one combined input+output TPM, each request counted as max(max_output_tokens, estimate)", "source": "https://developers.openai.com/api/docs/models/gpt-6-luna"},
+        required_env=("OPENAI_API_KEY",),
+        cost_per_page=0.0018,
+        cost_notes="variable - token-based; gpt-6-luna $0.10/M in, $0.50/M "
+                   "out incl. reasoning, Standard <=272K (developers.openai."
+                   "com/api/docs/pricing, 2026-11-29). NO dated snapshot "
+                   "exists; the returned model id is persisted per call",
+        default=False,
+        # Wired like gemini_flash/claude: native text via the transcription
+        # prompt, everything else the generic leg asks at reasoning effort
+        # low. key_value/schema run in json_object mode with the schema in
+        # the prompt (strict json_schema cannot express either ask);
+        # geometry is prompt-only JSON (json_object returns an object, the
+        # leg asks for an array).
+        accepts_task=True,
+        native_legs=("text",),
+        prompted_legs=("markdown", "tables", "key_value", "schema", "geometry"),
+        non_json_legs=("geometry",),
+        table_format="markdown",
+        leg_notes="cheap-tier OpenAI row; no temperature control (rejected "
+                  "by the API), effort=low sent explicitly",
+    ),
+    "gpt_6_2_sol_low": EngineSpec(
+        name="gpt_6_2_sol_low", kind="cloud", engine_type="general_vlm",
+        runner="runners.openai_runner:OpenAISolLowRunner",
+        default_limits={"requests_per_minute": 5000, "input_tokens_per_minute": 1000000, "basis": "OpenAI Build tier ($5 credit purchased, $500/month cap), Standard; one combined input+output TPM, each request counted as max(max_output_tokens, estimate)", "source": "https://developers.openai.com/api/docs/models/gpt-6.2-sol"},
+        required_env=("OPENAI_API_KEY",),
+        cost_per_page=0.035,
+        cost_notes="variable - token-based; gpt-6.2-sol $2/M in, $10/M out "
+                   "incl. reasoning, Standard <=272K (developers.openai.com/"
+                   "api/docs/pricing, 2026-11-29). NO dated snapshot exists; "
+                   "the returned model id is persisted per call",
+        default=False,
+        # Same wiring as gpt_6_luna_low; the mid-tier OpenAI anchor, held
+        # back from the first expansion run by owner decision 2026-11-29
+        # (runnable any time via --engines; shares the runner with luna).
+        accepts_task=True,
+        native_legs=("text",),
+        prompted_legs=("markdown", "tables", "key_value", "schema", "geometry"),
+        non_json_legs=("geometry",),
+        table_format="markdown",
+        leg_notes="OpenAI mid-tier anchor; no temperature control (rejected "
+                  "by the API), effort=low sent explicitly",
+    ),
     # --- Self-hosted VLMs on Modal -----------------------------------------
     "mineru": EngineSpec(
         name="mineru", kind="modal", engine_type="ocr_model",
