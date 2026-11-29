@@ -283,6 +283,7 @@ const Results = (() => {
         score: meanMetric(rs), noout: meanMetric(k), pages: rs.filter(valid).length, kept: k.filter(valid).length,
         errors: rs.filter(r => r.error).length, unscored: rs.filter(r => r.unscored).length, pending: rs.filter(r => r.pending && !r.error).length};
       for (const t of tiers) row["tier:" + t] = meanMetric(rs.filter(r => r.tier === t));
+      if (leg === "key_value") { row.kvout = meanMetric(rs, KV_OUT); row.kvout_n = rs.filter(r => valid(r) && isNum(metricValue(r, KV_OUT))).length; }
       for (const [, key] of METRICS[leg]) { row["m:" + key] = meanMetric(rs, key); row["mn:" + key] = rs.filter(r => valid(r) && isNum(metricValue(r, key))).length; }
       Object.assign(row, {cost: null, rec: null, cost_n: 0, rec_n: 0, tin: null, tout: null}, ops[e] || {});
       return row;
@@ -291,6 +292,9 @@ const Results = (() => {
   }
   // Geometry leads with Word (the score), then Line and Block cov beside it where the scorer records them.
   const GEO_LEAD = ["geometry_line_score", "geometry_block_score"];
+  // Key-value leads with Score, then Outside tables: the same field verdicts without the gold-table cells
+  // (worked out while loading, viewer.js kvOutsideTables).
+  const KV_OUT = "kv_outside_tables_accuracy";
   function legColumns(L) {
     const showNoOut = L.data.some(r => f4(r.noout) !== f4(r.score));
     const metricCol = ([label, key, up]) => ({key: "m:" + key, label, fmt: f4, higher: up, countKey: "mn:" + key, title: `${key}: family-weighted mean over scored pages that record it`});
@@ -299,6 +303,8 @@ const Results = (() => {
       {key: "rank", label: "#"}, {key: "engine", label: "Engine"},
       {key: "score", label: geo ? "Word" : "Score", fmt: f4, higher: true, tint: true, title: "Full: mean of the document-family means of page scores; errors and N/A excluded"},
       ...(geo ? METRICS.geometry.filter(m => GEO_LEAD.includes(m[1])).map(m => ({...metricCol(m), tint: true})) : []),
+      L.leg === "key_value" && L.data.some(r => r.kvout != null) && {key: "kvout", label: "Outside tables", fmt: f4, higher: true, tint: true, countKey: "kvout_n",
+        title: "the same score over the fields that are not cells of the page's gold table (the cells the Tables leg scores); family-weighted mean over the pages that have such fields"},
       showNoOut && {key: "noout", label: "Without low", fmt: f4, higher: true, tint: true, title: "the same without the low-scoring page cases listed under Notes"},
       ...L.tiers.map(t => ({key: "tier:" + t, label: cap(t), fmt: f4, higher: true, tint: true, title: `family-weighted mean over the ${t} tier`})),
       {key: "pages", label: "Pages", fmt: fi, title: "pages with a score"},
@@ -314,6 +320,7 @@ const Results = (() => {
   const COLUMN_HELP = {
     score: "The leg's headline score, 0 to 1, higher is better, averaged per document type. How it is worked out is under How these numbers are computed, above.",
     noout: "The same score without the low-scoring page cases listed under Notes.",
+    kvout: "The same score counted only over the fields that are not table cells: a field is a table cell when the page's human-reviewed gold table (the cells the Tables leg scores) holds its value under a column header or row label named in the field. Same field verdicts, fewer fields. Pages without such fields have no value; on pages without a gold table it equals Score.",
     tier: "The same score on one difficulty tier only.",
     pages: "Pages with a score for this engine.",
     errors: "Pages where the call failed. They get no score rather than zero.",
@@ -730,7 +737,7 @@ const Results = (() => {
       ["What the engine returns", "Every printed label and its value as flat JSON, asked with the same prompt for every prompted engine. Textract structured returns its own form fields and tables, with no prompt."],
       ["What it is compared with", "A reviewed list of the page's printed fields and their values."],
       ["The score", "Each reference field is matched to a returned label: the exact name first, then normalised names and known aliases. Where it is unclear whether a returned label means the field, a judge model (Gemini 2.5 Flash) decides once and the ruling is stored and reused. Values are compared by code: numbers as numbers, dates as dates. Score = (correct values + fields correctly left blank) ÷ fields counted. A printed but empty field the engine did not return is not counted."],
-      ["Supporting numbers", "Missing and Wrong split the errors; Wrong numbers and Missing numbers do the same for the fields compared as numbers (amounts, totals, quantities, rates). Unmapped counts returned labels that matched no field, which do not lower the score."]]],
+      ["Supporting numbers", "Outside tables is the same score without the fields that are cells of the page's gold table, which the Tables leg already scores. Missing and Wrong split the errors; Wrong numbers and Missing numbers do the same for the fields compared as numbers (amounts, totals, quantities, rates). Unmapped counts returned labels that matched no field, which do not lower the score."]]],
     schema: ["#schema", [
       ["The question", "Can the engine fill a set of fields it is given?"],
       ["What the engine returns", "JSON with exactly the requested keys. Every engine gets the same field names for a page, as a JSON schema in the prompt or through the provider's own extraction feature."],

@@ -76,8 +76,24 @@ def load():
         "baseline": baseline, "legs": legs, "rows": published, "judge": [r for r in rows if r["leg"] == "judge"],
         "ledger": ledger, "index": index,
         "cases": {(c["page"], c["leg"]) for c in R.low_cases(published)},
+        "kv_table_fields": json.loads(KV_TABLE_FIELDS.read_text())["pages"] if KV_TABLE_FIELDS.exists() else {},
         "engines": sorted({r["engine_name"] for r in published}),
     }
+
+
+KV_OUT = "kv_outside_tables_accuracy"
+KV_TABLE_FIELDS = ROOT / "documents/structured_references/kv_table_fields.json"
+
+
+def kv_outside_tables(r, pages):
+    """viewer.js kvOutsideTables: the row's field verdicts without the page's gold-table cells, counted as the score counts."""
+    page, d = pages.get(stem(r)), r.get("detail") or {}
+    verdicts = d.get("verdicts")
+    if not page or not isinstance(verdicts, list) or page["structured_reference_sha256"] != (d.get("label_review") or {}).get("gold_sha256"):
+        return None
+    cells = set(page["table_fields"])
+    counted = [v for v in verdicts if v["path"] not in cells and v["verdict"] != "blank_not_returned"]
+    return sum(v["verdict"] in ("correct", "blank_ok") for v in counted) / len(counted) if counted else None
 
 
 def in_type(f, engine):
@@ -112,6 +128,9 @@ def leg_table(data, legrows, leg):
                "pending": sum(bool((r.get("metrics") or {}).get("kv_pending_key_review")) and not r.get("error") for r in rs)}
         for t in tiers:
             row["tier:" + t] = R.mean_metric([r for r in rs if r["tier"] == t])
+        if leg == "key_value" and data["kv_table_fields"]:
+            row["kvout"] = R.mean_metric([{**r, "metrics": {**(r.get("metrics") or {}), KV_OUT: kv_outside_tables(r, data["kv_table_fields"])}}
+                                          for r in rs], KV_OUT)
         for _, key, _ in METRICS[leg]:
             row["m:" + key] = R.mean_metric(rs, key)
             row["mn:" + key] = sum(R.valid(r) and isinstance(R.metric_value(r, key), (int, float))

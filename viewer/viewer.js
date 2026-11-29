@@ -103,7 +103,8 @@ async function eachLine(url, fn) {
 
 const progress = text => { el("content").innerHTML = `<div class="empty">${esc(text)}</div>`; };
 
-// Scalars only: the Results view aggregates scores, metrics, cost and time; it never reads detail or replies.
+// Scalars only: the Results view aggregates scores, metrics, cost and time; it never reads detail or replies
+// (key-value's Outside tables value is worked out from a row's field verdicts once, while loading).
 const CALL_FIELDS = ["engine_name", "pass_name", "legs", "latency_seconds", "steady_latency_seconds",
   "cost_per_page", "steady_cost_per_page", "measurement_scope", "batch_id", "error", "source_timestamp", "source_pass_name",
   "timestamp", "gpu_type", "is_cold_start", "document_path", "input_tokens", "output_tokens"];
@@ -119,6 +120,18 @@ function slimRow(r) {
   return {engine_name: r.engine_name, tier: r.tier, doc_type: r.doc_type, stem: stemOf(r.document_path), leg: r.leg,
     pass_name: r.pass_name, applicable: r.applicable, score: r.score, error: r.error, reason: r.reason, metrics: m,
     unscored: r.scoring_status === "unscored", pending: !!m.kv_pending_key_review};
+}
+// Key-value counted over the fields that are not cells of the page's gold table, from the row's own field
+// verdicts and the score's arithmetic: (correct + correctly blank) ÷ fields, unreturned reference blanks not
+// counted. The table-cell list is documents/structured_references/kv_table_fields.json (scripts/kv_table_fields.py);
+// a page whose reference changed since that list was written gets no value.
+function kvOutsideTables(r) {
+  const page = D.kvTableFields?.pages?.[stemOf(r.document_path)], verdicts = r.detail?.verdicts;
+  if (!page || !Array.isArray(verdicts) || page.structured_reference_sha256 !== r.detail?.label_review?.gold_sha256) return {};
+  const inTable = new Set(page.table_fields);
+  const counted = verdicts.filter(v => !inTable.has(v.path) && v.verdict !== "blank_not_returned");
+  return {kv_outside_tables_accuracy: counted.length ? counted.filter(v => v.verdict === "correct" || v.verdict === "blank_ok").length / counted.length : null,
+    kv_outside_tables_fields: counted.length};
 }
 
 // ---------- loading the run ----------
@@ -153,6 +166,7 @@ async function load() {
   // A row's detail (verdicts, boxes, missed words) is the bulk of the file; the saved line is kept and parsed
   // only when that page is opened.
   progress(`Reading the scores ${D.resultsFile}…`);
+  D.kvTableFields = await getJSON(new URL("documents/structured_references/kv_table_fields.json", ROOT));
   const rows = [];
   await eachLine(new URL(D.resultsFile, runsURL), line => {
     const r = JSON.parse(line);
@@ -162,7 +176,9 @@ async function load() {
       return;
     }
     if (!D.legs.includes(r.leg)) return;
-    D.results.rows.push(slimRow(r));
+    const slim = slimRow(r);
+    if (r.leg === "key_value") Object.assign(slim.metrics, kvOutsideTables(r));
+    D.results.rows.push(slim);
     delete r.detail;
     rows.push({...r, _line: line});
   });
