@@ -672,11 +672,12 @@ ENGINES: dict[str, EngineSpec] = {
         table_format="html",
         leg_notes="parse takes no prompt; key_value from the parse run's "
                   "structured form tree (untargeted, Textract-class); schema "
-                  "via an extract run with the literal JSON Schema - Extend's "
-                  "documented key charset excludes every corpus schema's "
-                  "keys, so rejections are the recorded answer until probe "
-                  "E3/E4 settles the documented extend:name aliasing; word "
-                  "boxes persisted raw, geometry pending probe E1",
+                  "via an extract run - multi-type-union fields are omitted "
+                  "(441/3,316 corpus fields; Extend's contract rejects them "
+                  "server-side, probe E3 2026-11-30, the same limitation and "
+                  "treatment as nuextract3, recorded per call); word boxes "
+                  "persisted raw, geometry pending the frame probe (metadata."
+                  "pages is null for image inputs, confirmed E1)",
     ),
     "nanonets_ocr_3": EngineSpec(
         name="nanonets_ocr_3", kind="cloud", engine_type="document_api",

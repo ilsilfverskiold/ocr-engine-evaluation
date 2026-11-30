@@ -110,6 +110,7 @@ class GoogleFormParserRunner(OCRRunner):
                       f"projects/{self._project}/locations/{self._location}/"
                       f"processors/{self._processor}")
         self._version_name: str | None = None   # fetched once, then pinned
+        self._version_error: str | None = None
 
     # ---------------------------------------------------------------- entry
     def run(self, document_path: Path, task: OCRTask | None = None) -> OCRResult:
@@ -178,6 +179,7 @@ class GoogleFormParserRunner(OCRRunner):
                 "sent": sent_record(None, "none: fixed document service, no "
                                           "prompt interface"),
                 "processor_version": version,
+                "processor_version_error": getattr(self, "_version_error", None),
                 "page_count": page_count,
                 "cost_usd_per_page": USD_PER_PAGE,
                 "cost_source": "list rate $30/1K pages, first 1M "
@@ -191,17 +193,24 @@ class GoogleFormParserRunner(OCRRunner):
     # ----------------------------------------------------------------- HTTP
     def _pinned_version(self) -> str | None:
         """Fetch defaultProcessorVersion once; every call then targets it
-        explicitly so a default change mid-run cannot change the engine."""
+        explicitly so a default change mid-run cannot change the engine.
+        A failed fetch falls back to the default alias but is RECORDED, never
+        swallowed (first probe lost the reason)."""
         if self._version_name is None:
             try:
                 resp = self._session.get(self._base, timeout=HTTP_TIMEOUT)
                 if resp.status_code == 200:
                     self._version_name = (resp.json() or {}).get(
                         "defaultProcessorVersion") or ""
+                    self._version_error = (None if self._version_name else
+                                           "processor has no defaultProcessorVersion")
                 else:
                     self._version_name = ""
-            except Exception:
+                    self._version_error = (f"HTTP {resp.status_code}: "
+                                           f"{resp.text[:300]}")
+            except Exception as exc:
                 self._version_name = ""
+                self._version_error = f"{type(exc).__name__}: {exc}"
         return self._version_name or None
 
     def _process(self, path: Path, version: str | None) -> dict:

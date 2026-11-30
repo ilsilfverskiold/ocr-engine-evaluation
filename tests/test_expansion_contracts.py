@@ -910,8 +910,28 @@ class CloudPreflightTest(unittest.TestCase):
                        "output": {"value": {"Invoice number": "123"},
                                   "metadata": {"citations": []}}}
         runner._poll = Mock(return_value=extract_run)
+        # Multi-type unions are omitted (the nuextract3 ruling; Extend 400s
+        # on them server-side); nullable single types pass through untouched.
+        union_schema = {"type": "object",
+                        "required": ["Invoice number", "Signed"],
+                        "properties": {
+                            "Invoice number": {"type": ["string", "null"]},
+                            "Signed": {"type": ["string", "boolean", "null"]},
+                            "Lines": {"type": "array", "items": {
+                                "type": "object", "properties": {
+                                    "Amount": {"type": ["number", "null"]},
+                                    "Paid": {"type": ["boolean", "string"]}}}}}}
+        result = runner.run(Path("page.png"), OCRTask("schema", "ignored", union_schema))
+        sent_schema = captured["extract_runs"]["config"]["schema"]
+        self.assertEqual(set(sent_schema["properties"]), {"Invoice number", "Lines"})
+        self.assertEqual(sent_schema["required"], ["Invoice number"])
+        self.assertEqual(set(sent_schema["properties"]["Lines"]["items"]["properties"]),
+                         {"Amount"})
+        self.assertEqual(result.metadata["omitted_union_fields"],
+                         ["Signed", "Lines.[].Paid"])
         result = runner.run(Path("page.png"), OCRTask("schema", "ignored", SCHEMA))
         self.assertEqual(captured["extract_runs"]["config"]["schema"], SCHEMA)
+        self.assertEqual(result.metadata["omitted_union_fields"], [])
         self.assertEqual(captured["extract_runs"]["config"]["baseVersion"], "4.11.0")
         self.assertEqual(json.loads(result.raw_text), {"Invoice number": "123"})
         self.assertTrue(result.metadata["sent"]["schema_separately"])

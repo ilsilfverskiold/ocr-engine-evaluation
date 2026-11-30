@@ -122,6 +122,44 @@ def _flatten_form(nodes) -> tuple[list[dict], list[str]]:
     return pairs, tables
 
 
+def _omit_union_fields(node, dropped: list[str], prefix: str = ""):
+    """Drop properties whose type is a multi-type union - Extend's documented
+    schema contract rejects them server-side (probe E3, HTTP 400: "Only
+    combinations of a primitive type and null are supported").
+
+    The owner's NuExtract ruling applies identically here: fields the
+    interface cannot express are omitted, never asked, and score as missing;
+    every omission is recorded per call. The dropped set is the same
+    multi-type-union class the NuExtract SDK omits (441 of 3,316 corpus
+    fields), so both engines face the same limitation the same way.
+    """
+    if not isinstance(node, dict):
+        return node
+    out = {k: v for k, v in node.items() if k not in ("properties", "items", "required")}
+    props = node.get("properties")
+    if isinstance(props, dict):
+        kept = {}
+        for key, child in props.items():
+            kind = child.get("type") if isinstance(child, dict) else None
+            non_null = ([t for t in kind if t != "null"]
+                        if isinstance(kind, list) else None)
+            if non_null is not None and len(non_null) > 1:
+                dropped.append(prefix + key)
+                continue
+            kept[key] = _omit_union_fields(child, dropped, f"{prefix}{key}.")
+        out["properties"] = kept
+        required = node.get("required")
+        if isinstance(required, list):
+            out["required"] = [k for k in required if k in kept]
+    elif "required" in node:
+        out["required"] = node["required"]
+    if isinstance(node.get("items"), dict):
+        out["items"] = _omit_union_fields(node["items"], dropped, prefix + "[].")
+    elif "items" in node:
+        out["items"] = node["items"]
+    return out
+
+
 def _run_error(run: dict) -> str | None:
     status = run.get("status")
     if status in ("FAILED", "CANCELLED"):
@@ -359,14 +397,17 @@ class ExtendRunner(OCRRunner):
     # -------------------------------------------------------------- extract
     def _run_extract(self, path: Path, schema: dict) -> OCRResult:
         t0 = self._timer()
+        dropped: list[str] = []
+        sent_schema = _omit_union_fields(schema, dropped)
         config = {
             "baseProcessor": EXTRACT_PROCESSOR,
             "baseVersion": EXTRACT_VERSION,
-            # The document's JSON Schema, sent literally. Extend documents a
-            # letters/numbers/underscore/hyphen key charset that every corpus
-            # schema violates; a rejection is this engine's recorded answer
-            # until probe E3/E4 decides on the documented extend:name aliases.
-            "schema": schema,
+            # The document's JSON Schema minus the multi-type-union fields
+            # Extend's contract rejects server-side (see _omit_union_fields;
+            # probe E3 2026-11-30 400'd on the unions first - whether the
+            # literal keys also need the documented extend:name aliasing is
+            # settled by the re-probe, since validation order is unknown).
+            "schema": sent_schema,
             "parseConfig": {"engine": PARSE_ENGINE,
                             "engineVersion": PARSE_ENGINE_VERSION},
         }
@@ -405,6 +446,7 @@ class ExtendRunner(OCRRunner):
                 "parse_run_id": run.get("parseRunId"),
                 "status": run.get("status"),
                 "request_config": meta_config,
+                "omitted_union_fields": dropped,
                 "usage": run.get("usage"),
                 "cost_usd_per_page": cost,
                 "cost_source": cost_source,
