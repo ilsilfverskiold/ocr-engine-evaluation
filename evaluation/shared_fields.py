@@ -159,6 +159,19 @@ class Result:
     verdicts: list[FieldVerdict] = field(default_factory=list)
 
 
+def _pair_key_label(pairs, pair_context, i):
+    """The key the evaluation actually used for pair i: a table cell's own
+    row x column identity when the pair came from a parsed table (its stored
+    key string is only the generator's single-axis handle), else the pair's
+    key as returned."""
+    c = pair_context[i] if pair_context and i < len(pair_context) else None
+    if isinstance(c, dict) and c.get('kind') == 'native_table':
+        row = c.get('row_key') or c.get('row_header') or f"row {c.get('row')}"
+        col = c.get('column_header') or f"col {c.get('column')}"
+        return f"{row} × {col}"
+    return str(pairs[i][0])
+
+
 def score_shared(gt, pairs: list, leg: str, confirmed_synonyms: dict | None = None, confirmed_groups: list | None = None, native_matches: dict | None = None, pair_context=None) -> Result:
     fields = reference_fields(gt, leg)
     synonyms = load_synonyms(gt) if leg == "key_value" else {}
@@ -178,7 +191,7 @@ def score_shared(gt, pairs: list, leg: str, confirmed_synonyms: dict | None = No
                                     if leg == "key_value" else "no matching supplied schema key")
         if f.path in groups:
             group = groups[f.path]
-            key = " + ".join(str(pairs[i][0]) for i in group['indices'])
+            key = " + ".join(_pair_key_label(pairs, pair_context, i) for i in group['indices'])
             value = " | ".join(str(v) for v in group.get('evaluated_values', [pairs[i][1] for i in group['indices']]))
             how = "judge-confirmed value group; request " + group['request_id']
             verdict = "blank_ok" if blank else "correct"
@@ -188,7 +201,7 @@ def score_shared(gt, pairs: list, leg: str, confirmed_synonyms: dict | None = No
             verdict = "blank_not_returned" if blank and leg == "key_value" else "missing"
         else:
             i, how = hit
-            key, value = pairs[i]
+            key, value = _pair_key_label(pairs, pair_context, i), pairs[i][1]
             if leg == 'key_value' and pair_context:
                 from evaluation.kv_schema_code import contextual_value
                 interpreted = contextual_value(f.value, value, pair_context[i])
