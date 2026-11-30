@@ -46,6 +46,62 @@
           ],
           "reason": "The seller name is the first line of the combined seller field value.",
           "request_id": "ecb402d6705275a5b6633ada6a2deb3a7a3f4d23bf7f4dc0fea26ca3c244a9ac"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "684e89ab53258f30fe4bd87da083ebfdc3cb19b1b1f8f093fcf14a6f7e664e20",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "Seller:",
+              "value": "Gordon, Alvarado and Jones 943 Sean Park Suite 284 North Derrick, OR 67536"
+            }
+          ],
+          "reason": "Output ID 3 contains the complete seller name as part of its value.",
+          "request_id": "60e019912e24067aaf9971dd3e10bbe02e08ae140a00dd5496b2890002120d02"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "dc5f5b2e098a27917a0f74846afe25f050c04bd5f1e87506ae88b8f3a6894223",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "Seller:",
+              "value": "Gordon, Alvarado and Jones\n943 Sean Park Suite 284\nNorth Derrick, OR 67536"
+            }
+          ],
+          "reason": "Output ID 3 contains the complete seller name and its key is a direct synonym.",
+          "request_id": "2b6b5f0e8c5e206975ca96dd566829690f8929abac5f030990f8054c78c86597"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "Seller:",
+              "value": "Gordon, Alvarado and Jones\n943 Sean Park Suite 284\nNorth Derrick, OR 67536\n\nTax Id: 936-79-2794\nIBAN: GB47JKAT88391563723291"
+            }
+          ],
+          "reason": "Output value contains the complete seller name at the beginning.",
+          "request_id": "26b601b877d0801a2d077ef6a7c3d503057ebc585f0c291333ffd6cca804a0b0"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "dbd414eddbfae159058b945b35d9733896757642e02a404dd4eb09c9b418cbb9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "Seller:",
+              "value": "Gordon, Alvarado and Jones\n943 Sean Park Suite 284\nNorth Derrick, OR 67536"
+            }
+          ],
+          "reason": "Output 3 contains the complete seller name as the first line of its value.",
+          "request_id": "8e9772ef66f1d2f41266fad58066d0881d849d0f4a2657c55d7da5a4495557e4"
         }
       ]
     },
@@ -169,6 +225,78 @@
               "value": "943 Sean Park Suite 284"
             }
           ]
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "684e89ab53258f30fe4bd87da083ebfdc3cb19b1b1f8f093fcf14a6f7e664e20",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "Seller:",
+              "value": "Gordon, Alvarado and Jones 943 Sean Park Suite 284 North Derrick, OR 67536"
+            }
+          ],
+          "reason": "Output ID 3 contains the complete seller address as part of its value.",
+          "request_id": "60e019912e24067aaf9971dd3e10bbe02e08ae140a00dd5496b2890002120d02",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 3,
+              "key": "Seller:",
+              "value": "Gordon, Alvarado and Jones 943 Sean Park Suite 284 North Derrick, OR 67536"
+            }
+          ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "dc5f5b2e098a27917a0f74846afe25f050c04bd5f1e87506ae88b8f3a6894223",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "Seller:",
+              "value": "Gordon, Alvarado and Jones\n943 Sean Park Suite 284\nNorth Derrick, OR 67536"
+            }
+          ],
+          "reason": "Output ID 3 is already assigned to Seller - Name; no other candidates.",
+          "request_id": "2b6b5f0e8c5e206975ca96dd566829690f8929abac5f030990f8054c78c86597"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "Seller:",
+              "value": "Gordon, Alvarado and Jones\n943 Sean Park Suite 284\nNorth Derrick, OR 67536\n\nTax Id: 936-79-2794\nIBAN: GB47JKAT88391563723291"
+            }
+          ],
+          "reason": "Output value contains the complete seller address after the name.",
+          "request_id": "26b601b877d0801a2d077ef6a7c3d503057ebc585f0c291333ffd6cca804a0b0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 3,
+              "key": "Seller:",
+              "value": "Gordon, Alvarado and Jones\n943 Sean Park Suite 284\nNorth Derrick, OR 67536\n\nTax Id: 936-79-2794\nIBAN: GB47JKAT88391563723291"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "dbd414eddbfae159058b945b35d9733896757642e02a404dd4eb09c9b418cbb9",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "Seller:",
+              "value": "Gordon, Alvarado and Jones\n943 Sean Park Suite 284\nNorth Derrick, OR 67536"
+            }
+          ],
+          "reason": "Output ID 3 contains the address but is already assigned to Seller Name.",
+          "request_id": "8e9772ef66f1d2f41266fad58066d0881d849d0f4a2657c55d7da5a4495557e4"
         }
       ]
     },
@@ -239,6 +367,28 @@
               "value": "936.79"
             }
           ]
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "Seller:",
+              "value": "Gordon, Alvarado and Jones\n943 Sean Park Suite 284\nNorth Derrick, OR 67536\n\nTax Id: 936-79-2794\nIBAN: GB47JKAT88391563723291"
+            }
+          ],
+          "reason": "Output value contains the complete seller tax ID.",
+          "request_id": "26b601b877d0801a2d077ef6a7c3d503057ebc585f0c291333ffd6cca804a0b0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 3,
+              "key": "Seller:",
+              "value": "Gordon, Alvarado and Jones\n943 Sean Park Suite 284\nNorth Derrick, OR 67536\n\nTax Id: 936-79-2794\nIBAN: GB47JKAT88391563723291"
+            }
+          ]
         }
       ]
     },
@@ -276,6 +426,28 @@
               "output_id": 3,
               "key": "Seller:",
               "value": "Gordon, Alvarado and Jones\n943 Sean Park Suite 284\nNorth Derrick, OR 67536\nTax Id: 936-79-2794\nIBAN: GB47JKAT88391563723291"
+            }
+          ]
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "Seller:",
+              "value": "Gordon, Alvarado and Jones\n943 Sean Park Suite 284\nNorth Derrick, OR 67536\n\nTax Id: 936-79-2794\nIBAN: GB47JKAT88391563723291"
+            }
+          ],
+          "reason": "Output value contains the complete seller IBAN.",
+          "request_id": "26b601b877d0801a2d077ef6a7c3d503057ebc585f0c291333ffd6cca804a0b0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 3,
+              "key": "Seller:",
+              "value": "Gordon, Alvarado and Jones\n943 Sean Park Suite 284\nNorth Derrick, OR 67536\n\nTax Id: 936-79-2794\nIBAN: GB47JKAT88391563723291"
             }
           ]
         }
@@ -353,6 +525,62 @@
           ],
           "reason": "The client name is the first line of the combined client field value.",
           "request_id": "ecb402d6705275a5b6633ada6a2deb3a7a3f4d23bf7f4dc0fea26ca3c244a9ac"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "684e89ab53258f30fe4bd87da083ebfdc3cb19b1b1f8f093fcf14a6f7e664e20",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "Client:",
+              "value": "Manning-Ho 92026 Michael Terrace Apt. 138 West Michael, IL 42693"
+            }
+          ],
+          "reason": "Output ID 6 contains the complete client name as part of its value.",
+          "request_id": "60e019912e24067aaf9971dd3e10bbe02e08ae140a00dd5496b2890002120d02"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "dc5f5b2e098a27917a0f74846afe25f050c04bd5f1e87506ae88b8f3a6894223",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "Client:",
+              "value": "Manning-Ho\n92026 Michael Terrace Apt. 138\nWest Michael, IL 42693"
+            }
+          ],
+          "reason": "Output ID 1 contains the complete client name and its key is a direct synonym.",
+          "request_id": "2b6b5f0e8c5e206975ca96dd566829690f8929abac5f030990f8054c78c86597"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "Client:",
+              "value": "Manning-Ho\n92026 Michael Terrace Apt. 138\nWest Michael, IL 42693\n\nTax Id: 960-85-1578"
+            }
+          ],
+          "reason": "Output value contains the complete client name at the beginning.",
+          "request_id": "26b601b877d0801a2d077ef6a7c3d503057ebc585f0c291333ffd6cca804a0b0"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "dbd414eddbfae159058b945b35d9733896757642e02a404dd4eb09c9b418cbb9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "Client:",
+              "value": "Manning-Ho\n92026 Michael Terrace Apt. 138\nWest Michael, IL 42693"
+            }
+          ],
+          "reason": "Output 6 contains the complete client name as the first line of its value.",
+          "request_id": "8e9772ef66f1d2f41266fad58066d0881d849d0f4a2657c55d7da5a4495557e4"
         }
       ]
     },
@@ -474,6 +702,78 @@
               "value": "92026 Michael Terrace Apt. 138"
             }
           ]
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "684e89ab53258f30fe4bd87da083ebfdc3cb19b1b1f8f093fcf14a6f7e664e20",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "Client:",
+              "value": "Manning-Ho 92026 Michael Terrace Apt. 138 West Michael, IL 42693"
+            }
+          ],
+          "reason": "Output ID 6 contains the complete client address as part of its value.",
+          "request_id": "60e019912e24067aaf9971dd3e10bbe02e08ae140a00dd5496b2890002120d02",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 6,
+              "key": "Client:",
+              "value": "Manning-Ho 92026 Michael Terrace Apt. 138 West Michael, IL 42693"
+            }
+          ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "dc5f5b2e098a27917a0f74846afe25f050c04bd5f1e87506ae88b8f3a6894223",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "Client:",
+              "value": "Manning-Ho\n92026 Michael Terrace Apt. 138\nWest Michael, IL 42693"
+            }
+          ],
+          "reason": "Output ID 1 is already assigned to Client - Name; no other candidates.",
+          "request_id": "2b6b5f0e8c5e206975ca96dd566829690f8929abac5f030990f8054c78c86597"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "Client:",
+              "value": "Manning-Ho\n92026 Michael Terrace Apt. 138\nWest Michael, IL 42693\n\nTax Id: 960-85-1578"
+            }
+          ],
+          "reason": "Output value contains the complete client address after the name.",
+          "request_id": "26b601b877d0801a2d077ef6a7c3d503057ebc585f0c291333ffd6cca804a0b0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 4,
+              "key": "Client:",
+              "value": "Manning-Ho\n92026 Michael Terrace Apt. 138\nWest Michael, IL 42693\n\nTax Id: 960-85-1578"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "dbd414eddbfae159058b945b35d9733896757642e02a404dd4eb09c9b418cbb9",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "Client:",
+              "value": "Manning-Ho\n92026 Michael Terrace Apt. 138\nWest Michael, IL 42693"
+            }
+          ],
+          "reason": "Output ID 6 contains the address but is already assigned to Client Name.",
+          "request_id": "8e9772ef66f1d2f41266fad58066d0881d849d0f4a2657c55d7da5a4495557e4"
         }
       ]
     },
@@ -580,6 +880,56 @@
               "value": "1578"
             }
           ]
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "684e89ab53258f30fe4bd87da083ebfdc3cb19b1b1f8f093fcf14a6f7e664e20",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 7,
+              "key": "Tax Id:",
+              "value": "960-85-1578"
+            }
+          ],
+          "reason": "Output ID 7's key and value correctly identify the client's tax ID.",
+          "request_id": "60e019912e24067aaf9971dd3e10bbe02e08ae140a00dd5496b2890002120d02"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "dc5f5b2e098a27917a0f74846afe25f050c04bd5f1e87506ae88b8f3a6894223",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "Tax Id:",
+              "value": "960-85-1578"
+            }
+          ],
+          "reason": "Output ID 5 provides the complete client tax ID; key is a direct synonym.",
+          "request_id": "2b6b5f0e8c5e206975ca96dd566829690f8929abac5f030990f8054c78c86597"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "Client:",
+              "value": "Manning-Ho\n92026 Michael Terrace Apt. 138\nWest Michael, IL 42693\n\nTax Id: 960-85-1578"
+            }
+          ],
+          "reason": "Output value contains the complete client tax ID.",
+          "request_id": "26b601b877d0801a2d077ef6a7c3d503057ebc585f0c291333ffd6cca804a0b0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 4,
+              "key": "Client:",
+              "value": "Manning-Ho\n92026 Michael Terrace Apt. 138\nWest Michael, IL 42693\n\nTax Id: 960-85-1578"
+            }
+          ]
         }
       ]
     },
@@ -644,6 +994,48 @@
           ],
           "reason": "The first item number '1.' is correctly extracted from the ITEMS No. field.",
           "request_id": "ecb402d6705275a5b6633ada6a2deb3a7a3f4d23bf7f4dc0fea26ca3c244a9ac"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Table cell in item 1 row correctly provides the item number.",
+          "request_id": "26b601b877d0801a2d077ef6a7c3d503057ebc585f0c291333ffd6cca804a0b0"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "dbd414eddbfae159058b945b35d9733896757642e02a404dd4eb09c9b418cbb9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "1.",
+              "value": "CCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences; Qty: 5,00; UM: each; Net price: 1,99; Net worth: 9,95; VAT: 10%; Gross worth: 10,94"
+            }
+          ],
+          "reason": "Output 17 contains the item number '1.' as part of its value.",
+          "request_id": "8e9772ef66f1d2f41266fad58066d0881d849d0f4a2657c55d7da5a4495557e4"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "179d6939bcf3ad6a788b81ca86aff6915c8e737c7390047589d69de0d0fb70f8",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 10,
+              "key": "items[0].no",
+              "value": "1"
+            }
+          ],
+          "reason": "Output ID 10 correctly provides the item number for Item 1.",
+          "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
         }
       ]
     },
@@ -708,6 +1100,56 @@
           ],
           "reason": "The first item description is correctly extracted from the ITEMS Description field.",
           "request_id": "ecb402d6705275a5b6633ada6a2deb3a7a3f4d23bf7f4dc0fea26ca3c244a9ac"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "dc5f5b2e098a27917a0f74846afe25f050c04bd5f1e87506ae88b8f3a6894223",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "Description",
+              "value": "CCNA 200-301 50GB AUG 2020\nCisco Video/Official Books/Exam\nDumps/Licences"
+            }
+          ],
+          "reason": "Output ID 22 provides the complete item 1 description from the table.",
+          "request_id": "2b6b5f0e8c5e206975ca96dd566829690f8929abac5f030990f8054c78c86597"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "dbd414eddbfae159058b945b35d9733896757642e02a404dd4eb09c9b418cbb9",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "1.",
+              "value": "CCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences; Qty: 5,00; UM: each; Net price: 1,99; Net worth: 9,95; VAT: 10%; Gross worth: 10,94"
+            }
+          ],
+          "reason": "Output 17 contains the complete item description as part of its value.",
+          "request_id": "8e9772ef66f1d2f41266fad58066d0881d849d0f4a2657c55d7da5a4495557e4",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 17,
+              "key": "1.",
+              "value": "CCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences; Qty: 5,00; UM: each; Net price: 1,99; Net worth: 9,95; VAT: 10%; Gross worth: 10,94"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "179d6939bcf3ad6a788b81ca86aff6915c8e737c7390047589d69de0d0fb70f8",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 11,
+              "key": "items[0].description",
+              "value": "CCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences"
+            }
+          ],
+          "reason": "Output ID 11 correctly provides the complete description for Item 1.",
+          "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
         }
       ]
     },
@@ -772,6 +1214,69 @@
           ],
           "reason": "The first item quantity '5,00' is correctly extracted from the ITEMS Qty field.",
           "request_id": "ecb402d6705275a5b6633ada6a2deb3a7a3f4d23bf7f4dc0fea26ca3c244a9ac"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Table cell in item 1 row correctly provides the quantity.",
+          "request_id": "26b601b877d0801a2d077ef6a7c3d503057ebc585f0c291333ffd6cca804a0b0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "dbd414eddbfae159058b945b35d9733896757642e02a404dd4eb09c9b418cbb9",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "1.",
+              "value": "CCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences; Qty: 5,00; UM: each; Net price: 1,99; Net worth: 9,95; VAT: 10%; Gross worth: 10,94"
+            },
+            {
+              "output_id": 18,
+              "key": "2.",
+              "value": "Tales from the Buffalo Bills; Qty: 5,00; UM: each; Net price: 5,50; Net worth: 27,50; VAT: 10%; Gross worth: 30,25"
+            }
+          ],
+          "reason": "Output 17 contains the correct quantity '5,00' for Item 1.",
+          "request_id": "8e9772ef66f1d2f41266fad58066d0881d849d0f4a2657c55d7da5a4495557e4",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 17,
+              "key": "1.",
+              "value": "CCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences; Qty: 5,00; UM: each; Net price: 1,99; Net worth: 9,95; VAT: 10%; Gross worth: 10,94"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "179d6939bcf3ad6a788b81ca86aff6915c8e737c7390047589d69de0d0fb70f8",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 12,
+              "key": "items[0].qty",
+              "value": "5"
+            }
+          ],
+          "reason": "Output ID 12 correctly provides the quantity for Item 1.",
+          "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
         }
       ]
     },
@@ -836,6 +1341,74 @@
           ],
           "reason": "The first item unit of measure 'each' is correctly extracted from the ITEMS UM field.",
           "request_id": "ecb402d6705275a5b6633ada6a2deb3a7a3f4d23bf7f4dc0fea26ca3c244a9ac"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Table cell in item 1 row correctly provides the unit of measure.",
+          "request_id": "26b601b877d0801a2d077ef6a7c3d503057ebc585f0c291333ffd6cca804a0b0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "dbd414eddbfae159058b945b35d9733896757642e02a404dd4eb09c9b418cbb9",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "1.",
+              "value": "CCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences; Qty: 5,00; UM: each; Net price: 1,99; Net worth: 9,95; VAT: 10%; Gross worth: 10,94"
+            },
+            {
+              "output_id": 18,
+              "key": "2.",
+              "value": "Tales from the Buffalo Bills; Qty: 5,00; UM: each; Net price: 5,50; Net worth: 27,50; VAT: 10%; Gross worth: 30,25"
+            },
+            {
+              "output_id": 19,
+              "key": "3.",
+              "value": "A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook □□□□□□□; Qty: 4,00; UM: each; Net price: 19,50; Net worth: 78,00; VAT: 10%; Gross worth: 85,80"
+            }
+          ],
+          "reason": "Output 17 contains the correct unit of measure 'each' for Item 1.",
+          "request_id": "8e9772ef66f1d2f41266fad58066d0881d849d0f4a2657c55d7da5a4495557e4",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 17,
+              "key": "1.",
+              "value": "CCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences; Qty: 5,00; UM: each; Net price: 1,99; Net worth: 9,95; VAT: 10%; Gross worth: 10,94"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "179d6939bcf3ad6a788b81ca86aff6915c8e737c7390047589d69de0d0fb70f8",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 13,
+              "key": "items[0].um",
+              "value": "each"
+            }
+          ],
+          "reason": "Output ID 13 correctly provides the unit of measure for Item 1.",
+          "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
         }
       ]
     },
@@ -900,6 +1473,64 @@
           ],
           "reason": "The first item net price '1,99' is correctly extracted from the ITEMS Net price field.",
           "request_id": "ecb402d6705275a5b6633ada6a2deb3a7a3f4d23bf7f4dc0fea26ca3c244a9ac"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Table cell in item 1 row correctly provides the net price.",
+          "request_id": "26b601b877d0801a2d077ef6a7c3d503057ebc585f0c291333ffd6cca804a0b0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "dbd414eddbfae159058b945b35d9733896757642e02a404dd4eb09c9b418cbb9",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "1.",
+              "value": "CCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences; Qty: 5,00; UM: each; Net price: 1,99; Net worth: 9,95; VAT: 10%; Gross worth: 10,94"
+            }
+          ],
+          "reason": "Output 17 contains the correct net price '1,99' for Item 1.",
+          "request_id": "8e9772ef66f1d2f41266fad58066d0881d849d0f4a2657c55d7da5a4495557e4",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 17,
+              "key": "1.",
+              "value": "CCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences; Qty: 5,00; UM: each; Net price: 1,99; Net worth: 9,95; VAT: 10%; Gross worth: 10,94"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "179d6939bcf3ad6a788b81ca86aff6915c8e737c7390047589d69de0d0fb70f8",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 14,
+              "key": "items[0].net_price",
+              "value": "1.99"
+            }
+          ],
+          "reason": "Output ID 14 correctly provides the net price for Item 1.",
+          "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
         }
       ]
     },
@@ -964,6 +1595,64 @@
           ],
           "reason": "The first item net worth '9,95' is correctly extracted from the ITEMS Net worth field.",
           "request_id": "ecb402d6705275a5b6633ada6a2deb3a7a3f4d23bf7f4dc0fea26ca3c244a9ac"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Table cell in item 1 row correctly provides the net worth.",
+          "request_id": "26b601b877d0801a2d077ef6a7c3d503057ebc585f0c291333ffd6cca804a0b0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "dbd414eddbfae159058b945b35d9733896757642e02a404dd4eb09c9b418cbb9",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "1.",
+              "value": "CCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences; Qty: 5,00; UM: each; Net price: 1,99; Net worth: 9,95; VAT: 10%; Gross worth: 10,94"
+            }
+          ],
+          "reason": "Output 17 contains the correct net worth '9,95' for Item 1.",
+          "request_id": "8e9772ef66f1d2f41266fad58066d0881d849d0f4a2657c55d7da5a4495557e4",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 17,
+              "key": "1.",
+              "value": "CCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences; Qty: 5,00; UM: each; Net price: 1,99; Net worth: 9,95; VAT: 10%; Gross worth: 10,94"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "179d6939bcf3ad6a788b81ca86aff6915c8e737c7390047589d69de0d0fb70f8",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 15,
+              "key": "items[0].net_worth",
+              "value": "9.95"
+            }
+          ],
+          "reason": "Output ID 15 correctly provides the net worth for Item 1.",
+          "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
         }
       ]
     },
@@ -1037,6 +1726,122 @@
           ],
           "reason": "The first item VAT percentage '10%' is correctly extracted from the ITEMS VAT [%] field.",
           "request_id": "ecb402d6705275a5b6633ada6a2deb3a7a3f4d23bf7f4dc0fea26ca3c244a9ac"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "684e89ab53258f30fe4bd87da083ebfdc3cb19b1b1f8f093fcf14a6f7e664e20",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "VAT [%]",
+              "value": "10%"
+            },
+            {
+              "output_id": 30,
+              "key": "VAT [%]",
+              "value": "10%"
+            },
+            {
+              "output_id": 33,
+              "key": "VAT [%]",
+              "value": "10%"
+            }
+          ],
+          "reason": "Output ID 14 is already assigned to Item 1 VAT [%]. No other valid candidate.",
+          "request_id": "60e019912e24067aaf9971dd3e10bbe02e08ae140a00dd5496b2890002120d02"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "dc5f5b2e098a27917a0f74846afe25f050c04bd5f1e87506ae88b8f3a6894223",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 27,
+              "key": "VAT [%]",
+              "value": "10%"
+            }
+          ],
+          "reason": "Output ID 27 provides the complete item 1 VAT percentage from the table.",
+          "request_id": "2b6b5f0e8c5e206975ca96dd566829690f8929abac5f030990f8054c78c86597"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            },
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>115,45</td><td>11,55</td><td>127,00</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 115,45</strong></td><td><strong>$ 11,55</strong></td><td><strong>$ 127,00</strong></td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Table cell in item 1 row correctly provides the VAT percentage.",
+          "request_id": "26b601b877d0801a2d077ef6a7c3d503057ebc585f0c291333ffd6cca804a0b0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "dbd414eddbfae159058b945b35d9733896757642e02a404dd4eb09c9b418cbb9",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "1.",
+              "value": "CCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences; Qty: 5,00; UM: each; Net price: 1,99; Net worth: 9,95; VAT: 10%; Gross worth: 10,94"
+            },
+            {
+              "output_id": 18,
+              "key": "2.",
+              "value": "Tales from the Buffalo Bills; Qty: 5,00; UM: each; Net price: 5,50; Net worth: 27,50; VAT: 10%; Gross worth: 30,25"
+            },
+            {
+              "output_id": 19,
+              "key": "3.",
+              "value": "A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook □□□□□□□; Qty: 4,00; UM: each; Net price: 19,50; Net worth: 78,00; VAT: 10%; Gross worth: 85,80"
+            },
+            {
+              "output_id": 21,
+              "key": "VAT [%] (summary)",
+              "value": "10%"
+            }
+          ],
+          "reason": "Output 17 contains the correct VAT percentage '10%' for Item 1.",
+          "request_id": "8e9772ef66f1d2f41266fad58066d0881d849d0f4a2657c55d7da5a4495557e4",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 17,
+              "key": "1.",
+              "value": "CCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences; Qty: 5,00; UM: each; Net price: 1,99; Net worth: 9,95; VAT: 10%; Gross worth: 10,94"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "179d6939bcf3ad6a788b81ca86aff6915c8e737c7390047589d69de0d0fb70f8",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 16,
+              "key": "items[0].vat_percent",
+              "value": "10%"
+            }
+          ],
+          "reason": "Output ID 16 correctly provides the VAT percentage for Item 1.",
+          "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
         }
       ]
     },
@@ -1101,6 +1906,78 @@
           ],
           "reason": "The first item gross worth '10,94' is correctly extracted from the ITEMS Gross worth field.",
           "request_id": "ecb402d6705275a5b6633ada6a2deb3a7a3f4d23bf7f4dc0fea26ca3c244a9ac"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "dc5f5b2e098a27917a0f74846afe25f050c04bd5f1e87506ae88b8f3a6894223",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 28,
+              "key": "Gross",
+              "value": "10,94"
+            }
+          ],
+          "reason": "Output ID 28 provides the complete item 1 gross worth from the table.",
+          "request_id": "2b6b5f0e8c5e206975ca96dd566829690f8929abac5f030990f8054c78c86597"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Table cell in item 1 row correctly provides the gross worth.",
+          "request_id": "26b601b877d0801a2d077ef6a7c3d503057ebc585f0c291333ffd6cca804a0b0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "dbd414eddbfae159058b945b35d9733896757642e02a404dd4eb09c9b418cbb9",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "1.",
+              "value": "CCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences; Qty: 5,00; UM: each; Net price: 1,99; Net worth: 9,95; VAT: 10%; Gross worth: 10,94"
+            }
+          ],
+          "reason": "Output 17 contains the correct gross worth '10,94' for Item 1.",
+          "request_id": "8e9772ef66f1d2f41266fad58066d0881d849d0f4a2657c55d7da5a4495557e4",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 17,
+              "key": "1.",
+              "value": "CCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences; Qty: 5,00; UM: each; Net price: 1,99; Net worth: 9,95; VAT: 10%; Gross worth: 10,94"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "179d6939bcf3ad6a788b81ca86aff6915c8e737c7390047589d69de0d0fb70f8",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "items[0].gross_worth",
+              "value": "10.94"
+            }
+          ],
+          "reason": "Output ID 17 correctly provides the gross worth for Item 1.",
+          "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
         }
       ]
     },
@@ -1173,6 +2050,42 @@
               "value": "1.\n2.\n3."
             }
           ]
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Table cell in item 2 row correctly provides the item number.",
+          "request_id": "26b601b877d0801a2d077ef6a7c3d503057ebc585f0c291333ffd6cca804a0b0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "179d6939bcf3ad6a788b81ca86aff6915c8e737c7390047589d69de0d0fb70f8",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 18,
+              "key": "items[1].no",
+              "value": "2"
+            }
+          ],
+          "reason": "Output ID 18 correctly provides the item number for Item 2.",
+          "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
         }
       ]
     },
@@ -1245,6 +2158,56 @@
               "value": "CCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences\nTales from the Buffalo Bills\nA boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook ☐☐☐☐☐☐☐☐"
             }
           ]
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Table cell in item 2 row correctly provides the description.",
+          "request_id": "26b601b877d0801a2d077ef6a7c3d503057ebc585f0c291333ffd6cca804a0b0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "dbd414eddbfae159058b945b35d9733896757642e02a404dd4eb09c9b418cbb9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 18,
+              "key": "2.",
+              "value": "Tales from the Buffalo Bills; Qty: 5,00; UM: each; Net price: 5,50; Net worth: 27,50; VAT: 10%; Gross worth: 30,25"
+            }
+          ],
+          "reason": "Output 18 contains the complete item description for Item 2.",
+          "request_id": "8e9772ef66f1d2f41266fad58066d0881d849d0f4a2657c55d7da5a4495557e4"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "179d6939bcf3ad6a788b81ca86aff6915c8e737c7390047589d69de0d0fb70f8",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 19,
+              "key": "items[1].description",
+              "value": "Tales from the Buffalo Bills"
+            }
+          ],
+          "reason": "Output ID 19 correctly provides the description for Item 2.",
+          "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
         }
       ]
     },
@@ -1326,6 +2289,97 @@
               "value": "5,00\n5,00\n4,00"
             }
           ]
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "684e89ab53258f30fe4bd87da083ebfdc3cb19b1b1f8f093fcf14a6f7e664e20",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 18,
+              "key": "Qty",
+              "value": "5,00"
+            }
+          ],
+          "reason": "Output ID 18 correctly provides the quantity for Item 2 from the table.",
+          "request_id": "60e019912e24067aaf9971dd3e10bbe02e08ae140a00dd5496b2890002120d02"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "dc5f5b2e098a27917a0f74846afe25f050c04bd5f1e87506ae88b8f3a6894223",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 31,
+              "key": "Qty",
+              "value": "5,00"
+            }
+          ],
+          "reason": "Output ID 31 provides the complete item 2 quantity from the table.",
+          "request_id": "2b6b5f0e8c5e206975ca96dd566829690f8929abac5f030990f8054c78c86597"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Table cell in item 2 row correctly provides the quantity.",
+          "request_id": "26b601b877d0801a2d077ef6a7c3d503057ebc585f0c291333ffd6cca804a0b0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "dbd414eddbfae159058b945b35d9733896757642e02a404dd4eb09c9b418cbb9",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "1.",
+              "value": "CCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences; Qty: 5,00; UM: each; Net price: 1,99; Net worth: 9,95; VAT: 10%; Gross worth: 10,94"
+            },
+            {
+              "output_id": 18,
+              "key": "2.",
+              "value": "Tales from the Buffalo Bills; Qty: 5,00; UM: each; Net price: 5,50; Net worth: 27,50; VAT: 10%; Gross worth: 30,25"
+            }
+          ],
+          "reason": "Output 18 contains the correct quantity '5,00' for Item 2.",
+          "request_id": "8e9772ef66f1d2f41266fad58066d0881d849d0f4a2657c55d7da5a4495557e4",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 18,
+              "key": "2.",
+              "value": "Tales from the Buffalo Bills; Qty: 5,00; UM: each; Net price: 5,50; Net worth: 27,50; VAT: 10%; Gross worth: 30,25"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "179d6939bcf3ad6a788b81ca86aff6915c8e737c7390047589d69de0d0fb70f8",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 20,
+              "key": "items[1].qty",
+              "value": "5"
+            }
+          ],
+          "reason": "Output ID 20 correctly provides the quantity for Item 2.",
+          "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
         }
       ]
     },
@@ -1407,6 +2461,102 @@
               "value": "each\neach\neach"
             }
           ]
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "684e89ab53258f30fe4bd87da083ebfdc3cb19b1b1f8f093fcf14a6f7e664e20",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 19,
+              "key": "UM",
+              "value": "each"
+            }
+          ],
+          "reason": "Output ID 19 correctly provides the unit of measure for Item 2 from the table.",
+          "request_id": "60e019912e24067aaf9971dd3e10bbe02e08ae140a00dd5496b2890002120d02"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "dc5f5b2e098a27917a0f74846afe25f050c04bd5f1e87506ae88b8f3a6894223",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 32,
+              "key": "UM",
+              "value": "each"
+            }
+          ],
+          "reason": "Output ID 32 provides the complete item 2 unit of measure from the table.",
+          "request_id": "2b6b5f0e8c5e206975ca96dd566829690f8929abac5f030990f8054c78c86597"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Table cell in item 2 row correctly provides the unit of measure.",
+          "request_id": "26b601b877d0801a2d077ef6a7c3d503057ebc585f0c291333ffd6cca804a0b0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "dbd414eddbfae159058b945b35d9733896757642e02a404dd4eb09c9b418cbb9",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "1.",
+              "value": "CCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences; Qty: 5,00; UM: each; Net price: 1,99; Net worth: 9,95; VAT: 10%; Gross worth: 10,94"
+            },
+            {
+              "output_id": 18,
+              "key": "2.",
+              "value": "Tales from the Buffalo Bills; Qty: 5,00; UM: each; Net price: 5,50; Net worth: 27,50; VAT: 10%; Gross worth: 30,25"
+            },
+            {
+              "output_id": 19,
+              "key": "3.",
+              "value": "A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook □□□□□□□; Qty: 4,00; UM: each; Net price: 19,50; Net worth: 78,00; VAT: 10%; Gross worth: 85,80"
+            }
+          ],
+          "reason": "Output 18 contains the correct unit of measure 'each' for Item 2.",
+          "request_id": "8e9772ef66f1d2f41266fad58066d0881d849d0f4a2657c55d7da5a4495557e4",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 18,
+              "key": "2.",
+              "value": "Tales from the Buffalo Bills; Qty: 5,00; UM: each; Net price: 5,50; Net worth: 27,50; VAT: 10%; Gross worth: 30,25"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "179d6939bcf3ad6a788b81ca86aff6915c8e737c7390047589d69de0d0fb70f8",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 21,
+              "key": "items[1].um",
+              "value": "each"
+            }
+          ],
+          "reason": "Output ID 21 correctly provides the unit of measure for Item 2.",
+          "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
         }
       ]
     },
@@ -1479,6 +2629,64 @@
               "value": "1,99\n5,50\n19,50"
             }
           ]
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Table cell in item 2 row correctly provides the net price.",
+          "request_id": "26b601b877d0801a2d077ef6a7c3d503057ebc585f0c291333ffd6cca804a0b0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "dbd414eddbfae159058b945b35d9733896757642e02a404dd4eb09c9b418cbb9",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 18,
+              "key": "2.",
+              "value": "Tales from the Buffalo Bills; Qty: 5,00; UM: each; Net price: 5,50; Net worth: 27,50; VAT: 10%; Gross worth: 30,25"
+            }
+          ],
+          "reason": "Output 18 contains the correct net price '5,50' for Item 2.",
+          "request_id": "8e9772ef66f1d2f41266fad58066d0881d849d0f4a2657c55d7da5a4495557e4",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 18,
+              "key": "2.",
+              "value": "Tales from the Buffalo Bills; Qty: 5,00; UM: each; Net price: 5,50; Net worth: 27,50; VAT: 10%; Gross worth: 30,25"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "179d6939bcf3ad6a788b81ca86aff6915c8e737c7390047589d69de0d0fb70f8",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "items[1].net_price",
+              "value": "5.5"
+            }
+          ],
+          "reason": "Output ID 22 correctly provides the net price for Item 2.",
+          "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
         }
       ]
     },
@@ -1551,6 +2759,64 @@
               "value": "9,95\n27,50\n78,00"
             }
           ]
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Table cell in item 2 row correctly provides the net worth.",
+          "request_id": "26b601b877d0801a2d077ef6a7c3d503057ebc585f0c291333ffd6cca804a0b0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "dbd414eddbfae159058b945b35d9733896757642e02a404dd4eb09c9b418cbb9",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 18,
+              "key": "2.",
+              "value": "Tales from the Buffalo Bills; Qty: 5,00; UM: each; Net price: 5,50; Net worth: 27,50; VAT: 10%; Gross worth: 30,25"
+            }
+          ],
+          "reason": "Output 18 contains the correct net worth '27,50' for Item 2.",
+          "request_id": "8e9772ef66f1d2f41266fad58066d0881d849d0f4a2657c55d7da5a4495557e4",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 18,
+              "key": "2.",
+              "value": "Tales from the Buffalo Bills; Qty: 5,00; UM: each; Net price: 5,50; Net worth: 27,50; VAT: 10%; Gross worth: 30,25"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "179d6939bcf3ad6a788b81ca86aff6915c8e737c7390047589d69de0d0fb70f8",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 23,
+              "key": "items[1].net_worth",
+              "value": "27.5"
+            }
+          ],
+          "reason": "Output ID 23 correctly provides the net worth for Item 2.",
+          "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
         }
       ]
     },
@@ -1637,6 +2903,112 @@
               "value": "10%\n10%\n10%"
             }
           ]
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "684e89ab53258f30fe4bd87da083ebfdc3cb19b1b1f8f093fcf14a6f7e664e20",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "VAT [%]",
+              "value": "10%"
+            }
+          ],
+          "reason": "Output ID 22 correctly provides the VAT percentage for Item 2 from the table.",
+          "request_id": "60e019912e24067aaf9971dd3e10bbe02e08ae140a00dd5496b2890002120d02"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "dc5f5b2e098a27917a0f74846afe25f050c04bd5f1e87506ae88b8f3a6894223",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 35,
+              "key": "VAT [%]",
+              "value": "10%"
+            }
+          ],
+          "reason": "Output ID 35 provides the complete item 2 VAT percentage from the table.",
+          "request_id": "2b6b5f0e8c5e206975ca96dd566829690f8929abac5f030990f8054c78c86597"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            },
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>115,45</td><td>11,55</td><td>127,00</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 115,45</strong></td><td><strong>$ 11,55</strong></td><td><strong>$ 127,00</strong></td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Table cell in item 2 row correctly provides the VAT percentage.",
+          "request_id": "26b601b877d0801a2d077ef6a7c3d503057ebc585f0c291333ffd6cca804a0b0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "dbd414eddbfae159058b945b35d9733896757642e02a404dd4eb09c9b418cbb9",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "1.",
+              "value": "CCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences; Qty: 5,00; UM: each; Net price: 1,99; Net worth: 9,95; VAT: 10%; Gross worth: 10,94"
+            },
+            {
+              "output_id": 18,
+              "key": "2.",
+              "value": "Tales from the Buffalo Bills; Qty: 5,00; UM: each; Net price: 5,50; Net worth: 27,50; VAT: 10%; Gross worth: 30,25"
+            },
+            {
+              "output_id": 19,
+              "key": "3.",
+              "value": "A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook □□□□□□□; Qty: 4,00; UM: each; Net price: 19,50; Net worth: 78,00; VAT: 10%; Gross worth: 85,80"
+            },
+            {
+              "output_id": 21,
+              "key": "VAT [%] (summary)",
+              "value": "10%"
+            }
+          ],
+          "reason": "Output 18 contains the correct VAT percentage '10%' for Item 2.",
+          "request_id": "8e9772ef66f1d2f41266fad58066d0881d849d0f4a2657c55d7da5a4495557e4",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 18,
+              "key": "2.",
+              "value": "Tales from the Buffalo Bills; Qty: 5,00; UM: each; Net price: 5,50; Net worth: 27,50; VAT: 10%; Gross worth: 30,25"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "179d6939bcf3ad6a788b81ca86aff6915c8e737c7390047589d69de0d0fb70f8",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 24,
+              "key": "items[1].vat_percent",
+              "value": "10%"
+            }
+          ],
+          "reason": "Output ID 24 correctly provides the VAT percentage for Item 2.",
+          "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
         }
       ]
     },
@@ -1709,6 +3081,78 @@
               "value": "10,94\n30,25\n85,80"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "dc5f5b2e098a27917a0f74846afe25f050c04bd5f1e87506ae88b8f3a6894223",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 36,
+              "key": "Gross",
+              "value": "30,25"
+            }
+          ],
+          "reason": "Output ID 36 provides the complete item 2 gross worth from the table.",
+          "request_id": "2b6b5f0e8c5e206975ca96dd566829690f8929abac5f030990f8054c78c86597"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Table cell in item 2 row correctly provides the gross worth.",
+          "request_id": "26b601b877d0801a2d077ef6a7c3d503057ebc585f0c291333ffd6cca804a0b0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "dbd414eddbfae159058b945b35d9733896757642e02a404dd4eb09c9b418cbb9",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 18,
+              "key": "2.",
+              "value": "Tales from the Buffalo Bills; Qty: 5,00; UM: each; Net price: 5,50; Net worth: 27,50; VAT: 10%; Gross worth: 30,25"
+            }
+          ],
+          "reason": "Output 18 contains the correct gross worth '30,25' for Item 2.",
+          "request_id": "8e9772ef66f1d2f41266fad58066d0881d849d0f4a2657c55d7da5a4495557e4",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 18,
+              "key": "2.",
+              "value": "Tales from the Buffalo Bills; Qty: 5,00; UM: each; Net price: 5,50; Net worth: 27,50; VAT: 10%; Gross worth: 30,25"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "179d6939bcf3ad6a788b81ca86aff6915c8e737c7390047589d69de0d0fb70f8",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 25,
+              "key": "items[1].gross_worth",
+              "value": "30.25"
+            }
+          ],
+          "reason": "Output ID 25 correctly provides the gross worth for Item 2.",
+          "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
         }
       ]
     },
@@ -1781,6 +3225,42 @@
               "value": "1.\n2.\n3."
             }
           ]
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Table cell in item 3 row correctly provides the item number.",
+          "request_id": "26b601b877d0801a2d077ef6a7c3d503057ebc585f0c291333ffd6cca804a0b0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "179d6939bcf3ad6a788b81ca86aff6915c8e737c7390047589d69de0d0fb70f8",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 26,
+              "key": "items[2].no",
+              "value": "3"
+            }
+          ],
+          "reason": "Output ID 26 correctly provides the item number for Item 3.",
+          "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
         }
       ]
     },
@@ -1853,6 +3333,34 @@
               "value": "5,00\n5,00\n4,00"
             }
           ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "dbd414eddbfae159058b945b35d9733896757642e02a404dd4eb09c9b418cbb9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 19,
+              "key": "3.",
+              "value": "A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook □□□□□□□; Qty: 4,00; UM: each; Net price: 19,50; Net worth: 78,00; VAT: 10%; Gross worth: 85,80"
+            }
+          ],
+          "reason": "Output 19 contains the correct quantity '4,00' for Item 3.",
+          "request_id": "8e9772ef66f1d2f41266fad58066d0881d849d0f4a2657c55d7da5a4495557e4"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "179d6939bcf3ad6a788b81ca86aff6915c8e737c7390047589d69de0d0fb70f8",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 28,
+              "key": "items[2].qty",
+              "value": "4"
+            }
+          ],
+          "reason": "Output ID 28 correctly provides the quantity for Item 3.",
+          "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
         }
       ]
     },
@@ -1912,6 +3420,80 @@
           ],
           "reason": "Item 3 unit of measure is correctly extracted from the table.",
           "request_id": "97f35ed129f430236c2d030261f36c15aff66577f831daeb6b193a87a750bd41"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "684e89ab53258f30fe4bd87da083ebfdc3cb19b1b1f8f093fcf14a6f7e664e20",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 27,
+              "key": "UM",
+              "value": "each"
+            }
+          ],
+          "reason": "Output ID 27 correctly provides the unit of measure for Item 3 from the table.",
+          "request_id": "60e019912e24067aaf9971dd3e10bbe02e08ae140a00dd5496b2890002120d02"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "dc5f5b2e098a27917a0f74846afe25f050c04bd5f1e87506ae88b8f3a6894223",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 40,
+              "key": "UM",
+              "value": "each"
+            }
+          ],
+          "reason": "Output ID 40 provides the complete item 3 unit of measure from the table.",
+          "request_id": "2b6b5f0e8c5e206975ca96dd566829690f8929abac5f030990f8054c78c86597"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "dbd414eddbfae159058b945b35d9733896757642e02a404dd4eb09c9b418cbb9",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "1.",
+              "value": "CCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences; Qty: 5,00; UM: each; Net price: 1,99; Net worth: 9,95; VAT: 10%; Gross worth: 10,94"
+            },
+            {
+              "output_id": 18,
+              "key": "2.",
+              "value": "Tales from the Buffalo Bills; Qty: 5,00; UM: each; Net price: 5,50; Net worth: 27,50; VAT: 10%; Gross worth: 30,25"
+            },
+            {
+              "output_id": 19,
+              "key": "3.",
+              "value": "A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook □□□□□□□; Qty: 4,00; UM: each; Net price: 19,50; Net worth: 78,00; VAT: 10%; Gross worth: 85,80"
+            }
+          ],
+          "reason": "Output 19 contains the correct unit of measure 'each' for Item 3.",
+          "request_id": "8e9772ef66f1d2f41266fad58066d0881d849d0f4a2657c55d7da5a4495557e4",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 19,
+              "key": "3.",
+              "value": "A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook □□□□□□□; Qty: 4,00; UM: each; Net price: 19,50; Net worth: 78,00; VAT: 10%; Gross worth: 85,80"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "179d6939bcf3ad6a788b81ca86aff6915c8e737c7390047589d69de0d0fb70f8",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 29,
+              "key": "items[2].um",
+              "value": "each"
+            }
+          ],
+          "reason": "Output ID 29 correctly provides the unit of measure for Item 3.",
+          "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
         }
       ]
     },
@@ -1962,6 +3544,42 @@
           ],
           "reason": "Item 3 net price is correctly extracted from the table.",
           "request_id": "97f35ed129f430236c2d030261f36c15aff66577f831daeb6b193a87a750bd41"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "dbd414eddbfae159058b945b35d9733896757642e02a404dd4eb09c9b418cbb9",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 19,
+              "key": "3.",
+              "value": "A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook □□□□□□□; Qty: 4,00; UM: each; Net price: 19,50; Net worth: 78,00; VAT: 10%; Gross worth: 85,80"
+            }
+          ],
+          "reason": "Output 19 contains the correct net price '19,50' for Item 3.",
+          "request_id": "8e9772ef66f1d2f41266fad58066d0881d849d0f4a2657c55d7da5a4495557e4",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 19,
+              "key": "3.",
+              "value": "A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook □□□□□□□; Qty: 4,00; UM: each; Net price: 19,50; Net worth: 78,00; VAT: 10%; Gross worth: 85,80"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "179d6939bcf3ad6a788b81ca86aff6915c8e737c7390047589d69de0d0fb70f8",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 30,
+              "key": "items[2].net_price",
+              "value": "19.5"
+            }
+          ],
+          "reason": "Output ID 30 correctly provides the net price for Item 3.",
+          "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
         }
       ]
     },
@@ -1998,6 +3616,42 @@
           ],
           "reason": "Output ID 37 correctly provides the net worth for Item 3.",
           "request_id": "2a0d2833ce0f4f2977375837db980ac3cfac26eed90c7c44b46e866e4318f31c"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "dbd414eddbfae159058b945b35d9733896757642e02a404dd4eb09c9b418cbb9",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 19,
+              "key": "3.",
+              "value": "A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook □□□□□□□; Qty: 4,00; UM: each; Net price: 19,50; Net worth: 78,00; VAT: 10%; Gross worth: 85,80"
+            }
+          ],
+          "reason": "Output 19 contains the correct net worth '78,00' for Item 3.",
+          "request_id": "8e9772ef66f1d2f41266fad58066d0881d849d0f4a2657c55d7da5a4495557e4",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 19,
+              "key": "3.",
+              "value": "A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook □□□□□□□; Qty: 4,00; UM: each; Net price: 19,50; Net worth: 78,00; VAT: 10%; Gross worth: 85,80"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "179d6939bcf3ad6a788b81ca86aff6915c8e737c7390047589d69de0d0fb70f8",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 31,
+              "key": "items[2].net_worth",
+              "value": "78"
+            }
+          ],
+          "reason": "Output ID 31 correctly provides the net worth for Item 3.",
+          "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
         }
       ]
     },
@@ -2057,6 +3711,107 @@
           ],
           "reason": "Output ID 14, containing the value, is already assigned. Output ID 16 is for summary.",
           "request_id": "ded94c6429d79fca0338bc3cb29fb5a2fcff1438daa0cb6532e402d9a60738b4"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "684e89ab53258f30fe4bd87da083ebfdc3cb19b1b1f8f093fcf14a6f7e664e20",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 30,
+              "key": "VAT [%]",
+              "value": "10%"
+            }
+          ],
+          "reason": "Output ID 30 correctly provides the VAT percentage for Item 3 from the table.",
+          "request_id": "60e019912e24067aaf9971dd3e10bbe02e08ae140a00dd5496b2890002120d02"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "dc5f5b2e098a27917a0f74846afe25f050c04bd5f1e87506ae88b8f3a6894223",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 43,
+              "key": "VAT [%]",
+              "value": "10%"
+            }
+          ],
+          "reason": "Output ID 43 provides the complete item 3 VAT percentage from the table.",
+          "request_id": "2b6b5f0e8c5e206975ca96dd566829690f8929abac5f030990f8054c78c86597"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>115,45</td><td>11,55</td><td>127,00</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 115,45</strong></td><td><strong>$ 11,55</strong></td><td><strong>$ 127,00</strong></td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Value \"10%\" is correctly extracted from Item 3's VAT column in the items table.",
+          "request_id": "a2de62b4e8a15e9eeac2a1839fd39561849b899d2e3ee7df0af441564b9d3c86",
+          "rejected_because": "selected output is not a value candidate",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>CCNA 200-301 50 GB AUG 2020<br>Cisco Video/Official Books/Exam Dumps/Licences</td><td>5,00</td><td>each</td><td>1,99</td><td>9,95</td><td>10%</td><td>10,94</td></tr><tr><td>2.</td><td>Tales from the Buffalo Bills</td><td>5,00</td><td>each</td><td>5,50</td><td>27,50</td><td>10%</td><td>30,25</td></tr><tr><td>3.</td><td>A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook</td><td>4,00</td><td>each</td><td>19,50</td><td>78,00</td><td>10%</td><td>85,80</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "dbd414eddbfae159058b945b35d9733896757642e02a404dd4eb09c9b418cbb9",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "1.",
+              "value": "CCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences; Qty: 5,00; UM: each; Net price: 1,99; Net worth: 9,95; VAT: 10%; Gross worth: 10,94"
+            },
+            {
+              "output_id": 18,
+              "key": "2.",
+              "value": "Tales from the Buffalo Bills; Qty: 5,00; UM: each; Net price: 5,50; Net worth: 27,50; VAT: 10%; Gross worth: 30,25"
+            },
+            {
+              "output_id": 19,
+              "key": "3.",
+              "value": "A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook □□□□□□□; Qty: 4,00; UM: each; Net price: 19,50; Net worth: 78,00; VAT: 10%; Gross worth: 85,80"
+            },
+            {
+              "output_id": 21,
+              "key": "VAT [%] (summary)",
+              "value": "10%"
+            }
+          ],
+          "reason": "Output 19 contains the correct VAT percentage '10%' for Item 3.",
+          "request_id": "8e9772ef66f1d2f41266fad58066d0881d849d0f4a2657c55d7da5a4495557e4",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 19,
+              "key": "3.",
+              "value": "A boy who grew up eating nightmare It's Okay to Not Be Okay Picturebook □□□□□□□; Qty: 4,00; UM: each; Net price: 19,50; Net worth: 78,00; VAT: 10%; Gross worth: 85,80"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "179d6939bcf3ad6a788b81ca86aff6915c8e737c7390047589d69de0d0fb70f8",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 32,
+              "key": "items[2].vat_percent",
+              "value": "10%"
+            }
+          ],
+          "reason": "Output ID 32 correctly provides the VAT percentage for Item 3.",
+          "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
         }
       ]
     },
@@ -2093,6 +3848,34 @@
           ],
           "reason": "Output ID 39 correctly provides the gross worth for Item 3.",
           "request_id": "2a0d2833ce0f4f2977375837db980ac3cfac26eed90c7c44b46e866e4318f31c"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "dc5f5b2e098a27917a0f74846afe25f050c04bd5f1e87506ae88b8f3a6894223",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 44,
+              "key": "Gross",
+              "value": "85,80"
+            }
+          ],
+          "reason": "Output ID 44 provides the complete item 3 gross worth from the table.",
+          "request_id": "2b6b5f0e8c5e206975ca96dd566829690f8929abac5f030990f8054c78c86597"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "179d6939bcf3ad6a788b81ca86aff6915c8e737c7390047589d69de0d0fb70f8",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 33,
+              "key": "items[2].gross_worth",
+              "value": "85.8"
+            }
+          ],
+          "reason": "Output ID 33 correctly provides the gross worth for Item 3.",
+          "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
         }
       ]
     },
@@ -2129,6 +3912,48 @@
           ],
           "reason": "Output ID 16 correctly provides the summary VAT percentage.",
           "request_id": "ded94c6429d79fca0338bc3cb29fb5a2fcff1438daa0cb6532e402d9a60738b4"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>115,45</td><td>11,55</td><td>127,00</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 115,45</strong></td><td><strong>$ 11,55</strong></td><td><strong>$ 127,00</strong></td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Value \"10%\" is correctly extracted from the summary VAT percentage row.",
+          "request_id": "a2de62b4e8a15e9eeac2a1839fd39561849b899d2e3ee7df0af441564b9d3c86"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "dbd414eddbfae159058b945b35d9733896757642e02a404dd4eb09c9b418cbb9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 21,
+              "key": "VAT [%] (summary)",
+              "value": "10%"
+            }
+          ],
+          "reason": "Key and value match 'SUMMARY — VAT [%]' exactly.",
+          "request_id": "7b2422cbcd764ed54d9bf96b226153041d087d9b143a5a3663b9153fde9d324e"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "179d6939bcf3ad6a788b81ca86aff6915c8e737c7390047589d69de0d0fb70f8",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 34,
+              "key": "summary.vat_breakdown[0].vat_percent",
+              "value": "10%"
+            }
+          ],
+          "reason": "Output ID 34 correctly provides the VAT percentage for the summary.",
+          "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
         }
       ]
     },
@@ -2155,6 +3980,56 @@
           ],
           "reason": "Output 17 includes currency symbol, which is not expected for this specific field.",
           "request_id": "216677bc72ee27661990bb7016723c4edcfea3a8b87a3e1bb4bc6cce70f34a47"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>115,45</td><td>11,55</td><td>127,00</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 115,45</strong></td><td><strong>$ 11,55</strong></td><td><strong>$ 127,00</strong></td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Value \"115,45\" is correctly extracted from the summary net worth row.",
+          "request_id": "a2de62b4e8a15e9eeac2a1839fd39561849b899d2e3ee7df0af441564b9d3c86",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>115,45</td><td>11,55</td><td>127,00</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 115,45</strong></td><td><strong>$ 11,55</strong></td><td><strong>$ 127,00</strong></td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "dbd414eddbfae159058b945b35d9733896757642e02a404dd4eb09c9b418cbb9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "Net worth (summary)",
+              "value": "115,45"
+            }
+          ],
+          "reason": "Key and value match 'SUMMARY — Net worth' exactly.",
+          "request_id": "7b2422cbcd764ed54d9bf96b226153041d087d9b143a5a3663b9153fde9d324e"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "179d6939bcf3ad6a788b81ca86aff6915c8e737c7390047589d69de0d0fb70f8",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 35,
+              "key": "summary.vat_breakdown[0].net_worth",
+              "value": "115.45"
+            }
+          ],
+          "reason": "Correct value and key for summary net worth.",
+          "request_id": "45ce21a57b09e6940e18b98e7fe026d6543ce564f2d8aa184dbe2ef02f5d2349"
         }
       ]
     },
@@ -2191,6 +4066,56 @@
           ],
           "reason": "Output ID 18 correctly provides the summary VAT amount.",
           "request_id": "ded94c6429d79fca0338bc3cb29fb5a2fcff1438daa0cb6532e402d9a60738b4"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>115,45</td><td>11,55</td><td>127,00</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 115,45</strong></td><td><strong>$ 11,55</strong></td><td><strong>$ 127,00</strong></td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Value \"11,55\" is correctly extracted from the summary VAT row.",
+          "request_id": "a2de62b4e8a15e9eeac2a1839fd39561849b899d2e3ee7df0af441564b9d3c86",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>115,45</td><td>11,55</td><td>127,00</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 115,45</strong></td><td><strong>$ 11,55</strong></td><td><strong>$ 127,00</strong></td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "dbd414eddbfae159058b945b35d9733896757642e02a404dd4eb09c9b418cbb9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 23,
+              "key": "VAT (summary)",
+              "value": "11,55"
+            }
+          ],
+          "reason": "Key and value match 'SUMMARY — VAT' exactly.",
+          "request_id": "7b2422cbcd764ed54d9bf96b226153041d087d9b143a5a3663b9153fde9d324e"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "179d6939bcf3ad6a788b81ca86aff6915c8e737c7390047589d69de0d0fb70f8",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 39,
+              "key": "summary.total.vat_amount",
+              "value": "11.55"
+            }
+          ],
+          "reason": "Correct value for summary VAT. Output ID 36 is already assigned.",
+          "request_id": "45ce21a57b09e6940e18b98e7fe026d6543ce564f2d8aa184dbe2ef02f5d2349"
         }
       ]
     },
@@ -2217,6 +4142,56 @@
           ],
           "reason": "Output 17 includes currency symbol, which is not expected for this specific field.",
           "request_id": "216677bc72ee27661990bb7016723c4edcfea3a8b87a3e1bb4bc6cce70f34a47"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>115,45</td><td>11,55</td><td>127,00</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 115,45</strong></td><td><strong>$ 11,55</strong></td><td><strong>$ 127,00</strong></td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Value \"127,00\" is correctly extracted from the summary gross worth row.",
+          "request_id": "a2de62b4e8a15e9eeac2a1839fd39561849b899d2e3ee7df0af441564b9d3c86",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>115,45</td><td>11,55</td><td>127,00</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 115,45</strong></td><td><strong>$ 11,55</strong></td><td><strong>$ 127,00</strong></td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "dbd414eddbfae159058b945b35d9733896757642e02a404dd4eb09c9b418cbb9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 24,
+              "key": "Gross worth (summary)",
+              "value": "127,00"
+            }
+          ],
+          "reason": "Key and value match 'SUMMARY — Gross worth' exactly.",
+          "request_id": "7b2422cbcd764ed54d9bf96b226153041d087d9b143a5a3663b9153fde9d324e"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "179d6939bcf3ad6a788b81ca86aff6915c8e737c7390047589d69de0d0fb70f8",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 37,
+              "key": "summary.vat_breakdown[0].gross_worth",
+              "value": "127"
+            }
+          ],
+          "reason": "Correct value and key for summary gross worth.",
+          "request_id": "45ce21a57b09e6940e18b98e7fe026d6543ce564f2d8aa184dbe2ef02f5d2349"
         }
       ]
     },
@@ -2276,6 +4251,42 @@
           ],
           "reason": "Output ID 45 correctly provides the total net worth from the summary table.",
           "request_id": "2a0d2833ce0f4f2977375837db980ac3cfac26eed90c7c44b46e866e4318f31c"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>115,45</td><td>11,55</td><td>127,00</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 115,45</strong></td><td><strong>$ 11,55</strong></td><td><strong>$ 127,00</strong></td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Value \"$ 115,45\" is correctly extracted from the summary total net worth row.",
+          "request_id": "a2de62b4e8a15e9eeac2a1839fd39561849b899d2e3ee7df0af441564b9d3c86",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>115,45</td><td>11,55</td><td>127,00</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 115,45</strong></td><td><strong>$ 11,55</strong></td><td><strong>$ 127,00</strong></td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "dbd414eddbfae159058b945b35d9733896757642e02a404dd4eb09c9b418cbb9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 25,
+              "key": "Total",
+              "value": "Net worth: $ 115,45; VAT: $ 11,55; Gross worth: $ 127,00"
+            }
+          ],
+          "reason": "Output ID 25 contains the value with currency symbol, matching 'SUMMARY — Total — Net worth'.",
+          "request_id": "7b2422cbcd764ed54d9bf96b226153041d087d9b143a5a3663b9153fde9d324e"
         }
       ]
     },
@@ -2351,6 +4362,74 @@
           ],
           "reason": "Output ID 46 correctly provides the total VAT from the summary table.",
           "request_id": "2a0d2833ce0f4f2977375837db980ac3cfac26eed90c7c44b46e866e4318f31c"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>115,45</td><td>11,55</td><td>127,00</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 115,45</strong></td><td><strong>$ 11,55</strong></td><td><strong>$ 127,00</strong></td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Value \"$ 11,55\" is correctly extracted from the summary total VAT row.",
+          "request_id": "a2de62b4e8a15e9eeac2a1839fd39561849b899d2e3ee7df0af441564b9d3c86",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>115,45</td><td>11,55</td><td>127,00</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 115,45</strong></td><td><strong>$ 11,55</strong></td><td><strong>$ 127,00</strong></td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "dbd414eddbfae159058b945b35d9733896757642e02a404dd4eb09c9b418cbb9",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 23,
+              "key": "VAT (summary)",
+              "value": "11,55"
+            },
+            {
+              "output_id": 25,
+              "key": "Total",
+              "value": "Net worth: $ 115,45; VAT: $ 11,55; Gross worth: $ 127,00"
+            }
+          ],
+          "reason": "Output ID 25 contains the value with currency symbol, matching 'SUMMARY — Total — VAT'.",
+          "request_id": "7b2422cbcd764ed54d9bf96b226153041d087d9b143a5a3663b9153fde9d324e",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 25,
+              "key": "Total",
+              "value": "Net worth: $ 115,45; VAT: $ 11,55; Gross worth: $ 127,00"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "179d6939bcf3ad6a788b81ca86aff6915c8e737c7390047589d69de0d0fb70f8",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 36,
+              "key": "summary.vat_breakdown[0].vat_amount",
+              "value": "11.55"
+            },
+            {
+              "output_id": 39,
+              "key": "summary.total.vat_amount",
+              "value": "11.55"
+            }
+          ],
+          "reason": "Output ID 39 is already assigned to SUMMARY — VAT. No other valid candidate.",
+          "request_id": "45ce21a57b09e6940e18b98e7fe026d6543ce564f2d8aa184dbe2ef02f5d2349"
         }
       ]
     },
@@ -2426,6 +4505,55 @@
           ],
           "reason": "Output ID 47 correctly provides the total gross worth from the summary table.",
           "request_id": "2a0d2833ce0f4f2977375837db980ac3cfac26eed90c7c44b46e866e4318f31c"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>115,45</td><td>11,55</td><td>127,00</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 115,45</strong></td><td><strong>$ 11,55</strong></td><td><strong>$ 127,00</strong></td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Value \"$ 127,00\" is correctly extracted from the summary total gross worth row.",
+          "request_id": "a2de62b4e8a15e9eeac2a1839fd39561849b899d2e3ee7df0af441564b9d3c86",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>115,45</td><td>11,55</td><td>127,00</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 115,45</strong></td><td><strong>$ 11,55</strong></td><td><strong>$ 127,00</strong></td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "dbd414eddbfae159058b945b35d9733896757642e02a404dd4eb09c9b418cbb9",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 24,
+              "key": "Gross worth (summary)",
+              "value": "127,00"
+            },
+            {
+              "output_id": 25,
+              "key": "Total",
+              "value": "Net worth: $ 115,45; VAT: $ 11,55; Gross worth: $ 127,00"
+            }
+          ],
+          "reason": "Output ID 25 contains the value with currency symbol, matching 'SUMMARY — Total — Gross worth'.",
+          "request_id": "7b2422cbcd764ed54d9bf96b226153041d087d9b143a5a3663b9153fde9d324e",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 25,
+              "key": "Total",
+              "value": "Net worth: $ 115,45; VAT: $ 11,55; Gross worth: $ 127,00"
+            }
+          ]
         }
       ]
     },
@@ -2445,6 +4573,39 @@
           ],
           "reason": "Output ID 2 contains both the reference key and the complete reference value.",
           "request_id": "d1aa7dbacf268d90e22d8557c9b0810e8d39a4465d5e777200a7b5e7a4cae815"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a91790c2f725e54ea14c7621792536b67e132e54d79d6513d45f650f9abfb900",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "Invoice no: 25698672",
+              "value": "Invoice no: 25698672"
+            }
+          ],
+          "reason": "Output key contains reference key and value; it is a direct match.",
+          "request_id": "26b601b877d0801a2d077ef6a7c3d503057ebc585f0c291333ffd6cca804a0b0"
+        }
+      ]
+    },
+    "Date of issue": {
+      "expected": "08/01/2015",
+      "output_rulings": [
+        {
+          "engine": "lighton_ocr_3_0_8b",
+          "output": "0f893a993b3fcd56f61d8369add6e5ce09c94b63a970de8d9fc91f8c8ac89c0e",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "Invoice no: 25698672",
+              "value": "Date of issue: 08/01/2015"
+            }
+          ],
+          "reason": "Value is present but incorrectly extracted as part of another field's value.",
+          "request_id": "3f6552e54961a7162813956d7a0233101fff895f863642d1df98a55a9ec283cf"
         }
       ]
     }

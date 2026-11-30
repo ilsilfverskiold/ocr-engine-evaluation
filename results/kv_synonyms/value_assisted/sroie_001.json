@@ -50,6 +50,44 @@
               "value": "Salesperson:"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 40,
+              "key": "Qty",
+              "value": ""
+            },
+            {
+              "output_id": 45,
+              "key": "Qty",
+              "value": ""
+            },
+            {
+              "output_id": 52,
+              "key": "Qty",
+              "value": ""
+            }
+          ],
+          "reason": "Expected null, but no output with matching key and empty value exists.",
+          "request_id": "640e77557d29b5bd02230ff5ee3bd916b6e432bfcbbf1d0626065251e904879a"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 10,
+              "key": "document_info.salesperson",
+              "value": ""
+            }
+          ],
+          "reason": "Output ID 10 correctly identifies the salesperson field as empty.",
+          "request_id": "e645e4f9f99dac2488ed94faa117d38b29346375054655f7233914ef76af22fc"
         }
       ]
     },
@@ -127,6 +165,48 @@
               "value": "6783"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "Item",
+              "value": "1809\n6783\n5\nSR CERAMIC CAP\n1809 30\n2954\nSR: S/STEEL 1/2\" STREET ELBOW"
+            }
+          ],
+          "reason": "Reference item 1 is 6783, but output 18 is 1809 for item 1.",
+          "request_id": "640e77557d29b5bd02230ff5ee3bd916b6e432bfcbbf1d0626065251e904879a"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "8c939aa86e657e7328076474f128bd8e7b09cd32ee14d832743e9085f69da499",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 9,
+              "key": "Item",
+              "value": "6783 1809 SR: CERAMIC CAP"
+            }
+          ],
+          "reason": "Output contains the item number for Item 1.",
+          "request_id": "30a6144a54c17a18e3fb169f5d2a825917cc21193cfea5c734701f9f448a02b8"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 14,
+              "key": "line_items[0].item_code",
+              "value": "6783"
+            }
+          ],
+          "reason": "Output ID 14 provides the complete and correct item code for Item 1.",
+          "request_id": "e645e4f9f99dac2488ed94faa117d38b29346375054655f7233914ef76af22fc"
         }
       ]
     },
@@ -264,6 +344,70 @@
               "value": "SR CERAMIC CAP"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "Item",
+              "value": "1809\n6783\n5\nSR CERAMIC CAP\n1809 30\n2954\nSR: S/STEEL 1/2\" STREET ELBOW"
+            }
+          ],
+          "reason": "Reference item 1 description is SR: CERAMIC CAP, but output 22 is for item 2.",
+          "request_id": "640e77557d29b5bd02230ff5ee3bd916b6e432bfcbbf1d0626065251e904879a"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "8c939aa86e657e7328076474f128bd8e7b09cd32ee14d832743e9085f69da499",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 9,
+              "key": "Item",
+              "value": "6783 1809 SR: CERAMIC CAP"
+            }
+          ],
+          "reason": "Output contains the description for Item 1.",
+          "request_id": "30a6144a54c17a18e3fb169f5d2a825917cc21193cfea5c734701f9f448a02b8",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 9,
+              "key": "Item",
+              "value": "6783 1809 SR: CERAMIC CAP"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "5310a4a1c2667b07a099c0579a5aee3012ae20c8cd78d9b85e4d8ae4395ecf3b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 15,
+              "key": "6783",
+              "value": "SR CERAMIC CAP; Qty 5; RSP 3.50; Amount 17.50"
+            }
+          ],
+          "reason": "Output ID 15 value contains the complete and correct item description.",
+          "request_id": "df7d9ff846763de3286c3b84331f41ec846cd7038faf1e3b60d63a9c7d7cd1d5"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 15,
+              "key": "line_items[0].description",
+              "value": "SR: CERAMIC CAP"
+            }
+          ],
+          "reason": "Output ID 15 provides the complete and correct description for Item 1.",
+          "request_id": "e645e4f9f99dac2488ed94faa117d38b29346375054655f7233914ef76af22fc"
         }
       ]
     },
@@ -378,6 +522,42 @@
               "value": "5"
             }
           ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "5310a4a1c2667b07a099c0579a5aee3012ae20c8cd78d9b85e4d8ae4395ecf3b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 15,
+              "key": "6783",
+              "value": "SR CERAMIC CAP; Qty 5; RSP 3.50; Amount 17.50"
+            }
+          ],
+          "reason": "Output ID 15 value contains the complete and correct item quantity.",
+          "request_id": "df7d9ff846763de3286c3b84331f41ec846cd7038faf1e3b60d63a9c7d7cd1d5",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 15,
+              "key": "6783",
+              "value": "SR CERAMIC CAP; Qty 5; RSP 3.50; Amount 17.50"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 16,
+              "key": "line_items[0].qty",
+              "value": "5"
+            }
+          ],
+          "reason": "Output ID 16 provides the complete and correct quantity for Item 1.",
+          "request_id": "e645e4f9f99dac2488ed94faa117d38b29346375054655f7233914ef76af22fc"
         }
       ]
     },
@@ -431,6 +611,56 @@
               "value": "6783 1809 5 3.50 17.50"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 20,
+              "key": "(RM)\nRSP",
+              "value": "3.50"
+            }
+          ],
+          "reason": "Value 3.50 matches reference for Item 1 RSP (RM).",
+          "request_id": "640e77557d29b5bd02230ff5ee3bd916b6e432bfcbbf1d0626065251e904879a"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "5310a4a1c2667b07a099c0579a5aee3012ae20c8cd78d9b85e4d8ae4395ecf3b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 15,
+              "key": "6783",
+              "value": "SR CERAMIC CAP; Qty 5; RSP 3.50; Amount 17.50"
+            }
+          ],
+          "reason": "Output ID 15 value contains the complete and correct item RSP.",
+          "request_id": "df7d9ff846763de3286c3b84331f41ec846cd7038faf1e3b60d63a9c7d7cd1d5",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 15,
+              "key": "6783",
+              "value": "SR CERAMIC CAP; Qty 5; RSP 3.50; Amount 17.50"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "line_items[0].rsp_rm",
+              "value": "3.5"
+            }
+          ],
+          "reason": "Output ID 17 provides the complete and correct RSP for Item 1.",
+          "request_id": "e645e4f9f99dac2488ed94faa117d38b29346375054655f7233914ef76af22fc"
         }
       ]
     },
@@ -498,6 +728,56 @@
               "value": "6783 1809 5 3.50 17.50"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 21,
+              "key": "(RM)",
+              "value": "17.50"
+            }
+          ],
+          "reason": "Value 17.50 matches reference for Item 1 Amount (RM).",
+          "request_id": "640e77557d29b5bd02230ff5ee3bd916b6e432bfcbbf1d0626065251e904879a"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "5310a4a1c2667b07a099c0579a5aee3012ae20c8cd78d9b85e4d8ae4395ecf3b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 15,
+              "key": "6783",
+              "value": "SR CERAMIC CAP; Qty 5; RSP 3.50; Amount 17.50"
+            }
+          ],
+          "reason": "Output ID 15 value contains the complete and correct item amount.",
+          "request_id": "df7d9ff846763de3286c3b84331f41ec846cd7038faf1e3b60d63a9c7d7cd1d5",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 15,
+              "key": "6783",
+              "value": "SR CERAMIC CAP; Qty 5; RSP 3.50; Amount 17.50"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 18,
+              "key": "line_items[0].amount_rm",
+              "value": "17.5"
+            }
+          ],
+          "reason": "Output ID 18 provides the complete and correct amount for Item 1.",
+          "request_id": "e645e4f9f99dac2488ed94faa117d38b29346375054655f7233914ef76af22fc"
         }
       ]
     },
@@ -575,6 +855,48 @@
               "value": "2954"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "Item",
+              "value": "1809\n6783\n5\nSR CERAMIC CAP\n1809 30\n2954\nSR: S/STEEL 1/2\" STREET ELBOW"
+            }
+          ],
+          "reason": "Reference item 2 is 2954, but output 22 contains multiple values.",
+          "request_id": "640e77557d29b5bd02230ff5ee3bd916b6e432bfcbbf1d0626065251e904879a"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "8c939aa86e657e7328076474f128bd8e7b09cd32ee14d832743e9085f69da499",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 13,
+              "key": "Item",
+              "value": "2954 1809 SR: S/STEEL 1/2\" STREET ELBOW"
+            }
+          ],
+          "reason": "Output contains the item number for Item 2.",
+          "request_id": "30a6144a54c17a18e3fb169f5d2a825917cc21193cfea5c734701f9f448a02b8"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 19,
+              "key": "line_items[1].item_code",
+              "value": "2954"
+            }
+          ],
+          "reason": "Output ID 19 provides the complete and correct item code for Item 2.",
+          "request_id": "e645e4f9f99dac2488ed94faa117d38b29346375054655f7233914ef76af22fc"
         }
       ]
     },
@@ -795,6 +1117,75 @@
               "value": "SR: S/STEEL 1/2\" STREET ELBOW"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "Item",
+              "value": "1809\n6783\n5\nSR CERAMIC CAP\n1809 30\n2954\nSR: S/STEEL 1/2\" STREET ELBOW"
+            },
+            {
+              "output_id": 28,
+              "key": "(RM)\nRSP",
+              "value": "1"
+            }
+          ],
+          "reason": "Reference item 2 description is SR: S/STEEL 1/2\" STREET ELBOW, but output 22 is ambiguous.",
+          "request_id": "640e77557d29b5bd02230ff5ee3bd916b6e432bfcbbf1d0626065251e904879a"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "8c939aa86e657e7328076474f128bd8e7b09cd32ee14d832743e9085f69da499",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 13,
+              "key": "Item",
+              "value": "2954 1809 SR: S/STEEL 1/2\" STREET ELBOW"
+            }
+          ],
+          "reason": "Output contains the description for Item 2.",
+          "request_id": "30a6144a54c17a18e3fb169f5d2a825917cc21193cfea5c734701f9f448a02b8",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 13,
+              "key": "Item",
+              "value": "2954 1809 SR: S/STEEL 1/2\" STREET ELBOW"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "5310a4a1c2667b07a099c0579a5aee3012ae20c8cd78d9b85e4d8ae4395ecf3b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 16,
+              "key": "2954",
+              "value": "SR: S/STEEL 1/2” STREET ELBOW; Qty 30; RSP 3.80; Amount 114.00"
+            }
+          ],
+          "reason": "Output ID 16 value contains the complete and correct item description.",
+          "request_id": "df7d9ff846763de3286c3b84331f41ec846cd7038faf1e3b60d63a9c7d7cd1d5"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 20,
+              "key": "line_items[1].description",
+              "value": "SR: S/STEEL 1/2\" STREET ELBOW"
+            }
+          ],
+          "reason": "Output ID 20 provides the complete and correct description for Item 2.",
+          "request_id": "e645e4f9f99dac2488ed94faa117d38b29346375054655f7233914ef76af22fc"
         }
       ]
     },
@@ -894,6 +1285,42 @@
               "value": "30"
             }
           ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "5310a4a1c2667b07a099c0579a5aee3012ae20c8cd78d9b85e4d8ae4395ecf3b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 16,
+              "key": "2954",
+              "value": "SR: S/STEEL 1/2” STREET ELBOW; Qty 30; RSP 3.80; Amount 114.00"
+            }
+          ],
+          "reason": "Output ID 16 value contains the complete and correct item quantity.",
+          "request_id": "df7d9ff846763de3286c3b84331f41ec846cd7038faf1e3b60d63a9c7d7cd1d5",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 16,
+              "key": "2954",
+              "value": "SR: S/STEEL 1/2” STREET ELBOW; Qty 30; RSP 3.80; Amount 114.00"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 21,
+              "key": "line_items[1].qty",
+              "value": "30"
+            }
+          ],
+          "reason": "Output ID 21 provides the complete and correct quantity for Item 2.",
+          "request_id": "e645e4f9f99dac2488ed94faa117d38b29346375054655f7233914ef76af22fc"
         }
       ]
     },
@@ -947,6 +1374,56 @@
               "value": "2954 1809 30 3.80 114.00"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 24,
+              "key": "(RM)\nRSP",
+              "value": "3.80"
+            }
+          ],
+          "reason": "Value 3.80 matches reference for Item 2 RSP (RM).",
+          "request_id": "640e77557d29b5bd02230ff5ee3bd916b6e432bfcbbf1d0626065251e904879a"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "5310a4a1c2667b07a099c0579a5aee3012ae20c8cd78d9b85e4d8ae4395ecf3b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 16,
+              "key": "2954",
+              "value": "SR: S/STEEL 1/2” STREET ELBOW; Qty 30; RSP 3.80; Amount 114.00"
+            }
+          ],
+          "reason": "Output ID 16 value contains the complete and correct item RSP.",
+          "request_id": "df7d9ff846763de3286c3b84331f41ec846cd7038faf1e3b60d63a9c7d7cd1d5",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 16,
+              "key": "2954",
+              "value": "SR: S/STEEL 1/2” STREET ELBOW; Qty 30; RSP 3.80; Amount 114.00"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "line_items[1].rsp_rm",
+              "value": "3.8"
+            }
+          ],
+          "reason": "Output ID 22 provides the complete and correct RSP for Item 2.",
+          "request_id": "e645e4f9f99dac2488ed94faa117d38b29346375054655f7233914ef76af22fc"
         }
       ]
     },
@@ -1014,6 +1491,56 @@
               "value": "2954 1809 30 3.80 114.00"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 25,
+              "key": "(RM)",
+              "value": "114.00"
+            }
+          ],
+          "reason": "Value 114.00 matches reference for Item 2 Amount (RM).",
+          "request_id": "640e77557d29b5bd02230ff5ee3bd916b6e432bfcbbf1d0626065251e904879a"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "5310a4a1c2667b07a099c0579a5aee3012ae20c8cd78d9b85e4d8ae4395ecf3b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 16,
+              "key": "2954",
+              "value": "SR: S/STEEL 1/2” STREET ELBOW; Qty 30; RSP 3.80; Amount 114.00"
+            }
+          ],
+          "reason": "Output ID 16 value contains the complete and correct item amount.",
+          "request_id": "df7d9ff846763de3286c3b84331f41ec846cd7038faf1e3b60d63a9c7d7cd1d5",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 16,
+              "key": "2954",
+              "value": "SR: S/STEEL 1/2” STREET ELBOW; Qty 30; RSP 3.80; Amount 114.00"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 23,
+              "key": "line_items[1].amount_rm",
+              "value": "114"
+            }
+          ],
+          "reason": "Output ID 23 provides the complete and correct amount for Item 2.",
+          "request_id": "e645e4f9f99dac2488ed94faa117d38b29346375054655f7233914ef76af22fc"
         }
       ]
     },
@@ -1091,6 +1618,48 @@
               "value": "1760"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 27,
+              "key": "Qty",
+              "value": "1760"
+            }
+          ],
+          "reason": "Value 1760 matches reference for Item 3 Item. Key and row match.",
+          "request_id": "640e77557d29b5bd02230ff5ee3bd916b6e432bfcbbf1d0626065251e904879a"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "8c939aa86e657e7328076474f128bd8e7b09cd32ee14d832743e9085f69da499",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "Item",
+              "value": "1760 GA SR: 2.4MM STARWELD RED HEAD TUNGSTEN ROD"
+            }
+          ],
+          "reason": "Output contains the item number for Item 3.",
+          "request_id": "30a6144a54c17a18e3fb169f5d2a825917cc21193cfea5c734701f9f448a02b8"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 24,
+              "key": "line_items[2].item_code",
+              "value": "1760"
+            }
+          ],
+          "reason": "Output ID 24 provides the complete and correct item code for Item 3.",
+          "request_id": "e645e4f9f99dac2488ed94faa117d38b29346375054655f7233914ef76af22fc"
         }
       ]
     },
@@ -1268,6 +1837,80 @@
               "value": "SR: 2.4MM STARWELD RED HEAD TUNGSTEN ROD"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 31,
+              "key": "Item",
+              "value": "SR: 2.4MM STARWELD RED"
+            },
+            {
+              "output_id": 32,
+              "key": "Qty",
+              "value": "HEAD"
+            },
+            {
+              "output_id": 33,
+              "key": "(RM)\nRSP",
+              "value": "TUNGSTEN ROD"
+            }
+          ],
+          "reason": "Combined fragments correctly form the complete Item 3 Description.",
+          "request_id": "640e77557d29b5bd02230ff5ee3bd916b6e432bfcbbf1d0626065251e904879a"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "8c939aa86e657e7328076474f128bd8e7b09cd32ee14d832743e9085f69da499",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "Item",
+              "value": "1760 GA SR: 2.4MM STARWELD RED HEAD TUNGSTEN ROD"
+            }
+          ],
+          "reason": "Output contains the description for Item 3.",
+          "request_id": "30a6144a54c17a18e3fb169f5d2a825917cc21193cfea5c734701f9f448a02b8",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 17,
+              "key": "Item",
+              "value": "1760 GA SR: 2.4MM STARWELD RED HEAD TUNGSTEN ROD"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "5310a4a1c2667b07a099c0579a5aee3012ae20c8cd78d9b85e4d8ae4395ecf3b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "1760",
+              "value": "SR: 2.4MM STARWELD RED HEAD TUNGSTEN ROD; Qty 1; RSP 55.00; Amount 55.00"
+            }
+          ],
+          "reason": "Output ID 17 value contains the complete and correct item description.",
+          "request_id": "df7d9ff846763de3286c3b84331f41ec846cd7038faf1e3b60d63a9c7d7cd1d5"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 25,
+              "key": "line_items[2].description",
+              "value": "SR: 2.4MM STARWELD RED HEAD TUNGSTEN ROD"
+            }
+          ],
+          "reason": "Output ID 25 provides the complete and correct description for Item 3.",
+          "request_id": "e645e4f9f99dac2488ed94faa117d38b29346375054655f7233914ef76af22fc"
         }
       ]
     },
@@ -1426,6 +2069,66 @@
               "value": "1"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 28,
+              "key": "(RM)\nRSP",
+              "value": "1"
+            }
+          ],
+          "reason": "Value 1 matches reference for Item 3 Qty. Key and row match.",
+          "request_id": "640e77557d29b5bd02230ff5ee3bd916b6e432bfcbbf1d0626065251e904879a"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "5310a4a1c2667b07a099c0579a5aee3012ae20c8cd78d9b85e4d8ae4395ecf3b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 16,
+              "key": "2954",
+              "value": "SR: S/STEEL 1/2” STREET ELBOW; Qty 30; RSP 3.80; Amount 114.00"
+            },
+            {
+              "output_id": 17,
+              "key": "1760",
+              "value": "SR: 2.4MM STARWELD RED HEAD TUNGSTEN ROD; Qty 1; RSP 55.00; Amount 55.00"
+            },
+            {
+              "output_id": 19,
+              "key": "2460",
+              "value": "SR: WELDRO PICKLING GEL 1KG; Qty 2; RSP 43.00; Amount 86.00"
+            }
+          ],
+          "reason": "Output ID 17 value contains the complete and correct item quantity.",
+          "request_id": "df7d9ff846763de3286c3b84331f41ec846cd7038faf1e3b60d63a9c7d7cd1d5",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 17,
+              "key": "1760",
+              "value": "SR: 2.4MM STARWELD RED HEAD TUNGSTEN ROD; Qty 1; RSP 55.00; Amount 55.00"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 26,
+              "key": "line_items[2].qty",
+              "value": "1"
+            }
+          ],
+          "reason": "Output ID 26 provides the complete and correct quantity for Item 3.",
+          "request_id": "e645e4f9f99dac2488ed94faa117d38b29346375054655f7233914ef76af22fc"
         }
       ]
     },
@@ -1493,6 +2196,56 @@
               "value": "1760 GA 1 55.00 55.00"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 29,
+              "key": "(RM)",
+              "value": "55.00"
+            }
+          ],
+          "reason": "Value 55.00 matches reference for Item 3 RSP (RM). Key and row match.",
+          "request_id": "640e77557d29b5bd02230ff5ee3bd916b6e432bfcbbf1d0626065251e904879a"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "5310a4a1c2667b07a099c0579a5aee3012ae20c8cd78d9b85e4d8ae4395ecf3b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "1760",
+              "value": "SR: 2.4MM STARWELD RED HEAD TUNGSTEN ROD; Qty 1; RSP 55.00; Amount 55.00"
+            }
+          ],
+          "reason": "Output ID 17 value contains the complete and correct item RSP.",
+          "request_id": "df7d9ff846763de3286c3b84331f41ec846cd7038faf1e3b60d63a9c7d7cd1d5",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 17,
+              "key": "1760",
+              "value": "SR: 2.4MM STARWELD RED HEAD TUNGSTEN ROD; Qty 1; RSP 55.00; Amount 55.00"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 27,
+              "key": "line_items[2].rsp_rm",
+              "value": "55"
+            }
+          ],
+          "reason": "Output ID 27 provides the complete and correct RSP for Item 3.",
+          "request_id": "e645e4f9f99dac2488ed94faa117d38b29346375054655f7233914ef76af22fc"
         }
       ]
     },
@@ -1568,6 +2321,56 @@
               "value": "1760 GA 1 55.00 55.00"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 30,
+              "key": "Amount",
+              "value": "55.00"
+            }
+          ],
+          "reason": "Value 55.00 matches reference for Item 3 Amount (RM). Key and row match.",
+          "request_id": "640e77557d29b5bd02230ff5ee3bd916b6e432bfcbbf1d0626065251e904879a"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "5310a4a1c2667b07a099c0579a5aee3012ae20c8cd78d9b85e4d8ae4395ecf3b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "1760",
+              "value": "SR: 2.4MM STARWELD RED HEAD TUNGSTEN ROD; Qty 1; RSP 55.00; Amount 55.00"
+            }
+          ],
+          "reason": "Output ID 17 value contains the complete and correct item amount.",
+          "request_id": "df7d9ff846763de3286c3b84331f41ec846cd7038faf1e3b60d63a9c7d7cd1d5",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 17,
+              "key": "1760",
+              "value": "SR: 2.4MM STARWELD RED HEAD TUNGSTEN ROD; Qty 1; RSP 55.00; Amount 55.00"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 28,
+              "key": "line_items[2].amount_rm",
+              "value": "55"
+            }
+          ],
+          "reason": "Output ID 28 provides the complete and correct amount for Item 3.",
+          "request_id": "e645e4f9f99dac2488ed94faa117d38b29346375054655f7233914ef76af22fc"
         }
       ]
     },
@@ -1655,6 +2458,34 @@
               "value": "3496"
             }
           ]
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "8c939aa86e657e7328076474f128bd8e7b09cd32ee14d832743e9085f69da499",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 21,
+              "key": "Item",
+              "value": "3496 GA SR: ESICUT 4\" CUTTING DISC (1BOX)-50PCS"
+            }
+          ],
+          "reason": "Output contains the item number for Item 4.",
+          "request_id": "30a6144a54c17a18e3fb169f5d2a825917cc21193cfea5c734701f9f448a02b8"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 29,
+              "key": "line_items[3].item_code",
+              "value": "3496"
+            }
+          ],
+          "reason": "Output ID 29 provides the complete and correct item code for Item 4.",
+          "request_id": "e645e4f9f99dac2488ed94faa117d38b29346375054655f7233914ef76af22fc"
         }
       ]
     },
@@ -1883,6 +2714,56 @@
               "value": "SR: ESICUT 4\" CUTTING DISC (1BOX)-50PCS"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 39,
+              "key": "Item",
+              "value": "SR: ESICUT 4\" CUTTING DISC (1BOX)-50PCS"
+            }
+          ],
+          "reason": "Value matches reference for Item 4 Description. Key and row match.",
+          "request_id": "640e77557d29b5bd02230ff5ee3bd916b6e432bfcbbf1d0626065251e904879a"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "8c939aa86e657e7328076474f128bd8e7b09cd32ee14d832743e9085f69da499",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 21,
+              "key": "Item",
+              "value": "3496 GA SR: ESICUT 4\" CUTTING DISC (1BOX)-50PCS"
+            }
+          ],
+          "reason": "Output contains the description for Item 4.",
+          "request_id": "30a6144a54c17a18e3fb169f5d2a825917cc21193cfea5c734701f9f448a02b8",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 21,
+              "key": "Item",
+              "value": "3496 GA SR: ESICUT 4\" CUTTING DISC (1BOX)-50PCS"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 30,
+              "key": "line_items[3].description",
+              "value": "SR: ESICUT 4\" CUTTING DISC (1BOX)-50PCS"
+            }
+          ],
+          "reason": "Output ID 30 provides the complete and correct description for Item 4.",
+          "request_id": "e645e4f9f99dac2488ed94faa117d38b29346375054655f7233914ef76af22fc"
         }
       ]
     },
@@ -1982,6 +2863,48 @@
               "value": "3"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 36,
+              "key": "(RM)\nRSP",
+              "value": "3"
+            }
+          ],
+          "reason": "Value 3 matches reference for Item 4 Qty. Key and row match.",
+          "request_id": "640e77557d29b5bd02230ff5ee3bd916b6e432bfcbbf1d0626065251e904879a"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "5310a4a1c2667b07a099c0579a5aee3012ae20c8cd78d9b85e4d8ae4395ecf3b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 18,
+              "key": "3496",
+              "value": "SR: ESICUT 4” CUTTING DISC (BOX)-50PCS; Qty 3; RSP 33.00; Amount 99.00"
+            }
+          ],
+          "reason": "Output ID 18 value contains the complete and correct item quantity.",
+          "request_id": "df7d9ff846763de3286c3b84331f41ec846cd7038faf1e3b60d63a9c7d7cd1d5"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 31,
+              "key": "line_items[3].qty",
+              "value": "3"
+            }
+          ],
+          "reason": "Output ID 31 provides the complete and correct quantity for Item 4.",
+          "request_id": "e645e4f9f99dac2488ed94faa117d38b29346375054655f7233914ef76af22fc"
         }
       ]
     },
@@ -2035,6 +2958,56 @@
               "value": "3496 GA 3 33.00 99.00"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 37,
+              "key": "(RM)",
+              "value": "33.00"
+            }
+          ],
+          "reason": "Value 33.00 matches reference for Item 4 RSP (RM). Key and row match.",
+          "request_id": "640e77557d29b5bd02230ff5ee3bd916b6e432bfcbbf1d0626065251e904879a"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "5310a4a1c2667b07a099c0579a5aee3012ae20c8cd78d9b85e4d8ae4395ecf3b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 18,
+              "key": "3496",
+              "value": "SR: ESICUT 4” CUTTING DISC (BOX)-50PCS; Qty 3; RSP 33.00; Amount 99.00"
+            }
+          ],
+          "reason": "Output ID 18 value contains the complete and correct item RSP.",
+          "request_id": "df7d9ff846763de3286c3b84331f41ec846cd7038faf1e3b60d63a9c7d7cd1d5",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 18,
+              "key": "3496",
+              "value": "SR: ESICUT 4” CUTTING DISC (BOX)-50PCS; Qty 3; RSP 33.00; Amount 99.00"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 32,
+              "key": "line_items[3].rsp_rm",
+              "value": "33"
+            }
+          ],
+          "reason": "Output ID 32 correctly provides the RSP for Item 4.",
+          "request_id": "cd3bf9a826daf20ba347186ab3b4b3859ac91699bcc4f168ee66a6c015dbc0d3"
         }
       ]
     },
@@ -2080,6 +3053,56 @@
           ],
           "reason": "Output ID 37 correctly provides the amount '99.00' for Item 4.",
           "request_id": "f3f47fe4914befd8ad1a15b359be4eb96dca13e38d9196a14b0f51128048e0f5"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 38,
+              "key": "Amount",
+              "value": "99.00"
+            }
+          ],
+          "reason": "Value 99.00 matches reference for Item 4 Amount (RM). Key and row match.",
+          "request_id": "640e77557d29b5bd02230ff5ee3bd916b6e432bfcbbf1d0626065251e904879a"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "5310a4a1c2667b07a099c0579a5aee3012ae20c8cd78d9b85e4d8ae4395ecf3b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 18,
+              "key": "3496",
+              "value": "SR: ESICUT 4” CUTTING DISC (BOX)-50PCS; Qty 3; RSP 33.00; Amount 99.00"
+            }
+          ],
+          "reason": "Output ID 18 value contains the complete and correct item amount.",
+          "request_id": "df7d9ff846763de3286c3b84331f41ec846cd7038faf1e3b60d63a9c7d7cd1d5",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 18,
+              "key": "3496",
+              "value": "SR: ESICUT 4” CUTTING DISC (BOX)-50PCS; Qty 3; RSP 33.00; Amount 99.00"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 33,
+              "key": "line_items[3].amount_rm",
+              "value": "99"
+            }
+          ],
+          "reason": "Output ID 33 correctly provides the Amount for Item 4.",
+          "request_id": "cd3bf9a826daf20ba347186ab3b4b3859ac91699bcc4f168ee66a6c015dbc0d3"
         }
       ]
     },
@@ -2152,6 +3175,48 @@
               "value": "2460"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 41,
+              "key": "Item",
+              "value": "2460\nGA 2"
+            }
+          ],
+          "reason": "Reference item 5 is 2460, but output 41 is ambiguous for item 5.",
+          "request_id": "640e77557d29b5bd02230ff5ee3bd916b6e432bfcbbf1d0626065251e904879a"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "8c939aa86e657e7328076474f128bd8e7b09cd32ee14d832743e9085f69da499",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 25,
+              "key": "Item",
+              "value": "2460 GA SR: WELDRO PICKLING GEL 1KG"
+            }
+          ],
+          "reason": "Output contains the item number for Item 5.",
+          "request_id": "30a6144a54c17a18e3fb169f5d2a825917cc21193cfea5c734701f9f448a02b8"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 34,
+              "key": "line_items[4].item_code",
+              "value": "2460"
+            }
+          ],
+          "reason": "Output ID 34 correctly provides the Item code for Item 5.",
+          "request_id": "cd3bf9a826daf20ba347186ab3b4b3859ac91699bcc4f168ee66a6c015dbc0d3"
         }
       ]
     },
@@ -2360,6 +3425,70 @@
               "value": "SR: WELDRO PICKLING GEL 1KG"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 44,
+              "key": "Item",
+              "value": "SR: WELDRO PICKLING GEL 1KG"
+            }
+          ],
+          "reason": "Value matches reference for Item 5 Description. Key and row match.",
+          "request_id": "640e77557d29b5bd02230ff5ee3bd916b6e432bfcbbf1d0626065251e904879a"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "8c939aa86e657e7328076474f128bd8e7b09cd32ee14d832743e9085f69da499",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 25,
+              "key": "Item",
+              "value": "2460 GA SR: WELDRO PICKLING GEL 1KG"
+            }
+          ],
+          "reason": "Output contains the description for Item 5.",
+          "request_id": "30a6144a54c17a18e3fb169f5d2a825917cc21193cfea5c734701f9f448a02b8",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 25,
+              "key": "Item",
+              "value": "2460 GA SR: WELDRO PICKLING GEL 1KG"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "5310a4a1c2667b07a099c0579a5aee3012ae20c8cd78d9b85e4d8ae4395ecf3b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 19,
+              "key": "2460",
+              "value": "SR: WELDRO PICKLING GEL 1KG; Qty 2; RSP 43.00; Amount 86.00"
+            }
+          ],
+          "reason": "Output ID 19 value contains the complete and correct item description.",
+          "request_id": "df7d9ff846763de3286c3b84331f41ec846cd7038faf1e3b60d63a9c7d7cd1d5"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 35,
+              "key": "line_items[4].description",
+              "value": "SR: WELDRO PICKLING GEL 1KG"
+            }
+          ],
+          "reason": "Output ID 35 correctly provides the Description for Item 5.",
+          "request_id": "cd3bf9a826daf20ba347186ab3b4b3859ac91699bcc4f168ee66a6c015dbc0d3"
         }
       ]
     },
@@ -2469,6 +3598,66 @@
               "value": "2"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "Item",
+              "value": "1809\n6783\n5\nSR CERAMIC CAP\n1809 30\n2954\nSR: S/STEEL 1/2\" STREET ELBOW"
+            },
+            {
+              "output_id": 41,
+              "key": "Item",
+              "value": "2460\nGA 2"
+            }
+          ],
+          "reason": "Reference item 5 Qty is 2, but output 41 is ambiguous for item 5.",
+          "request_id": "640e77557d29b5bd02230ff5ee3bd916b6e432bfcbbf1d0626065251e904879a"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "5310a4a1c2667b07a099c0579a5aee3012ae20c8cd78d9b85e4d8ae4395ecf3b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 16,
+              "key": "2954",
+              "value": "SR: S/STEEL 1/2” STREET ELBOW; Qty 30; RSP 3.80; Amount 114.00"
+            },
+            {
+              "output_id": 19,
+              "key": "2460",
+              "value": "SR: WELDRO PICKLING GEL 1KG; Qty 2; RSP 43.00; Amount 86.00"
+            }
+          ],
+          "reason": "Output ID 19 value contains the complete and correct item quantity.",
+          "request_id": "df7d9ff846763de3286c3b84331f41ec846cd7038faf1e3b60d63a9c7d7cd1d5",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 19,
+              "key": "2460",
+              "value": "SR: WELDRO PICKLING GEL 1KG; Qty 2; RSP 43.00; Amount 86.00"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 36,
+              "key": "line_items[4].qty",
+              "value": "2"
+            }
+          ],
+          "reason": "Output ID 36 correctly provides the Quantity for Item 5.",
+          "request_id": "cd3bf9a826daf20ba347186ab3b4b3859ac91699bcc4f168ee66a6c015dbc0d3"
         }
       ]
     },
@@ -2522,6 +3711,56 @@
               "value": "2460 GA 2 43.00 86.00"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 42,
+              "key": "Qty",
+              "value": "43.00"
+            }
+          ],
+          "reason": "Value 43.00 matches reference for Item 5 RSP (RM). Key and row match.",
+          "request_id": "640e77557d29b5bd02230ff5ee3bd916b6e432bfcbbf1d0626065251e904879a"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "5310a4a1c2667b07a099c0579a5aee3012ae20c8cd78d9b85e4d8ae4395ecf3b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 19,
+              "key": "2460",
+              "value": "SR: WELDRO PICKLING GEL 1KG; Qty 2; RSP 43.00; Amount 86.00"
+            }
+          ],
+          "reason": "Output ID 19 value contains the complete and correct item RSP.",
+          "request_id": "df7d9ff846763de3286c3b84331f41ec846cd7038faf1e3b60d63a9c7d7cd1d5",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 19,
+              "key": "2460",
+              "value": "SR: WELDRO PICKLING GEL 1KG; Qty 2; RSP 43.00; Amount 86.00"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 37,
+              "key": "line_items[4].rsp_rm",
+              "value": "43"
+            }
+          ],
+          "reason": "Output ID 37 correctly provides the RSP for Item 5.",
+          "request_id": "cd3bf9a826daf20ba347186ab3b4b3859ac91699bcc4f168ee66a6c015dbc0d3"
         }
       ]
     },
@@ -2589,6 +3828,56 @@
               "value": "2460 GA 2 43.00 86.00"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 43,
+              "key": "(RM)\nRSP",
+              "value": "86.00"
+            }
+          ],
+          "reason": "Value 86.00 matches reference for Item 5 Amount (RM). Key and row match.",
+          "request_id": "640e77557d29b5bd02230ff5ee3bd916b6e432bfcbbf1d0626065251e904879a"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "5310a4a1c2667b07a099c0579a5aee3012ae20c8cd78d9b85e4d8ae4395ecf3b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 19,
+              "key": "2460",
+              "value": "SR: WELDRO PICKLING GEL 1KG; Qty 2; RSP 43.00; Amount 86.00"
+            }
+          ],
+          "reason": "Output ID 19 value contains the complete and correct item amount.",
+          "request_id": "df7d9ff846763de3286c3b84331f41ec846cd7038faf1e3b60d63a9c7d7cd1d5",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 19,
+              "key": "2460",
+              "value": "SR: WELDRO PICKLING GEL 1KG; Qty 2; RSP 43.00; Amount 86.00"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 38,
+              "key": "line_items[4].amount_rm",
+              "value": "86"
+            }
+          ],
+          "reason": "Output ID 38 correctly provides the Amount for Item 5.",
+          "request_id": "cd3bf9a826daf20ba347186ab3b4b3859ac91699bcc4f168ee66a6c015dbc0d3"
         }
       ]
     },
@@ -2666,6 +3955,48 @@
               "value": "9428"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 47,
+              "key": "Qty",
+              "value": "9428"
+            }
+          ],
+          "reason": "Value 9428 matches reference for Item 6 Item. Key and row match.",
+          "request_id": "640e77557d29b5bd02230ff5ee3bd916b6e432bfcbbf1d0626065251e904879a"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "8c939aa86e657e7328076474f128bd8e7b09cd32ee14d832743e9085f69da499",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 29,
+              "key": "Item",
+              "value": "9428 GS SR: 13.5\" WELDING GLOVE - GREEN (GS)"
+            }
+          ],
+          "reason": "Output contains the item number for Item 6.",
+          "request_id": "30a6144a54c17a18e3fb169f5d2a825917cc21193cfea5c734701f9f448a02b8"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 39,
+              "key": "line_items[5].item_code",
+              "value": "9428"
+            }
+          ],
+          "reason": "Output ID 39 correctly provides the Item code for Item 6.",
+          "request_id": "cd3bf9a826daf20ba347186ab3b4b3859ac91699bcc4f168ee66a6c015dbc0d3"
         }
       ]
     },
@@ -2773,6 +4104,70 @@
               "value": "SR: 13.5\" WELDING GLOVE - GREEN (GS)"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 51,
+              "key": "Item",
+              "value": "SR: 13.5\" WELDING GLOVE - GREEN (GS)"
+            }
+          ],
+          "reason": "Value matches the expected item description exactly.",
+          "request_id": "b7e9148a1bdbc2e13174d6097c0d2871775a2eb866b2b12739af7e20f51d2e6c"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "8c939aa86e657e7328076474f128bd8e7b09cd32ee14d832743e9085f69da499",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 29,
+              "key": "Item",
+              "value": "9428 GS SR: 13.5\" WELDING GLOVE - GREEN (GS)"
+            }
+          ],
+          "reason": "Output contains the description for Item 6.",
+          "request_id": "30a6144a54c17a18e3fb169f5d2a825917cc21193cfea5c734701f9f448a02b8",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 29,
+              "key": "Item",
+              "value": "9428 GS SR: 13.5\" WELDING GLOVE - GREEN (GS)"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "5310a4a1c2667b07a099c0579a5aee3012ae20c8cd78d9b85e4d8ae4395ecf3b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 20,
+              "key": "9428",
+              "value": "SR: 13.5” WELDING GLOVE - GREEN (GS); Qty 4; RSP 10.00; Amount 40.00"
+            }
+          ],
+          "reason": "Output ID 20 value contains the complete and correct item description.",
+          "request_id": "df7d9ff846763de3286c3b84331f41ec846cd7038faf1e3b60d63a9c7d7cd1d5"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 40,
+              "key": "line_items[5].description",
+              "value": "SR: 13.5\" WELDING GLOVE - GREEN (GS)"
+            }
+          ],
+          "reason": "Output ID 40 correctly provides the Description for Item 6.",
+          "request_id": "cd3bf9a826daf20ba347186ab3b4b3859ac91699bcc4f168ee66a6c015dbc0d3"
         }
       ]
     },
@@ -2882,6 +4277,61 @@
               "value": "4"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 48,
+              "key": "(RM)\nRSP",
+              "value": "4"
+            }
+          ],
+          "reason": "Candidate output ID 48 is already assigned to another field.",
+          "request_id": "b7e9148a1bdbc2e13174d6097c0d2871775a2eb866b2b12739af7e20f51d2e6c"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "5310a4a1c2667b07a099c0579a5aee3012ae20c8cd78d9b85e4d8ae4395ecf3b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 18,
+              "key": "3496",
+              "value": "SR: ESICUT 4” CUTTING DISC (BOX)-50PCS; Qty 3; RSP 33.00; Amount 99.00"
+            },
+            {
+              "output_id": 20,
+              "key": "9428",
+              "value": "SR: 13.5” WELDING GLOVE - GREEN (GS); Qty 4; RSP 10.00; Amount 40.00"
+            }
+          ],
+          "reason": "Output ID 20 value contains the complete and correct item quantity.",
+          "request_id": "df7d9ff846763de3286c3b84331f41ec846cd7038faf1e3b60d63a9c7d7cd1d5",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 20,
+              "key": "9428",
+              "value": "SR: 13.5” WELDING GLOVE - GREEN (GS); Qty 4; RSP 10.00; Amount 40.00"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 41,
+              "key": "line_items[5].qty",
+              "value": "4"
+            }
+          ],
+          "reason": "Output ID 41 correctly provides the Quantity for Item 6.",
+          "request_id": "cd3bf9a826daf20ba347186ab3b4b3859ac91699bcc4f168ee66a6c015dbc0d3"
         }
       ]
     },
@@ -2949,6 +4399,56 @@
               "value": "9428 GB 4 10.00 40.00"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 49,
+              "key": "(RM)",
+              "value": "10.00"
+            }
+          ],
+          "reason": "Candidate output ID 49 is already assigned to another field.",
+          "request_id": "b7e9148a1bdbc2e13174d6097c0d2871775a2eb866b2b12739af7e20f51d2e6c"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "5310a4a1c2667b07a099c0579a5aee3012ae20c8cd78d9b85e4d8ae4395ecf3b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 20,
+              "key": "9428",
+              "value": "SR: 13.5” WELDING GLOVE - GREEN (GS); Qty 4; RSP 10.00; Amount 40.00"
+            }
+          ],
+          "reason": "Output ID 20 value contains the complete and correct item RSP.",
+          "request_id": "df7d9ff846763de3286c3b84331f41ec846cd7038faf1e3b60d63a9c7d7cd1d5",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 20,
+              "key": "9428",
+              "value": "SR: 13.5” WELDING GLOVE - GREEN (GS); Qty 4; RSP 10.00; Amount 40.00"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 42,
+              "key": "line_items[5].rsp_rm",
+              "value": "10"
+            }
+          ],
+          "reason": "Output ID 42 correctly provides the RSP for Item 6.",
+          "request_id": "cd3bf9a826daf20ba347186ab3b4b3859ac91699bcc4f168ee66a6c015dbc0d3"
         }
       ]
     },
@@ -3016,6 +4516,56 @@
               "value": "9428 GB 4 10.00 40.00"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 50,
+              "key": "Amount",
+              "value": "40.00"
+            }
+          ],
+          "reason": "Value matches the expected item amount exactly.",
+          "request_id": "b7e9148a1bdbc2e13174d6097c0d2871775a2eb866b2b12739af7e20f51d2e6c"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "5310a4a1c2667b07a099c0579a5aee3012ae20c8cd78d9b85e4d8ae4395ecf3b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 20,
+              "key": "9428",
+              "value": "SR: 13.5” WELDING GLOVE - GREEN (GS); Qty 4; RSP 10.00; Amount 40.00"
+            }
+          ],
+          "reason": "Output ID 20 value contains the complete and correct item amount.",
+          "request_id": "df7d9ff846763de3286c3b84331f41ec846cd7038faf1e3b60d63a9c7d7cd1d5",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 20,
+              "key": "9428",
+              "value": "SR: 13.5” WELDING GLOVE - GREEN (GS); Qty 4; RSP 10.00; Amount 40.00"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 43,
+              "key": "line_items[5].amount_rm",
+              "value": "40"
+            }
+          ],
+          "reason": "Output ID 43 correctly provides the Amount for Item 6.",
+          "request_id": "cd3bf9a826daf20ba347186ab3b4b3859ac91699bcc4f168ee66a6c015dbc0d3"
         }
       ]
     },
@@ -3057,6 +4607,20 @@
           ],
           "reason": "Output ID 27 contains the total quantity '45'.",
           "request_id": "1b1380ada7924045842561561db1ed91c8ffac8c9eb5b845f9594462ebc41589"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 44,
+              "key": "totals.total_qty",
+              "value": "45"
+            }
+          ],
+          "reason": "Output ID 44 correctly provides the total quantity.",
+          "request_id": "cd3bf9a826daf20ba347186ab3b4b3859ac91699bcc4f168ee66a6c015dbc0d3"
         }
       ]
     },
@@ -3129,6 +4693,34 @@
               "value": "411.50"
             }
           ]
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "8c939aa86e657e7328076474f128bd8e7b09cd32ee14d832743e9085f69da499",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 35,
+              "key": "411.50",
+              "value": "411.50"
+            }
+          ],
+          "reason": "Correct subtotal amount found with matching key and value.",
+          "request_id": "30a6144a54c17a18e3fb169f5d2a825917cc21193cfea5c734701f9f448a02b8"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 45,
+              "key": "totals.subtotal_excluded_gst_rm",
+              "value": "411.5"
+            }
+          ],
+          "reason": "Output ID 45 correctly provides the subtotal excluding GST.",
+          "request_id": "cd3bf9a826daf20ba347186ab3b4b3859ac91699bcc4f168ee66a6c015dbc0d3"
         }
       ],
       "synonyms": [
@@ -3162,6 +4754,34 @@
           ],
           "reason": "Output ID 31 provides the complete rounding value.",
           "request_id": "1b1380ada7924045842561561db1ed91c8ffac8c9eb5b845f9594462ebc41589"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "8c939aa86e657e7328076474f128bd8e7b09cd32ee14d832743e9085f69da499",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 44,
+              "key": "411.50",
+              "value": "0.01"
+            }
+          ],
+          "reason": "Correct rounding amount found with matching key and value.",
+          "request_id": "30a6144a54c17a18e3fb169f5d2a825917cc21193cfea5c734701f9f448a02b8"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 48,
+              "key": "totals.rounding_rm",
+              "value": "0.01"
+            }
+          ],
+          "reason": "Output ID 48 correctly provides the rounding amount.",
+          "request_id": "cd3bf9a826daf20ba347186ab3b4b3859ac91699bcc4f168ee66a6c015dbc0d3"
         }
       ]
     },
@@ -3177,6 +4797,11 @@
           "key": "GST Code",
           "value": "SR",
           "request_id": "8c5bdd1b7c44c5d054b7e35c4e23d19c90743dd6587466c8f9e55b881c2b3939"
+        },
+        {
+          "key": "gst_summary[0].tax_code",
+          "value": "SR",
+          "request_id": "cd3bf9a826daf20ba347186ab3b4b3859ac91699bcc4f168ee66a6c015dbc0d3"
         }
       ],
       "output_rulings": [
@@ -3285,6 +4910,20 @@
               "value": "SR"
             }
           ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 52,
+              "key": "gst_summary[0].tax_code",
+              "value": "SR"
+            }
+          ],
+          "reason": "Output ID 52 correctly identifies the tax code 'SR' in the GST summary.",
+          "request_id": "cd3bf9a826daf20ba347186ab3b4b3859ac91699bcc4f168ee66a6c015dbc0d3"
         }
       ]
     },
@@ -3351,6 +4990,20 @@
               "value": "6"
             }
           ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 53,
+              "key": "gst_summary[0].percentage",
+              "value": "6"
+            }
+          ],
+          "reason": "Output ID 53 correctly provides the percentage for SR tax code.",
+          "request_id": "cd3bf9a826daf20ba347186ab3b4b3859ac91699bcc4f168ee66a6c015dbc0d3"
         }
       ]
     },
@@ -3501,6 +5154,62 @@
           ],
           "reason": "The value \"411.50\" is already assigned to the subtotal field.",
           "request_id": "55ee0833fc93153f846986ed5bd8a5ca7ad6cf553bd73d14c2ac2857675fcb34"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 57,
+              "key": "Amount",
+              "value": "411.50"
+            }
+          ],
+          "reason": "Value matches the expected amount for SR tax summary.",
+          "request_id": "b7e9148a1bdbc2e13174d6097c0d2871775a2eb866b2b12739af7e20f51d2e6c"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "8c939aa86e657e7328076474f128bd8e7b09cd32ee14d832743e9085f69da499",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 56,
+              "key": "Amount",
+              "value": "411.50"
+            }
+          ],
+          "reason": "Correct SR amount found in GST summary table.",
+          "request_id": "30a6144a54c17a18e3fb169f5d2a825917cc21193cfea5c734701f9f448a02b8"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "5310a4a1c2667b07a099c0579a5aee3012ae20c8cd78d9b85e4d8ae4395ecf3b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 32,
+              "key": "Amount",
+              "value": "411.50"
+            }
+          ],
+          "reason": "Output ID 32 provides the complete and correct GST summary amount.",
+          "request_id": "df7d9ff846763de3286c3b84331f41ec846cd7038faf1e3b60d63a9c7d7cd1d5"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 54,
+              "key": "gst_summary[0].amount",
+              "value": "411.5"
+            }
+          ],
+          "reason": "Output ID 54 correctly provides the amount for SR tax code.",
+          "request_id": "cd3bf9a826daf20ba347186ab3b4b3859ac91699bcc4f168ee66a6c015dbc0d3"
         }
       ]
     },
@@ -3627,6 +5336,62 @@
           ],
           "reason": "The value \"24.69\" is already assigned to the total GST field.",
           "request_id": "55ee0833fc93153f846986ed5bd8a5ca7ad6cf553bd73d14c2ac2857675fcb34"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 58,
+              "key": "%",
+              "value": "24.69"
+            }
+          ],
+          "reason": "Value matches the expected GST amount for SR tax summary.",
+          "request_id": "b7e9148a1bdbc2e13174d6097c0d2871775a2eb866b2b12739af7e20f51d2e6c"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "8c939aa86e657e7328076474f128bd8e7b09cd32ee14d832743e9085f69da499",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 57,
+              "key": "GST",
+              "value": "24.69"
+            }
+          ],
+          "reason": "Correct SR GST amount found in GST summary table.",
+          "request_id": "30a6144a54c17a18e3fb169f5d2a825917cc21193cfea5c734701f9f448a02b8"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "5310a4a1c2667b07a099c0579a5aee3012ae20c8cd78d9b85e4d8ae4395ecf3b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 33,
+              "key": "GST",
+              "value": "24.69"
+            }
+          ],
+          "reason": "Output ID 33 provides the correct GST value for the SR tax code.",
+          "request_id": "ac1b7409867324c4695320b8418899e413445bf57ea8c922cd2b8acf1d57338a"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 55,
+              "key": "gst_summary[0].gst",
+              "value": "24.69"
+            }
+          ],
+          "reason": "Output ID 55 correctly provides the GST amount for SR tax code.",
+          "request_id": "cd3bf9a826daf20ba347186ab3b4b3859ac91699bcc4f168ee66a6c015dbc0d3"
         }
       ]
     },
@@ -3754,6 +5519,48 @@
           ],
           "reason": "The value \"411.50\" is already assigned to the subtotal field.",
           "request_id": "55ee0833fc93153f846986ed5bd8a5ca7ad6cf553bd73d14c2ac2857675fcb34"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "Amount",
+              "value": "411.50"
+            }
+          ],
+          "reason": "Value matches the expected total amount for GST summary.",
+          "request_id": "b7e9148a1bdbc2e13174d6097c0d2871775a2eb866b2b12739af7e20f51d2e6c"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "8c939aa86e657e7328076474f128bd8e7b09cd32ee14d832743e9085f69da499",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 60,
+              "key": "Amount",
+              "value": "411.50"
+            }
+          ],
+          "reason": "Correct total amount found in GST summary table.",
+          "request_id": "30a6144a54c17a18e3fb169f5d2a825917cc21193cfea5c734701f9f448a02b8"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "5310a4a1c2667b07a099c0579a5aee3012ae20c8cd78d9b85e4d8ae4395ecf3b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 34,
+              "key": "Total",
+              "value": "411.50; GST 24.69"
+            }
+          ],
+          "reason": "Output ID 34 contains the correct total amount for the GST summary.",
+          "request_id": "ac1b7409867324c4695320b8418899e413445bf57ea8c922cd2b8acf1d57338a"
         }
       ]
     },
@@ -3896,6 +5703,61 @@
           ],
           "reason": "The value \"24.69\" is already assigned to the total GST field.",
           "request_id": "55ee0833fc93153f846986ed5bd8a5ca7ad6cf553bd73d14c2ac2857675fcb34"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "195229c2221dbe03f18b3e544c5a580ba202b2fb9f23c59542892d6914349b89",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 16,
+              "key": "Total:",
+              "value": "411.50\n24.69"
+            }
+          ],
+          "reason": "Value matches the expected total GST amount for GST summary.",
+          "request_id": "b7e9148a1bdbc2e13174d6097c0d2871775a2eb866b2b12739af7e20f51d2e6c"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "8c939aa86e657e7328076474f128bd8e7b09cd32ee14d832743e9085f69da499",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 61,
+              "key": "GST",
+              "value": "24.69"
+            }
+          ],
+          "reason": "Correct total GST amount found in GST summary table.",
+          "request_id": "30a6144a54c17a18e3fb169f5d2a825917cc21193cfea5c734701f9f448a02b8"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "5310a4a1c2667b07a099c0579a5aee3012ae20c8cd78d9b85e4d8ae4395ecf3b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 33,
+              "key": "GST",
+              "value": "24.69"
+            },
+            {
+              "output_id": 34,
+              "key": "Total",
+              "value": "411.50; GST 24.69"
+            }
+          ],
+          "reason": "Output ID 34 contains the correct total GST value for the GST summary.",
+          "request_id": "ac1b7409867324c4695320b8418899e413445bf57ea8c922cd2b8acf1d57338a",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 34,
+              "key": "Total",
+              "value": "411.50; GST 24.69"
+            }
+          ]
         }
       ]
     },
@@ -3929,6 +5791,34 @@
           ],
           "reason": "Output ID 29 provides the complete discount value.",
           "request_id": "1b1380ada7924045842561561db1ed91c8ffac8c9eb5b845f9594462ebc41589"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "8c939aa86e657e7328076474f128bd8e7b09cd32ee14d832743e9085f69da499",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 38,
+              "key": "411.50",
+              "value": "0.00"
+            }
+          ],
+          "reason": "Correct discount amount found with matching key and value.",
+          "request_id": "30a6144a54c17a18e3fb169f5d2a825917cc21193cfea5c734701f9f448a02b8"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 46,
+              "key": "totals.discount_rm",
+              "value": "0"
+            }
+          ],
+          "reason": "Output ID 46 correctly provides the discount amount.",
+          "request_id": "cd3bf9a826daf20ba347186ab3b4b3859ac91699bcc4f168ee66a6c015dbc0d3"
         }
       ]
     },
@@ -3990,6 +5880,34 @@
           ],
           "reason": "Output ID 34 provides the complete change amount.",
           "request_id": "1b1380ada7924045842561561db1ed91c8ffac8c9eb5b845f9594462ebc41589"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "8c939aa86e657e7328076474f128bd8e7b09cd32ee14d832743e9085f69da499",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 53,
+              "key": "411.50",
+              "value": "0.00"
+            }
+          ],
+          "reason": "Correct change amount found with matching key and value.",
+          "request_id": "30a6144a54c17a18e3fb169f5d2a825917cc21193cfea5c734701f9f448a02b8"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 51,
+              "key": "totals.change_rm",
+              "value": "0"
+            }
+          ],
+          "reason": "Output ID 51 correctly provides the change amount.",
+          "request_id": "cd3bf9a826daf20ba347186ab3b4b3859ac91699bcc4f168ee66a6c015dbc0d3"
         }
       ]
     },
@@ -4041,6 +5959,27 @@
               "value": "TEL: 07-386 7524 FAX: 07-386 3793"
             }
           ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "company_info.telephone",
+              "value": "07-386 7524"
+            }
+          ],
+          "reason": "Output ID 4 provides the complete and correct telephone number.",
+          "request_id": "e645e4f9f99dac2488ed94faa117d38b29346375054655f7233914ef76af22fc"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "company_info.telephone",
+          "value": "07-386 7524",
+          "request_id": "e645e4f9f99dac2488ed94faa117d38b29346375054655f7233914ef76af22fc"
         }
       ]
     },
@@ -4100,6 +6039,27 @@
               "value": "TEL: 07-386 7524 FAX: 07-386 3793"
             }
           ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "company_info.fax",
+              "value": "07-386 3793"
+            }
+          ],
+          "reason": "Output ID 5 provides the complete and correct fax number.",
+          "request_id": "e645e4f9f99dac2488ed94faa117d38b29346375054655f7233914ef76af22fc"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "company_info.fax",
+          "value": "07-386 3793",
+          "request_id": "e645e4f9f99dac2488ed94faa117d38b29346375054655f7233914ef76af22fc"
         }
       ]
     },
@@ -4151,6 +6111,27 @@
               "value": "Cashier: USER"
             }
           ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 11,
+              "key": "document_info.cashier",
+              "value": "USER"
+            }
+          ],
+          "reason": "Output ID 11 provides the complete and correct cashier name.",
+          "request_id": "e645e4f9f99dac2488ed94faa117d38b29346375054655f7233914ef76af22fc"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "document_info.cashier",
+          "value": "USER",
+          "request_id": "e645e4f9f99dac2488ed94faa117d38b29346375054655f7233914ef76af22fc"
         }
       ]
     },
@@ -4202,6 +6183,27 @@
               "value": "Date. 09/02/2018"
             }
           ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 12,
+              "key": "document_info.date",
+              "value": "09/02/2018"
+            }
+          ],
+          "reason": "Output ID 12 provides the complete and correct document date.",
+          "request_id": "e645e4f9f99dac2488ed94faa117d38b29346375054655f7233914ef76af22fc"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "document_info.date",
+          "value": "09/02/2018",
+          "request_id": "e645e4f9f99dac2488ed94faa117d38b29346375054655f7233914ef76af22fc"
         }
       ]
     },
@@ -4261,6 +6263,27 @@
               "value": "Time: 08:32:00"
             }
           ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 13,
+              "key": "document_info.time",
+              "value": "08:32:00"
+            }
+          ],
+          "reason": "Output ID 13 provides the complete and correct document time.",
+          "request_id": "e645e4f9f99dac2488ed94faa117d38b29346375054655f7233914ef76af22fc"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "document_info.time",
+          "value": "08:32:00",
+          "request_id": "e645e4f9f99dac2488ed94faa117d38b29346375054655f7233914ef76af22fc"
         }
       ]
     },
@@ -4312,6 +6335,34 @@
               "value": "24.69"
             }
           ]
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "8c939aa86e657e7328076474f128bd8e7b09cd32ee14d832743e9085f69da499",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 41,
+              "key": "411.50",
+              "value": "24.69"
+            }
+          ],
+          "reason": "Correct total GST amount found with matching key and value.",
+          "request_id": "30a6144a54c17a18e3fb169f5d2a825917cc21193cfea5c734701f9f448a02b8"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 47,
+              "key": "totals.total_gst_rm",
+              "value": "24.69"
+            }
+          ],
+          "reason": "Output ID 47 correctly provides the total GST amount.",
+          "request_id": "cd3bf9a826daf20ba347186ab3b4b3859ac91699bcc4f168ee66a6c015dbc0d3"
         }
       ]
     },
@@ -4331,6 +6382,34 @@
           ],
           "reason": "Output ID 32 provides the complete total amount.",
           "request_id": "1b1380ada7924045842561561db1ed91c8ffac8c9eb5b845f9594462ebc41589"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "8c939aa86e657e7328076474f128bd8e7b09cd32ee14d832743e9085f69da499",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 47,
+              "key": "411.50",
+              "value": "436.20"
+            }
+          ],
+          "reason": "Correct total amount found with matching key and value.",
+          "request_id": "30a6144a54c17a18e3fb169f5d2a825917cc21193cfea5c734701f9f448a02b8"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 49,
+              "key": "totals.total_rm",
+              "value": "436.2"
+            }
+          ],
+          "reason": "Output ID 49 correctly provides the total amount.",
+          "request_id": "cd3bf9a826daf20ba347186ab3b4b3859ac91699bcc4f168ee66a6c015dbc0d3"
         }
       ]
     },
@@ -4350,6 +6429,34 @@
           ],
           "reason": "Output ID 33 provides the complete cash amount.",
           "request_id": "1b1380ada7924045842561561db1ed91c8ffac8c9eb5b845f9594462ebc41589"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "8c939aa86e657e7328076474f128bd8e7b09cd32ee14d832743e9085f69da499",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 50,
+              "key": "411.50",
+              "value": "436.20"
+            }
+          ],
+          "reason": "Correct cash amount found with matching key and value.",
+          "request_id": "30a6144a54c17a18e3fb169f5d2a825917cc21193cfea5c734701f9f448a02b8"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "80752e843d4b6e4ae41ec97a8c7034d4e81a5a3bc60656d695fe26d7fd088437",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 50,
+              "key": "totals.cash_rm",
+              "value": "436.2"
+            }
+          ],
+          "reason": "Output ID 50 correctly provides the cash payment amount.",
+          "request_id": "cd3bf9a826daf20ba347186ab3b4b3859ac91699bcc4f168ee66a6c015dbc0d3"
         }
       ]
     }

@@ -32,6 +32,83 @@
           ],
           "reason": "Key 'Page:' directly matches reference key and value is complete.",
           "request_id": "ed310923b89243e8efacc30603644357425e386881d4921fb22d3eddfc50b2b2"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "Page: 43",
+              "value": "of 75"
+            },
+            {
+              "output_id": 77,
+              "key": "",
+              "value": "75"
+            }
+          ],
+          "reason": "Output ID 3's key and value combine to form the complete page number.",
+          "request_id": "20f08a4e28e33a588439711e221349438f4a62dbb29b3c004a41a9c09ca39fbb",
+          "rejected_because": "incomplete value coverage",
+          "gemini_picked": [
+            {
+              "output_id": 3,
+              "key": "Page: 43",
+              "value": "of 75"
+            }
+          ]
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1246eb689bb2bb055048f1bc38e59fc653d71456e4fda10c1edbfd7464aed58c",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "header_box",
+              "value": "Document Number: GOBLH2SNVT Client Number: 419355310 Issue Date: 07-07-2004 Page: 43 of 75"
+            }
+          ],
+          "reason": "Value \"43 of 75\" is correctly extracted within the header box.",
+          "request_id": "b3f399af902fec09aae0f18207e1bf23fefa0da1e8e3d3391d20e03cee118fd6",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 3,
+              "key": "header_box",
+              "value": "Document Number: GOBLH2SNVT Client Number: 419355310 Issue Date: 07-07-2004 Page: 43 of 75"
+            }
+          ]
+        },
+        {
+          "engine": "ovisocr3",
+          "output": "7f953c7a17769f614f6583939e7c2ae58163ecf07729d074879136c81f7a28ef",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "Page: 43 of 75",
+              "value": "43 of 75"
+            }
+          ],
+          "reason": "Value matches expected; key includes value, so not a synonym.",
+          "request_id": "de040012a7198e04f88eec6924c0aa9b2c2340768666e6a1841833f205128c68"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "document_info.page",
+              "value": "43 of 75"
+            }
+          ],
+          "reason": "Output ID 4 correctly provides the page number for the document.",
+          "request_id": "743c753602986dd9eb9bb47afb11c8d0c76d9d39a18a98130c78abeaaa1f9d95"
         }
       ],
       "synonyms": [
@@ -39,6 +116,11 @@
           "key": "Page:",
           "value": "43 of 75",
           "request_id": "ed310923b89243e8efacc30603644357425e386881d4921fb22d3eddfc50b2b2"
+        },
+        {
+          "key": "document_info.page",
+          "value": "43 of 75",
+          "request_id": "743c753602986dd9eb9bb47afb11c8d0c76d9d39a18a98130c78abeaaa1f9d95"
         }
       ]
     },
@@ -136,6 +218,48 @@
           ],
           "reason": "Expected null, but no empty output with matching key found. Output 5 contains data.",
           "request_id": "e3ba552064b902a8009b445e4edf81112480871cfd6dbccd5d669db4e2514e4c"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "Sender / Reference Number",
+              "value": ""
+            }
+          ],
+          "reason": "Correctly identifies the empty sender/reference number for Shipment 1.",
+          "request_id": "1873427ba42389eb86758a36dec6bfa85b6d75f9d88d91f3c5bf0d60f0e1c942"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "Sender/Reference\nNumber",
+              "value": ""
+            }
+          ],
+          "reason": "Output ID 6 is an empty field with the correct key for Shipment 1.",
+          "request_id": "20f08a4e28e33a588439711e221349438f4a62dbb29b3c004a41a9c09ca39fbb"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "billing_receipt[0].sender_reference_number",
+              "value": ""
+            }
+          ],
+          "reason": "Output ID 6 correctly provides the empty sender reference number for Shipment 1.",
+          "request_id": "743c753602986dd9eb9bb47afb11c8d0c76d9d39a18a98130c78abeaaa1f9d95"
         }
       ]
     },
@@ -181,6 +305,20 @@
           ],
           "reason": "The date '09-21-1963' is correctly extracted from the shipment details in output 5.",
           "request_id": "e3ba552064b902a8009b445e4edf81112480871cfd6dbccd5d669db4e2514e4c"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 7,
+              "key": "billing_receipt[0].date",
+              "value": "09-21-1963"
+            }
+          ],
+          "reason": "Output ID 7 correctly provides the date for Shipment 1.",
+          "request_id": "743c753602986dd9eb9bb47afb11c8d0c76d9d39a18a98130c78abeaaa1f9d95"
         }
       ]
     },
@@ -253,6 +391,49 @@
               "value": "Shipment Number Sender / Reference Number Date Dispatch Station / Sender Receiving Station / Recipient Type of Service / Charge Weight in Kg Number of Shipments Base Charge Description of Additional Charges Additional Charges VAT / Code Gross Value\n7783076164 09-21-1963 POUROS - KSHLERIN 2477 Bernhard Junctions EAST DARIOFURT, 55052-4067 HANE, HEGMANN AND JASKOLSKI 54816 N Jefferson Street COSTA MESA, 33645-7445 EXPRESS WORLDWIDE 40 7 78.51 HANDLING CHARGE 7.4 0.99 11.47\n\nREMOTE AREA SURCHARGE 8.44 0.85 28.31\nSTORAGE FEE 3.42 0.91 21.52\nFUEL EFFICIENCY LEVY 2.97 3.13 21.19\nOUT-OF-HOURS DELIVERY FEE 6.03 4.95 47.74\n3615423843 08-14-1982 BAYER, CORMIER AND TERRY 2922 Mante Key NEW NORWOOD, 23585-4721 SCHOWALTER, STEHR AND GUSIKOWSKI 551 St John's Road PORT KENNEDYWORTH, 27259-2342 ECONOMY SELECT 7.5 4 199.78 EXPRESS HANDLING FEE 9.52 2.13 34.57\nCUSTOMS DUTY 2.23 2.52 43.92\nWEEKEND DELIVERY FEE 8.08 3.34 49.37\nSECURITY SURCHARGE 5.08 1.94 23.41\nOVERSIZED PACKAGE FEE 6.4 2.36 14.36\n0199849294 WH4EHYLISO 01-13-1987 WEST - HUDSON 1611 Liberty Street CLINTFORT, 29805-0058 BEIER LLC 527 Emard Common FORT DELLAFURT, 76630-3695 DOMESTIC PRIORITY 10.1 9 85.85 LATE PAYMENT PENALTY 2.84 3.2 27.94\nURBAN CONGESTION CHARGE 9.16 1.66 14.27"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 23,
+              "key": "Dispatch Station/\nSender",
+              "value": "POUROS\nKSHLERIN"
+            },
+            {
+              "output_id": 43,
+              "key": "Dispatch Station/\nSender",
+              "value": "2477 Bernhard"
+            },
+            {
+              "output_id": 44,
+              "key": "Type of Service/\nCharge",
+              "value": "Junctions"
+            },
+            {
+              "output_id": 55,
+              "key": "Dispatch Station/\nSender",
+              "value": "EAST DARIOFURT,\n55052-4067"
+            }
+          ],
+          "reason": "These output IDs combine to form the complete dispatch station/sender address for Shipment 1.",
+          "request_id": "20f08a4e28e33a588439711e221349438f4a62dbb29b3c004a41a9c09ca39fbb"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 8,
+              "key": "billing_receipt[0].dispatch_station_sender",
+              "value": "POUROS - KSHLERIN\n2477 Bernhard Junctions\nEAST DARIOFURT, 55052-4067"
+            }
+          ],
+          "reason": "Output ID 8 correctly provides the dispatch station and sender for Shipment 1.",
+          "request_id": "743c753602986dd9eb9bb47afb11c8d0c76d9d39a18a98130c78abeaaa1f9d95"
         }
       ]
     },
@@ -345,6 +526,63 @@
               "value": "Shipment Number Sender / Reference Number Date Dispatch Station / Sender Receiving Station / Recipient Type of Service / Charge Weight in Kg Number of Shipments Base Charge Description of Additional Charges Additional Charges VAT / Code Gross Value\n7783076164 09-21-1963 POUROS - KSHLERIN 2477 Bernhard Junctions EAST DARIOFURT, 55052-4067 HANE, HEGMANN AND JASKOLSKI 54816 N Jefferson Street COSTA MESA, 33645-7445 EXPRESS WORLDWIDE 40 7 78.51 HANDLING CHARGE 7.4 0.99 11.47\n\nREMOTE AREA SURCHARGE 8.44 0.85 28.31\nSTORAGE FEE 3.42 0.91 21.52\nFUEL EFFICIENCY LEVY 2.97 3.13 21.19\nOUT-OF-HOURS DELIVERY FEE 6.03 4.95 47.74\n3615423843 08-14-1982 BAYER, CORMIER AND TERRY 2922 Mante Key NEW NORWOOD, 23585-4721 SCHOWALTER, STEHR AND GUSIKOWSKI 551 St John's Road PORT KENNEDYWORTH, 27259-2342 ECONOMY SELECT 7.5 4 199.78 EXPRESS HANDLING FEE 9.52 2.13 34.57\nCUSTOMS DUTY 2.23 2.52 43.92\nWEEKEND DELIVERY FEE 8.08 3.34 49.37\nSECURITY SURCHARGE 5.08 1.94 23.41\nOVERSIZED PACKAGE FEE 6.4 2.36 14.36\n0199849294 WH4EHYLISO 01-13-1987 WEST - HUDSON 1611 Liberty Street CLINTFORT, 29805-0058 BEIER LLC 527 Emard Common FORT DELLAFURT, 76630-3695 DOMESTIC PRIORITY 10.1 9 85.85 LATE PAYMENT PENALTY 2.84 3.2 27.94\nURBAN CONGESTION CHARGE 9.16 1.66 14.27"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 24,
+              "key": "Type of Service/\nCharge",
+              "value": "HANE, HEGMANN"
+            },
+            {
+              "output_id": 25,
+              "key": "Receiving Station/\nRecipient",
+              "value": "AND JASKOLSKI"
+            },
+            {
+              "output_id": 45,
+              "key": "Receiving Station/\nRecipient",
+              "value": "54816 N Jefferson\nStreet"
+            },
+            {
+              "output_id": 56,
+              "key": "Type of Service/\nCharge",
+              "value": "COSTA MESA.\n33645-7445"
+            }
+          ],
+          "reason": "These output IDs combine to form the complete receiving station/recipient address for Shipment 1.",
+          "request_id": "20f08a4e28e33a588439711e221349438f4a62dbb29b3c004a41a9c09ca39fbb"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "Receiving Station / Recipient[0]",
+              "value": "HANE, HEGMANN AND JASKOLSKI; 54816 N Jefferson Street; COSTA MESA, 33645-7445"
+            }
+          ],
+          "reason": "Value and shipment index match the reference.",
+          "request_id": "5d3b2898da033bd1c8301ed28794d34b336b818f2ba1a70bd6fa45e102ec6104"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 9,
+              "key": "billing_receipt[0].receiving_station_recipient",
+              "value": "HANE, HEGMANN AND JASKOLSKI\n54816 N Jefferson Street\nCOSTA MESA, 33645-7445"
+            }
+          ],
+          "reason": "Output ID 9 correctly provides the receiving station and recipient for Shipment 1.",
+          "request_id": "743c753602986dd9eb9bb47afb11c8d0c76d9d39a18a98130c78abeaaa1f9d95"
         }
       ]
     },
@@ -398,6 +636,48 @@
               "value": "Shipment Number Sender / Reference Number Date Dispatch Station / Sender Receiving Station / Recipient Type of Service / Charge Weight in Kg Number of Shipments Base Charge Description of Additional Charges Additional Charges VAT / Code Gross Value\n7783076164 09-21-1963 POUROS - KSHLERIN 2477 Bernhard Junctions EAST DARIOFURT, 55052-4067 HANE, HEGMANN AND JASKOLSKI 54816 N Jefferson Street COSTA MESA, 33645-7445 EXPRESS WORLDWIDE 40 7 78.51 HANDLING CHARGE 7.4 0.99 11.47\n\nREMOTE AREA SURCHARGE 8.44 0.85 28.31\nSTORAGE FEE 3.42 0.91 21.52\nFUEL EFFICIENCY LEVY 2.97 3.13 21.19\nOUT-OF-HOURS DELIVERY FEE 6.03 4.95 47.74\n3615423843 08-14-1982 BAYER, CORMIER AND TERRY 2922 Mante Key NEW NORWOOD, 23585-4721 SCHOWALTER, STEHR AND GUSIKOWSKI 551 St John's Road PORT KENNEDYWORTH, 27259-2342 ECONOMY SELECT 7.5 4 199.78 EXPRESS HANDLING FEE 9.52 2.13 34.57\nCUSTOMS DUTY 2.23 2.52 43.92\nWEEKEND DELIVERY FEE 8.08 3.34 49.37\nSECURITY SURCHARGE 5.08 1.94 23.41\nOVERSIZED PACKAGE FEE 6.4 2.36 14.36\n0199849294 WH4EHYLISO 01-13-1987 WEST - HUDSON 1611 Liberty Street CLINTFORT, 29805-0058 BEIER LLC 527 Emard Common FORT DELLAFURT, 76630-3695 DOMESTIC PRIORITY 10.1 9 85.85 LATE PAYMENT PENALTY 2.84 3.2 27.94\nURBAN CONGESTION CHARGE 9.16 1.66 14.27"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 9,
+              "key": "Type of Service/\nCharge",
+              "value": "EXPRESS\nWORLDWIDE"
+            }
+          ],
+          "reason": "Output ID 9 provides the complete and correct type of service for Shipment 1.",
+          "request_id": "20f08a4e28e33a588439711e221349438f4a62dbb29b3c004a41a9c09ca39fbb"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 20,
+              "key": "Type of Service / Charges[0]",
+              "value": "EXPRESS WORLDWIDE"
+            }
+          ],
+          "reason": "Value and shipment index match the reference.",
+          "request_id": "5d3b2898da033bd1c8301ed28794d34b336b818f2ba1a70bd6fa45e102ec6104"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 10,
+              "key": "billing_receipt[0].type_of_service_charge",
+              "value": "EXPRESS WORLDWIDE"
+            }
+          ],
+          "reason": "Output ID 10 correctly provides the type of service/charge for Shipment 1.",
+          "request_id": "743c753602986dd9eb9bb47afb11c8d0c76d9d39a18a98130c78abeaaa1f9d95"
         }
       ]
     },
@@ -451,6 +731,34 @@
               "value": "Shipment Number Sender / Reference Number Date Dispatch Station / Sender Receiving Station / Recipient Type of Service / Charge Weight in Kg Number of Shipments Base Charge Description of Additional Charges Additional Charges VAT / Code Gross Value\n7783076164 09-21-1963 POUROS - KSHLERIN 2477 Bernhard Junctions EAST DARIOFURT, 55052-4067 HANE, HEGMANN AND JASKOLSKI 54816 N Jefferson Street COSTA MESA, 33645-7445 EXPRESS WORLDWIDE 40 7 78.51 HANDLING CHARGE 7.4 0.99 11.47\n\nREMOTE AREA SURCHARGE 8.44 0.85 28.31\nSTORAGE FEE 3.42 0.91 21.52\nFUEL EFFICIENCY LEVY 2.97 3.13 21.19\nOUT-OF-HOURS DELIVERY FEE 6.03 4.95 47.74\n3615423843 08-14-1982 BAYER, CORMIER AND TERRY 2922 Mante Key NEW NORWOOD, 23585-4721 SCHOWALTER, STEHR AND GUSIKOWSKI 551 St John's Road PORT KENNEDYWORTH, 27259-2342 ECONOMY SELECT 7.5 4 199.78 EXPRESS HANDLING FEE 9.52 2.13 34.57\nCUSTOMS DUTY 2.23 2.52 43.92\nWEEKEND DELIVERY FEE 8.08 3.34 49.37\nSECURITY SURCHARGE 5.08 1.94 23.41\nOVERSIZED PACKAGE FEE 6.4 2.36 14.36\n0199849294 WH4EHYLISO 01-13-1987 WEST - HUDSON 1611 Liberty Street CLINTFORT, 29805-0058 BEIER LLC 527 Emard Common FORT DELLAFURT, 76630-3695 DOMESTIC PRIORITY 10.1 9 85.85 LATE PAYMENT PENALTY 2.84 3.2 27.94\nURBAN CONGESTION CHARGE 9.16 1.66 14.27"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 10,
+              "key": "Receiving Station/\nRecipient",
+              "value": "40"
+            }
+          ],
+          "reason": "Output ID 10 provides the complete and correct weight in Kg for Shipment 1.",
+          "request_id": "20f08a4e28e33a588439711e221349438f4a62dbb29b3c004a41a9c09ca39fbb"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 11,
+              "key": "billing_receipt[0].weight_in_kg",
+              "value": "40"
+            }
+          ],
+          "reason": "Output ID 11 correctly provides the weight in Kg for Shipment 1.",
+          "request_id": "743c753602986dd9eb9bb47afb11c8d0c76d9d39a18a98130c78abeaaa1f9d95"
         }
       ]
     },
@@ -504,6 +812,34 @@
               "value": "Shipment Number Sender / Reference Number Date Dispatch Station / Sender Receiving Station / Recipient Type of Service / Charge Weight in Kg Number of Shipments Base Charge Description of Additional Charges Additional Charges VAT / Code Gross Value\n7783076164 09-21-1963 POUROS - KSHLERIN 2477 Bernhard Junctions EAST DARIOFURT, 55052-4067 HANE, HEGMANN AND JASKOLSKI 54816 N Jefferson Street COSTA MESA, 33645-7445 EXPRESS WORLDWIDE 40 7 78.51 HANDLING CHARGE 7.4 0.99 11.47\n\nREMOTE AREA SURCHARGE 8.44 0.85 28.31\nSTORAGE FEE 3.42 0.91 21.52\nFUEL EFFICIENCY LEVY 2.97 3.13 21.19\nOUT-OF-HOURS DELIVERY FEE 6.03 4.95 47.74\n3615423843 08-14-1982 BAYER, CORMIER AND TERRY 2922 Mante Key NEW NORWOOD, 23585-4721 SCHOWALTER, STEHR AND GUSIKOWSKI 551 St John's Road PORT KENNEDYWORTH, 27259-2342 ECONOMY SELECT 7.5 4 199.78 EXPRESS HANDLING FEE 9.52 2.13 34.57\nCUSTOMS DUTY 2.23 2.52 43.92\nWEEKEND DELIVERY FEE 8.08 3.34 49.37\nSECURITY SURCHARGE 5.08 1.94 23.41\nOVERSIZED PACKAGE FEE 6.4 2.36 14.36\n0199849294 WH4EHYLISO 01-13-1987 WEST - HUDSON 1611 Liberty Street CLINTFORT, 29805-0058 BEIER LLC 527 Emard Common FORT DELLAFURT, 76630-3695 DOMESTIC PRIORITY 10.1 9 85.85 LATE PAYMENT PENALTY 2.84 3.2 27.94\nURBAN CONGESTION CHARGE 9.16 1.66 14.27"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 12,
+              "key": "Weight in Kg",
+              "value": "7"
+            }
+          ],
+          "reason": "Output ID 12 provides the complete and correct number of shipments for Shipment 1.",
+          "request_id": "20f08a4e28e33a588439711e221349438f4a62dbb29b3c004a41a9c09ca39fbb"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 12,
+              "key": "billing_receipt[0].number_of_shipments",
+              "value": "7"
+            }
+          ],
+          "reason": "Output ID 12 correctly provides the number of shipments for Shipment 1.",
+          "request_id": "743c753602986dd9eb9bb47afb11c8d0c76d9d39a18a98130c78abeaaa1f9d95"
         }
       ]
     },
@@ -557,6 +893,34 @@
               "value": "Shipment Number Sender / Reference Number Date Dispatch Station / Sender Receiving Station / Recipient Type of Service / Charge Weight in Kg Number of Shipments Base Charge Description of Additional Charges Additional Charges VAT / Code Gross Value\n7783076164 09-21-1963 POUROS - KSHLERIN 2477 Bernhard Junctions EAST DARIOFURT, 55052-4067 HANE, HEGMANN AND JASKOLSKI 54816 N Jefferson Street COSTA MESA, 33645-7445 EXPRESS WORLDWIDE 40 7 78.51 HANDLING CHARGE 7.4 0.99 11.47\n\nREMOTE AREA SURCHARGE 8.44 0.85 28.31\nSTORAGE FEE 3.42 0.91 21.52\nFUEL EFFICIENCY LEVY 2.97 3.13 21.19\nOUT-OF-HOURS DELIVERY FEE 6.03 4.95 47.74\n3615423843 08-14-1982 BAYER, CORMIER AND TERRY 2922 Mante Key NEW NORWOOD, 23585-4721 SCHOWALTER, STEHR AND GUSIKOWSKI 551 St John's Road PORT KENNEDYWORTH, 27259-2342 ECONOMY SELECT 7.5 4 199.78 EXPRESS HANDLING FEE 9.52 2.13 34.57\nCUSTOMS DUTY 2.23 2.52 43.92\nWEEKEND DELIVERY FEE 8.08 3.34 49.37\nSECURITY SURCHARGE 5.08 1.94 23.41\nOVERSIZED PACKAGE FEE 6.4 2.36 14.36\n0199849294 WH4EHYLISO 01-13-1987 WEST - HUDSON 1611 Liberty Street CLINTFORT, 29805-0058 BEIER LLC 527 Emard Common FORT DELLAFURT, 76630-3695 DOMESTIC PRIORITY 10.1 9 85.85 LATE PAYMENT PENALTY 2.84 3.2 27.94\nURBAN CONGESTION CHARGE 9.16 1.66 14.27"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 14,
+              "key": "Number of\nShipments",
+              "value": "78.51"
+            }
+          ],
+          "reason": "Output ID 14 provides the complete and correct base charge for Shipment 1.",
+          "request_id": "20f08a4e28e33a588439711e221349438f4a62dbb29b3c004a41a9c09ca39fbb"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 13,
+              "key": "billing_receipt[0].base_charge",
+              "value": "78.51"
+            }
+          ],
+          "reason": "Output ID 13 correctly provides the base charge for Shipment 1.",
+          "request_id": "743c753602986dd9eb9bb47afb11c8d0c76d9d39a18a98130c78abeaaa1f9d95"
         }
       ]
     },
@@ -654,6 +1018,48 @@
           ],
           "reason": "Expected null, but no empty output with matching key found. Output 5 contains data.",
           "request_id": "e3ba552064b902a8009b445e4edf81112480871cfd6dbccd5d669db4e2514e4c"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 71,
+              "key": "Sender / Reference Number",
+              "value": ""
+            }
+          ],
+          "reason": "Correctly identifies the empty sender/reference number for Shipment 2.",
+          "request_id": "1873427ba42389eb86758a36dec6bfa85b6d75f9d88d91f3c5bf0d60f0e1c942"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 72,
+              "key": "Sender/Reference\nNumber",
+              "value": ""
+            }
+          ],
+          "reason": "Output ID 72 is an empty field with the correct key for Shipment 2.",
+          "request_id": "20f08a4e28e33a588439711e221349438f4a62dbb29b3c004a41a9c09ca39fbb"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 35,
+              "key": "billing_receipt[1].sender_reference_number",
+              "value": ""
+            }
+          ],
+          "reason": "Output ID 35 correctly provides the empty sender reference number for Shipment 2.",
+          "request_id": "743c753602986dd9eb9bb47afb11c8d0c76d9d39a18a98130c78abeaaa1f9d95"
         }
       ]
     },
@@ -721,6 +1127,20 @@
               "value": "Shipment Number Sender / Reference Number Date Dispatch Station / Sender Receiving Station / Recipient Type of Service / Charge Weight in Kg Number of Shipments Base Charge Description of Additional Charges Additional Charges VAT / Code Gross Value\n7783076164 09-21-1963 POUROS - KSHLERIN 2477 Bernhard Junctions EAST DARIOFURT, 55052-4067 HANE, HEGMANN AND JASKOLSKI 54816 N Jefferson Street COSTA MESA, 33645-7445 EXPRESS WORLDWIDE 40 7 78.51 HANDLING CHARGE 7.4 0.99 11.47\n\nREMOTE AREA SURCHARGE 8.44 0.85 28.31\nSTORAGE FEE 3.42 0.91 21.52\nFUEL EFFICIENCY LEVY 2.97 3.13 21.19\nOUT-OF-HOURS DELIVERY FEE 6.03 4.95 47.74\n3615423843 08-14-1982 BAYER, CORMIER AND TERRY 2922 Mante Key NEW NORWOOD, 23585-4721 SCHOWALTER, STEHR AND GUSIKOWSKI 551 St John's Road PORT KENNEDYWORTH, 27259-2342 ECONOMY SELECT 7.5 4 199.78 EXPRESS HANDLING FEE 9.52 2.13 34.57\nCUSTOMS DUTY 2.23 2.52 43.92\nWEEKEND DELIVERY FEE 8.08 3.34 49.37\nSECURITY SURCHARGE 5.08 1.94 23.41\nOVERSIZED PACKAGE FEE 6.4 2.36 14.36\n0199849294 WH4EHYLISO 01-13-1987 WEST - HUDSON 1611 Liberty Street CLINTFORT, 29805-0058 BEIER LLC 527 Emard Common FORT DELLAFURT, 76630-3695 DOMESTIC PRIORITY 10.1 9 85.85 LATE PAYMENT PENALTY 2.84 3.2 27.94\nURBAN CONGESTION CHARGE 9.16 1.66 14.27"
             }
           ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 36,
+              "key": "billing_receipt[1].date",
+              "value": "08-14-1982"
+            }
+          ],
+          "reason": "Output ID 36 correctly provides the date for Shipment 2.",
+          "request_id": "743c753602986dd9eb9bb47afb11c8d0c76d9d39a18a98130c78abeaaa1f9d95"
         }
       ]
     },
@@ -779,6 +1199,58 @@
               "value": "Shipment Number Sender / Reference Number Date Dispatch Station / Sender Receiving Station / Recipient Type of Service / Charge Weight in Kg Number of Shipments Base Charge Description of Additional Charges Additional Charges VAT / Code Gross Value\n7783076164 09-21-1963 POUROS - KSHLERIN 2477 Bernhard Junctions EAST DARIOFURT, 55052-4067 HANE, HEGMANN AND JASKOLSKI 54816 N Jefferson Street COSTA MESA, 33645-7445 EXPRESS WORLDWIDE 40 7 78.51 HANDLING CHARGE 7.4 0.99 11.47\n\nREMOTE AREA SURCHARGE 8.44 0.85 28.31\nSTORAGE FEE 3.42 0.91 21.52\nFUEL EFFICIENCY LEVY 2.97 3.13 21.19\nOUT-OF-HOURS DELIVERY FEE 6.03 4.95 47.74\n3615423843 08-14-1982 BAYER, CORMIER AND TERRY 2922 Mante Key NEW NORWOOD, 23585-4721 SCHOWALTER, STEHR AND GUSIKOWSKI 551 St John's Road PORT KENNEDYWORTH, 27259-2342 ECONOMY SELECT 7.5 4 199.78 EXPRESS HANDLING FEE 9.52 2.13 34.57\nCUSTOMS DUTY 2.23 2.52 43.92\nWEEKEND DELIVERY FEE 8.08 3.34 49.37\nSECURITY SURCHARGE 5.08 1.94 23.41\nOVERSIZED PACKAGE FEE 6.4 2.36 14.36\n0199849294 WH4EHYLISO 01-13-1987 WEST - HUDSON 1611 Liberty Street CLINTFORT, 29805-0058 BEIER LLC 527 Emard Common FORT DELLAFURT, 76630-3695 DOMESTIC PRIORITY 10.1 9 85.85 LATE PAYMENT PENALTY 2.84 3.2 27.94\nURBAN CONGESTION CHARGE 9.16 1.66 14.27"
             }
           ]
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 73,
+              "key": "Dispatch Station / Sender",
+              "value": "BAYER, CORMIER AND TERRY 2922 Mante Key NEW NORWOOD, 23585-4721"
+            }
+          ],
+          "reason": "Correctly extracts the dispatch station and sender for Shipment 2.",
+          "request_id": "1873427ba42389eb86758a36dec6bfa85b6d75f9d88d91f3c5bf0d60f0e1c942"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 74,
+              "key": "Dispatch Station/\nSender",
+              "value": "BAYER, CORMIER\nAND TERRY"
+            },
+            {
+              "output_id": 93,
+              "key": "Dispatch Station/\nSender",
+              "value": "2922 Mante Key"
+            },
+            {
+              "output_id": 108,
+              "key": "Dispatch Station/\nSender",
+              "value": "NEW NORWOOD,\n23585-4721"
+            }
+          ],
+          "reason": "These output IDs combine to form the complete dispatch station/sender address for Shipment 2.",
+          "request_id": "20f08a4e28e33a588439711e221349438f4a62dbb29b3c004a41a9c09ca39fbb"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 37,
+              "key": "billing_receipt[1].dispatch_station_sender",
+              "value": "BAYER, CORMIER AND TERRY\n2922 Mante Key\nNEW NORWOOD, 23585-4721"
+            }
+          ],
+          "reason": "Output ID 37 correctly provides the dispatch station and sender for Shipment 2.",
+          "request_id": "743c753602986dd9eb9bb47afb11c8d0c76d9d39a18a98130c78abeaaa1f9d95"
         }
       ]
     },
@@ -851,6 +1323,77 @@
               "value": "Shipment Number Sender / Reference Number Date Dispatch Station / Sender Receiving Station / Recipient Type of Service / Charge Weight in Kg Number of Shipments Base Charge Description of Additional Charges Additional Charges VAT / Code Gross Value\n7783076164 09-21-1963 POUROS - KSHLERIN 2477 Bernhard Junctions EAST DARIOFURT, 55052-4067 HANE, HEGMANN AND JASKOLSKI 54816 N Jefferson Street COSTA MESA, 33645-7445 EXPRESS WORLDWIDE 40 7 78.51 HANDLING CHARGE 7.4 0.99 11.47\n\nREMOTE AREA SURCHARGE 8.44 0.85 28.31\nSTORAGE FEE 3.42 0.91 21.52\nFUEL EFFICIENCY LEVY 2.97 3.13 21.19\nOUT-OF-HOURS DELIVERY FEE 6.03 4.95 47.74\n3615423843 08-14-1982 BAYER, CORMIER AND TERRY 2922 Mante Key NEW NORWOOD, 23585-4721 SCHOWALTER, STEHR AND GUSIKOWSKI 551 St John's Road PORT KENNEDYWORTH, 27259-2342 ECONOMY SELECT 7.5 4 199.78 EXPRESS HANDLING FEE 9.52 2.13 34.57\nCUSTOMS DUTY 2.23 2.52 43.92\nWEEKEND DELIVERY FEE 8.08 3.34 49.37\nSECURITY SURCHARGE 5.08 1.94 23.41\nOVERSIZED PACKAGE FEE 6.4 2.36 14.36\n0199849294 WH4EHYLISO 01-13-1987 WEST - HUDSON 1611 Liberty Street CLINTFORT, 29805-0058 BEIER LLC 527 Emard Common FORT DELLAFURT, 76630-3695 DOMESTIC PRIORITY 10.1 9 85.85 LATE PAYMENT PENALTY 2.84 3.2 27.94\nURBAN CONGESTION CHARGE 9.16 1.66 14.27"
             }
           ]
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 74,
+              "key": "Receiving Station / Recipient",
+              "value": "SCHOWALTER, STEHR AND GUSIKOWSKI 551 St John's Road PORT KENNEDYWORTH, 27259-2342"
+            }
+          ],
+          "reason": "Correctly extracts the receiving station and recipient for Shipment 2.",
+          "request_id": "1873427ba42389eb86758a36dec6bfa85b6d75f9d88d91f3c5bf0d60f0e1c942"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 76,
+              "key": "Receiving Station/\nRecipient",
+              "value": "SCHOWALTER\nSTEHR AND\nGUSIKOWSKI"
+            },
+            {
+              "output_id": 94,
+              "key": "Type of Service/\nCharge",
+              "value": "551 St John's Road"
+            },
+            {
+              "output_id": 109,
+              "key": "Type of Service/\nCharge",
+              "value": "PORT\nKENNEDYWORTH."
+            },
+            {
+              "output_id": 124,
+              "key": "Type of Service/\nCharge",
+              "value": "27259-2342"
+            }
+          ],
+          "reason": "These output IDs combine to form the complete receiving station/recipient address for Shipment 2.",
+          "request_id": "20f08a4e28e33a588439711e221349438f4a62dbb29b3c004a41a9c09ca39fbb"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 18,
+              "key": "Receiving Station / Recipient[1]",
+              "value": "SCHOWALTER, STEHR AND GUSIKOWSKI; 551 St John's Road; PORT KENNEDYWORTH, 27259-2342"
+            }
+          ],
+          "reason": "Value and shipment index match the reference.",
+          "request_id": "5d3b2898da033bd1c8301ed28794d34b336b818f2ba1a70bd6fa45e102ec6104"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 38,
+              "key": "billing_receipt[1].receiving_station_recipient",
+              "value": "SCHOWALTER, STEHR AND GUSIKOWSKI\n551 St John's Road\nPORT KENNEDYWORTH, 27259-2342"
+            }
+          ],
+          "reason": "Output ID 38 correctly provides the receiving station and recipient for Shipment 2.",
+          "request_id": "743c753602986dd9eb9bb47afb11c8d0c76d9d39a18a98130c78abeaaa1f9d95"
         }
       ]
     },
@@ -918,6 +1461,48 @@
               "value": "Shipment Number Sender / Reference Number Date Dispatch Station / Sender Receiving Station / Recipient Type of Service / Charge Weight in Kg Number of Shipments Base Charge Description of Additional Charges Additional Charges VAT / Code Gross Value\n7783076164 09-21-1963 POUROS - KSHLERIN 2477 Bernhard Junctions EAST DARIOFURT, 55052-4067 HANE, HEGMANN AND JASKOLSKI 54816 N Jefferson Street COSTA MESA, 33645-7445 EXPRESS WORLDWIDE 40 7 78.51 HANDLING CHARGE 7.4 0.99 11.47\n\nREMOTE AREA SURCHARGE 8.44 0.85 28.31\nSTORAGE FEE 3.42 0.91 21.52\nFUEL EFFICIENCY LEVY 2.97 3.13 21.19\nOUT-OF-HOURS DELIVERY FEE 6.03 4.95 47.74\n3615423843 08-14-1982 BAYER, CORMIER AND TERRY 2922 Mante Key NEW NORWOOD, 23585-4721 SCHOWALTER, STEHR AND GUSIKOWSKI 551 St John's Road PORT KENNEDYWORTH, 27259-2342 ECONOMY SELECT 7.5 4 199.78 EXPRESS HANDLING FEE 9.52 2.13 34.57\nCUSTOMS DUTY 2.23 2.52 43.92\nWEEKEND DELIVERY FEE 8.08 3.34 49.37\nSECURITY SURCHARGE 5.08 1.94 23.41\nOVERSIZED PACKAGE FEE 6.4 2.36 14.36\n0199849294 WH4EHYLISO 01-13-1987 WEST - HUDSON 1611 Liberty Street CLINTFORT, 29805-0058 BEIER LLC 527 Emard Common FORT DELLAFURT, 76630-3695 DOMESTIC PRIORITY 10.1 9 85.85 LATE PAYMENT PENALTY 2.84 3.2 27.94\nURBAN CONGESTION CHARGE 9.16 1.66 14.27"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 75,
+              "key": "Type of Service/\nCharge",
+              "value": "ECONOMY SELECT"
+            }
+          ],
+          "reason": "Output ID 75 provides the complete and correct type of service for Shipment 2.",
+          "request_id": "20f08a4e28e33a588439711e221349438f4a62dbb29b3c004a41a9c09ca39fbb"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 21,
+              "key": "Type of Service / Charges[1]",
+              "value": "ECONOMY SELECT"
+            }
+          ],
+          "reason": "Value and shipment index match the reference.",
+          "request_id": "5d3b2898da033bd1c8301ed28794d34b336b818f2ba1a70bd6fa45e102ec6104"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 39,
+              "key": "billing_receipt[1].type_of_service_charge",
+              "value": "ECONOMY SELECT"
+            }
+          ],
+          "reason": "Output ID 39 correctly provides the type of service/charge for Shipment 2.",
+          "request_id": "743c753602986dd9eb9bb47afb11c8d0c76d9d39a18a98130c78abeaaa1f9d95"
         }
       ]
     },
@@ -985,6 +1570,20 @@
               "value": "Shipment Number Sender / Reference Number Date Dispatch Station / Sender Receiving Station / Recipient Type of Service / Charge Weight in Kg Number of Shipments Base Charge Description of Additional Charges Additional Charges VAT / Code Gross Value\n7783076164 09-21-1963 POUROS - KSHLERIN 2477 Bernhard Junctions EAST DARIOFURT, 55052-4067 HANE, HEGMANN AND JASKOLSKI 54816 N Jefferson Street COSTA MESA, 33645-7445 EXPRESS WORLDWIDE 40 7 78.51 HANDLING CHARGE 7.4 0.99 11.47\n\nREMOTE AREA SURCHARGE 8.44 0.85 28.31\nSTORAGE FEE 3.42 0.91 21.52\nFUEL EFFICIENCY LEVY 2.97 3.13 21.19\nOUT-OF-HOURS DELIVERY FEE 6.03 4.95 47.74\n3615423843 08-14-1982 BAYER, CORMIER AND TERRY 2922 Mante Key NEW NORWOOD, 23585-4721 SCHOWALTER, STEHR AND GUSIKOWSKI 551 St John's Road PORT KENNEDYWORTH, 27259-2342 ECONOMY SELECT 7.5 4 199.78 EXPRESS HANDLING FEE 9.52 2.13 34.57\nCUSTOMS DUTY 2.23 2.52 43.92\nWEEKEND DELIVERY FEE 8.08 3.34 49.37\nSECURITY SURCHARGE 5.08 1.94 23.41\nOVERSIZED PACKAGE FEE 6.4 2.36 14.36\n0199849294 WH4EHYLISO 01-13-1987 WEST - HUDSON 1611 Liberty Street CLINTFORT, 29805-0058 BEIER LLC 527 Emard Common FORT DELLAFURT, 76630-3695 DOMESTIC PRIORITY 10.1 9 85.85 LATE PAYMENT PENALTY 2.84 3.2 27.94\nURBAN CONGESTION CHARGE 9.16 1.66 14.27"
             }
           ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 40,
+              "key": "billing_receipt[1].weight_in_kg",
+              "value": "7.5"
+            }
+          ],
+          "reason": "Output ID 40 correctly provides the weight in Kg for Shipment 2.",
+          "request_id": "743c753602986dd9eb9bb47afb11c8d0c76d9d39a18a98130c78abeaaa1f9d95"
         }
       ]
     },
@@ -1052,6 +1651,20 @@
               "value": "Shipment Number Sender / Reference Number Date Dispatch Station / Sender Receiving Station / Recipient Type of Service / Charge Weight in Kg Number of Shipments Base Charge Description of Additional Charges Additional Charges VAT / Code Gross Value\n7783076164 09-21-1963 POUROS - KSHLERIN 2477 Bernhard Junctions EAST DARIOFURT, 55052-4067 HANE, HEGMANN AND JASKOLSKI 54816 N Jefferson Street COSTA MESA, 33645-7445 EXPRESS WORLDWIDE 40 7 78.51 HANDLING CHARGE 7.4 0.99 11.47\n\nREMOTE AREA SURCHARGE 8.44 0.85 28.31\nSTORAGE FEE 3.42 0.91 21.52\nFUEL EFFICIENCY LEVY 2.97 3.13 21.19\nOUT-OF-HOURS DELIVERY FEE 6.03 4.95 47.74\n3615423843 08-14-1982 BAYER, CORMIER AND TERRY 2922 Mante Key NEW NORWOOD, 23585-4721 SCHOWALTER, STEHR AND GUSIKOWSKI 551 St John's Road PORT KENNEDYWORTH, 27259-2342 ECONOMY SELECT 7.5 4 199.78 EXPRESS HANDLING FEE 9.52 2.13 34.57\nCUSTOMS DUTY 2.23 2.52 43.92\nWEEKEND DELIVERY FEE 8.08 3.34 49.37\nSECURITY SURCHARGE 5.08 1.94 23.41\nOVERSIZED PACKAGE FEE 6.4 2.36 14.36\n0199849294 WH4EHYLISO 01-13-1987 WEST - HUDSON 1611 Liberty Street CLINTFORT, 29805-0058 BEIER LLC 527 Emard Common FORT DELLAFURT, 76630-3695 DOMESTIC PRIORITY 10.1 9 85.85 LATE PAYMENT PENALTY 2.84 3.2 27.94\nURBAN CONGESTION CHARGE 9.16 1.66 14.27"
             }
           ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 41,
+              "key": "billing_receipt[1].number_of_shipments",
+              "value": "4"
+            }
+          ],
+          "reason": "Output ID 41 correctly provides the number of shipments for Shipment 2.",
+          "request_id": "743c753602986dd9eb9bb47afb11c8d0c76d9d39a18a98130c78abeaaa1f9d95"
         }
       ]
     },
@@ -1119,6 +1732,20 @@
               "value": "Shipment Number Sender / Reference Number Date Dispatch Station / Sender Receiving Station / Recipient Type of Service / Charge Weight in Kg Number of Shipments Base Charge Description of Additional Charges Additional Charges VAT / Code Gross Value\n7783076164 09-21-1963 POUROS - KSHLERIN 2477 Bernhard Junctions EAST DARIOFURT, 55052-4067 HANE, HEGMANN AND JASKOLSKI 54816 N Jefferson Street COSTA MESA, 33645-7445 EXPRESS WORLDWIDE 40 7 78.51 HANDLING CHARGE 7.4 0.99 11.47\n\nREMOTE AREA SURCHARGE 8.44 0.85 28.31\nSTORAGE FEE 3.42 0.91 21.52\nFUEL EFFICIENCY LEVY 2.97 3.13 21.19\nOUT-OF-HOURS DELIVERY FEE 6.03 4.95 47.74\n3615423843 08-14-1982 BAYER, CORMIER AND TERRY 2922 Mante Key NEW NORWOOD, 23585-4721 SCHOWALTER, STEHR AND GUSIKOWSKI 551 St John's Road PORT KENNEDYWORTH, 27259-2342 ECONOMY SELECT 7.5 4 199.78 EXPRESS HANDLING FEE 9.52 2.13 34.57\nCUSTOMS DUTY 2.23 2.52 43.92\nWEEKEND DELIVERY FEE 8.08 3.34 49.37\nSECURITY SURCHARGE 5.08 1.94 23.41\nOVERSIZED PACKAGE FEE 6.4 2.36 14.36\n0199849294 WH4EHYLISO 01-13-1987 WEST - HUDSON 1611 Liberty Street CLINTFORT, 29805-0058 BEIER LLC 527 Emard Common FORT DELLAFURT, 76630-3695 DOMESTIC PRIORITY 10.1 9 85.85 LATE PAYMENT PENALTY 2.84 3.2 27.94\nURBAN CONGESTION CHARGE 9.16 1.66 14.27"
             }
           ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 42,
+              "key": "billing_receipt[1].base_charge",
+              "value": "199.78"
+            }
+          ],
+          "reason": "Output ID 42 correctly provides the base charge for Shipment 2.",
+          "request_id": "743c753602986dd9eb9bb47afb11c8d0c76d9d39a18a98130c78abeaaa1f9d95"
         }
       ]
     },
@@ -1186,6 +1813,20 @@
               "value": "Shipment Number Sender / Reference Number Date Dispatch Station / Sender Receiving Station / Recipient Type of Service / Charge Weight in Kg Number of Shipments Base Charge Description of Additional Charges Additional Charges VAT / Code Gross Value\n7783076164 09-21-1963 POUROS - KSHLERIN 2477 Bernhard Junctions EAST DARIOFURT, 55052-4067 HANE, HEGMANN AND JASKOLSKI 54816 N Jefferson Street COSTA MESA, 33645-7445 EXPRESS WORLDWIDE 40 7 78.51 HANDLING CHARGE 7.4 0.99 11.47\n\nREMOTE AREA SURCHARGE 8.44 0.85 28.31\nSTORAGE FEE 3.42 0.91 21.52\nFUEL EFFICIENCY LEVY 2.97 3.13 21.19\nOUT-OF-HOURS DELIVERY FEE 6.03 4.95 47.74\n3615423843 08-14-1982 BAYER, CORMIER AND TERRY 2922 Mante Key NEW NORWOOD, 23585-4721 SCHOWALTER, STEHR AND GUSIKOWSKI 551 St John's Road PORT KENNEDYWORTH, 27259-2342 ECONOMY SELECT 7.5 4 199.78 EXPRESS HANDLING FEE 9.52 2.13 34.57\nCUSTOMS DUTY 2.23 2.52 43.92\nWEEKEND DELIVERY FEE 8.08 3.34 49.37\nSECURITY SURCHARGE 5.08 1.94 23.41\nOVERSIZED PACKAGE FEE 6.4 2.36 14.36\n0199849294 WH4EHYLISO 01-13-1987 WEST - HUDSON 1611 Liberty Street CLINTFORT, 29805-0058 BEIER LLC 527 Emard Common FORT DELLAFURT, 76630-3695 DOMESTIC PRIORITY 10.1 9 85.85 LATE PAYMENT PENALTY 2.84 3.2 27.94\nURBAN CONGESTION CHARGE 9.16 1.66 14.27"
             }
           ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 65,
+              "key": "billing_receipt[2].date",
+              "value": "01-13-1987"
+            }
+          ],
+          "reason": "Output ID 65 correctly provides the date for Shipment 3.",
+          "request_id": "743c753602986dd9eb9bb47afb11c8d0c76d9d39a18a98130c78abeaaa1f9d95"
         }
       ]
     },
@@ -1258,6 +1899,71 @@
               "value": "Shipment Number Sender / Reference Number Date Dispatch Station / Sender Receiving Station / Recipient Type of Service / Charge Weight in Kg Number of Shipments Base Charge Description of Additional Charges Additional Charges VAT / Code Gross Value\n7783076164 09-21-1963 POUROS - KSHLERIN 2477 Bernhard Junctions EAST DARIOFURT, 55052-4067 HANE, HEGMANN AND JASKOLSKI 54816 N Jefferson Street COSTA MESA, 33645-7445 EXPRESS WORLDWIDE 40 7 78.51 HANDLING CHARGE 7.4 0.99 11.47\n\nREMOTE AREA SURCHARGE 8.44 0.85 28.31\nSTORAGE FEE 3.42 0.91 21.52\nFUEL EFFICIENCY LEVY 2.97 3.13 21.19\nOUT-OF-HOURS DELIVERY FEE 6.03 4.95 47.74\n3615423843 08-14-1982 BAYER, CORMIER AND TERRY 2922 Mante Key NEW NORWOOD, 23585-4721 SCHOWALTER, STEHR AND GUSIKOWSKI 551 St John's Road PORT KENNEDYWORTH, 27259-2342 ECONOMY SELECT 7.5 4 199.78 EXPRESS HANDLING FEE 9.52 2.13 34.57\nCUSTOMS DUTY 2.23 2.52 43.92\nWEEKEND DELIVERY FEE 8.08 3.34 49.37\nSECURITY SURCHARGE 5.08 1.94 23.41\nOVERSIZED PACKAGE FEE 6.4 2.36 14.36\n0199849294 WH4EHYLISO 01-13-1987 WEST - HUDSON 1611 Liberty Street CLINTFORT, 29805-0058 BEIER LLC 527 Emard Common FORT DELLAFURT, 76630-3695 DOMESTIC PRIORITY 10.1 9 85.85 LATE PAYMENT PENALTY 2.84 3.2 27.94\nURBAN CONGESTION CHARGE 9.16 1.66 14.27"
             }
           ]
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 138,
+              "key": "Dispatch Station / Sender",
+              "value": "WEST - HUDSON 1611 Liberty Street CLINTFORT, 29805- 0058"
+            }
+          ],
+          "reason": "Correctly extracts the dispatch station and sender for Shipment 3.",
+          "request_id": "1873427ba42389eb86758a36dec6bfa85b6d75f9d88d91f3c5bf0d60f0e1c942"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 153,
+              "key": "Dispatch Station/\nSender",
+              "value": "WEST-HUDSON"
+            },
+            {
+              "output_id": 168,
+              "key": "Dispatch Station/\nSender",
+              "value": "1611 Liberty Street"
+            }
+          ],
+          "reason": "These output IDs combine to form the complete dispatch station/sender address for Shipment 3.",
+          "request_id": "20f08a4e28e33a588439711e221349438f4a62dbb29b3c004a41a9c09ca39fbb",
+          "rejected_because": "selected output is not a value candidate",
+          "gemini_picked": [
+            {
+              "output_id": 153,
+              "key": "Dispatch Station/\nSender",
+              "value": "WEST-HUDSON"
+            },
+            {
+              "output_id": 168,
+              "key": "Dispatch Station/\nSender",
+              "value": "1611 Liberty Street"
+            },
+            {
+              "output_id": 183,
+              "key": "Dispatch Station/\nSender",
+              "value": "CLINTFORT, 29805-\n0058"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 66,
+              "key": "billing_receipt[2].dispatch_station_sender",
+              "value": "WEST - HUDSON\n1611 Liberty Street\nCLINTFORT, 29805-0058"
+            }
+          ],
+          "reason": "Output ID 66 correctly provides the dispatch station and sender for Shipment 3.",
+          "request_id": "743c753602986dd9eb9bb47afb11c8d0c76d9d39a18a98130c78abeaaa1f9d95"
         }
       ]
     },
@@ -1325,6 +2031,53 @@
               "value": "Shipment Number Sender / Reference Number Date Dispatch Station / Sender Receiving Station / Recipient Type of Service / Charge Weight in Kg Number of Shipments Base Charge Description of Additional Charges Additional Charges VAT / Code Gross Value\n7783076164 09-21-1963 POUROS - KSHLERIN 2477 Bernhard Junctions EAST DARIOFURT, 55052-4067 HANE, HEGMANN AND JASKOLSKI 54816 N Jefferson Street COSTA MESA, 33645-7445 EXPRESS WORLDWIDE 40 7 78.51 HANDLING CHARGE 7.4 0.99 11.47\n\nREMOTE AREA SURCHARGE 8.44 0.85 28.31\nSTORAGE FEE 3.42 0.91 21.52\nFUEL EFFICIENCY LEVY 2.97 3.13 21.19\nOUT-OF-HOURS DELIVERY FEE 6.03 4.95 47.74\n3615423843 08-14-1982 BAYER, CORMIER AND TERRY 2922 Mante Key NEW NORWOOD, 23585-4721 SCHOWALTER, STEHR AND GUSIKOWSKI 551 St John's Road PORT KENNEDYWORTH, 27259-2342 ECONOMY SELECT 7.5 4 199.78 EXPRESS HANDLING FEE 9.52 2.13 34.57\nCUSTOMS DUTY 2.23 2.52 43.92\nWEEKEND DELIVERY FEE 8.08 3.34 49.37\nSECURITY SURCHARGE 5.08 1.94 23.41\nOVERSIZED PACKAGE FEE 6.4 2.36 14.36\n0199849294 WH4EHYLISO 01-13-1987 WEST - HUDSON 1611 Liberty Street CLINTFORT, 29805-0058 BEIER LLC 527 Emard Common FORT DELLAFURT, 76630-3695 DOMESTIC PRIORITY 10.1 9 85.85 LATE PAYMENT PENALTY 2.84 3.2 27.94\nURBAN CONGESTION CHARGE 9.16 1.66 14.27"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 139,
+              "key": "Type of Service/\nCharge",
+              "value": "DOMESTIC"
+            },
+            {
+              "output_id": 140,
+              "key": "Receiving Station/\nRecipient",
+              "value": "PRIORITY"
+            }
+          ],
+          "reason": "These output IDs combine to form the complete type of service for Shipment 3.",
+          "request_id": "20f08a4e28e33a588439711e221349438f4a62dbb29b3c004a41a9c09ca39fbb"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "Type of Service / Charges[2]",
+              "value": "DOMESTIC PRIORITY"
+            }
+          ],
+          "reason": "Value and shipment index match the reference.",
+          "request_id": "5d3b2898da033bd1c8301ed28794d34b336b818f2ba1a70bd6fa45e102ec6104"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 68,
+              "key": "billing_receipt[2].type_of_service_charge",
+              "value": "DOMESTIC PRIORITY"
+            }
+          ],
+          "reason": "Output ID 68 correctly provides the type of service/charge for Shipment 3.",
+          "request_id": "743c753602986dd9eb9bb47afb11c8d0c76d9d39a18a98130c78abeaaa1f9d95"
         }
       ]
     },
@@ -1392,6 +2145,34 @@
               "value": "Shipment Number Sender / Reference Number Date Dispatch Station / Sender Receiving Station / Recipient Type of Service / Charge Weight in Kg Number of Shipments Base Charge Description of Additional Charges Additional Charges VAT / Code Gross Value\n7783076164 09-21-1963 POUROS - KSHLERIN 2477 Bernhard Junctions EAST DARIOFURT, 55052-4067 HANE, HEGMANN AND JASKOLSKI 54816 N Jefferson Street COSTA MESA, 33645-7445 EXPRESS WORLDWIDE 40 7 78.51 HANDLING CHARGE 7.4 0.99 11.47\n\nREMOTE AREA SURCHARGE 8.44 0.85 28.31\nSTORAGE FEE 3.42 0.91 21.52\nFUEL EFFICIENCY LEVY 2.97 3.13 21.19\nOUT-OF-HOURS DELIVERY FEE 6.03 4.95 47.74\n3615423843 08-14-1982 BAYER, CORMIER AND TERRY 2922 Mante Key NEW NORWOOD, 23585-4721 SCHOWALTER, STEHR AND GUSIKOWSKI 551 St John's Road PORT KENNEDYWORTH, 27259-2342 ECONOMY SELECT 7.5 4 199.78 EXPRESS HANDLING FEE 9.52 2.13 34.57\nCUSTOMS DUTY 2.23 2.52 43.92\nWEEKEND DELIVERY FEE 8.08 3.34 49.37\nSECURITY SURCHARGE 5.08 1.94 23.41\nOVERSIZED PACKAGE FEE 6.4 2.36 14.36\n0199849294 WH4EHYLISO 01-13-1987 WEST - HUDSON 1611 Liberty Street CLINTFORT, 29805-0058 BEIER LLC 527 Emard Common FORT DELLAFURT, 76630-3695 DOMESTIC PRIORITY 10.1 9 85.85 LATE PAYMENT PENALTY 2.84 3.2 27.94\nURBAN CONGESTION CHARGE 9.16 1.66 14.27"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 141,
+              "key": "",
+              "value": "10.1"
+            }
+          ],
+          "reason": "Output ID 141 provides the complete and correct weight in Kg for Shipment 3.",
+          "request_id": "20f08a4e28e33a588439711e221349438f4a62dbb29b3c004a41a9c09ca39fbb"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 69,
+              "key": "billing_receipt[2].weight_in_kg",
+              "value": "10.1"
+            }
+          ],
+          "reason": "Output ID 69 correctly provides the weight in Kg for Shipment 3.",
+          "request_id": "743c753602986dd9eb9bb47afb11c8d0c76d9d39a18a98130c78abeaaa1f9d95"
         }
       ]
     },
@@ -1459,6 +2240,20 @@
               "value": "Shipment Number Sender / Reference Number Date Dispatch Station / Sender Receiving Station / Recipient Type of Service / Charge Weight in Kg Number of Shipments Base Charge Description of Additional Charges Additional Charges VAT / Code Gross Value\n7783076164 09-21-1963 POUROS - KSHLERIN 2477 Bernhard Junctions EAST DARIOFURT, 55052-4067 HANE, HEGMANN AND JASKOLSKI 54816 N Jefferson Street COSTA MESA, 33645-7445 EXPRESS WORLDWIDE 40 7 78.51 HANDLING CHARGE 7.4 0.99 11.47\n\nREMOTE AREA SURCHARGE 8.44 0.85 28.31\nSTORAGE FEE 3.42 0.91 21.52\nFUEL EFFICIENCY LEVY 2.97 3.13 21.19\nOUT-OF-HOURS DELIVERY FEE 6.03 4.95 47.74\n3615423843 08-14-1982 BAYER, CORMIER AND TERRY 2922 Mante Key NEW NORWOOD, 23585-4721 SCHOWALTER, STEHR AND GUSIKOWSKI 551 St John's Road PORT KENNEDYWORTH, 27259-2342 ECONOMY SELECT 7.5 4 199.78 EXPRESS HANDLING FEE 9.52 2.13 34.57\nCUSTOMS DUTY 2.23 2.52 43.92\nWEEKEND DELIVERY FEE 8.08 3.34 49.37\nSECURITY SURCHARGE 5.08 1.94 23.41\nOVERSIZED PACKAGE FEE 6.4 2.36 14.36\n0199849294 WH4EHYLISO 01-13-1987 WEST - HUDSON 1611 Liberty Street CLINTFORT, 29805-0058 BEIER LLC 527 Emard Common FORT DELLAFURT, 76630-3695 DOMESTIC PRIORITY 10.1 9 85.85 LATE PAYMENT PENALTY 2.84 3.2 27.94\nURBAN CONGESTION CHARGE 9.16 1.66 14.27"
             }
           ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 70,
+              "key": "billing_receipt[2].number_of_shipments",
+              "value": "9"
+            }
+          ],
+          "reason": "Correctly extracts the number of shipments for Shipment 3.",
+          "request_id": "b06ed5cff27e11e850cc1b3916bd2e05374acb88511b6c1b282e4c3463fe4e64"
         }
       ]
     },
@@ -1526,6 +2321,34 @@
               "value": "Shipment Number Sender / Reference Number Date Dispatch Station / Sender Receiving Station / Recipient Type of Service / Charge Weight in Kg Number of Shipments Base Charge Description of Additional Charges Additional Charges VAT / Code Gross Value\n7783076164 09-21-1963 POUROS - KSHLERIN 2477 Bernhard Junctions EAST DARIOFURT, 55052-4067 HANE, HEGMANN AND JASKOLSKI 54816 N Jefferson Street COSTA MESA, 33645-7445 EXPRESS WORLDWIDE 40 7 78.51 HANDLING CHARGE 7.4 0.99 11.47\n\nREMOTE AREA SURCHARGE 8.44 0.85 28.31\nSTORAGE FEE 3.42 0.91 21.52\nFUEL EFFICIENCY LEVY 2.97 3.13 21.19\nOUT-OF-HOURS DELIVERY FEE 6.03 4.95 47.74\n3615423843 08-14-1982 BAYER, CORMIER AND TERRY 2922 Mante Key NEW NORWOOD, 23585-4721 SCHOWALTER, STEHR AND GUSIKOWSKI 551 St John's Road PORT KENNEDYWORTH, 27259-2342 ECONOMY SELECT 7.5 4 199.78 EXPRESS HANDLING FEE 9.52 2.13 34.57\nCUSTOMS DUTY 2.23 2.52 43.92\nWEEKEND DELIVERY FEE 8.08 3.34 49.37\nSECURITY SURCHARGE 5.08 1.94 23.41\nOVERSIZED PACKAGE FEE 6.4 2.36 14.36\n0199849294 WH4EHYLISO 01-13-1987 WEST - HUDSON 1611 Liberty Street CLINTFORT, 29805-0058 BEIER LLC 527 Emard Common FORT DELLAFURT, 76630-3695 DOMESTIC PRIORITY 10.1 9 85.85 LATE PAYMENT PENALTY 2.84 3.2 27.94\nURBAN CONGESTION CHARGE 9.16 1.66 14.27"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 144,
+              "key": "Number of\nShipments",
+              "value": "85.85"
+            }
+          ],
+          "reason": "Output ID 144 provides the complete and correct base charge for Shipment 3.",
+          "request_id": "20f08a4e28e33a588439711e221349438f4a62dbb29b3c004a41a9c09ca39fbb"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 71,
+              "key": "billing_receipt[2].base_charge",
+              "value": "85.85"
+            }
+          ],
+          "reason": "Correctly extracts the base charge for Shipment 3.",
+          "request_id": "b06ed5cff27e11e850cc1b3916bd2e05374acb88511b6c1b282e4c3463fe4e64"
         }
       ]
     },
@@ -1593,6 +2416,34 @@
               "value": "Shipment Number Sender / Reference Number Date Dispatch Station / Sender Receiving Station / Recipient Type of Service / Charge Weight in Kg Number of Shipments Base Charge Description of Additional Charges Additional Charges VAT / Code Gross Value\n7783076164 09-21-1963 POUROS - KSHLERIN 2477 Bernhard Junctions EAST DARIOFURT, 55052-4067 HANE, HEGMANN AND JASKOLSKI 54816 N Jefferson Street COSTA MESA, 33645-7445 EXPRESS WORLDWIDE 40 7 78.51 HANDLING CHARGE 7.4 0.99 11.47\n\nREMOTE AREA SURCHARGE 8.44 0.85 28.31\nSTORAGE FEE 3.42 0.91 21.52\nFUEL EFFICIENCY LEVY 2.97 3.13 21.19\nOUT-OF-HOURS DELIVERY FEE 6.03 4.95 47.74\n3615423843 08-14-1982 BAYER, CORMIER AND TERRY 2922 Mante Key NEW NORWOOD, 23585-4721 SCHOWALTER, STEHR AND GUSIKOWSKI 551 St John's Road PORT KENNEDYWORTH, 27259-2342 ECONOMY SELECT 7.5 4 199.78 EXPRESS HANDLING FEE 9.52 2.13 34.57\nCUSTOMS DUTY 2.23 2.52 43.92\nWEEKEND DELIVERY FEE 8.08 3.34 49.37\nSECURITY SURCHARGE 5.08 1.94 23.41\nOVERSIZED PACKAGE FEE 6.4 2.36 14.36\n0199849294 WH4EHYLISO 01-13-1987 WEST - HUDSON 1611 Liberty Street CLINTFORT, 29805-0058 BEIER LLC 527 Emard Common FORT DELLAFURT, 76630-3695 DOMESTIC PRIORITY 10.1 9 85.85 LATE PAYMENT PENALTY 2.84 3.2 27.94\nURBAN CONGESTION CHARGE 9.16 1.66 14.27"
             }
           ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 44,
+              "key": "Additional Charges[0][0]",
+              "value": "7.4"
+            }
+          ],
+          "reason": "Value and shipment index match the reference.",
+          "request_id": "5d3b2898da033bd1c8301ed28794d34b336b818f2ba1a70bd6fa45e102ec6104"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 15,
+              "key": "billing_receipt[0].additional_charges[0].amount",
+              "value": "7.4"
+            }
+          ],
+          "reason": "Correctly extracts the additional charge amount for Shipment 1's Handling Charge.",
+          "request_id": "b06ed5cff27e11e850cc1b3916bd2e05374acb88511b6c1b282e4c3463fe4e64"
         }
       ]
     },
@@ -1638,6 +2489,48 @@
           ],
           "reason": "Value '0.99' is the first VAT code for Shipment 1, matching 'HANDLING CHARGE'.",
           "request_id": "f318bbedc51ae17ca365ddf189de07524f932c550d8d6bb703cad02add94f0a5"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "Additional Charges",
+              "value": "0.99"
+            }
+          ],
+          "reason": "Output ID 17 provides the complete and correct VAT/Code for Handling Charge.",
+          "request_id": "20f08a4e28e33a588439711e221349438f4a62dbb29b3c004a41a9c09ca39fbb"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 56,
+              "key": "VAT / Code[0][0]",
+              "value": "0.99"
+            }
+          ],
+          "reason": "Value and shipment index match the reference.",
+          "request_id": "5d3b2898da033bd1c8301ed28794d34b336b818f2ba1a70bd6fa45e102ec6104"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 16,
+              "key": "billing_receipt[0].additional_charges[0].vat_code",
+              "value": "0.99"
+            }
+          ],
+          "reason": "Correctly extracts the VAT/Code for Shipment 1's Handling Charge.",
+          "request_id": "b06ed5cff27e11e850cc1b3916bd2e05374acb88511b6c1b282e4c3463fe4e64"
         }
       ]
     },
@@ -1683,6 +2576,48 @@
           ],
           "reason": "Value '11.47' is the first Gross Value for Shipment 1, matching 'HANDLING CHARGE'.",
           "request_id": "f318bbedc51ae17ca365ddf189de07524f932c550d8d6bb703cad02add94f0a5"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 19,
+              "key": "VAT/Code",
+              "value": "11.47"
+            }
+          ],
+          "reason": "Output ID 19 provides the complete and correct Gross Value for Handling Charge.",
+          "request_id": "20f08a4e28e33a588439711e221349438f4a62dbb29b3c004a41a9c09ca39fbb"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 68,
+              "key": "Gross Value[0][0]",
+              "value": "11.47"
+            }
+          ],
+          "reason": "Value and shipment index match the reference.",
+          "request_id": "5d3b2898da033bd1c8301ed28794d34b336b818f2ba1a70bd6fa45e102ec6104"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "billing_receipt[0].additional_charges[0].gross_value",
+              "value": "11.47"
+            }
+          ],
+          "reason": "Correctly extracts the gross value for Shipment 1's Handling Charge.",
+          "request_id": "b06ed5cff27e11e850cc1b3916bd2e05374acb88511b6c1b282e4c3463fe4e64"
         }
       ]
     },
@@ -1750,6 +2685,62 @@
           ],
           "reason": "Output value matches the additional charge for REMOTE AREA SURCHARGE in Shipment 1.",
           "request_id": "5c6646706f7ec99c1c73d06826c9ec6f4af2776cc383cac72bfd51e66d8bf0b1"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 28,
+              "key": "Additional Charges",
+              "value": "8.44"
+            }
+          ],
+          "reason": "Correctly extracts the additional charges for REMOTE AREA SURCHARGE, Shipment 1.",
+          "request_id": "1873427ba42389eb86758a36dec6bfa85b6d75f9d88d91f3c5bf0d60f0e1c942"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 33,
+              "key": "",
+              "value": "8.44"
+            }
+          ],
+          "reason": "Output ID 33 provides the complete and correct Additional Charges for Remote Area Surcharge.",
+          "request_id": "20f08a4e28e33a588439711e221349438f4a62dbb29b3c004a41a9c09ca39fbb"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 45,
+              "key": "Additional Charges[0][1]",
+              "value": "8.44"
+            }
+          ],
+          "reason": "Value and shipment index match the reference.",
+          "request_id": "5d3b2898da033bd1c8301ed28794d34b336b818f2ba1a70bd6fa45e102ec6104"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 19,
+              "key": "billing_receipt[0].additional_charges[1].amount",
+              "value": "8.44"
+            }
+          ],
+          "reason": "Correctly extracts the additional charge amount for Shipment 1's Remote Area Surcharge.",
+          "request_id": "b06ed5cff27e11e850cc1b3916bd2e05374acb88511b6c1b282e4c3463fe4e64"
         }
       ]
     },
@@ -1817,6 +2808,62 @@
           ],
           "reason": "Output value matches the VAT/Code for REMOTE AREA SURCHARGE in Shipment 1.",
           "request_id": "5c6646706f7ec99c1c73d06826c9ec6f4af2776cc383cac72bfd51e66d8bf0b1"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 29,
+              "key": "VAT / Code",
+              "value": "0.85"
+            }
+          ],
+          "reason": "Correctly extracts the VAT / Code for REMOTE AREA SURCHARGE, Shipment 1.",
+          "request_id": "1873427ba42389eb86758a36dec6bfa85b6d75f9d88d91f3c5bf0d60f0e1c942"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 35,
+              "key": "Gross Value",
+              "value": "0.85"
+            }
+          ],
+          "reason": "Output ID 35 provides the complete and correct VAT/Code for Remote Area Surcharge.",
+          "request_id": "20f08a4e28e33a588439711e221349438f4a62dbb29b3c004a41a9c09ca39fbb"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 57,
+              "key": "VAT / Code[0][1]",
+              "value": "0.85"
+            }
+          ],
+          "reason": "Value and shipment index match the reference.",
+          "request_id": "5d3b2898da033bd1c8301ed28794d34b336b818f2ba1a70bd6fa45e102ec6104"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 20,
+              "key": "billing_receipt[0].additional_charges[1].vat_code",
+              "value": "0.85"
+            }
+          ],
+          "reason": "Correctly extracts the VAT/Code for Shipment 1's Remote Area Surcharge.",
+          "request_id": "b06ed5cff27e11e850cc1b3916bd2e05374acb88511b6c1b282e4c3463fe4e64"
         }
       ]
     },
@@ -1884,6 +2931,62 @@
           ],
           "reason": "Output value matches the Gross Value for REMOTE AREA SURCHARGE in Shipment 1.",
           "request_id": "5c6646706f7ec99c1c73d06826c9ec6f4af2776cc383cac72bfd51e66d8bf0b1"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 30,
+              "key": "Gross Value",
+              "value": "28.31"
+            }
+          ],
+          "reason": "Correctly extracts the gross value for REMOTE AREA SURCHARGE, Shipment 1.",
+          "request_id": "1873427ba42389eb86758a36dec6bfa85b6d75f9d88d91f3c5bf0d60f0e1c942"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 38,
+              "key": "col19",
+              "value": "28.31"
+            }
+          ],
+          "reason": "Output ID 38 provides the complete and correct Gross Value for Remote Area Surcharge.",
+          "request_id": "20f08a4e28e33a588439711e221349438f4a62dbb29b3c004a41a9c09ca39fbb"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 69,
+              "key": "Gross Value[0][1]",
+              "value": "28.31"
+            }
+          ],
+          "reason": "Value and shipment index match the reference.",
+          "request_id": "5d3b2898da033bd1c8301ed28794d34b336b818f2ba1a70bd6fa45e102ec6104"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 21,
+              "key": "billing_receipt[0].additional_charges[1].gross_value",
+              "value": "28.31"
+            }
+          ],
+          "reason": "Correctly extracts the gross value for Shipment 1's Remote Area Surcharge.",
+          "request_id": "b06ed5cff27e11e850cc1b3916bd2e05374acb88511b6c1b282e4c3463fe4e64"
         }
       ]
     },
@@ -1959,6 +3062,62 @@
           ],
           "reason": "Output value matches the additional charge for STORAGE FEE in Shipment 1.",
           "request_id": "5c6646706f7ec99c1c73d06826c9ec6f4af2776cc383cac72bfd51e66d8bf0b1"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 41,
+              "key": "Additional Charges",
+              "value": "3.42"
+            }
+          ],
+          "reason": "Correctly extracts the additional charges for STORAGE FEE, Shipment 1.",
+          "request_id": "1873427ba42389eb86758a36dec6bfa85b6d75f9d88d91f3c5bf0d60f0e1c942"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 34,
+              "key": "VAT/Code",
+              "value": "3.42"
+            }
+          ],
+          "reason": "Output ID 34 provides the complete and correct Additional Charges for Storage Fee.",
+          "request_id": "20f08a4e28e33a588439711e221349438f4a62dbb29b3c004a41a9c09ca39fbb"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 46,
+              "key": "Additional Charges[0][2]",
+              "value": "3.42"
+            }
+          ],
+          "reason": "Value and shipment index match the reference.",
+          "request_id": "5d3b2898da033bd1c8301ed28794d34b336b818f2ba1a70bd6fa45e102ec6104"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 23,
+              "key": "billing_receipt[0].additional_charges[2].amount",
+              "value": "3.42"
+            }
+          ],
+          "reason": "Correctly extracts the additional charge amount for Shipment 1's Storage Fee.",
+          "request_id": "b06ed5cff27e11e850cc1b3916bd2e05374acb88511b6c1b282e4c3463fe4e64"
         }
       ]
     },
@@ -2039,6 +3198,62 @@
           ],
           "reason": "Output value matches the VAT/Code for STORAGE FEE in Shipment 1.",
           "request_id": "5c6646706f7ec99c1c73d06826c9ec6f4af2776cc383cac72bfd51e66d8bf0b1"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 42,
+              "key": "VAT / Code",
+              "value": "0.91"
+            }
+          ],
+          "reason": "Correctly extracts the VAT / Code for STORAGE FEE, Shipment 1.",
+          "request_id": "1873427ba42389eb86758a36dec6bfa85b6d75f9d88d91f3c5bf0d60f0e1c942"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 36,
+              "key": "col17",
+              "value": "0.91"
+            }
+          ],
+          "reason": "Output ID 36 provides the complete and correct VAT/Code for Storage Fee.",
+          "request_id": "20f08a4e28e33a588439711e221349438f4a62dbb29b3c004a41a9c09ca39fbb"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 58,
+              "key": "VAT / Code[0][2]",
+              "value": "0.91"
+            }
+          ],
+          "reason": "Value and shipment index match the reference.",
+          "request_id": "5d3b2898da033bd1c8301ed28794d34b336b818f2ba1a70bd6fa45e102ec6104"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 24,
+              "key": "billing_receipt[0].additional_charges[2].vat_code",
+              "value": "0.91"
+            }
+          ],
+          "reason": "Correctly extracts the VAT/Code for Shipment 1's Storage Fee.",
+          "request_id": "b06ed5cff27e11e850cc1b3916bd2e05374acb88511b6c1b282e4c3463fe4e64"
         }
       ]
     },
@@ -2119,6 +3334,62 @@
           ],
           "reason": "Output value matches the Gross Value for STORAGE FEE in Shipment 1.",
           "request_id": "5c6646706f7ec99c1c73d06826c9ec6f4af2776cc383cac72bfd51e66d8bf0b1"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 43,
+              "key": "Gross Value",
+              "value": "21.52"
+            }
+          ],
+          "reason": "Correctly extracts the gross value for STORAGE FEE, Shipment 1.",
+          "request_id": "1873427ba42389eb86758a36dec6bfa85b6d75f9d88d91f3c5bf0d60f0e1c942"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 39,
+              "key": "col20",
+              "value": "21.52"
+            }
+          ],
+          "reason": "Output ID 39 correctly provides the gross value for Storage Fee in Shipment 1.",
+          "request_id": "6ef716cdd6aa34de6b705a4ac45664aaf39ae571dc0697ca870c019e0dbdaf61"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 70,
+              "key": "Gross Value[0][2]",
+              "value": "21.52"
+            }
+          ],
+          "reason": "Value and shipment index match the reference.",
+          "request_id": "5d3b2898da033bd1c8301ed28794d34b336b818f2ba1a70bd6fa45e102ec6104"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 25,
+              "key": "billing_receipt[0].additional_charges[2].gross_value",
+              "value": "21.52"
+            }
+          ],
+          "reason": "Correctly extracts the gross value for Shipment 1's Storage Fee.",
+          "request_id": "b06ed5cff27e11e850cc1b3916bd2e05374acb88511b6c1b282e4c3463fe4e64"
         }
       ]
     },
@@ -2194,6 +3465,62 @@
           ],
           "reason": "Output value matches the additional charge for FUEL EFFICIENCY LEVY in Shipment 1.",
           "request_id": "5c6646706f7ec99c1c73d06826c9ec6f4af2776cc383cac72bfd51e66d8bf0b1"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 54,
+              "key": "Additional Charges",
+              "value": "2.97"
+            }
+          ],
+          "reason": "Correctly extracts the additional charges for FUEL EFFICIENCY LEVY, Shipment 1.",
+          "request_id": "1873427ba42389eb86758a36dec6bfa85b6d75f9d88d91f3c5bf0d60f0e1c942"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 64,
+              "key": "Additional Charges",
+              "value": "2.97"
+            }
+          ],
+          "reason": "Output ID 64 correctly provides the additional charges for Fuel Efficiency Levy in Shipment 1.",
+          "request_id": "6ef716cdd6aa34de6b705a4ac45664aaf39ae571dc0697ca870c019e0dbdaf61"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 47,
+              "key": "Additional Charges[0][3]",
+              "value": "2.97"
+            }
+          ],
+          "reason": "Value and shipment index match the reference.",
+          "request_id": "5d3b2898da033bd1c8301ed28794d34b336b818f2ba1a70bd6fa45e102ec6104"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 27,
+              "key": "billing_receipt[0].additional_charges[3].amount",
+              "value": "2.97"
+            }
+          ],
+          "reason": "Correctly extracts the additional charge amount for Shipment 1's Fuel Efficiency Levy.",
+          "request_id": "b06ed5cff27e11e850cc1b3916bd2e05374acb88511b6c1b282e4c3463fe4e64"
         }
       ]
     },
@@ -2274,6 +3601,62 @@
           ],
           "reason": "Value matches and contextually correct for Shipment 1 Fuel Efficiency Levy VAT.",
           "request_id": "57016c5e3b476920b19f383b35b10af69e4814016560fefc92e218678eefe86f"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 55,
+              "key": "VAT / Code",
+              "value": "3.13"
+            }
+          ],
+          "reason": "Correctly extracts the VAT / Code for FUEL EFFICIENCY LEVY, Shipment 1.",
+          "request_id": "1873427ba42389eb86758a36dec6bfa85b6d75f9d88d91f3c5bf0d60f0e1c942"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 66,
+              "key": "VAT/Code",
+              "value": "3.13"
+            }
+          ],
+          "reason": "Output ID 66 correctly provides the VAT/Code for Fuel Efficiency Levy in Shipment 1.",
+          "request_id": "6ef716cdd6aa34de6b705a4ac45664aaf39ae571dc0697ca870c019e0dbdaf61"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 59,
+              "key": "VAT / Code[0][3]",
+              "value": "3.13"
+            }
+          ],
+          "reason": "Value and shipment index match the reference.",
+          "request_id": "5d3b2898da033bd1c8301ed28794d34b336b818f2ba1a70bd6fa45e102ec6104"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 28,
+              "key": "billing_receipt[0].additional_charges[3].vat_code",
+              "value": "3.13"
+            }
+          ],
+          "reason": "Correctly extracts the VAT/Code for Shipment 1's Fuel Efficiency Levy.",
+          "request_id": "b06ed5cff27e11e850cc1b3916bd2e05374acb88511b6c1b282e4c3463fe4e64"
         }
       ]
     },
@@ -2354,6 +3737,62 @@
           ],
           "reason": "Value matches and contextually correct for Shipment 1 Fuel Efficiency Levy Gross Value.",
           "request_id": "57016c5e3b476920b19f383b35b10af69e4814016560fefc92e218678eefe86f"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 56,
+              "key": "Gross Value",
+              "value": "21.19"
+            }
+          ],
+          "reason": "Correctly extracts the gross value for FUEL EFFICIENCY LEVY, Shipment 1.",
+          "request_id": "1873427ba42389eb86758a36dec6bfa85b6d75f9d88d91f3c5bf0d60f0e1c942"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 69,
+              "key": "col18",
+              "value": "21.19"
+            }
+          ],
+          "reason": "Output ID 69 correctly provides the gross value for Fuel Efficiency Levy in Shipment 1.",
+          "request_id": "6ef716cdd6aa34de6b705a4ac45664aaf39ae571dc0697ca870c019e0dbdaf61"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 71,
+              "key": "Gross Value[0][3]",
+              "value": "21.19"
+            }
+          ],
+          "reason": "Value and shipment index match the reference.",
+          "request_id": "5d3b2898da033bd1c8301ed28794d34b336b818f2ba1a70bd6fa45e102ec6104"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 29,
+              "key": "billing_receipt[0].additional_charges[3].gross_value",
+              "value": "21.19"
+            }
+          ],
+          "reason": "Correctly extracts the gross value for Shipment 1's Fuel Efficiency Levy.",
+          "request_id": "b06ed5cff27e11e850cc1b3916bd2e05374acb88511b6c1b282e4c3463fe4e64"
         }
       ]
     },
@@ -2429,6 +3868,62 @@
           ],
           "reason": "Value matches and contextually correct for Shipment 1 Out-of-Hours Delivery Fee.",
           "request_id": "57016c5e3b476920b19f383b35b10af69e4814016560fefc92e218678eefe86f"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 67,
+              "key": "Additional Charges",
+              "value": "6.03"
+            }
+          ],
+          "reason": "Correctly extracts the additional charges for OUT-OF-HOURS DELIVERY FEE, Shipment 1.",
+          "request_id": "1873427ba42389eb86758a36dec6bfa85b6d75f9d88d91f3c5bf0d60f0e1c942"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 65,
+              "key": "",
+              "value": "6.03"
+            }
+          ],
+          "reason": "Output ID 65 correctly provides the additional charges for Out-of-Hours Delivery Fee in Shipment 1.",
+          "request_id": "6ef716cdd6aa34de6b705a4ac45664aaf39ae571dc0697ca870c019e0dbdaf61"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 48,
+              "key": "Additional Charges[0][4]",
+              "value": "6.03"
+            }
+          ],
+          "reason": "Value and shipment index match the reference.",
+          "request_id": "5d3b2898da033bd1c8301ed28794d34b336b818f2ba1a70bd6fa45e102ec6104"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 31,
+              "key": "billing_receipt[0].additional_charges[4].amount",
+              "value": "6.03"
+            }
+          ],
+          "reason": "Correctly extracts the additional charge amount for Shipment 1's Out-of-Hours Delivery Fee.",
+          "request_id": "b06ed5cff27e11e850cc1b3916bd2e05374acb88511b6c1b282e4c3463fe4e64"
         }
       ]
     },
@@ -2509,6 +4004,62 @@
           ],
           "reason": "Value matches and contextually correct for Shipment 1 Out-of-Hours Delivery Fee VAT.",
           "request_id": "57016c5e3b476920b19f383b35b10af69e4814016560fefc92e218678eefe86f"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 68,
+              "key": "VAT / Code",
+              "value": "4.95"
+            }
+          ],
+          "reason": "Correctly extracts the VAT / Code for OUT-OF-HOURS DELIVERY FEE, Shipment 1.",
+          "request_id": "1873427ba42389eb86758a36dec6bfa85b6d75f9d88d91f3c5bf0d60f0e1c942"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 67,
+              "key": "Gross Value",
+              "value": "4.95"
+            }
+          ],
+          "reason": "Output ID 67 correctly provides the VAT/Code for Out-of-Hours Delivery Fee in Shipment 1.",
+          "request_id": "6ef716cdd6aa34de6b705a4ac45664aaf39ae571dc0697ca870c019e0dbdaf61"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 60,
+              "key": "VAT / Code[0][4]",
+              "value": "4.95"
+            }
+          ],
+          "reason": "Value and shipment index match the reference.",
+          "request_id": "5d3b2898da033bd1c8301ed28794d34b336b818f2ba1a70bd6fa45e102ec6104"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 32,
+              "key": "billing_receipt[0].additional_charges[4].vat_code",
+              "value": "4.95"
+            }
+          ],
+          "reason": "Correctly extracts the VAT/Code for Shipment 1's Out-of-Hours Delivery Fee.",
+          "request_id": "b06ed5cff27e11e850cc1b3916bd2e05374acb88511b6c1b282e4c3463fe4e64"
         }
       ]
     },
@@ -2589,6 +4140,62 @@
           ],
           "reason": "Value matches and contextually correct for Shipment 1 Out-of-Hours Delivery Fee Gross Value.",
           "request_id": "57016c5e3b476920b19f383b35b10af69e4814016560fefc92e218678eefe86f"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 69,
+              "key": "Gross Value",
+              "value": "47.74"
+            }
+          ],
+          "reason": "Correctly extracts the gross value for OUT-OF-HOURS DELIVERY FEE, Shipment 1.",
+          "request_id": "1873427ba42389eb86758a36dec6bfa85b6d75f9d88d91f3c5bf0d60f0e1c942"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 70,
+              "key": "col19",
+              "value": "47.74"
+            }
+          ],
+          "reason": "Output ID 70 correctly provides the gross value for Out-of-Hours Delivery Fee in Shipment 1.",
+          "request_id": "6ef716cdd6aa34de6b705a4ac45664aaf39ae571dc0697ca870c019e0dbdaf61"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 72,
+              "key": "Gross Value[0][4]",
+              "value": "47.74"
+            }
+          ],
+          "reason": "Value and shipment index match the reference.",
+          "request_id": "5d3b2898da033bd1c8301ed28794d34b336b818f2ba1a70bd6fa45e102ec6104"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 33,
+              "key": "billing_receipt[0].additional_charges[4].gross_value",
+              "value": "47.74"
+            }
+          ],
+          "reason": "Correctly extracts the gross value for Shipment 1's Out-of-Hours Delivery Fee.",
+          "request_id": "b06ed5cff27e11e850cc1b3916bd2e05374acb88511b6c1b282e4c3463fe4e64"
         }
       ]
     },
@@ -2657,6 +4264,62 @@
           ],
           "reason": "Value matches and contextually correct for Shipment 2 Express Handling Fee.",
           "request_id": "57016c5e3b476920b19f383b35b10af69e4814016560fefc92e218678eefe86f"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 80,
+              "key": "Additional Charges",
+              "value": "9.52"
+            }
+          ],
+          "reason": "Correctly extracts the additional charges for EXPRESS HANDLING FEE, Shipment 2.",
+          "request_id": "1873427ba42389eb86758a36dec6bfa85b6d75f9d88d91f3c5bf0d60f0e1c942"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 83,
+              "key": "Additional Charges",
+              "value": "9.52"
+            }
+          ],
+          "reason": "Output ID 83 correctly provides the additional charges for Express Handling Fee in Shipment 2.",
+          "request_id": "6ef716cdd6aa34de6b705a4ac45664aaf39ae571dc0697ca870c019e0dbdaf61"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 49,
+              "key": "Additional Charges[1][0]",
+              "value": "9.52"
+            }
+          ],
+          "reason": "Value and shipment index match the reference.",
+          "request_id": "5d3b2898da033bd1c8301ed28794d34b336b818f2ba1a70bd6fa45e102ec6104"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 44,
+              "key": "billing_receipt[1].additional_charges[0].amount",
+              "value": "9.52"
+            }
+          ],
+          "reason": "Correctly extracts the additional charge amount for Shipment 2's Express Handling Fee.",
+          "request_id": "b06ed5cff27e11e850cc1b3916bd2e05374acb88511b6c1b282e4c3463fe4e64"
         }
       ]
     },
@@ -2725,6 +4388,48 @@
           ],
           "reason": "Value matches and contextually correct for Shipment 2 Express Handling Fee VAT.",
           "request_id": "57016c5e3b476920b19f383b35b10af69e4814016560fefc92e218678eefe86f"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 81,
+              "key": "VAT / Code",
+              "value": "2.13"
+            }
+          ],
+          "reason": "Correctly extracts the VAT / Code for EXPRESS HANDLING FEE, Shipment 2.",
+          "request_id": "1873427ba42389eb86758a36dec6bfa85b6d75f9d88d91f3c5bf0d60f0e1c942"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 61,
+              "key": "VAT / Code[1][0]",
+              "value": "2.13"
+            }
+          ],
+          "reason": "Value and shipment index match the reference.",
+          "request_id": "5d3b2898da033bd1c8301ed28794d34b336b818f2ba1a70bd6fa45e102ec6104"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 45,
+              "key": "billing_receipt[1].additional_charges[0].vat_code",
+              "value": "2.13"
+            }
+          ],
+          "reason": "Correctly extracts the VAT/Code for Shipment 2's Express Handling Fee.",
+          "request_id": "b06ed5cff27e11e850cc1b3916bd2e05374acb88511b6c1b282e4c3463fe4e64"
         }
       ]
     },
@@ -2793,6 +4498,62 @@
           ],
           "reason": "Value matches and contextually correct for Shipment 2 Express Handling Fee Gross Value.",
           "request_id": "57016c5e3b476920b19f383b35b10af69e4814016560fefc92e218678eefe86f"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 82,
+              "key": "Gross Value",
+              "value": "34.57"
+            }
+          ],
+          "reason": "Correctly extracts the gross value for EXPRESS HANDLING FEE, Shipment 2.",
+          "request_id": "1873427ba42389eb86758a36dec6bfa85b6d75f9d88d91f3c5bf0d60f0e1c942"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 88,
+              "key": "col18",
+              "value": "34.57"
+            }
+          ],
+          "reason": "Output ID 88 correctly provides the gross value for Express Handling Fee in Shipment 2.",
+          "request_id": "6ef716cdd6aa34de6b705a4ac45664aaf39ae571dc0697ca870c019e0dbdaf61"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 73,
+              "key": "Gross Value[1][0]",
+              "value": "34.57"
+            }
+          ],
+          "reason": "Value and shipment index match the reference.",
+          "request_id": "5d3b2898da033bd1c8301ed28794d34b336b818f2ba1a70bd6fa45e102ec6104"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 46,
+              "key": "billing_receipt[1].additional_charges[0].gross_value",
+              "value": "34.57"
+            }
+          ],
+          "reason": "Correctly extracts the gross value for Shipment 2's Express Handling Fee.",
+          "request_id": "b06ed5cff27e11e850cc1b3916bd2e05374acb88511b6c1b282e4c3463fe4e64"
         }
       ]
     },
@@ -2887,6 +4648,62 @@
           ],
           "reason": "Value matches and contextually correct for Shipment 2 Customs Duty Additional Charges.",
           "request_id": "57016c5e3b476920b19f383b35b10af69e4814016560fefc92e218678eefe86f"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 93,
+              "key": "Additional Charges",
+              "value": "2.23"
+            }
+          ],
+          "reason": "Correctly extracts the additional charges for CUSTOMS DUTY, Shipment 2.",
+          "request_id": "1873427ba42389eb86758a36dec6bfa85b6d75f9d88d91f3c5bf0d60f0e1c942"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 84,
+              "key": "",
+              "value": "2.23"
+            }
+          ],
+          "reason": "Output ID 84 correctly provides the additional charges for Customs Duty in Shipment 2.",
+          "request_id": "6ef716cdd6aa34de6b705a4ac45664aaf39ae571dc0697ca870c019e0dbdaf61"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 50,
+              "key": "Additional Charges[1][1]",
+              "value": "2.23"
+            }
+          ],
+          "reason": "Value and shipment index match the reference.",
+          "request_id": "5d3b2898da033bd1c8301ed28794d34b336b818f2ba1a70bd6fa45e102ec6104"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 48,
+              "key": "billing_receipt[1].additional_charges[1].amount",
+              "value": "2.23"
+            }
+          ],
+          "reason": "Correctly extracts the additional charge amount for Shipment 2's Customs Duty.",
+          "request_id": "b06ed5cff27e11e850cc1b3916bd2e05374acb88511b6c1b282e4c3463fe4e64"
         }
       ]
     },
@@ -2981,6 +4798,62 @@
           ],
           "reason": "Value matches and contextually correct for Shipment 2 Customs Duty VAT / Code.",
           "request_id": "57016c5e3b476920b19f383b35b10af69e4814016560fefc92e218678eefe86f"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 94,
+              "key": "VAT / Code",
+              "value": "2.52"
+            }
+          ],
+          "reason": "Correctly extracts the VAT / Code for CUSTOMS DUTY, Shipment 2.",
+          "request_id": "1873427ba42389eb86758a36dec6bfa85b6d75f9d88d91f3c5bf0d60f0e1c942"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 86,
+              "key": "Gross Value",
+              "value": "2.52"
+            }
+          ],
+          "reason": "Output ID 86 correctly provides the VAT/Code for Customs Duty in Shipment 2.",
+          "request_id": "6ef716cdd6aa34de6b705a4ac45664aaf39ae571dc0697ca870c019e0dbdaf61"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 62,
+              "key": "VAT / Code[1][1]",
+              "value": "2.52"
+            }
+          ],
+          "reason": "Value and key match for Shipment 2, CUSTOMS DUTY VAT / Code.",
+          "request_id": "3d6106af1505204f6e64f1b026eae2fd9c9fd5e1937d639517b81b69c5a960e5"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 49,
+              "key": "billing_receipt[1].additional_charges[1].vat_code",
+              "value": "2.52"
+            }
+          ],
+          "reason": "Correctly extracts the VAT/Code for Shipment 2's Customs Duty.",
+          "request_id": "b06ed5cff27e11e850cc1b3916bd2e05374acb88511b6c1b282e4c3463fe4e64"
         }
       ]
     },
@@ -3062,6 +4935,62 @@
           ],
           "reason": "Value matches and contextually correct for Shipment 2 Customs Duty Gross Value.",
           "request_id": "57016c5e3b476920b19f383b35b10af69e4814016560fefc92e218678eefe86f"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 95,
+              "key": "Gross Value",
+              "value": "43.92"
+            }
+          ],
+          "reason": "Correctly extracts the gross value for CUSTOMS DUTY, Shipment 2.",
+          "request_id": "1873427ba42389eb86758a36dec6bfa85b6d75f9d88d91f3c5bf0d60f0e1c942"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 89,
+              "key": "col19",
+              "value": "43.92"
+            }
+          ],
+          "reason": "Output ID 89 correctly provides the gross value for Customs Duty in Shipment 2.",
+          "request_id": "6ef716cdd6aa34de6b705a4ac45664aaf39ae571dc0697ca870c019e0dbdaf61"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 74,
+              "key": "Gross Value[1][1]",
+              "value": "43.92"
+            }
+          ],
+          "reason": "Value and key match for Shipment 2, CUSTOMS DUTY Gross Value.",
+          "request_id": "3d6106af1505204f6e64f1b026eae2fd9c9fd5e1937d639517b81b69c5a960e5"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 50,
+              "key": "billing_receipt[1].additional_charges[1].gross_value",
+              "value": "43.92"
+            }
+          ],
+          "reason": "Correctly extracts the gross value for Shipment 2's Customs Duty.",
+          "request_id": "b06ed5cff27e11e850cc1b3916bd2e05374acb88511b6c1b282e4c3463fe4e64"
         }
       ]
     },
@@ -3129,6 +5058,62 @@
           ],
           "reason": "Value matches and contextually correct for Shipment 2 Weekend Delivery Fee.",
           "request_id": "57016c5e3b476920b19f383b35b10af69e4814016560fefc92e218678eefe86f"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 106,
+              "key": "Additional Charges",
+              "value": "8.08"
+            }
+          ],
+          "reason": "Correct value for Weekend Delivery Fee Additional Charges in Shipment 2.",
+          "request_id": "2b3025dd0f0fd661ebf3367bdd5dd389d9a2ff8c3fae788ec7eb785c51ea4976"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 101,
+              "key": "Description of Additional Charges",
+              "value": "8.08"
+            }
+          ],
+          "reason": "Output ID 101 correctly provides the additional charges for Weekend Delivery Fee in Shipment 2.",
+          "request_id": "6ef716cdd6aa34de6b705a4ac45664aaf39ae571dc0697ca870c019e0dbdaf61"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 51,
+              "key": "Additional Charges[1][2]",
+              "value": "8.08"
+            }
+          ],
+          "reason": "Value and key match for Shipment 2, WEEKEND DELIVERY FEE Additional Charges.",
+          "request_id": "3d6106af1505204f6e64f1b026eae2fd9c9fd5e1937d639517b81b69c5a960e5"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 52,
+              "key": "billing_receipt[1].additional_charges[2].amount",
+              "value": "8.08"
+            }
+          ],
+          "reason": "Correctly extracts the additional charge amount for Shipment 2's Weekend Delivery Fee.",
+          "request_id": "b06ed5cff27e11e850cc1b3916bd2e05374acb88511b6c1b282e4c3463fe4e64"
         }
       ]
     },
@@ -3196,6 +5181,62 @@
           ],
           "reason": "Value matches and contextually correct for Shipment 2 Weekend Delivery Fee VAT.",
           "request_id": "57016c5e3b476920b19f383b35b10af69e4814016560fefc92e218678eefe86f"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 107,
+              "key": "VAT / Code",
+              "value": "3.34"
+            }
+          ],
+          "reason": "Correct value for Weekend Delivery Fee VAT/Code in Shipment 2.",
+          "request_id": "2b3025dd0f0fd661ebf3367bdd5dd389d9a2ff8c3fae788ec7eb785c51ea4976"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 102,
+              "key": "Additional Charges",
+              "value": "3.34"
+            }
+          ],
+          "reason": "Output ID 102 correctly provides the VAT/Code for Weekend Delivery Fee in Shipment 2.",
+          "request_id": "6ef716cdd6aa34de6b705a4ac45664aaf39ae571dc0697ca870c019e0dbdaf61"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 63,
+              "key": "VAT / Code[1][2]",
+              "value": "3.34"
+            }
+          ],
+          "reason": "Value and key match for Shipment 2, WEEKEND DELIVERY FEE VAT / Code.",
+          "request_id": "3d6106af1505204f6e64f1b026eae2fd9c9fd5e1937d639517b81b69c5a960e5"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 53,
+              "key": "billing_receipt[1].additional_charges[2].vat_code",
+              "value": "3.34"
+            }
+          ],
+          "reason": "Value and context match for Shipment 2 Weekend Delivery Fee VAT.",
+          "request_id": "f76d573733e47fb972a282ae0ff3f9de2ca3b00a2a2b0111d7eae3dc85497329"
         }
       ]
     },
@@ -3271,6 +5312,62 @@
           ],
           "reason": "Value matches and contextually correct for Shipment 2 Weekend Delivery Fee Gross Value.",
           "request_id": "57016c5e3b476920b19f383b35b10af69e4814016560fefc92e218678eefe86f"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 108,
+              "key": "Gross Value",
+              "value": "49.37"
+            }
+          ],
+          "reason": "Correct value for Weekend Delivery Fee Gross Value in Shipment 2.",
+          "request_id": "2b3025dd0f0fd661ebf3367bdd5dd389d9a2ff8c3fae788ec7eb785c51ea4976"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 104,
+              "key": "VAT/Code",
+              "value": "49.37"
+            }
+          ],
+          "reason": "Output ID 104 correctly provides the gross value for Weekend Delivery Fee in Shipment 2.",
+          "request_id": "6ef716cdd6aa34de6b705a4ac45664aaf39ae571dc0697ca870c019e0dbdaf61"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 75,
+              "key": "Gross Value[1][2]",
+              "value": "49.37"
+            }
+          ],
+          "reason": "Value and key match for Shipment 2, WEEKEND DELIVERY FEE Gross Value.",
+          "request_id": "3d6106af1505204f6e64f1b026eae2fd9c9fd5e1937d639517b81b69c5a960e5"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 54,
+              "key": "billing_receipt[1].additional_charges[2].gross_value",
+              "value": "49.37"
+            }
+          ],
+          "reason": "Value and context match for Shipment 2 Weekend Delivery Fee Gross Value.",
+          "request_id": "f76d573733e47fb972a282ae0ff3f9de2ca3b00a2a2b0111d7eae3dc85497329"
         }
       ]
     },
@@ -3346,6 +5443,62 @@
           ],
           "reason": "Value matches and contextually correct for Shipment 2 Security Surcharge.",
           "request_id": "57016c5e3b476920b19f383b35b10af69e4814016560fefc92e218678eefe86f"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 119,
+              "key": "Additional Charges",
+              "value": "5.08"
+            }
+          ],
+          "reason": "Correct value for Security Surcharge Additional Charges in Shipment 2.",
+          "request_id": "2b3025dd0f0fd661ebf3367bdd5dd389d9a2ff8c3fae788ec7eb785c51ea4976"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 116,
+              "key": "Description of Additional Charges",
+              "value": "5.08"
+            }
+          ],
+          "reason": "Output ID 116 correctly provides the additional charges for Security Surcharge in Shipment 2.",
+          "request_id": "6ef716cdd6aa34de6b705a4ac45664aaf39ae571dc0697ca870c019e0dbdaf61"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 52,
+              "key": "Additional Charges[1][3]",
+              "value": "5.08"
+            }
+          ],
+          "reason": "Value and key match for Shipment 2, SECURITY SURCHARGE Additional Charges.",
+          "request_id": "3d6106af1505204f6e64f1b026eae2fd9c9fd5e1937d639517b81b69c5a960e5"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 56,
+              "key": "billing_receipt[1].additional_charges[3].amount",
+              "value": "5.08"
+            }
+          ],
+          "reason": "Value and context match for Shipment 2 Security Surcharge Additional Charges.",
+          "request_id": "f76d573733e47fb972a282ae0ff3f9de2ca3b00a2a2b0111d7eae3dc85497329"
         }
       ]
     },
@@ -3408,6 +5561,62 @@
           ],
           "reason": "Value matches and contextually correct for Shipment 2 Security Surcharge VAT.",
           "request_id": "57016c5e3b476920b19f383b35b10af69e4814016560fefc92e218678eefe86f"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 120,
+              "key": "VAT / Code",
+              "value": "1.94"
+            }
+          ],
+          "reason": "Correct value for Security Surcharge VAT/Code in Shipment 2.",
+          "request_id": "2b3025dd0f0fd661ebf3367bdd5dd389d9a2ff8c3fae788ec7eb785c51ea4976"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 117,
+              "key": "Additional Charges",
+              "value": "1.94"
+            }
+          ],
+          "reason": "Output ID 117 correctly provides the VAT/Code for Security Surcharge in Shipment 2.",
+          "request_id": "6ef716cdd6aa34de6b705a4ac45664aaf39ae571dc0697ca870c019e0dbdaf61"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 64,
+              "key": "VAT / Code[1][3]",
+              "value": "1.94"
+            }
+          ],
+          "reason": "Value and key match for Shipment 2, SECURITY SURCHARGE VAT / Code.",
+          "request_id": "3d6106af1505204f6e64f1b026eae2fd9c9fd5e1937d639517b81b69c5a960e5"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 57,
+              "key": "billing_receipt[1].additional_charges[3].vat_code",
+              "value": "1.94"
+            }
+          ],
+          "reason": "Value and context match for Shipment 2 Security Surcharge VAT.",
+          "request_id": "f76d573733e47fb972a282ae0ff3f9de2ca3b00a2a2b0111d7eae3dc85497329"
         }
       ]
     },
@@ -3470,6 +5679,48 @@
           ],
           "reason": "Value matches and contextually correct for Shipment 2 Security Surcharge Gross Value.",
           "request_id": "57016c5e3b476920b19f383b35b10af69e4814016560fefc92e218678eefe86f"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 121,
+              "key": "Gross Value",
+              "value": "23.41"
+            }
+          ],
+          "reason": "Correct value for Security Surcharge Gross Value in Shipment 2.",
+          "request_id": "2b3025dd0f0fd661ebf3367bdd5dd389d9a2ff8c3fae788ec7eb785c51ea4976"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 76,
+              "key": "Gross Value[1][3]",
+              "value": "23.41"
+            }
+          ],
+          "reason": "Value and key match for Shipment 2, SECURITY SURCHARGE Gross Value.",
+          "request_id": "3d6106af1505204f6e64f1b026eae2fd9c9fd5e1937d639517b81b69c5a960e5"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 58,
+              "key": "billing_receipt[1].additional_charges[3].gross_value",
+              "value": "23.41"
+            }
+          ],
+          "reason": "Value and context match for Shipment 2 Security Surcharge Gross Value.",
+          "request_id": "f76d573733e47fb972a282ae0ff3f9de2ca3b00a2a2b0111d7eae3dc85497329"
         }
       ]
     },
@@ -3501,6 +5752,34 @@
           ],
           "reason": "Value matches and contextually correct for Shipment 2 Oversized Package Fee.",
           "request_id": "57016c5e3b476920b19f383b35b10af69e4814016560fefc92e218678eefe86f"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 53,
+              "key": "Additional Charges[1][4]",
+              "value": "6.4"
+            }
+          ],
+          "reason": "Value and key match for Shipment 2, OVERSIZED PACKAGE FEE Additional Charges.",
+          "request_id": "3d6106af1505204f6e64f1b026eae2fd9c9fd5e1937d639517b81b69c5a960e5"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 60,
+              "key": "billing_receipt[1].additional_charges[4].amount",
+              "value": "6.4"
+            }
+          ],
+          "reason": "Value and context match for Shipment 2 Oversized Package Fee Additional Charges.",
+          "request_id": "f76d573733e47fb972a282ae0ff3f9de2ca3b00a2a2b0111d7eae3dc85497329"
         }
       ]
     },
@@ -3532,6 +5811,48 @@
           ],
           "reason": "Value matches and contextually correct for Shipment 2 Oversized Package Fee VAT.",
           "request_id": "57016c5e3b476920b19f383b35b10af69e4814016560fefc92e218678eefe86f"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 133,
+              "key": "VAT / Code",
+              "value": "2.36"
+            }
+          ],
+          "reason": "Correct value for Oversized Package Fee VAT/Code in Shipment 2.",
+          "request_id": "2b3025dd0f0fd661ebf3367bdd5dd389d9a2ff8c3fae788ec7eb785c51ea4976"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 65,
+              "key": "VAT / Code[1][4]",
+              "value": "2.36"
+            }
+          ],
+          "reason": "Value and key match for Shipment 2, OVERSIZED PACKAGE FEE VAT / Code.",
+          "request_id": "3d6106af1505204f6e64f1b026eae2fd9c9fd5e1937d639517b81b69c5a960e5"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 61,
+              "key": "billing_receipt[1].additional_charges[4].vat_code",
+              "value": "2.36"
+            }
+          ],
+          "reason": "Value and context match for Shipment 2 Oversized Package Fee VAT.",
+          "request_id": "f76d573733e47fb972a282ae0ff3f9de2ca3b00a2a2b0111d7eae3dc85497329"
         }
       ]
     },
@@ -3563,6 +5884,48 @@
           ],
           "reason": "Value matches and contextually correct for Shipment 2 Oversized Package Fee Gross Value.",
           "request_id": "57016c5e3b476920b19f383b35b10af69e4814016560fefc92e218678eefe86f"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 134,
+              "key": "VAT/Code",
+              "value": "14.36"
+            }
+          ],
+          "reason": "Output ID 134 correctly provides the gross value for Oversized Package Fee in Shipment 2.",
+          "request_id": "6ef716cdd6aa34de6b705a4ac45664aaf39ae571dc0697ca870c019e0dbdaf61"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 77,
+              "key": "Gross Value[1][4]",
+              "value": "14.36"
+            }
+          ],
+          "reason": "Value and key match for Shipment 2, OVERSIZED PACKAGE FEE Gross Value.",
+          "request_id": "3d6106af1505204f6e64f1b026eae2fd9c9fd5e1937d639517b81b69c5a960e5"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 62,
+              "key": "billing_receipt[1].additional_charges[4].gross_value",
+              "value": "14.36"
+            }
+          ],
+          "reason": "Value and context match for Shipment 2 Oversized Package Fee Gross Value.",
+          "request_id": "f76d573733e47fb972a282ae0ff3f9de2ca3b00a2a2b0111d7eae3dc85497329"
         }
       ]
     },
@@ -3631,6 +5994,48 @@
           ],
           "reason": "Value matches and contextually correct for Shipment 3 Late Payment Penalty.",
           "request_id": "57016c5e3b476920b19f383b35b10af69e4814016560fefc92e218678eefe86f"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 145,
+              "key": "Additional Charges",
+              "value": "2.84"
+            }
+          ],
+          "reason": "Correct value for Late Payment Penalty Additional Charges in Shipment 3.",
+          "request_id": "2b3025dd0f0fd661ebf3367bdd5dd389d9a2ff8c3fae788ec7eb785c51ea4976"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 54,
+              "key": "Additional Charges[2][0]",
+              "value": "2.84"
+            }
+          ],
+          "reason": "Value and key match for Shipment 3, LATE PAYMENT PENALTY Additional Charges.",
+          "request_id": "3d6106af1505204f6e64f1b026eae2fd9c9fd5e1937d639517b81b69c5a960e5"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 73,
+              "key": "billing_receipt[2].additional_charges[0].amount",
+              "value": "2.84"
+            }
+          ],
+          "reason": "Value and context match for Shipment 3 Late Payment Penalty Additional Charges.",
+          "request_id": "f76d573733e47fb972a282ae0ff3f9de2ca3b00a2a2b0111d7eae3dc85497329"
         }
       ]
     },
@@ -3699,6 +6104,48 @@
           ],
           "reason": "Value matches and contextually correct for Shipment 3 Late Payment Penalty VAT.",
           "request_id": "57016c5e3b476920b19f383b35b10af69e4814016560fefc92e218678eefe86f"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 146,
+              "key": "VAT / Code",
+              "value": "3.2"
+            }
+          ],
+          "reason": "Correct value for Late Payment Penalty VAT/Code in Shipment 3.",
+          "request_id": "2b3025dd0f0fd661ebf3367bdd5dd389d9a2ff8c3fae788ec7eb785c51ea4976"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 66,
+              "key": "VAT / Code[2][0]",
+              "value": "3.2"
+            }
+          ],
+          "reason": "Value and key match for Shipment 3, LATE PAYMENT PENALTY VAT / Code.",
+          "request_id": "3d6106af1505204f6e64f1b026eae2fd9c9fd5e1937d639517b81b69c5a960e5"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 74,
+              "key": "billing_receipt[2].additional_charges[0].vat_code",
+              "value": "3.2"
+            }
+          ],
+          "reason": "Value and context match for Shipment 3 Late Payment Penalty VAT.",
+          "request_id": "f76d573733e47fb972a282ae0ff3f9de2ca3b00a2a2b0111d7eae3dc85497329"
         }
       ]
     },
@@ -3767,6 +6214,62 @@
           ],
           "reason": "Value matches and contextually correct for Shipment 3 Late Payment Penalty Gross Value.",
           "request_id": "57016c5e3b476920b19f383b35b10af69e4814016560fefc92e218678eefe86f"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 147,
+              "key": "Gross Value",
+              "value": "27.94"
+            }
+          ],
+          "reason": "Correct value for Late Payment Penalty Gross Value in Shipment 3.",
+          "request_id": "2b3025dd0f0fd661ebf3367bdd5dd389d9a2ff8c3fae788ec7eb785c51ea4976"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 149,
+              "key": "VAT/Code",
+              "value": "27.94"
+            }
+          ],
+          "reason": "Output ID 149 correctly provides the gross value for Late Payment Penalty in Shipment 3.",
+          "request_id": "6ef716cdd6aa34de6b705a4ac45664aaf39ae571dc0697ca870c019e0dbdaf61"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 78,
+              "key": "Gross Value[2][0]",
+              "value": "27.94"
+            }
+          ],
+          "reason": "Value and key match for Shipment 3, LATE PAYMENT PENALTY Gross Value.",
+          "request_id": "3d6106af1505204f6e64f1b026eae2fd9c9fd5e1937d639517b81b69c5a960e5"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 75,
+              "key": "billing_receipt[2].additional_charges[0].gross_value",
+              "value": "27.94"
+            }
+          ],
+          "reason": "Value and context match for Shipment 3 Late Payment Penalty Gross Value.",
+          "request_id": "f76d573733e47fb972a282ae0ff3f9de2ca3b00a2a2b0111d7eae3dc85497329"
         }
       ]
     },
@@ -3861,6 +6364,62 @@
           ],
           "reason": "Value matches and contextually correct for Shipment 3 Urban Congestion Charge.",
           "request_id": "57016c5e3b476920b19f383b35b10af69e4814016560fefc92e218678eefe86f"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 158,
+              "key": "Additional Charges",
+              "value": "9.16"
+            }
+          ],
+          "reason": "Correct value for Urban Congestion Charge Additional Charges in Shipment 3.",
+          "request_id": "2b3025dd0f0fd661ebf3367bdd5dd389d9a2ff8c3fae788ec7eb785c51ea4976"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 161,
+              "key": "Description of Additional Charges",
+              "value": "9.16"
+            }
+          ],
+          "reason": "Output ID 161 correctly provides the additional charges for Urban Congestion Charge in Shipment 3.",
+          "request_id": "6ef716cdd6aa34de6b705a4ac45664aaf39ae571dc0697ca870c019e0dbdaf61"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 55,
+              "key": "Additional Charges[2][1]",
+              "value": "9.16"
+            }
+          ],
+          "reason": "Value and key match for Shipment 3, URBAN CONGESTION CHARGE Additional Charges.",
+          "request_id": "3d6106af1505204f6e64f1b026eae2fd9c9fd5e1937d639517b81b69c5a960e5"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 77,
+              "key": "billing_receipt[2].additional_charges[1].amount",
+              "value": "9.16"
+            }
+          ],
+          "reason": "Value and context match for Shipment 3 Urban Congestion Charge Additional Charges.",
+          "request_id": "f76d573733e47fb972a282ae0ff3f9de2ca3b00a2a2b0111d7eae3dc85497329"
         }
       ]
     },
@@ -3955,6 +6514,62 @@
           ],
           "reason": "Output ID 78 correctly provides the VAT / Code for Shipment 3's Urban Congestion Charge.",
           "request_id": "9dbdf76be85ad28866b913a77f0e5d8cba6c4bbe5b5ad473b88aadb031f5a5c5"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 159,
+              "key": "VAT / Code",
+              "value": "1.66"
+            }
+          ],
+          "reason": "Correct value for Urban Congestion Charge VAT/Code in Shipment 3.",
+          "request_id": "2b3025dd0f0fd661ebf3367bdd5dd389d9a2ff8c3fae788ec7eb785c51ea4976"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 162,
+              "key": "Additional Charges",
+              "value": "1.66"
+            }
+          ],
+          "reason": "Output ID 162 correctly provides the VAT/Code for Urban Congestion Charge in Shipment 3.",
+          "request_id": "6ef716cdd6aa34de6b705a4ac45664aaf39ae571dc0697ca870c019e0dbdaf61"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 67,
+              "key": "VAT / Code[2][1]",
+              "value": "1.66"
+            }
+          ],
+          "reason": "Value and key match for Shipment 3, URBAN CONGESTION CHARGE VAT / Code.",
+          "request_id": "3d6106af1505204f6e64f1b026eae2fd9c9fd5e1937d639517b81b69c5a960e5"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 78,
+              "key": "billing_receipt[2].additional_charges[1].vat_code",
+              "value": "1.66"
+            }
+          ],
+          "reason": "Value and context match for Shipment 3 Urban Congestion Charge VAT.",
+          "request_id": "f76d573733e47fb972a282ae0ff3f9de2ca3b00a2a2b0111d7eae3dc85497329"
         }
       ]
     },
@@ -4049,6 +6664,62 @@
           ],
           "reason": "Output ID 79 correctly provides the Gross Value for Shipment 3's Urban Congestion Charge.",
           "request_id": "9dbdf76be85ad28866b913a77f0e5d8cba6c4bbe5b5ad473b88aadb031f5a5c5"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 160,
+              "key": "Gross Value",
+              "value": "14.27"
+            }
+          ],
+          "reason": "Correct value for Urban Congestion Charge Gross Value in Shipment 3.",
+          "request_id": "2b3025dd0f0fd661ebf3367bdd5dd389d9a2ff8c3fae788ec7eb785c51ea4976"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 164,
+              "key": "VAT/Code",
+              "value": "14.27"
+            }
+          ],
+          "reason": "Output ID 164 correctly provides the gross value for Urban Congestion Charge in Shipment 3.",
+          "request_id": "6ef716cdd6aa34de6b705a4ac45664aaf39ae571dc0697ca870c019e0dbdaf61"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3f8f1079050931daf672a9f099e793cae7a785d88d5c14b9c65cbce2653b9b77",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 79,
+              "key": "Gross Value[2][1]",
+              "value": "14.27"
+            }
+          ],
+          "reason": "Value and key match for Shipment 3, URBAN CONGESTION CHARGE Gross Value.",
+          "request_id": "3d6106af1505204f6e64f1b026eae2fd9c9fd5e1937d639517b81b69c5a960e5"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 79,
+              "key": "billing_receipt[2].additional_charges[1].gross_value",
+              "value": "14.27"
+            }
+          ],
+          "reason": "Value and context match for Shipment 3 Urban Congestion Charge Gross Value.",
+          "request_id": "f76d573733e47fb972a282ae0ff3f9de2ca3b00a2a2b0111d7eae3dc85497329"
         }
       ]
     },
@@ -4090,6 +6761,193 @@
               "value": "Shipment Number Sender / Reference Number Date Dispatch Station / Sender Receiving Station / Recipient Type of Service / Charge Weight in Kg Number of Shipments Base Charge Description of Additional Charges Additional Charges VAT / Code Gross Value\n7783076164 09-21-1963 POUROS - KSHLERIN 2477 Bernhard Junctions EAST DARIOFURT, 55052-4067 HANE, HEGMANN AND JASKOLSKI 54816 N Jefferson Street COSTA MESA, 33645-7445 EXPRESS WORLDWIDE 40 7 78.51 HANDLING CHARGE 7.4 0.99 11.47\n\nREMOTE AREA SURCHARGE 8.44 0.85 28.31\nSTORAGE FEE 3.42 0.91 21.52\nFUEL EFFICIENCY LEVY 2.97 3.13 21.19\nOUT-OF-HOURS DELIVERY FEE 6.03 4.95 47.74\n3615423843 08-14-1982 BAYER, CORMIER AND TERRY 2922 Mante Key NEW NORWOOD, 23585-4721 SCHOWALTER, STEHR AND GUSIKOWSKI 551 St John's Road PORT KENNEDYWORTH, 27259-2342 ECONOMY SELECT 7.5 4 199.78 EXPRESS HANDLING FEE 9.52 2.13 34.57\nCUSTOMS DUTY 2.23 2.52 43.92\nWEEKEND DELIVERY FEE 8.08 3.34 49.37\nSECURITY SURCHARGE 5.08 1.94 23.41\nOVERSIZED PACKAGE FEE 6.4 2.36 14.36\n0199849294 WH4EHYLISO 01-13-1987 WEST - HUDSON 1611 Liberty Street CLINTFORT, 29805-0058 BEIER LLC 527 Emard Common FORT DELLAFURT, 76630-3695 DOMESTIC PRIORITY 10.1 9 85.85 LATE PAYMENT PENALTY 2.84 3.2 27.94\nURBAN CONGESTION CHARGE 9.16 1.66 14.27"
             }
           ]
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "339706dbe48395912b4b3f43116cfbb14c63060b8ceffc55d6ec4bc44c248c06",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 139,
+              "key": "Receiving Station / Recipient",
+              "value": "BEIER LLC 527 Emard Common FORT DELLAFURT, 76630-3695"
+            }
+          ],
+          "reason": "Correctly extracts the receiving station and recipient for Shipment 3.",
+          "request_id": "1873427ba42389eb86758a36dec6bfa85b6d75f9d88d91f3c5bf0d60f0e1c942"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "3e3f76cf00a60a5292312b951fc95282f474370a007bb17711637667c0d45b78",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 154,
+              "key": "Type of Service/\nCharge",
+              "value": "BEIER LLC"
+            },
+            {
+              "output_id": 169,
+              "key": "Type of Service/\nCharge",
+              "value": "527 Emard Common"
+            },
+            {
+              "output_id": 184,
+              "key": "Type of Service/\nCharge",
+              "value": "FORT DELLAFURT,\n76630-3695"
+            }
+          ],
+          "reason": "These output IDs combine to form the complete receiving station/recipient address for Shipment 3.",
+          "request_id": "20f08a4e28e33a588439711e221349438f4a62dbb29b3c004a41a9c09ca39fbb"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 67,
+              "key": "billing_receipt[2].receiving_station_recipient",
+              "value": "BEIER LLC\n527 Emard Common\nFORT DELLAFURT, 76630-3695"
+            }
+          ],
+          "reason": "Output ID 67 correctly provides the receiving station and recipient for Shipment 3.",
+          "request_id": "743c753602986dd9eb9bb47afb11c8d0c76d9d39a18a98130c78abeaaa1f9d95"
+        }
+      ]
+    },
+    "Client Number": {
+      "expected": "419355310",
+      "output_rulings": [
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1246eb689bb2bb055048f1bc38e59fc653d71456e4fda10c1edbfd7464aed58c",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "header_box",
+              "value": "Document Number: GOBLH2SNVT Client Number: 419355310 Issue Date: 07-07-2004 Page: 43 of 75"
+            }
+          ],
+          "reason": "Value \"419355310\" is correctly extracted within the header box.",
+          "request_id": "b3f399af902fec09aae0f18207e1bf23fefa0da1e8e3d3391d20e03cee118fd6"
+        },
+        {
+          "engine": "ovisocr3",
+          "output": "7f953c7a17769f614f6583939e7c2ae58163ecf07729d074879136c81f7a28ef",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 2,
+              "key": "Client Number: 419355310",
+              "value": "419355310"
+            }
+          ],
+          "reason": "Value matches expected; key includes value, so not a synonym.",
+          "request_id": "de040012a7198e04f88eec6924c0aa9b2c2340768666e6a1841833f205128c68"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 2,
+              "key": "document_info.client_number",
+              "value": "419355310"
+            }
+          ],
+          "reason": "Output ID 2 correctly provides the client number for the document.",
+          "request_id": "743c753602986dd9eb9bb47afb11c8d0c76d9d39a18a98130c78abeaaa1f9d95"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "document_info.client_number",
+          "value": "419355310",
+          "request_id": "743c753602986dd9eb9bb47afb11c8d0c76d9d39a18a98130c78abeaaa1f9d95"
+        }
+      ]
+    },
+    "Issue Date": {
+      "expected": "07-07-2004",
+      "output_rulings": [
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1246eb689bb2bb055048f1bc38e59fc653d71456e4fda10c1edbfd7464aed58c",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "header_box",
+              "value": "Document Number: GOBLH2SNVT Client Number: 419355310 Issue Date: 07-07-2004 Page: 43 of 75"
+            }
+          ],
+          "reason": "Value \"07-07-2004\" is correctly extracted within the header box.",
+          "request_id": "b3f399af902fec09aae0f18207e1bf23fefa0da1e8e3d3391d20e03cee118fd6",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 3,
+              "key": "header_box",
+              "value": "Document Number: GOBLH2SNVT Client Number: 419355310 Issue Date: 07-07-2004 Page: 43 of 75"
+            }
+          ]
+        },
+        {
+          "engine": "ovisocr3",
+          "output": "7f953c7a17769f614f6583939e7c2ae58163ecf07729d074879136c81f7a28ef",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "Issue Date: 07-07-2004",
+              "value": "07-07-2004"
+            }
+          ],
+          "reason": "Value matches expected; key includes value, so not a synonym.",
+          "request_id": "de040012a7198e04f88eec6924c0aa9b2c2340768666e6a1841833f205128c68"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "218a4c7fd637762c573de61618dd6cdde6032b4e6cf66288668aff3329b0ed6a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "document_info.issue_date",
+              "value": "07-07-2004"
+            }
+          ],
+          "reason": "Output ID 3 correctly provides the issue date for the document.",
+          "request_id": "743c753602986dd9eb9bb47afb11c8d0c76d9d39a18a98130c78abeaaa1f9d95"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "document_info.issue_date",
+          "value": "07-07-2004",
+          "request_id": "743c753602986dd9eb9bb47afb11c8d0c76d9d39a18a98130c78abeaaa1f9d95"
+        }
+      ]
+    },
+    "Footer page": {
+      "expected": "Page 43",
+      "output_rulings": [
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1246eb689bb2bb055048f1bc38e59fc653d71456e4fda10c1edbfd7464aed58c",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "header_box",
+              "value": "Document Number: GOBLH2SNVT Client Number: 419355310 Issue Date: 07-07-2004 Page: 43 of 75"
+            }
+          ],
+          "reason": "The reference \"Page 43\" is not fully present in the output.",
+          "request_id": "b3f399af902fec09aae0f18207e1bf23fefa0da1e8e3d3391d20e03cee118fd6"
         }
       ]
     }

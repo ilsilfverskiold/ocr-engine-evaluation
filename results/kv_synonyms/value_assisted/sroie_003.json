@@ -56,6 +56,60 @@
           ],
           "reason": "Output contains the complete and correct GST ID number with its label.",
           "request_id": "4e39f8f10243b574da32748d99702853dcefb3e058121e012317fab5c853f5bc"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "8fbcf839db7411904d5ab90d6da989c14b091834bf7a7414a56ad6e3070bf77b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "TAX INVOICE",
+              "value": "(GST ID No. : 002017808384)"
+            }
+          ],
+          "reason": "The expected value is correctly extracted from the value of output ID 3.",
+          "request_id": "9a7e7104a37f3df7eaefa3849e5b698c54be1f1cfff818a020414f293048d00a"
+        },
+        {
+          "engine": "ovisocr3",
+          "output": "5bf2e87681525647a17dcfdc4d608c01196e1a59c961fee3f66bed067226c850",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 2,
+              "key": "GST ID No. :002017808384",
+              "value": "002017808384"
+            }
+          ],
+          "reason": "Output ID 2's key and value perfectly match the reference field.",
+          "request_id": "e35f47bdf69d032c6c52ba6391c05ef2f76ec322ac61ce49ca5195bb994365c0"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "e19bdddad309bdb5e75e47cc5247ec06ca38590d271810f235a5d09ae94c1217",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "merchant_details.gst_id_no",
+              "value": "002017808384"
+            }
+          ],
+          "reason": "Key and value match the reference field exactly.",
+          "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "GST ID No. :002017808384",
+          "value": "002017808384",
+          "request_id": "e35f47bdf69d032c6c52ba6391c05ef2f76ec322ac61ce49ca5195bb994365c0"
+        },
+        {
+          "key": "merchant_details.gst_id_no",
+          "value": "002017808384",
+          "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
         }
       ]
     },
@@ -170,6 +224,81 @@
           ],
           "reason": "No output provides the item quantity; candidate 20 is for total quantity.",
           "request_id": "4e39f8f10243b574da32748d99702853dcefb3e058121e012317fab5c853f5bc"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "f1a13514f046b8cb44b64936ded1c61c2b999d0fa33b1250f5e43b66f3822ecd",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 8,
+              "key": "Item/Desc. Qty\nAmt.\nPrice",
+              "value": "20X30 BEG 1KG91X30)\n20X30 1KG\n8.00\n8.00\n1"
+            }
+          ],
+          "reason": "Output ID 8 contains the quantity '1' within the item's table row.",
+          "request_id": "17c4441664b9aedd7dabb87d498d8a10a1bf6e4966d927b2b0d98ff982c0be77"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "4a7e2c51b543e8036181c0c22f169abd6ce65f18da4d8aef7393b421cbf3e0f6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 18,
+              "key": "(GST ID No. : 002017808384)",
+              "value": "1"
+            }
+          ],
+          "reason": "Output ID 18 correctly provides the quantity for Item 1.",
+          "request_id": "8da9a2fda451dc324026279453b1929c0889c7a29649812ec4a9f39c50ca3ba3"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "8fbcf839db7411904d5ab90d6da989c14b091834bf7a7414a56ad6e3070bf77b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 8,
+              "key": "20X30 BEG 1KG91X30)",
+              "value": "20X30 1KG"
+            },
+            {
+              "output_id": 10,
+              "key": "8.00",
+              "value": "Total Qty : 1"
+            }
+          ],
+          "reason": "Output ID 9 is already assigned to Item 1 - Price and Item 1 - Amt.",
+          "request_id": "9a7e7104a37f3df7eaefa3849e5b698c54be1f1cfff818a020414f293048d00a"
+        },
+        {
+          "engine": "ovisocr3",
+          "output": "5bf2e87681525647a17dcfdc4d608c01196e1a59c961fee3f66bed067226c850",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "Total Qty : 1",
+              "value": "1"
+            }
+          ],
+          "reason": "Output ID 5 is already assigned to 'Total Qty' and cannot be reused.",
+          "request_id": "e35f47bdf69d032c6c52ba6391c05ef2f76ec322ac61ce49ca5195bb994365c0"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "e19bdddad309bdb5e75e47cc5247ec06ca38590d271810f235a5d09ae94c1217",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 12,
+              "key": "line_items[0].qty",
+              "value": "1"
+            }
+          ],
+          "reason": "Output ID 12 provides the correct quantity for Item 1.",
+          "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
         }
       ]
     },
@@ -250,6 +379,75 @@
           ],
           "reason": "No output provides the item price; candidate 22 is for total amount.",
           "request_id": "4e39f8f10243b574da32748d99702853dcefb3e058121e012317fab5c853f5bc"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "f1a13514f046b8cb44b64936ded1c61c2b999d0fa33b1250f5e43b66f3822ecd",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 8,
+              "key": "Item/Desc. Qty\nAmt.\nPrice",
+              "value": "20X30 BEG 1KG91X30)\n20X30 1KG\n8.00\n8.00\n1"
+            },
+            {
+              "output_id": 10,
+              "key": "Item/Desc. Qty\nAmt.\nPrice",
+              "value": "8.00"
+            }
+          ],
+          "reason": "Output ID 8 contains '8.00' as the price within the item's table row.",
+          "request_id": "17c4441664b9aedd7dabb87d498d8a10a1bf6e4966d927b2b0d98ff982c0be77",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 8,
+              "key": "Item/Desc. Qty\nAmt.\nPrice",
+              "value": "20X30 BEG 1KG91X30)\n20X30 1KG\n8.00\n8.00\n1"
+            }
+          ]
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "4a7e2c51b543e8036181c0c22f169abd6ce65f18da4d8aef7393b421cbf3e0f6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 19,
+              "key": "(GST ID No. : 002017808384)",
+              "value": "8.00"
+            }
+          ],
+          "reason": "Output ID 19 correctly provides the price for Item 1.",
+          "request_id": "8da9a2fda451dc324026279453b1929c0889c7a29649812ec4a9f39c50ca3ba3"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "8fbcf839db7411904d5ab90d6da989c14b091834bf7a7414a56ad6e3070bf77b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 9,
+              "key": "1",
+              "value": "8.00"
+            }
+          ],
+          "reason": "The expected value is correctly extracted from the value of output ID 9.",
+          "request_id": "9a7e7104a37f3df7eaefa3849e5b698c54be1f1cfff818a020414f293048d00a"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "e19bdddad309bdb5e75e47cc5247ec06ca38590d271810f235a5d09ae94c1217",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 13,
+              "key": "line_items[0].price",
+              "value": "8"
+            }
+          ],
+          "reason": "Output ID 13 provides the correct price for Item 1.",
+          "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
         }
       ]
     },
@@ -330,6 +528,83 @@
           ],
           "reason": "No output provides the item amount; candidate 22 is for total amount.",
           "request_id": "4e39f8f10243b574da32748d99702853dcefb3e058121e012317fab5c853f5bc"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "f1a13514f046b8cb44b64936ded1c61c2b999d0fa33b1250f5e43b66f3822ecd",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 8,
+              "key": "Item/Desc. Qty\nAmt.\nPrice",
+              "value": "20X30 BEG 1KG91X30)\n20X30 1KG\n8.00\n8.00\n1"
+            },
+            {
+              "output_id": 10,
+              "key": "Item/Desc. Qty\nAmt.\nPrice",
+              "value": "8.00"
+            }
+          ],
+          "reason": "Output ID 8 contains '8.00' as the amount within the item's table row.",
+          "request_id": "17c4441664b9aedd7dabb87d498d8a10a1bf6e4966d927b2b0d98ff982c0be77",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 8,
+              "key": "Item/Desc. Qty\nAmt.\nPrice",
+              "value": "20X30 BEG 1KG91X30)\n20X30 1KG\n8.00\n8.00\n1"
+            }
+          ]
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "4a7e2c51b543e8036181c0c22f169abd6ce65f18da4d8aef7393b421cbf3e0f6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 20,
+              "key": "(GST ID No. : 002017808384)",
+              "value": "8.00"
+            }
+          ],
+          "reason": "Output ID 20 correctly provides the amount for Item 1.",
+          "request_id": "8da9a2fda451dc324026279453b1929c0889c7a29649812ec4a9f39c50ca3ba3"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "8fbcf839db7411904d5ab90d6da989c14b091834bf7a7414a56ad6e3070bf77b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 9,
+              "key": "1",
+              "value": "8.00"
+            }
+          ],
+          "reason": "The expected value is correctly extracted from the value of output ID 9.",
+          "request_id": "9a7e7104a37f3df7eaefa3849e5b698c54be1f1cfff818a020414f293048d00a",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 9,
+              "key": "1",
+              "value": "8.00"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "e19bdddad309bdb5e75e47cc5247ec06ca38590d271810f235a5d09ae94c1217",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 14,
+              "key": "line_items[0].amt",
+              "value": "8"
+            }
+          ],
+          "reason": "Output ID 14 provides the correct amount for Item 1.",
+          "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
         }
       ]
     },
@@ -403,6 +678,83 @@
           ],
           "reason": "Output 28 provides the complete and correct included in total amount.",
           "request_id": "4e39f8f10243b574da32748d99702853dcefb3e058121e012317fab5c853f5bc"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "f1a13514f046b8cb44b64936ded1c61c2b999d0fa33b1250f5e43b66f3822ecd",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "col2",
+              "value": "0.45"
+            }
+          ],
+          "reason": "Output ID 17 provides the correct '0.45' value for 'Included In Total'.",
+          "request_id": "17c4441664b9aedd7dabb87d498d8a10a1bf6e4966d927b2b0d98ff982c0be77"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "8fbcf839db7411904d5ab90d6da989c14b091834bf7a7414a56ad6e3070bf77b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 14,
+              "key": "G 3% Included In Total",
+              "value": "0.45"
+            }
+          ],
+          "reason": "The expected value is correctly extracted from the value of output ID 14.",
+          "request_id": "9a7e7104a37f3df7eaefa3849e5b698c54be1f1cfff818a020414f293048d00a"
+        },
+        {
+          "engine": "ovisocr3",
+          "output": "5bf2e87681525647a17dcfdc4d608c01196e1a59c961fee3f66bed067226c850",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 9,
+              "key": "G 20% Included In Total",
+              "value": "0.45"
+            }
+          ],
+          "reason": "Output ID 9's value matches, and its key contains the reference key.",
+          "request_id": "e35f47bdf69d032c6c52ba6391c05ef2f76ec322ac61ce49ca5195bb994365c0"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "d52bb61a727cf4aac5294eee77707f4ae09fc3bfbc14a1bb22870b9f7d6d94de",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 20,
+              "key": "GST amount",
+              "value": "0.45"
+            }
+          ],
+          "reason": "The value '0.45' from 'GST amount' correctly matches the expected 'Included In Total' value.",
+          "request_id": "4b5d48a149c6381b42a13eb80927865ce2d767d69f3ee34c6ee9743479361d51"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "e19bdddad309bdb5e75e47cc5247ec06ca38590d271810f235a5d09ae94c1217",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 19,
+              "key": "summary.gst_6_percent_included_in_total",
+              "value": "0.45"
+            }
+          ],
+          "reason": "Key and value match the reference field exactly.",
+          "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "summary.gst_6_percent_included_in_total",
+          "value": "0.45",
+          "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
         }
       ]
     },
@@ -436,6 +788,60 @@
           ],
           "reason": "Output contains the complete and correct telephone number with its label.",
           "request_id": "4e39f8f10243b574da32748d99702853dcefb3e058121e012317fab5c853f5bc"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "8fbcf839db7411904d5ab90d6da989c14b091834bf7a7414a56ad6e3070bf77b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 2,
+              "key": "No. 5-7, Jalan Mahagoni 7/1, Sekysen 4, Bandar Utama, 44300 Batang Kali, Selangor.",
+              "value": "Tel : 03-6057 1377"
+            }
+          ],
+          "reason": "The expected value is correctly extracted from the value of output ID 2.",
+          "request_id": "9a7e7104a37f3df7eaefa3849e5b698c54be1f1cfff818a020414f293048d00a"
+        },
+        {
+          "engine": "ovisocr3",
+          "output": "5bf2e87681525647a17dcfdc4d608c01196e1a59c961fee3f66bed067226c850",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "Tel :03-6057 1377",
+              "value": "03-6057 1377"
+            }
+          ],
+          "reason": "Output ID 1's key and value perfectly match the reference field.",
+          "request_id": "e35f47bdf69d032c6c52ba6391c05ef2f76ec322ac61ce49ca5195bb994365c0"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "e19bdddad309bdb5e75e47cc5247ec06ca38590d271810f235a5d09ae94c1217",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "merchant_details.tel",
+              "value": "03-6057 1377"
+            }
+          ],
+          "reason": "Key and value match the reference field exactly.",
+          "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "Tel :03-6057 1377",
+          "value": "03-6057 1377",
+          "request_id": "e35f47bdf69d032c6c52ba6391c05ef2f76ec322ac61ce49ca5195bb994365c0"
+        },
+        {
+          "key": "merchant_details.tel",
+          "value": "03-6057 1377",
+          "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
         }
       ]
     },
@@ -469,6 +875,74 @@
           ],
           "reason": "Output 11 provides the complete and correct cashier number with its label.",
           "request_id": "4e39f8f10243b574da32748d99702853dcefb3e058121e012317fab5c853f5bc"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "4a7e2c51b543e8036181c0c22f169abd6ce65f18da4d8aef7393b421cbf3e0f6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 2,
+              "key": "(GST ID No. : 002017808384)",
+              "value": "Cashier: 123"
+            }
+          ],
+          "reason": "Value \"Cashier: 123\" contains the expected cashier number.",
+          "request_id": "8da9a2fda451dc324026279453b1929c0889c7a29649812ec4a9f39c50ca3ba3"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "8fbcf839db7411904d5ab90d6da989c14b091834bf7a7414a56ad6e3070bf77b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "08/01/2018",
+              "value": "Cashier: 123"
+            }
+          ],
+          "reason": "The expected value is correctly extracted from the value of output ID 4.",
+          "request_id": "9a7e7104a37f3df7eaefa3849e5b698c54be1f1cfff818a020414f293048d00a"
+        },
+        {
+          "engine": "ovisocr3",
+          "output": "5bf2e87681525647a17dcfdc4d608c01196e1a59c961fee3f66bed067226c850",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "Cashier:123",
+              "value": "123"
+            }
+          ],
+          "reason": "Output ID 3's key and value perfectly match the reference field.",
+          "request_id": "e35f47bdf69d032c6c52ba6391c05ef2f76ec322ac61ce49ca5195bb994365c0"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "e19bdddad309bdb5e75e47cc5247ec06ca38590d271810f235a5d09ae94c1217",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 9,
+              "key": "invoice_details.cashier",
+              "value": "123"
+            }
+          ],
+          "reason": "Key and value match the reference field exactly.",
+          "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "Cashier:123",
+          "value": "123",
+          "request_id": "e35f47bdf69d032c6c52ba6391c05ef2f76ec322ac61ce49ca5195bb994365c0"
+        },
+        {
+          "key": "invoice_details.cashier",
+          "value": "123",
+          "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
         }
       ]
     },
@@ -502,6 +976,74 @@
           ],
           "reason": "Output 13 provides the complete and correct document number with its label.",
           "request_id": "4e39f8f10243b574da32748d99702853dcefb3e058121e012317fab5c853f5bc"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "4a7e2c51b543e8036181c0c22f169abd6ce65f18da4d8aef7393b421cbf3e0f6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "(GST ID No. : 002017808384)",
+              "value": "No:0100080332"
+            }
+          ],
+          "reason": "Value \"No:0100080332\" contains the expected document number.",
+          "request_id": "8da9a2fda451dc324026279453b1929c0889c7a29649812ec4a9f39c50ca3ba3"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "8fbcf839db7411904d5ab90d6da989c14b091834bf7a7414a56ad6e3070bf77b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "11:07:06",
+              "value": "No:0100080332"
+            }
+          ],
+          "reason": "The expected value is correctly extracted from the value of output ID 5.",
+          "request_id": "9a7e7104a37f3df7eaefa3849e5b698c54be1f1cfff818a020414f293048d00a"
+        },
+        {
+          "engine": "ovisocr3",
+          "output": "5bf2e87681525647a17dcfdc4d608c01196e1a59c961fee3f66bed067226c850",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "No:0100080332",
+              "value": "0100080332"
+            }
+          ],
+          "reason": "Output ID 4's key and value perfectly match the reference field.",
+          "request_id": "e35f47bdf69d032c6c52ba6391c05ef2f76ec322ac61ce49ca5195bb994365c0"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "e19bdddad309bdb5e75e47cc5247ec06ca38590d271810f235a5d09ae94c1217",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 10,
+              "key": "invoice_details.invoice_number",
+              "value": "0100080332"
+            }
+          ],
+          "reason": "Key and value match the reference field exactly.",
+          "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "No:0100080332",
+          "value": "0100080332",
+          "request_id": "e35f47bdf69d032c6c52ba6391c05ef2f76ec322ac61ce49ca5195bb994365c0"
+        },
+        {
+          "key": "invoice_details.invoice_number",
+          "value": "0100080332",
+          "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
         }
       ]
     },
@@ -535,6 +1077,88 @@
           ],
           "reason": "Output 20 provides the complete and correct total quantity with its label.",
           "request_id": "4e39f8f10243b574da32748d99702853dcefb3e058121e012317fab5c853f5bc"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "f1a13514f046b8cb44b64936ded1c61c2b999d0fa33b1250f5e43b66f3822ecd",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 9,
+              "key": "Item/Desc. Qty\nAmt.\nPrice",
+              "value": "Total Qty:\n1"
+            }
+          ],
+          "reason": "Output ID 9 explicitly provides 'Total Qty: 1' matching the reference.",
+          "request_id": "17c4441664b9aedd7dabb87d498d8a10a1bf6e4966d927b2b0d98ff982c0be77"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "4a7e2c51b543e8036181c0c22f169abd6ce65f18da4d8aef7393b421cbf3e0f6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "(GST ID No. : 002017808384)",
+              "value": "1"
+            }
+          ],
+          "reason": "Output ID 22 correctly provides the total quantity.",
+          "request_id": "8da9a2fda451dc324026279453b1929c0889c7a29649812ec4a9f39c50ca3ba3"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "8fbcf839db7411904d5ab90d6da989c14b091834bf7a7414a56ad6e3070bf77b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 10,
+              "key": "8.00",
+              "value": "Total Qty : 1"
+            }
+          ],
+          "reason": "The expected value is correctly extracted from the value of output ID 10.",
+          "request_id": "9a7e7104a37f3df7eaefa3849e5b698c54be1f1cfff818a020414f293048d00a"
+        },
+        {
+          "engine": "ovisocr3",
+          "output": "5bf2e87681525647a17dcfdc4d608c01196e1a59c961fee3f66bed067226c850",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "Total Qty : 1",
+              "value": "1"
+            }
+          ],
+          "reason": "Output ID 5's key and value perfectly match the reference field.",
+          "request_id": "e35f47bdf69d032c6c52ba6391c05ef2f76ec322ac61ce49ca5195bb994365c0"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "e19bdddad309bdb5e75e47cc5247ec06ca38590d271810f235a5d09ae94c1217",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 15,
+              "key": "summary.total_qty",
+              "value": "1"
+            }
+          ],
+          "reason": "Key and value match the reference field exactly.",
+          "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "Total Qty : 1",
+          "value": "1",
+          "request_id": "e35f47bdf69d032c6c52ba6391c05ef2f76ec322ac61ce49ca5195bb994365c0"
+        },
+        {
+          "key": "summary.total_qty",
+          "value": "1",
+          "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
         }
       ]
     },
@@ -568,6 +1192,41 @@
           ],
           "reason": "Output 22 provides the complete and correct total amount with its label.",
           "request_id": "4e39f8f10243b574da32748d99702853dcefb3e058121e012317fab5c853f5bc"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "4a7e2c51b543e8036181c0c22f169abd6ce65f18da4d8aef7393b421cbf3e0f6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 28,
+              "key": "(GST ID No. : 002017808384)",
+              "value": "8.00"
+            }
+          ],
+          "reason": "Output ID 28 correctly provides the total amount.",
+          "request_id": "8da9a2fda451dc324026279453b1929c0889c7a29649812ec4a9f39c50ca3ba3"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "e19bdddad309bdb5e75e47cc5247ec06ca38590d271810f235a5d09ae94c1217",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 16,
+              "key": "summary.total_amount",
+              "value": "8"
+            }
+          ],
+          "reason": "Key and value match the reference field exactly.",
+          "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "summary.total_amount",
+          "value": "8",
+          "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
         }
       ]
     },
@@ -601,6 +1260,41 @@
           ],
           "reason": "Output 24 provides the complete and correct cash amount with its label.",
           "request_id": "4e39f8f10243b574da32748d99702853dcefb3e058121e012317fab5c853f5bc"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "4a7e2c51b543e8036181c0c22f169abd6ce65f18da4d8aef7393b421cbf3e0f6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 32,
+              "key": "(GST ID No. : 002017808384)",
+              "value": "10.00"
+            }
+          ],
+          "reason": "Output ID 32 correctly provides the cash amount tendered.",
+          "request_id": "8da9a2fda451dc324026279453b1929c0889c7a29649812ec4a9f39c50ca3ba3"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "e19bdddad309bdb5e75e47cc5247ec06ca38590d271810f235a5d09ae94c1217",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "summary.cash",
+              "value": "10"
+            }
+          ],
+          "reason": "Key and value match the reference field exactly.",
+          "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "summary.cash",
+          "value": "10",
+          "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
         }
       ]
     },
@@ -634,6 +1328,41 @@
           ],
           "reason": "Output 26 provides the complete and correct change amount with its label.",
           "request_id": "4e39f8f10243b574da32748d99702853dcefb3e058121e012317fab5c853f5bc"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "4a7e2c51b543e8036181c0c22f169abd6ce65f18da4d8aef7393b421cbf3e0f6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 36,
+              "key": "(GST ID No. : 002017808384)",
+              "value": "2.00"
+            }
+          ],
+          "reason": "Output ID 36 correctly provides the change amount.",
+          "request_id": "8da9a2fda451dc324026279453b1929c0889c7a29649812ec4a9f39c50ca3ba3"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "e19bdddad309bdb5e75e47cc5247ec06ca38590d271810f235a5d09ae94c1217",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 18,
+              "key": "summary.change",
+              "value": "2"
+            }
+          ],
+          "reason": "Key and value match the reference field exactly.",
+          "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "summary.change",
+          "value": "2",
+          "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
         }
       ]
     }

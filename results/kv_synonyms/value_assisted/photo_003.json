@@ -80,6 +80,76 @@
           ],
           "reason": "The output value contains the complete expected unit price for Item 5.",
           "request_id": "e4ac91915093e9eae697e7693ba42bbfe6bbe30b0634d067adaa9b19a60dd49a"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "34bc0df663c03739df01b63fc97ccc8b409a95e641293ea66ea056950900b74c",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 25,
+              "key": "INVOICE",
+              "value": "2 @ 21.99"
+            }
+          ],
+          "reason": "The value '21.99' is part of the item description '2 @ 21.99' for Item 5.",
+          "request_id": "1b5a833ae6db1e5ef41f19f36e8d4d09b4bf279b0f492e4013d8ea3a56bdbe82"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "b67bb94e35caa46fb554653028dd005e06400cb7d0afa8cb8eb2c6097745f963",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 7,
+              "key": "PINEAPPLE QUEEN",
+              "value": "0\n2\n21.99\n43.98"
+            }
+          ],
+          "reason": "Value contains the correct unit price for Item 5, PINEAPPLE QUEEN.",
+          "request_id": "eb43a161d28bcfa7447dfb1aa2e8c7959ab66049cfb3a4f0915b0e644e0a04b9"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "e4c9e6ae93fad0a434a1f00388771ea708938000077749e37af97d3bfbf2c610",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 15,
+              "key": "table[0][4].price",
+              "value": "2 @ 21.99"
+            }
+          ],
+          "reason": "Output value \"2 @ 21.99\" correctly provides the unit price for Item 5.",
+          "request_id": "bfade548a85813e4d21fee38ef67d683cea7d4bab8e7725436939741fb05411f"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "64713fd3fb9a56fff77a84c8e86b288f21609decd78cf0c6971edbd6e9d3137c",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 10,
+              "key": "PINEAPPLE QUEEN",
+              "value": "2 @ 21.99 = 43.98"
+            }
+          ],
+          "reason": "Unit price '21.99' is correctly extracted from the item line value.",
+          "request_id": "707eac75771878e9ce174f96c7ff51d705d53066dd025dfd00256db78b112116"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "f1b324fd45684dc66bbbea42e5e7c267b4f682228157df31459846adfbe2dd50",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 21,
+              "key": "line_items[4].unit_price",
+              "value": "21.99"
+            }
+          ],
+          "reason": "Output value matches expected; correctly identifies unit price for Item 5.",
+          "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
         }
       ]
     },
@@ -161,6 +231,90 @@
           ],
           "reason": "The value '114.98' is correctly extracted from the '+Non Vat' line.",
           "request_id": "31a5db4498ee9572ec01872ad0cdcacfa6c7491e5921094b6e54faa0707a1dc1"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "34bc0df663c03739df01b63fc97ccc8b409a95e641293ea66ea056950900b74c",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 62,
+              "key": "INVOICE",
+              "value": "114.98"
+            }
+          ],
+          "reason": "Output 62 is the 'NET' value for '*Non Vat' items.",
+          "request_id": "1b5a833ae6db1e5ef41f19f36e8d4d09b4bf279b0f492e4013d8ea3a56bdbe82"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "b67bb94e35caa46fb554653028dd005e06400cb7d0afa8cb8eb2c6097745f963",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 32,
+              "key": "46.99",
+              "value": "114.98"
+            }
+          ],
+          "reason": "Correct NET value for *Non Vat section, identified by table context.",
+          "request_id": "eb43a161d28bcfa7447dfb1aa2e8c7959ab66049cfb3a4f0915b0e644e0a04b9"
+        },
+        {
+          "engine": "lighton_ocr_3_0_8b",
+          "output": "d49baf20cd9f43a24e5f3157931ed3a933c6ce353c783d0fd767e4c98ca5231c",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 19,
+              "key": "*Non Vat",
+              "value": "114.98"
+            }
+          ],
+          "reason": "The key '*Non Vat' correctly identifies the section, and value matches NET amount.",
+          "request_id": "f6830df72c594aef574689cc6ebe5e48657982a7a4352b2a11897d4e23a95361"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "e4c9e6ae93fad0a434a1f00388771ea708938000077749e37af97d3bfbf2c610",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 33,
+              "key": "table[10]",
+              "value": "114.98"
+            }
+          ],
+          "reason": "Output value provides the complete net amount for the non-VAT section.",
+          "request_id": "bfade548a85813e4d21fee38ef67d683cea7d4bab8e7725436939741fb05411f"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "64713fd3fb9a56fff77a84c8e86b288f21609decd78cf0c6971edbd6e9d3137c",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 21,
+              "key": "*Non Vat",
+              "value": "114.98 | 0.00 | 114.98"
+            }
+          ],
+          "reason": "The NET value '114.98' is the first component of the *Non Vat total.",
+          "request_id": "707eac75771878e9ce174f96c7ff51d705d53066dd025dfd00256db78b112116"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "f1b324fd45684dc66bbbea42e5e7c267b4f682228157df31459846adfbe2dd50",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 41,
+              "key": "tax_summary[0].net",
+              "value": "114.98"
+            }
+          ],
+          "reason": "Output value matches expected; correctly identifies non-VAT net amount.",
+          "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
         }
       ]
     },
@@ -7179,6 +7333,76 @@
           ],
           "reason": "The expected value '0.00' for *Non Vat — VAT was not found in the OCR output.",
           "request_id": "e57d812b3e998c3520c8bc507ffc7dd82c5de3d53b3487d5bdc5bea3d115035c"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "34bc0df663c03739df01b63fc97ccc8b409a95e641293ea66ea056950900b74c",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 63,
+              "key": "INVOICE",
+              "value": "0.00"
+            }
+          ],
+          "reason": "Output 63 is the 'VAT' value for '*Non Vat' items.",
+          "request_id": "1b5a833ae6db1e5ef41f19f36e8d4d09b4bf279b0f492e4013d8ea3a56bdbe82"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "b67bb94e35caa46fb554653028dd005e06400cb7d0afa8cb8eb2c6097745f963",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 31,
+              "key": "14.99*",
+              "value": "0.00"
+            }
+          ],
+          "reason": "Correct VAT value for *Non Vat section, identified by table context.",
+          "request_id": "eb43a161d28bcfa7447dfb1aa2e8c7959ab66049cfb3a4f0915b0e644e0a04b9"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "e4c9e6ae93fad0a434a1f00388771ea708938000077749e37af97d3bfbf2c610",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 34,
+              "key": "table[11]",
+              "value": "0.00"
+            }
+          ],
+          "reason": "Output value provides the complete VAT amount for the non-VAT section.",
+          "request_id": "bfade548a85813e4d21fee38ef67d683cea7d4bab8e7725436939741fb05411f"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "64713fd3fb9a56fff77a84c8e86b288f21609decd78cf0c6971edbd6e9d3137c",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 21,
+              "key": "*Non Vat",
+              "value": "114.98 | 0.00 | 114.98"
+            }
+          ],
+          "reason": "Output ID 21 is already assigned to *Non Vat - NET. No other output.",
+          "request_id": "707eac75771878e9ce174f96c7ff51d705d53066dd025dfd00256db78b112116"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "f1b324fd45684dc66bbbea42e5e7c267b4f682228157df31459846adfbe2dd50",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 42,
+              "key": "tax_summary[0].vat",
+              "value": "0"
+            }
+          ],
+          "reason": "Output value matches expected; correctly identifies non-VAT amount.",
+          "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
         }
       ]
     },
@@ -7220,6 +7444,90 @@
               "value": "114.98 0.00 114.98"
             }
           ]
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "34bc0df663c03739df01b63fc97ccc8b409a95e641293ea66ea056950900b74c",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 64,
+              "key": "INVOICE",
+              "value": "114.98"
+            }
+          ],
+          "reason": "Output 64 is the 'TOTAL' value for '*Non Vat' items.",
+          "request_id": "1b5a833ae6db1e5ef41f19f36e8d4d09b4bf279b0f492e4013d8ea3a56bdbe82"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "b67bb94e35caa46fb554653028dd005e06400cb7d0afa8cb8eb2c6097745f963",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 34,
+              "key": "col5",
+              "value": "114.98"
+            }
+          ],
+          "reason": "Correct TOTAL value for *Non Vat section, identified by table context.",
+          "request_id": "eb43a161d28bcfa7447dfb1aa2e8c7959ab66049cfb3a4f0915b0e644e0a04b9"
+        },
+        {
+          "engine": "lighton_ocr_3_0_8b",
+          "output": "d49baf20cd9f43a24e5f3157931ed3a933c6ce353c783d0fd767e4c98ca5231c",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 18,
+              "key": "TOTAL",
+              "value": "114.98"
+            }
+          ],
+          "reason": "The key 'TOTAL' within the *Non Vat section correctly identifies the total amount.",
+          "request_id": "f6830df72c594aef574689cc6ebe5e48657982a7a4352b2a11897d4e23a95361"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "e4c9e6ae93fad0a434a1f00388771ea708938000077749e37af97d3bfbf2c610",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 35,
+              "key": "table[12]",
+              "value": "114.98"
+            }
+          ],
+          "reason": "Output value provides the complete total amount for the non-VAT section.",
+          "request_id": "bfade548a85813e4d21fee38ef67d683cea7d4bab8e7725436939741fb05411f"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "64713fd3fb9a56fff77a84c8e86b288f21609decd78cf0c6971edbd6e9d3137c",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 21,
+              "key": "*Non Vat",
+              "value": "114.98 | 0.00 | 114.98"
+            }
+          ],
+          "reason": "Output ID 21 is already assigned to *Non Vat - NET. No other output.",
+          "request_id": "707eac75771878e9ce174f96c7ff51d705d53066dd025dfd00256db78b112116"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "f1b324fd45684dc66bbbea42e5e7c267b4f682228157df31459846adfbe2dd50",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 43,
+              "key": "tax_summary[0].total",
+              "value": "114.98"
+            }
+          ],
+          "reason": "Output value matches expected; correctly identifies non-VAT total amount.",
+          "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
         }
       ]
     },
@@ -7251,6 +7559,76 @@
           ],
           "reason": "The value '85.60' is correctly extracted from the 'VAT' line for NET.",
           "request_id": "31a5db4498ee9572ec01872ad0cdcacfa6c7491e5921094b6e54faa0707a1dc1"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "34bc0df663c03739df01b63fc97ccc8b409a95e641293ea66ea056950900b74c",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 66,
+              "key": "INVOICE",
+              "value": "85.60"
+            }
+          ],
+          "reason": "Output 66 is the 'NET' value for 'VAT' items.",
+          "request_id": "1b5a833ae6db1e5ef41f19f36e8d4d09b4bf279b0f492e4013d8ea3a56bdbe82"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "b67bb94e35caa46fb554653028dd005e06400cb7d0afa8cb8eb2c6097745f963",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 35,
+              "key": "CELERY STICKS CUT 300G\nCOMESSA T/TILLA WHT WRAPS BS\nF/L RECYCLED C/BAG 24L",
+              "value": "85.60\nVAT"
+            }
+          ],
+          "reason": "Value contains the correct NET amount for VAT section.",
+          "request_id": "eb43a161d28bcfa7447dfb1aa2e8c7959ab66049cfb3a4f0915b0e644e0a04b9"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "e4c9e6ae93fad0a434a1f00388771ea708938000077749e37af97d3bfbf2c610",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 37,
+              "key": "table[14]",
+              "value": "85.60"
+            }
+          ],
+          "reason": "Output value provides the complete net amount for the VAT section.",
+          "request_id": "bfade548a85813e4d21fee38ef67d683cea7d4bab8e7725436939741fb05411f"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "64713fd3fb9a56fff77a84c8e86b288f21609decd78cf0c6971edbd6e9d3137c",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "VAT",
+              "value": "85.60 | 12.86 | 98.46"
+            }
+          ],
+          "reason": "The NET value '85.60' is the first component of the VAT total.",
+          "request_id": "707eac75771878e9ce174f96c7ff51d705d53066dd025dfd00256db78b112116"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "f1b324fd45684dc66bbbea42e5e7c267b4f682228157df31459846adfbe2dd50",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 45,
+              "key": "tax_summary[1].net",
+              "value": "85.6"
+            }
+          ],
+          "reason": "Output value matches expected; correctly identifies VAT net amount.",
+          "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
         }
       ]
     },
@@ -7290,6 +7668,81 @@
               "value": "85.60 12.86 98.46"
             }
           ]
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "34bc0df663c03739df01b63fc97ccc8b409a95e641293ea66ea056950900b74c",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 67,
+              "key": "INVOICE",
+              "value": "12.86"
+            }
+          ],
+          "reason": "Output 67 is the 'VAT' value for 'VAT' items.",
+          "request_id": "1b5a833ae6db1e5ef41f19f36e8d4d09b4bf279b0f492e4013d8ea3a56bdbe82"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "b67bb94e35caa46fb554653028dd005e06400cb7d0afa8cb8eb2c6097745f963",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 36,
+              "key": "14.99*",
+              "value": "12.86"
+            }
+          ],
+          "reason": "Correct VAT amount for VAT section, identified by table context.",
+          "request_id": "eb43a161d28bcfa7447dfb1aa2e8c7959ab66049cfb3a4f0915b0e644e0a04b9"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "e4c9e6ae93fad0a434a1f00388771ea708938000077749e37af97d3bfbf2c610",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 38,
+              "key": "table[15]",
+              "value": "12.86"
+            }
+          ],
+          "reason": "Output value provides the complete VAT amount for the VAT section.",
+          "request_id": "bfade548a85813e4d21fee38ef67d683cea7d4bab8e7725436939741fb05411f"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "64713fd3fb9a56fff77a84c8e86b288f21609decd78cf0c6971edbd6e9d3137c",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "VAT",
+              "value": "85.60 | 12.86 | 98.46"
+            },
+            {
+              "output_id": 23,
+              "key": "VAT TOTALS",
+              "value": "200.58 | 12.86 | 213.44"
+            }
+          ],
+          "reason": "Output ID 22 is already assigned to VAT - NET. No other output.",
+          "request_id": "707eac75771878e9ce174f96c7ff51d705d53066dd025dfd00256db78b112116"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "f1b324fd45684dc66bbbea42e5e7c267b4f682228157df31459846adfbe2dd50",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 46,
+              "key": "tax_summary[1].vat",
+              "value": "12.86"
+            }
+          ],
+          "reason": "Output value matches expected; correctly identifies VAT amount.",
+          "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
         }
       ]
     },
@@ -7335,6 +7788,76 @@
           ],
           "reason": "The output value contains the complete expected net amount for VAT totals.",
           "request_id": "e4ac91915093e9eae697e7693ba42bbfe6bbe30b0634d067adaa9b19a60dd49a"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "34bc0df663c03739df01b63fc97ccc8b409a95e641293ea66ea056950900b74c",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 70,
+              "key": "INVOICE",
+              "value": "200.58"
+            }
+          ],
+          "reason": "Output 70 is the 'NET' value for 'VAT TOTALS'.",
+          "request_id": "1b5a833ae6db1e5ef41f19f36e8d4d09b4bf279b0f492e4013d8ea3a56bdbe82"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "b67bb94e35caa46fb554653028dd005e06400cb7d0afa8cb8eb2c6097745f963",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 40,
+              "key": "46.99",
+              "value": "200.58"
+            }
+          ],
+          "reason": "Correct NET value for VAT TOTALS, identified by table context.",
+          "request_id": "eb43a161d28bcfa7447dfb1aa2e8c7959ab66049cfb3a4f0915b0e644e0a04b9"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "e4c9e6ae93fad0a434a1f00388771ea708938000077749e37af97d3bfbf2c610",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 41,
+              "key": "table[18]",
+              "value": "200.58"
+            }
+          ],
+          "reason": "Output value provides the complete net amount for the VAT totals section.",
+          "request_id": "bfade548a85813e4d21fee38ef67d683cea7d4bab8e7725436939741fb05411f"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "64713fd3fb9a56fff77a84c8e86b288f21609decd78cf0c6971edbd6e9d3137c",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 23,
+              "key": "VAT TOTALS",
+              "value": "200.58 | 12.86 | 213.44"
+            }
+          ],
+          "reason": "The NET value '200.58' is the first component of the VAT TOTALS.",
+          "request_id": "707eac75771878e9ce174f96c7ff51d705d53066dd025dfd00256db78b112116"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "f1b324fd45684dc66bbbea42e5e7c267b4f682228157df31459846adfbe2dd50",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 49,
+              "key": "tax_summary[2].net",
+              "value": "200.58"
+            }
+          ],
+          "reason": "Output value matches expected; correctly identifies VAT totals net amount.",
+          "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
         }
       ]
     },
@@ -7366,6 +7889,20 @@
           ],
           "reason": "The output value contains the complete and correct customer care email.",
           "request_id": "e4ac91915093e9eae697e7693ba42bbfe6bbe30b0634d067adaa9b19a60dd49a"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "e4c9e6ae93fad0a434a1f00388771ea708938000077749e37af97d3bfbf2c610",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 49,
+              "key": "table[26]",
+              "value": "Customer Care: care@fnv.co.za"
+            }
+          ],
+          "reason": "Output value contains the complete customer care email address.",
+          "request_id": "bfade548a85813e4d21fee38ef67d683cea7d4bab8e7725436939741fb05411f"
         }
       ]
     },
@@ -7376,6 +7913,11 @@
           "key": "Customer Care Phone",
           "value": "0860 007 728",
           "request_id": "a22b2ef3400ef297aa7cae14c80dace49ea8f0de55306d5aae6fe0b6ac7a07d3"
+        },
+        {
+          "key": "customer_care.phone",
+          "value": "0860 007 728",
+          "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
         }
       ],
       "pairs": [
@@ -7413,6 +7955,62 @@
           ],
           "reason": "The output value contains the complete and correct customer care telephone number.",
           "request_id": "e4ac91915093e9eae697e7693ba42bbfe6bbe30b0634d067adaa9b19a60dd49a"
+        },
+        {
+          "engine": "lighton_ocr_3_0_8b",
+          "output": "d49baf20cd9f43a24e5f3157931ed3a933c6ce353c783d0fd767e4c98ca5231c",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 26,
+              "key": "Customer Care",
+              "value": "0860 007 728"
+            }
+          ],
+          "reason": "The output value '0860 007 728' is the complete and correct telephone number.",
+          "request_id": "f6830df72c594aef574689cc6ebe5e48657982a7a4352b2a11897d4e23a95361"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "e4c9e6ae93fad0a434a1f00388771ea708938000077749e37af97d3bfbf2c610",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 50,
+              "key": "table[27]",
+              "value": "Customer Care: 0860 007 728"
+            }
+          ],
+          "reason": "Output value contains the complete customer care telephone number.",
+          "request_id": "bfade548a85813e4d21fee38ef67d683cea7d4bab8e7725436939741fb05411f"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "64713fd3fb9a56fff77a84c8e86b288f21609decd78cf0c6971edbd6e9d3137c",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 29,
+              "key": "Customer Care: ",
+              "value": "0860 007 728"
+            }
+          ],
+          "reason": "The telephone number '0860 007 728' is correctly extracted.",
+          "request_id": "707eac75771878e9ce174f96c7ff51d705d53066dd025dfd00256db78b112116"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "f1b324fd45684dc66bbbea42e5e7c267b4f682228157df31459846adfbe2dd50",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 59,
+              "key": "customer_care.phone",
+              "value": "0860 007 728"
+            }
+          ],
+          "reason": "Output value matches expected; key is a direct synonym for phone.",
+          "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
         }
       ]
     },
@@ -7440,6 +8038,76 @@
               "value": "85.60 12.86 98.46"
             }
           ]
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "34bc0df663c03739df01b63fc97ccc8b409a95e641293ea66ea056950900b74c",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 68,
+              "key": "INVOICE",
+              "value": "98.46"
+            }
+          ],
+          "reason": "Output 68 is the 'TOTAL' value for 'VAT' items.",
+          "request_id": "1b5a833ae6db1e5ef41f19f36e8d4d09b4bf279b0f492e4013d8ea3a56bdbe82"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "b67bb94e35caa46fb554653028dd005e06400cb7d0afa8cb8eb2c6097745f963",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 37,
+              "key": "46.99",
+              "value": "98.46"
+            }
+          ],
+          "reason": "Correct TOTAL amount for VAT section, identified by table context.",
+          "request_id": "eb43a161d28bcfa7447dfb1aa2e8c7959ab66049cfb3a4f0915b0e644e0a04b9"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "e4c9e6ae93fad0a434a1f00388771ea708938000077749e37af97d3bfbf2c610",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 39,
+              "key": "table[16]",
+              "value": "98.46"
+            }
+          ],
+          "reason": "Output value provides the complete total amount for the VAT section.",
+          "request_id": "bfade548a85813e4d21fee38ef67d683cea7d4bab8e7725436939741fb05411f"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "64713fd3fb9a56fff77a84c8e86b288f21609decd78cf0c6971edbd6e9d3137c",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "VAT",
+              "value": "85.60 | 12.86 | 98.46"
+            }
+          ],
+          "reason": "Output ID 22 is already assigned to VAT - NET. No other output.",
+          "request_id": "707eac75771878e9ce174f96c7ff51d705d53066dd025dfd00256db78b112116"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "f1b324fd45684dc66bbbea42e5e7c267b4f682228157df31459846adfbe2dd50",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 47,
+              "key": "tax_summary[1].total",
+              "value": "98.46"
+            }
+          ],
+          "reason": "Output value matches expected; correctly identifies VAT total amount.",
+          "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
         }
       ]
     },
@@ -7472,6 +8140,81 @@
               "value": "200.58 12.86 213.44"
             }
           ]
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "34bc0df663c03739df01b63fc97ccc8b409a95e641293ea66ea056950900b74c",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 71,
+              "key": "INVOICE",
+              "value": "12.86"
+            }
+          ],
+          "reason": "Output 71 is the 'VAT' value for 'VAT TOTALS'.",
+          "request_id": "1b5a833ae6db1e5ef41f19f36e8d4d09b4bf279b0f492e4013d8ea3a56bdbe82"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "b67bb94e35caa46fb554653028dd005e06400cb7d0afa8cb8eb2c6097745f963",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 38,
+              "key": "CELERY STICKS CUT 300G\nCOMESSA T/TILLA WHT WRAPS BS\nF/L RECYCLED C/BAG 24L",
+              "value": "12.86"
+            }
+          ],
+          "reason": "Correct VAT value for VAT TOTALS, identified by table context.",
+          "request_id": "eb43a161d28bcfa7447dfb1aa2e8c7959ab66049cfb3a4f0915b0e644e0a04b9"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "e4c9e6ae93fad0a434a1f00388771ea708938000077749e37af97d3bfbf2c610",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 42,
+              "key": "table[19]",
+              "value": "12.86"
+            }
+          ],
+          "reason": "Output value provides the complete VAT amount for the VAT totals section.",
+          "request_id": "bfade548a85813e4d21fee38ef67d683cea7d4bab8e7725436939741fb05411f"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "64713fd3fb9a56fff77a84c8e86b288f21609decd78cf0c6971edbd6e9d3137c",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "VAT",
+              "value": "85.60 | 12.86 | 98.46"
+            },
+            {
+              "output_id": 23,
+              "key": "VAT TOTALS",
+              "value": "200.58 | 12.86 | 213.44"
+            }
+          ],
+          "reason": "Output ID 23 is already assigned to VAT TOTALS - NET. No other output.",
+          "request_id": "707eac75771878e9ce174f96c7ff51d705d53066dd025dfd00256db78b112116"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "f1b324fd45684dc66bbbea42e5e7c267b4f682228157df31459846adfbe2dd50",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 50,
+              "key": "tax_summary[2].vat",
+              "value": "12.86"
+            }
+          ],
+          "reason": "Output value matches expected; correctly identifies VAT totals amount.",
+          "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
         }
       ]
     },
@@ -7499,6 +8242,76 @@
               "value": "200.58 12.86 213.44"
             }
           ]
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "34bc0df663c03739df01b63fc97ccc8b409a95e641293ea66ea056950900b74c",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 72,
+              "key": "INVOICE",
+              "value": "213.44"
+            }
+          ],
+          "reason": "Output 72 is the 'TOTAL' value for 'VAT TOTALS'.",
+          "request_id": "1b5a833ae6db1e5ef41f19f36e8d4d09b4bf279b0f492e4013d8ea3a56bdbe82"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "b67bb94e35caa46fb554653028dd005e06400cb7d0afa8cb8eb2c6097745f963",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 41,
+              "key": "1.50",
+              "value": "213.44"
+            }
+          ],
+          "reason": "Correct TOTAL value for VAT TOTALS, identified by table context.",
+          "request_id": "eb43a161d28bcfa7447dfb1aa2e8c7959ab66049cfb3a4f0915b0e644e0a04b9"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "e4c9e6ae93fad0a434a1f00388771ea708938000077749e37af97d3bfbf2c610",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 43,
+              "key": "table[20]",
+              "value": "213.44"
+            }
+          ],
+          "reason": "Output value provides the complete total amount for the VAT totals section.",
+          "request_id": "bfade548a85813e4d21fee38ef67d683cea7d4bab8e7725436939741fb05411f"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "64713fd3fb9a56fff77a84c8e86b288f21609decd78cf0c6971edbd6e9d3137c",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 23,
+              "key": "VAT TOTALS",
+              "value": "200.58 | 12.86 | 213.44"
+            }
+          ],
+          "reason": "Output ID 23 is already assigned to VAT TOTALS - NET. No other output.",
+          "request_id": "707eac75771878e9ce174f96c7ff51d705d53066dd025dfd00256db78b112116"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "f1b324fd45684dc66bbbea42e5e7c267b4f682228157df31459846adfbe2dd50",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 51,
+              "key": "tax_summary[2].total",
+              "value": "213.44"
+            }
+          ],
+          "reason": "Output value matches expected; correctly identifies VAT totals total amount.",
+          "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
         }
       ]
     },
@@ -7518,6 +8331,55 @@
           ],
           "reason": "The output value is the complete and correct VAT number.",
           "request_id": "e4ac91915093e9eae697e7693ba42bbfe6bbe30b0634d067adaa9b19a60dd49a"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "34bc0df663c03739df01b63fc97ccc8b409a95e641293ea66ea056950900b74c",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 73,
+              "key": "INVOICE",
+              "value": "VAT NO. 4110287044"
+            }
+          ],
+          "reason": "Output 73 contains the complete VAT number.",
+          "request_id": "1b5a833ae6db1e5ef41f19f36e8d4d09b4bf279b0f492e4013d8ea3a56bdbe82"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "e4c9e6ae93fad0a434a1f00388771ea708938000077749e37af97d3bfbf2c610",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 45,
+              "key": "table[22]",
+              "value": "4110287044"
+            }
+          ],
+          "reason": "Output value provides the complete VAT number for the document.",
+          "request_id": "bfade548a85813e4d21fee38ef67d683cea7d4bab8e7725436939741fb05411f"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "f1b324fd45684dc66bbbea42e5e7c267b4f682228157df31459846adfbe2dd50",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "merchant_info.vat_number",
+              "value": "4110287044"
+            }
+          ],
+          "reason": "Output value matches expected; key is a direct synonym for VAT number.",
+          "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "merchant_info.vat_number",
+          "value": "4110287044",
+          "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
         }
       ]
     },
@@ -7537,6 +8399,41 @@
           ],
           "reason": "The output value contains the complete and correct cashier name.",
           "request_id": "e4ac91915093e9eae697e7693ba42bbfe6bbe30b0634d067adaa9b19a60dd49a"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "e4c9e6ae93fad0a434a1f00388771ea708938000077749e37af97d3bfbf2c610",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 46,
+              "key": "table[23]",
+              "value": "Cashier: Felicia"
+            }
+          ],
+          "reason": "Output value contains the complete cashier name for the document.",
+          "request_id": "bfade548a85813e4d21fee38ef67d683cea7d4bab8e7725436939741fb05411f"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "f1b324fd45684dc66bbbea42e5e7c267b4f682228157df31459846adfbe2dd50",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 52,
+              "key": "transaction_details.cashier",
+              "value": "Felicia"
+            }
+          ],
+          "reason": "Output value matches expected; key is a direct synonym for cashier.",
+          "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "transaction_details.cashier",
+          "value": "Felicia",
+          "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
         }
       ]
     },
@@ -14526,6 +15423,274 @@
           ],
           "reason": "The expected value '0.00' for CHANGE was not found in the OCR output.",
           "request_id": "e57d812b3e998c3520c8bc507ffc7dd82c5de3d53b3487d5bdc5bea3d115035c"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "34bc0df663c03739df01b63fc97ccc8b409a95e641293ea66ea056950900b74c",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 56,
+              "key": "INVOICE",
+              "value": "0.00"
+            }
+          ],
+          "reason": "Output 56 is the 'CHANGE' amount, matching the expected value.",
+          "request_id": "1b5a833ae6db1e5ef41f19f36e8d4d09b4bf279b0f492e4013d8ea3a56bdbe82"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "b67bb94e35caa46fb554653028dd005e06400cb7d0afa8cb8eb2c6097745f963",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 29,
+              "key": "14.99*",
+              "value": "0.00"
+            }
+          ],
+          "reason": "Correct value for CHANGE, identified by row key in table.",
+          "request_id": "eb43a161d28bcfa7447dfb1aa2e8c7959ab66049cfb3a4f0915b0e644e0a04b9"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "e4c9e6ae93fad0a434a1f00388771ea708938000077749e37af97d3bfbf2c610",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 34,
+              "key": "table[11]",
+              "value": "0.00"
+            }
+          ],
+          "reason": "Output value contains the complete change amount for the document.",
+          "request_id": "bfade548a85813e4d21fee38ef67d683cea7d4bab8e7725436939741fb05411f",
+          "rejected_because": "selected output is not a value candidate",
+          "gemini_picked": [
+            {
+              "output_id": 27,
+              "key": "table[4]",
+              "value": "change_amount_total_row_0_00"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "f1b324fd45684dc66bbbea42e5e7c267b4f682228157df31459846adfbe2dd50",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 39,
+              "key": "totals.change",
+              "value": "0"
+            }
+          ],
+          "reason": "Output value matches expected; key is a direct synonym for change.",
+          "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "totals.change",
+          "value": "0",
+          "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
+        }
+      ]
+    },
+    "TOTAL": {
+      "expected": "213.44",
+      "output_rulings": [
+        {
+          "engine": "extend_parse_2_5",
+          "output": "34bc0df663c03739df01b63fc97ccc8b409a95e641293ea66ea056950900b74c",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 48,
+              "key": "INVOICE",
+              "value": "213.44"
+            }
+          ],
+          "reason": "Output 48 is the main total, matching the reference key 'TOTAL'.",
+          "request_id": "1b5a833ae6db1e5ef41f19f36e8d4d09b4bf279b0f492e4013d8ea3a56bdbe82"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "e4c9e6ae93fad0a434a1f00388771ea708938000077749e37af97d3bfbf2c610",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 43,
+              "key": "table[20]",
+              "value": "213.44"
+            }
+          ],
+          "reason": "Output value contains the complete total amount for the document.",
+          "request_id": "bfade548a85813e4d21fee38ef67d683cea7d4bab8e7725436939741fb05411f",
+          "rejected_because": "selected output is not a value candidate",
+          "gemini_picked": [
+            {
+              "output_id": 25,
+              "key": "table[2]",
+              "value": "total_amount_total_row_213_44"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "f1b324fd45684dc66bbbea42e5e7c267b4f682228157df31459846adfbe2dd50",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 36,
+              "key": "totals.total",
+              "value": "213.44"
+            }
+          ],
+          "reason": "Output value matches expected; key is a direct synonym for total.",
+          "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
+        }
+      ]
+    },
+    "Card": {
+      "expected": "213.44",
+      "output_rulings": [
+        {
+          "engine": "extend_parse_2_5",
+          "output": "34bc0df663c03739df01b63fc97ccc8b409a95e641293ea66ea056950900b74c",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 52,
+              "key": "INVOICE",
+              "value": "213.44"
+            }
+          ],
+          "reason": "Output 52 directly corresponds to the 'Card' payment amount.",
+          "request_id": "1b5a833ae6db1e5ef41f19f36e8d4d09b4bf279b0f492e4013d8ea3a56bdbe82"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "b67bb94e35caa46fb554653028dd005e06400cb7d0afa8cb8eb2c6097745f963",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 27,
+              "key": "14.99*",
+              "value": "213.44"
+            }
+          ],
+          "reason": "Correct value for Card payment, identified by row key in table.",
+          "request_id": "eb43a161d28bcfa7447dfb1aa2e8c7959ab66049cfb3a4f0915b0e644e0a04b9"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "e4c9e6ae93fad0a434a1f00388771ea708938000077749e37af97d3bfbf2c610",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 43,
+              "key": "table[20]",
+              "value": "213.44"
+            }
+          ],
+          "reason": "Output value contains the complete card payment amount for the document.",
+          "request_id": "bfade548a85813e4d21fee38ef67d683cea7d4bab8e7725436939741fb05411f",
+          "rejected_because": "selected output is not a value candidate",
+          "gemini_picked": [
+            {
+              "output_id": 26,
+              "key": "table[3]",
+              "value": "card_amount_total_row_213_44"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "f1b324fd45684dc66bbbea42e5e7c267b4f682228157df31459846adfbe2dd50",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 38,
+              "key": "totals.amount_paid",
+              "value": "213.44"
+            }
+          ],
+          "reason": "Output value matches expected; identifies amount paid by card.",
+          "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
+        }
+      ]
+    },
+    "Tel": {
+      "expected": "071 849 8137",
+      "output_rulings": [
+        {
+          "engine": "lighton_ocr_3_0_8b",
+          "output": "d49baf20cd9f43a24e5f3157931ed3a933c6ce353c783d0fd767e4c98ca5231c",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 2,
+              "key": "Curie Ave, Hospital Park, Bloemfontein",
+              "value": "Tel: 071 849 8137"
+            }
+          ],
+          "reason": "Output value contains the complete telephone number, associated with 'Tel:' prefix.",
+          "request_id": "f6830df72c594aef574689cc6ebe5e48657982a7a4352b2a11897d4e23a95361"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "e4c9e6ae93fad0a434a1f00388771ea708938000077749e37af97d3bfbf2c610",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "header",
+              "value": "Tel: 071 849 8137"
+            }
+          ],
+          "reason": "Output value contains the complete telephone number for the 'Tel' field.",
+          "request_id": "bfade548a85813e4d21fee38ef67d683cea7d4bab8e7725436939741fb05411f"
+        },
+        {
+          "engine": "ovisocr3",
+          "output": "8baf356f4038573711226b91ece5d24718551cfac82d32c6dc45cba624f3483f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "Tel:0718498137",
+              "value": "0718498137"
+            }
+          ],
+          "reason": "Output ID 1 provides the complete telephone number for the 'Tel' field.",
+          "request_id": "4283c095b82ac5030c4638f6dc17244df652ca80b03554d6f9f9134c8e8c0404"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "f1b324fd45684dc66bbbea42e5e7c267b4f682228157df31459846adfbe2dd50",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "merchant_info.telephone",
+              "value": "071 849 8137"
+            }
+          ],
+          "reason": "Output value matches expected; key is a direct synonym for telephone.",
+          "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "Tel:0718498137",
+          "value": "0718498137",
+          "request_id": "4283c095b82ac5030c4638f6dc17244df652ca80b03554d6f9f9134c8e8c0404"
+        },
+        {
+          "key": "merchant_info.telephone",
+          "value": "071 849 8137",
+          "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
         }
       ]
     }

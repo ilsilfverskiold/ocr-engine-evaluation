@@ -14,6 +14,11 @@
           "key": "value",
           "value": "0:00:28",
           "request_id": "fbe107e1eb870886a0e33412208fe0cb10c4bb320af0be78c3cc279dc9026f28"
+        },
+        {
+          "key": "receipt_details.parking_duration",
+          "value": "0:00:28",
+          "request_id": "a541e348d5a83201814a71a4162437223ab222a7c1e5f26057c38765c625da4c"
         }
       ],
       "pairs": [
@@ -115,6 +120,42 @@
           ],
           "reason": "Output value matches the complete expected parking duration.",
           "request_id": "fbe107e1eb870886a0e33412208fe0cb10c4bb320af0be78c3cc279dc9026f28"
+        },
+        {
+          "engine": "lighton_ocr_3_0_8b",
+          "output": "9be99b5410ba0e7f817b92f92da8b84ec89803863ab259538c3e1e16a4bedcc3",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "3180301",
+              "value": "SECURE PARKING CORPORATION S/B Riverwalk Village Batu 3, Jalan Ipoh 51200 KL. GSTNo. 000296652800 TEL No: 1300881698 RECEIPT C13 Receipt Number: K0131800235697 ENTRY TIME: 23.03.18 14:59 EXIT TIME: 23.03.18 15:27 PARK-DUR.: D:HH:MM 0:00:28 KIND OF PAYMENT: CASH Parking Fee RM 0.94 Add GST RM 0.06 *AMT RM 1.00 *Rate incl. 6% GST THANK YOU FOR YOUR VISIT"
+            }
+          ],
+          "reason": "The expected value is correctly extracted from the output value for PARK-DUR.",
+          "request_id": "106468a6a96e8ff71b5c7eefe2a6f7665df47763ffc13de9e391d66d21fbc4e9",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 1,
+              "key": "3180301",
+              "value": "SECURE PARKING CORPORATION S/B Riverwalk Village Batu 3, Jalan Ipoh 51200 KL. GSTNo. 000296652800 TEL No: 1300881698 RECEIPT C13 Receipt Number: K0131800235697 ENTRY TIME: 23.03.18 14:59 EXIT TIME: 23.03.18 15:27 PARK-DUR.: D:HH:MM 0:00:28 KIND OF PAYMENT: CASH Parking Fee RM 0.94 Add GST RM 0.06 *AMT RM 1.00 *Rate incl. 6% GST THANK YOU FOR YOUR VISIT"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "54d6e155d04c87c3edbd0fe254a4e2c881e2fbf32c587ef1633b9e5761c678e6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 13,
+              "key": "receipt_details.parking_duration",
+              "value": "0:00:28"
+            }
+          ],
+          "reason": "The output ID 13 key and value correctly match the reference field.",
+          "request_id": "a541e348d5a83201814a71a4162437223ab222a7c1e5f26057c38765c625da4c"
         }
       ]
     },
@@ -339,6 +380,74 @@
           ],
           "reason": "Combined output values form the complete expected parking fee.",
           "request_id": "fbe107e1eb870886a0e33412208fe0cb10c4bb320af0be78c3cc279dc9026f28"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "7bf2b964378e30acf928bf0f1465ad17a198e769ce2da5939664489f6662c1a8",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 9,
+              "key": "Parking Fee",
+              "value": "RM"
+            }
+          ],
+          "reason": "Output IDs 9 and 10 together provide the complete parking fee value.",
+          "request_id": "d5c0a898aebc464231d88756ac43a58988432cb5b7249f546bd51e4b38ec564c",
+          "rejected_because": "selected output is not a value candidate",
+          "gemini_picked": [
+            {
+              "output_id": 9,
+              "key": "Parking Fee",
+              "value": "RM"
+            },
+            {
+              "output_id": 10,
+              "key": "",
+              "value": "0.94"
+            }
+          ]
+        },
+        {
+          "engine": "lighton_ocr_3_0_8b",
+          "output": "9be99b5410ba0e7f817b92f92da8b84ec89803863ab259538c3e1e16a4bedcc3",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "3180301",
+              "value": "SECURE PARKING CORPORATION S/B Riverwalk Village Batu 3, Jalan Ipoh 51200 KL. GSTNo. 000296652800 TEL No: 1300881698 RECEIPT C13 Receipt Number: K0131800235697 ENTRY TIME: 23.03.18 14:59 EXIT TIME: 23.03.18 15:27 PARK-DUR.: D:HH:MM 0:00:28 KIND OF PAYMENT: CASH Parking Fee RM 0.94 Add GST RM 0.06 *AMT RM 1.00 *Rate incl. 6% GST THANK YOU FOR YOUR VISIT"
+            }
+          ],
+          "reason": "The expected value is correctly extracted from the output value for Parking Fee.",
+          "request_id": "106468a6a96e8ff71b5c7eefe2a6f7665df47763ffc13de9e391d66d21fbc4e9",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 1,
+              "key": "3180301",
+              "value": "SECURE PARKING CORPORATION S/B Riverwalk Village Batu 3, Jalan Ipoh 51200 KL. GSTNo. 000296652800 TEL No: 1300881698 RECEIPT C13 Receipt Number: K0131800235697 ENTRY TIME: 23.03.18 14:59 EXIT TIME: 23.03.18 15:27 PARK-DUR.: D:HH:MM 0:00:28 KIND OF PAYMENT: CASH Parking Fee RM 0.94 Add GST RM 0.06 *AMT RM 1.00 *Rate incl. 6% GST THANK YOU FOR YOUR VISIT"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "54d6e155d04c87c3edbd0fe254a4e2c881e2fbf32c587ef1633b9e5761c678e6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 15,
+              "key": "billing.parking_fee",
+              "value": "0.94"
+            },
+            {
+              "output_id": 18,
+              "key": "billing.currency",
+              "value": "RM"
+            }
+          ],
+          "reason": "Output IDs 15 and 18 correctly combine to form the parking fee.",
+          "request_id": "a541e348d5a83201814a71a4162437223ab222a7c1e5f26057c38765c625da4c"
         }
       ]
     },
@@ -577,6 +686,106 @@
           ],
           "reason": "Combined output values form the complete expected GST amount.",
           "request_id": "fbe107e1eb870886a0e33412208fe0cb10c4bb320af0be78c3cc279dc9026f28"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "bac4a4caaff5e84f483a55444785d5f09573000623853af719845db656eaf497",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 7,
+              "key": "Add GST",
+              "value": "RM"
+            },
+            {
+              "output_id": 17,
+              "key": "RM",
+              "value": "0.06"
+            }
+          ],
+          "reason": "Output 7 provides 'RM' and 17 provides '0.06' for Add GST.",
+          "request_id": "c7243aa85813231ad4f46e637775eb5db9aa45aae2b8d96381aa32ed68771b17"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "7bf2b964378e30acf928bf0f1465ad17a198e769ce2da5939664489f6662c1a8",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 11,
+              "key": "Add GST",
+              "value": "RM"
+            }
+          ],
+          "reason": "Output IDs 11 and 12 together provide the complete Add GST value.",
+          "request_id": "d5c0a898aebc464231d88756ac43a58988432cb5b7249f546bd51e4b38ec564c",
+          "rejected_because": "selected output is not a value candidate",
+          "gemini_picked": [
+            {
+              "output_id": 11,
+              "key": "Add GST",
+              "value": "RM"
+            },
+            {
+              "output_id": 12,
+              "key": "",
+              "value": "0.06"
+            }
+          ]
+        },
+        {
+          "engine": "lighton_ocr_3_0_8b",
+          "output": "9be99b5410ba0e7f817b92f92da8b84ec89803863ab259538c3e1e16a4bedcc3",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "3180301",
+              "value": "SECURE PARKING CORPORATION S/B Riverwalk Village Batu 3, Jalan Ipoh 51200 KL. GSTNo. 000296652800 TEL No: 1300881698 RECEIPT C13 Receipt Number: K0131800235697 ENTRY TIME: 23.03.18 14:59 EXIT TIME: 23.03.18 15:27 PARK-DUR.: D:HH:MM 0:00:28 KIND OF PAYMENT: CASH Parking Fee RM 0.94 Add GST RM 0.06 *AMT RM 1.00 *Rate incl. 6% GST THANK YOU FOR YOUR VISIT"
+            }
+          ],
+          "reason": "The expected value is correctly extracted from the output value for Add GST.",
+          "request_id": "106468a6a96e8ff71b5c7eefe2a6f7665df47763ffc13de9e391d66d21fbc4e9",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 1,
+              "key": "3180301",
+              "value": "SECURE PARKING CORPORATION S/B Riverwalk Village Batu 3, Jalan Ipoh 51200 KL. GSTNo. 000296652800 TEL No: 1300881698 RECEIPT C13 Receipt Number: K0131800235697 ENTRY TIME: 23.03.18 14:59 EXIT TIME: 23.03.18 15:27 PARK-DUR.: D:HH:MM 0:00:28 KIND OF PAYMENT: CASH Parking Fee RM 0.94 Add GST RM 0.06 *AMT RM 1.00 *Rate incl. 6% GST THANK YOU FOR YOUR VISIT"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "54d6e155d04c87c3edbd0fe254a4e2c881e2fbf32c587ef1633b9e5761c678e6",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 16,
+              "key": "billing.add_gst",
+              "value": "0.06"
+            },
+            {
+              "output_id": 18,
+              "key": "billing.currency",
+              "value": "RM"
+            }
+          ],
+          "reason": "Output IDs 16 and 18 correctly combine to form the GST amount.",
+          "request_id": "a541e348d5a83201814a71a4162437223ab222a7c1e5f26057c38765c625da4c",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 16,
+              "key": "billing.add_gst",
+              "value": "0.06"
+            },
+            {
+              "output_id": 18,
+              "key": "billing.currency",
+              "value": "RM"
+            }
+          ]
         }
       ]
     },
@@ -815,6 +1024,106 @@
           ],
           "reason": "Combined output values form the complete expected total amount.",
           "request_id": "fbe107e1eb870886a0e33412208fe0cb10c4bb320af0be78c3cc279dc9026f28"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "bac4a4caaff5e84f483a55444785d5f09573000623853af719845db656eaf497",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 9,
+              "key": "*AMT",
+              "value": "RM"
+            },
+            {
+              "output_id": 21,
+              "key": "RM",
+              "value": "1.00"
+            }
+          ],
+          "reason": "Output 9 provides 'RM' and 21 provides '1.00' for *AMT.",
+          "request_id": "c7243aa85813231ad4f46e637775eb5db9aa45aae2b8d96381aa32ed68771b17"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "7bf2b964378e30acf928bf0f1465ad17a198e769ce2da5939664489f6662c1a8",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 13,
+              "key": "*AMT",
+              "value": "RM"
+            }
+          ],
+          "reason": "Output IDs 13 and 14 together provide the complete total amount.",
+          "request_id": "d5c0a898aebc464231d88756ac43a58988432cb5b7249f546bd51e4b38ec564c",
+          "rejected_because": "selected output is not a value candidate",
+          "gemini_picked": [
+            {
+              "output_id": 13,
+              "key": "*AMT",
+              "value": "RM"
+            },
+            {
+              "output_id": 14,
+              "key": "",
+              "value": "1.00"
+            }
+          ]
+        },
+        {
+          "engine": "lighton_ocr_3_0_8b",
+          "output": "9be99b5410ba0e7f817b92f92da8b84ec89803863ab259538c3e1e16a4bedcc3",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "3180301",
+              "value": "SECURE PARKING CORPORATION S/B Riverwalk Village Batu 3, Jalan Ipoh 51200 KL. GSTNo. 000296652800 TEL No: 1300881698 RECEIPT C13 Receipt Number: K0131800235697 ENTRY TIME: 23.03.18 14:59 EXIT TIME: 23.03.18 15:27 PARK-DUR.: D:HH:MM 0:00:28 KIND OF PAYMENT: CASH Parking Fee RM 0.94 Add GST RM 0.06 *AMT RM 1.00 *Rate incl. 6% GST THANK YOU FOR YOUR VISIT"
+            }
+          ],
+          "reason": "The expected value is correctly extracted from the output value for *AMT.",
+          "request_id": "106468a6a96e8ff71b5c7eefe2a6f7665df47763ffc13de9e391d66d21fbc4e9",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 1,
+              "key": "3180301",
+              "value": "SECURE PARKING CORPORATION S/B Riverwalk Village Batu 3, Jalan Ipoh 51200 KL. GSTNo. 000296652800 TEL No: 1300881698 RECEIPT C13 Receipt Number: K0131800235697 ENTRY TIME: 23.03.18 14:59 EXIT TIME: 23.03.18 15:27 PARK-DUR.: D:HH:MM 0:00:28 KIND OF PAYMENT: CASH Parking Fee RM 0.94 Add GST RM 0.06 *AMT RM 1.00 *Rate incl. 6% GST THANK YOU FOR YOUR VISIT"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "54d6e155d04c87c3edbd0fe254a4e2c881e2fbf32c587ef1633b9e5761c678e6",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "billing.total_amount",
+              "value": "1"
+            },
+            {
+              "output_id": 18,
+              "key": "billing.currency",
+              "value": "RM"
+            }
+          ],
+          "reason": "Output IDs 17 and 18 correctly combine to form the total amount.",
+          "request_id": "a541e348d5a83201814a71a4162437223ab222a7c1e5f26057c38765c625da4c",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 17,
+              "key": "billing.total_amount",
+              "value": "1"
+            },
+            {
+              "output_id": 18,
+              "key": "billing.currency",
+              "value": "RM"
+            }
+          ]
         }
       ]
     },
@@ -862,6 +1171,41 @@
           ],
           "reason": "Output value contains the complete expected GST number.",
           "request_id": "fbe107e1eb870886a0e33412208fe0cb10c4bb320af0be78c3cc279dc9026f28"
+        },
+        {
+          "engine": "lighton_ocr_3_0_8b",
+          "output": "9be99b5410ba0e7f817b92f92da8b84ec89803863ab259538c3e1e16a4bedcc3",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "3180301",
+              "value": "SECURE PARKING CORPORATION S/B Riverwalk Village Batu 3, Jalan Ipoh 51200 KL. GSTNo. 000296652800 TEL No: 1300881698 RECEIPT C13 Receipt Number: K0131800235697 ENTRY TIME: 23.03.18 14:59 EXIT TIME: 23.03.18 15:27 PARK-DUR.: D:HH:MM 0:00:28 KIND OF PAYMENT: CASH Parking Fee RM 0.94 Add GST RM 0.06 *AMT RM 1.00 *Rate incl. 6% GST THANK YOU FOR YOUR VISIT"
+            }
+          ],
+          "reason": "The expected value is correctly extracted from the output value for GSTNo.",
+          "request_id": "106468a6a96e8ff71b5c7eefe2a6f7665df47763ffc13de9e391d66d21fbc4e9"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "54d6e155d04c87c3edbd0fe254a4e2c881e2fbf32c587ef1633b9e5761c678e6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "header.gst_no",
+              "value": "000296652800"
+            }
+          ],
+          "reason": "The output ID 4 key and value correctly match the reference field.",
+          "request_id": "a541e348d5a83201814a71a4162437223ab222a7c1e5f26057c38765c625da4c"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "header.gst_no",
+          "value": "000296652800",
+          "request_id": "a541e348d5a83201814a71a4162437223ab222a7c1e5f26057c38765c625da4c"
         }
       ]
     },
@@ -917,6 +1261,49 @@
           ],
           "reason": "Output value contains the complete expected telephone number.",
           "request_id": "fbe107e1eb870886a0e33412208fe0cb10c4bb320af0be78c3cc279dc9026f28"
+        },
+        {
+          "engine": "lighton_ocr_3_0_8b",
+          "output": "9be99b5410ba0e7f817b92f92da8b84ec89803863ab259538c3e1e16a4bedcc3",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "3180301",
+              "value": "SECURE PARKING CORPORATION S/B Riverwalk Village Batu 3, Jalan Ipoh 51200 KL. GSTNo. 000296652800 TEL No: 1300881698 RECEIPT C13 Receipt Number: K0131800235697 ENTRY TIME: 23.03.18 14:59 EXIT TIME: 23.03.18 15:27 PARK-DUR.: D:HH:MM 0:00:28 KIND OF PAYMENT: CASH Parking Fee RM 0.94 Add GST RM 0.06 *AMT RM 1.00 *Rate incl. 6% GST THANK YOU FOR YOUR VISIT"
+            }
+          ],
+          "reason": "The expected value is correctly extracted from the output value for TEL No.",
+          "request_id": "106468a6a96e8ff71b5c7eefe2a6f7665df47763ffc13de9e391d66d21fbc4e9",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 1,
+              "key": "3180301",
+              "value": "SECURE PARKING CORPORATION S/B Riverwalk Village Batu 3, Jalan Ipoh 51200 KL. GSTNo. 000296652800 TEL No: 1300881698 RECEIPT C13 Receipt Number: K0131800235697 ENTRY TIME: 23.03.18 14:59 EXIT TIME: 23.03.18 15:27 PARK-DUR.: D:HH:MM 0:00:28 KIND OF PAYMENT: CASH Parking Fee RM 0.94 Add GST RM 0.06 *AMT RM 1.00 *Rate incl. 6% GST THANK YOU FOR YOUR VISIT"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "54d6e155d04c87c3edbd0fe254a4e2c881e2fbf32c587ef1633b9e5761c678e6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "header.tel_no",
+              "value": "1300881698"
+            }
+          ],
+          "reason": "The output ID 5 key and value correctly match the reference field.",
+          "request_id": "a541e348d5a83201814a71a4162437223ab222a7c1e5f26057c38765c625da4c"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "header.tel_no",
+          "value": "1300881698",
+          "request_id": "a541e348d5a83201814a71a4162437223ab222a7c1e5f26057c38765c625da4c"
         }
       ]
     },
@@ -972,6 +1359,42 @@
           ],
           "reason": "Output value matches the expected receipt number C13.",
           "request_id": "fbe107e1eb870886a0e33412208fe0cb10c4bb320af0be78c3cc279dc9026f28"
+        },
+        {
+          "engine": "lighton_ocr_3_0_8b",
+          "output": "9be99b5410ba0e7f817b92f92da8b84ec89803863ab259538c3e1e16a4bedcc3",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "3180301",
+              "value": "SECURE PARKING CORPORATION S/B Riverwalk Village Batu 3, Jalan Ipoh 51200 KL. GSTNo. 000296652800 TEL No: 1300881698 RECEIPT C13 Receipt Number: K0131800235697 ENTRY TIME: 23.03.18 14:59 EXIT TIME: 23.03.18 15:27 PARK-DUR.: D:HH:MM 0:00:28 KIND OF PAYMENT: CASH Parking Fee RM 0.94 Add GST RM 0.06 *AMT RM 1.00 *Rate incl. 6% GST THANK YOU FOR YOUR VISIT"
+            }
+          ],
+          "reason": "The expected value is correctly extracted from the output value for RECEIPT.",
+          "request_id": "106468a6a96e8ff71b5c7eefe2a6f7665df47763ffc13de9e391d66d21fbc4e9",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 1,
+              "key": "3180301",
+              "value": "SECURE PARKING CORPORATION S/B Riverwalk Village Batu 3, Jalan Ipoh 51200 KL. GSTNo. 000296652800 TEL No: 1300881698 RECEIPT C13 Receipt Number: K0131800235697 ENTRY TIME: 23.03.18 14:59 EXIT TIME: 23.03.18 15:27 PARK-DUR.: D:HH:MM 0:00:28 KIND OF PAYMENT: CASH Parking Fee RM 0.94 Add GST RM 0.06 *AMT RM 1.00 *Rate incl. 6% GST THANK YOU FOR YOUR VISIT"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "54d6e155d04c87c3edbd0fe254a4e2c881e2fbf32c587ef1633b9e5761c678e6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 7,
+              "key": "header.terminal_id",
+              "value": "C13"
+            }
+          ],
+          "reason": "Output ID 7 provides the correct value for the receipt identifier.",
+          "request_id": "a541e348d5a83201814a71a4162437223ab222a7c1e5f26057c38765c625da4c"
         }
       ],
       "synonyms": [
@@ -1048,6 +1471,42 @@
           ],
           "reason": "Output value matches the complete expected receipt number.",
           "request_id": "fbe107e1eb870886a0e33412208fe0cb10c4bb320af0be78c3cc279dc9026f28"
+        },
+        {
+          "engine": "lighton_ocr_3_0_8b",
+          "output": "9be99b5410ba0e7f817b92f92da8b84ec89803863ab259538c3e1e16a4bedcc3",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "3180301",
+              "value": "SECURE PARKING CORPORATION S/B Riverwalk Village Batu 3, Jalan Ipoh 51200 KL. GSTNo. 000296652800 TEL No: 1300881698 RECEIPT C13 Receipt Number: K0131800235697 ENTRY TIME: 23.03.18 14:59 EXIT TIME: 23.03.18 15:27 PARK-DUR.: D:HH:MM 0:00:28 KIND OF PAYMENT: CASH Parking Fee RM 0.94 Add GST RM 0.06 *AMT RM 1.00 *Rate incl. 6% GST THANK YOU FOR YOUR VISIT"
+            }
+          ],
+          "reason": "The expected value is correctly extracted from the output value for Receipt Number.",
+          "request_id": "106468a6a96e8ff71b5c7eefe2a6f7665df47763ffc13de9e391d66d21fbc4e9",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 1,
+              "key": "3180301",
+              "value": "SECURE PARKING CORPORATION S/B Riverwalk Village Batu 3, Jalan Ipoh 51200 KL. GSTNo. 000296652800 TEL No: 1300881698 RECEIPT C13 Receipt Number: K0131800235697 ENTRY TIME: 23.03.18 14:59 EXIT TIME: 23.03.18 15:27 PARK-DUR.: D:HH:MM 0:00:28 KIND OF PAYMENT: CASH Parking Fee RM 0.94 Add GST RM 0.06 *AMT RM 1.00 *Rate incl. 6% GST THANK YOU FOR YOUR VISIT"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "54d6e155d04c87c3edbd0fe254a4e2c881e2fbf32c587ef1633b9e5761c678e6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 8,
+              "key": "receipt_details.receipt_number",
+              "value": "K0131800235697"
+            }
+          ],
+          "reason": "The output ID 8 key and value correctly match the reference field.",
+          "request_id": "a541e348d5a83201814a71a4162437223ab222a7c1e5f26057c38765c625da4c"
         }
       ],
       "synonyms": [
@@ -1055,6 +1514,11 @@
           "key": "value",
           "value": "K0131800235697",
           "request_id": "fbe107e1eb870886a0e33412208fe0cb10c4bb320af0be78c3cc279dc9026f28"
+        },
+        {
+          "key": "receipt_details.receipt_number",
+          "value": "K0131800235697",
+          "request_id": "a541e348d5a83201814a71a4162437223ab222a7c1e5f26057c38765c625da4c"
         }
       ]
     },
@@ -1110,6 +1574,91 @@
           ],
           "reason": "Output value matches the complete expected entry time.",
           "request_id": "fbe107e1eb870886a0e33412208fe0cb10c4bb320af0be78c3cc279dc9026f28"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "bac4a4caaff5e84f483a55444785d5f09573000623853af719845db656eaf497",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "23.03.18",
+              "value": "14:59"
+            }
+          ],
+          "reason": "Output 5 provides the complete date and time for entry.",
+          "request_id": "c7243aa85813231ad4f46e637775eb5db9aa45aae2b8d96381aa32ed68771b17",
+          "rejected_because": "incomplete value coverage",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "23.03.18",
+              "value": "14:59"
+            }
+          ]
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "7bf2b964378e30acf928bf0f1465ad17a198e769ce2da5939664489f6662c1a8",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 2,
+              "key": "23.03.18",
+              "value": "14:59"
+            }
+          ],
+          "reason": "Output ID 2's key and value combine to form the complete entry time.",
+          "request_id": "d5c0a898aebc464231d88756ac43a58988432cb5b7249f546bd51e4b38ec564c",
+          "rejected_because": "incomplete value coverage",
+          "gemini_picked": [
+            {
+              "output_id": 2,
+              "key": "23.03.18",
+              "value": "14:59"
+            }
+          ]
+        },
+        {
+          "engine": "lighton_ocr_3_0_8b",
+          "output": "9be99b5410ba0e7f817b92f92da8b84ec89803863ab259538c3e1e16a4bedcc3",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "3180301",
+              "value": "SECURE PARKING CORPORATION S/B Riverwalk Village Batu 3, Jalan Ipoh 51200 KL. GSTNo. 000296652800 TEL No: 1300881698 RECEIPT C13 Receipt Number: K0131800235697 ENTRY TIME: 23.03.18 14:59 EXIT TIME: 23.03.18 15:27 PARK-DUR.: D:HH:MM 0:00:28 KIND OF PAYMENT: CASH Parking Fee RM 0.94 Add GST RM 0.06 *AMT RM 1.00 *Rate incl. 6% GST THANK YOU FOR YOUR VISIT"
+            }
+          ],
+          "reason": "The expected value is correctly extracted from the output value for ENTRY TIME.",
+          "request_id": "106468a6a96e8ff71b5c7eefe2a6f7665df47763ffc13de9e391d66d21fbc4e9",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 1,
+              "key": "3180301",
+              "value": "SECURE PARKING CORPORATION S/B Riverwalk Village Batu 3, Jalan Ipoh 51200 KL. GSTNo. 000296652800 TEL No: 1300881698 RECEIPT C13 Receipt Number: K0131800235697 ENTRY TIME: 23.03.18 14:59 EXIT TIME: 23.03.18 15:27 PARK-DUR.: D:HH:MM 0:00:28 KIND OF PAYMENT: CASH Parking Fee RM 0.94 Add GST RM 0.06 *AMT RM 1.00 *Rate incl. 6% GST THANK YOU FOR YOUR VISIT"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "54d6e155d04c87c3edbd0fe254a4e2c881e2fbf32c587ef1633b9e5761c678e6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 9,
+              "key": "receipt_details.entry_time.date",
+              "value": "23.03.18"
+            },
+            {
+              "output_id": 10,
+              "key": "receipt_details.entry_time.time",
+              "value": "14:59"
+            }
+          ],
+          "reason": "Combined output IDs 9 and 10 provide the complete entry date and time.",
+          "request_id": "a541e348d5a83201814a71a4162437223ab222a7c1e5f26057c38765c625da4c"
         }
       ],
       "synonyms": [
@@ -1172,6 +1721,91 @@
           ],
           "reason": "Output value matches the complete expected exit time.",
           "request_id": "fbe107e1eb870886a0e33412208fe0cb10c4bb320af0be78c3cc279dc9026f28"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "bac4a4caaff5e84f483a55444785d5f09573000623853af719845db656eaf497",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "23.03.18",
+              "value": "15:27"
+            }
+          ],
+          "reason": "Output 4 provides the complete date and time for exit.",
+          "request_id": "c7243aa85813231ad4f46e637775eb5db9aa45aae2b8d96381aa32ed68771b17",
+          "rejected_because": "incomplete value coverage",
+          "gemini_picked": [
+            {
+              "output_id": 4,
+              "key": "23.03.18",
+              "value": "15:27"
+            }
+          ]
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "7bf2b964378e30acf928bf0f1465ad17a198e769ce2da5939664489f6662c1a8",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "23.03.18",
+              "value": "15:27"
+            }
+          ],
+          "reason": "Output ID 4's key and value combine to form the complete exit time.",
+          "request_id": "d5c0a898aebc464231d88756ac43a58988432cb5b7249f546bd51e4b38ec564c",
+          "rejected_because": "incomplete value coverage",
+          "gemini_picked": [
+            {
+              "output_id": 4,
+              "key": "23.03.18",
+              "value": "15:27"
+            }
+          ]
+        },
+        {
+          "engine": "lighton_ocr_3_0_8b",
+          "output": "9be99b5410ba0e7f817b92f92da8b84ec89803863ab259538c3e1e16a4bedcc3",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "3180301",
+              "value": "SECURE PARKING CORPORATION S/B Riverwalk Village Batu 3, Jalan Ipoh 51200 KL. GSTNo. 000296652800 TEL No: 1300881698 RECEIPT C13 Receipt Number: K0131800235697 ENTRY TIME: 23.03.18 14:59 EXIT TIME: 23.03.18 15:27 PARK-DUR.: D:HH:MM 0:00:28 KIND OF PAYMENT: CASH Parking Fee RM 0.94 Add GST RM 0.06 *AMT RM 1.00 *Rate incl. 6% GST THANK YOU FOR YOUR VISIT"
+            }
+          ],
+          "reason": "The expected value is correctly extracted from the output value for EXIT TIME.",
+          "request_id": "106468a6a96e8ff71b5c7eefe2a6f7665df47763ffc13de9e391d66d21fbc4e9",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 1,
+              "key": "3180301",
+              "value": "SECURE PARKING CORPORATION S/B Riverwalk Village Batu 3, Jalan Ipoh 51200 KL. GSTNo. 000296652800 TEL No: 1300881698 RECEIPT C13 Receipt Number: K0131800235697 ENTRY TIME: 23.03.18 14:59 EXIT TIME: 23.03.18 15:27 PARK-DUR.: D:HH:MM 0:00:28 KIND OF PAYMENT: CASH Parking Fee RM 0.94 Add GST RM 0.06 *AMT RM 1.00 *Rate incl. 6% GST THANK YOU FOR YOUR VISIT"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "54d6e155d04c87c3edbd0fe254a4e2c881e2fbf32c587ef1633b9e5761c678e6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 11,
+              "key": "receipt_details.exit_time.date",
+              "value": "23.03.18"
+            },
+            {
+              "output_id": 12,
+              "key": "receipt_details.exit_time.time",
+              "value": "15:27"
+            }
+          ],
+          "reason": "Combined output IDs 11 and 12 provide the complete exit date and time.",
+          "request_id": "a541e348d5a83201814a71a4162437223ab222a7c1e5f26057c38765c625da4c"
         }
       ],
       "synonyms": [
@@ -1248,6 +1882,42 @@
           ],
           "reason": "Output value matches the complete expected payment kind.",
           "request_id": "fbe107e1eb870886a0e33412208fe0cb10c4bb320af0be78c3cc279dc9026f28"
+        },
+        {
+          "engine": "lighton_ocr_3_0_8b",
+          "output": "9be99b5410ba0e7f817b92f92da8b84ec89803863ab259538c3e1e16a4bedcc3",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "3180301",
+              "value": "SECURE PARKING CORPORATION S/B Riverwalk Village Batu 3, Jalan Ipoh 51200 KL. GSTNo. 000296652800 TEL No: 1300881698 RECEIPT C13 Receipt Number: K0131800235697 ENTRY TIME: 23.03.18 14:59 EXIT TIME: 23.03.18 15:27 PARK-DUR.: D:HH:MM 0:00:28 KIND OF PAYMENT: CASH Parking Fee RM 0.94 Add GST RM 0.06 *AMT RM 1.00 *Rate incl. 6% GST THANK YOU FOR YOUR VISIT"
+            }
+          ],
+          "reason": "The expected value is correctly extracted from the output value for KIND OF PAYMENT.",
+          "request_id": "106468a6a96e8ff71b5c7eefe2a6f7665df47763ffc13de9e391d66d21fbc4e9",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 1,
+              "key": "3180301",
+              "value": "SECURE PARKING CORPORATION S/B Riverwalk Village Batu 3, Jalan Ipoh 51200 KL. GSTNo. 000296652800 TEL No: 1300881698 RECEIPT C13 Receipt Number: K0131800235697 ENTRY TIME: 23.03.18 14:59 EXIT TIME: 23.03.18 15:27 PARK-DUR.: D:HH:MM 0:00:28 KIND OF PAYMENT: CASH Parking Fee RM 0.94 Add GST RM 0.06 *AMT RM 1.00 *Rate incl. 6% GST THANK YOU FOR YOUR VISIT"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "54d6e155d04c87c3edbd0fe254a4e2c881e2fbf32c587ef1633b9e5761c678e6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 14,
+              "key": "receipt_details.payment_method",
+              "value": "CASH"
+            }
+          ],
+          "reason": "The output ID 14 key and value correctly match the reference field.",
+          "request_id": "a541e348d5a83201814a71a4162437223ab222a7c1e5f26057c38765c625da4c"
         }
       ],
       "synonyms": [
@@ -1255,6 +1925,11 @@
           "key": "value",
           "value": "CASH",
           "request_id": "fbe107e1eb870886a0e33412208fe0cb10c4bb320af0be78c3cc279dc9026f28"
+        },
+        {
+          "key": "receipt_details.payment_method",
+          "value": "CASH",
+          "request_id": "a541e348d5a83201814a71a4162437223ab222a7c1e5f26057c38765c625da4c"
         }
       ]
     }

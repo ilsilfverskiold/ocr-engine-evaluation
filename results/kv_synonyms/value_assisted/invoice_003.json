@@ -60,6 +60,83 @@
           ],
           "reason": "Output ID 46 provides the complete seller name.",
           "request_id": "03be84b99d80ca915b4b2b23e1a7f7388c7868cbbb78029062d93b79829732e5"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "188ef7cc81f38f79de5925a9baf497187f1e5ff855d62ecc6b604c0a0fe49f37",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "Seller:",
+              "value": "Smith Ltd 290 Jodi Gardens Charlesview, TN 10958"
+            }
+          ],
+          "reason": "Output ID 3 contains both seller name and address; cannot isolate name.",
+          "request_id": "d13e93e8693c46e4e76edf4e2e517dfcf12f9a8dc2bbd44ffae73f087f870a40"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "64ce8de61bcfc647552f0276d3991b57c6646bdaacc349a86cbaca3fe18cccd6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "Seller:",
+              "value": "Smith Ltd\n290 Jodi Gardens\nCharlesview, TN 10958"
+            }
+          ],
+          "reason": "The output value contains the complete expected seller name.",
+          "request_id": "f2f386f8cd63c65b3ccfbd0d72486d32f23fc4777acdbbb34833b4a0f229818b"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "Seller:",
+              "value": "Smith Ltd\n290 Jodi Gardens\nCharlesview, TN 10958\n\nTax Id: 916-97-6743\nIBAN: GB78TZMX55978564099007"
+            }
+          ],
+          "reason": "The expected value is contained within the output value for Seller.",
+          "request_id": "d595597734b71debfe0d98e9b5271a1157c31e5973184be0693f8158d4dcbf87"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "Seller:",
+              "value": "Smith Ltd\n290 Jodi Gardens\nCharlesview, TN 10958"
+            }
+          ],
+          "reason": "The output ID 3 contains the complete and correct seller name.",
+          "request_id": "52087602c60777ea650707435026379717bc1749a35d112e5dd89f1d77c59f32"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "seller.name",
+              "value": "Smith Ltd"
+            }
+          ],
+          "reason": "The output key 'seller.name' is a direct synonym for 'Seller' and value matches.",
+          "request_id": "67e3276eb91419dfa43dc070175a7ce8bd678e63bf09a4d2c5f865b8e94adc04"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "seller.name",
+          "value": "Smith Ltd",
+          "request_id": "67e3276eb91419dfa43dc070175a7ce8bd678e63bf09a4d2c5f865b8e94adc04"
         }
       ]
     },
@@ -119,6 +196,20 @@
           ],
           "reason": "Output ID 79 contains the complete tax ID within its text value.",
           "request_id": "03be84b99d80ca915b4b2b23e1a7f7388c7868cbbb78029062d93b79829732e5"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "Tax Id:[0]",
+              "value": "916-97-6743"
+            }
+          ],
+          "reason": "Output ID 5 provides the complete and correct seller tax ID.",
+          "request_id": "52087602c60777ea650707435026379717bc1749a35d112e5dd89f1d77c59f32"
         }
       ]
     },
@@ -211,6 +302,83 @@
           ],
           "reason": "Output ID 112 provides the complete client name.",
           "request_id": "03be84b99d80ca915b4b2b23e1a7f7388c7868cbbb78029062d93b79829732e5"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "188ef7cc81f38f79de5925a9baf497187f1e5ff855d62ecc6b604c0a0fe49f37",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "Client:",
+              "value": "Herring-Floyd 8113 Hansen Cliff Apt. 826 Port Alice, ID 99663"
+            }
+          ],
+          "reason": "Output ID 6 contains both client name and address; cannot isolate name.",
+          "request_id": "d13e93e8693c46e4e76edf4e2e517dfcf12f9a8dc2bbd44ffae73f087f870a40"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "64ce8de61bcfc647552f0276d3991b57c6646bdaacc349a86cbaca3fe18cccd6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "Client:",
+              "value": "Herring-Floyd\n8113 Hansen Cliff Apt. 826\nPort Alice, ID 99663"
+            }
+          ],
+          "reason": "The output value contains the complete expected client name.",
+          "request_id": "f2f386f8cd63c65b3ccfbd0d72486d32f23fc4777acdbbb34833b4a0f229818b"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "Client:",
+              "value": "Herring-Floyd\n8113 Hansen Cliff Apt. 826\nPort Alice, ID 99663\n\nTax Id: 913-80-4636"
+            }
+          ],
+          "reason": "The expected value is contained within the output value for Client.",
+          "request_id": "d595597734b71debfe0d98e9b5271a1157c31e5973184be0693f8158d4dcbf87"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "Client:",
+              "value": "Herring-Floyd\n8113 Hansen Cliff Apt. 826\nPort Alice, ID 99663"
+            }
+          ],
+          "reason": "The output ID 4 contains the complete and correct client name.",
+          "request_id": "52087602c60777ea650707435026379717bc1749a35d112e5dd89f1d77c59f32"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 7,
+              "key": "client.name",
+              "value": "Herring-Floyd"
+            }
+          ],
+          "reason": "The output key 'client.name' is a direct synonym for 'Client' and value matches.",
+          "request_id": "67e3276eb91419dfa43dc070175a7ce8bd678e63bf09a4d2c5f865b8e94adc04"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "client.name",
+          "value": "Herring-Floyd",
+          "request_id": "67e3276eb91419dfa43dc070175a7ce8bd678e63bf09a4d2c5f865b8e94adc04"
         }
       ]
     },
@@ -294,6 +462,20 @@
           ],
           "reason": "Output ID 145 contains the complete tax ID within its text value.",
           "request_id": "03be84b99d80ca915b4b2b23e1a7f7388c7868cbbb78029062d93b79829732e5"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "Tax Id:[1]",
+              "value": "913-80-4636"
+            }
+          ],
+          "reason": "Output ID 6 provides the complete and correct client tax ID.",
+          "request_id": "52087602c60777ea650707435026379717bc1749a35d112e5dd89f1d77c59f32"
         }
       ]
     },
@@ -4678,6 +4860,48 @@
           ],
           "reason": "The candidate value '1' is associated with an incorrect key ('Gross worth').",
           "request_id": "ecf8eb62a9cac9b5118e128134e25203a8415dd74e87a0d68434ca18f57961ba"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "The item number is correctly extracted from the items table.",
+          "request_id": "d595597734b71debfe0d98e9b5271a1157c31e5973184be0693f8158d4dcbf87"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 8,
+              "key": "No.[0]",
+              "value": "1."
+            }
+          ],
+          "reason": "Output ID 8 correctly identifies the item number '1.' for Item 1.",
+          "request_id": "52087602c60777ea650707435026379717bc1749a35d112e5dd89f1d77c59f32"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 10,
+              "key": "items[0].no",
+              "value": "1"
+            }
+          ],
+          "reason": "Output ID 10 correctly identifies Item 1 number with matching value.",
+          "request_id": "67e3276eb91419dfa43dc070175a7ce8bd678e63bf09a4d2c5f865b8e94adc04"
         }
       ]
     },
@@ -9062,6 +9286,70 @@
           ],
           "reason": "The candidate value '1' is a tiny fragment and associated with an incorrect key.",
           "request_id": "ecf8eb62a9cac9b5118e128134e25203a8415dd74e87a0d68434ca18f57961ba"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "64ce8de61bcfc647552f0276d3991b57c6646bdaacc349a86cbaca3fe18cccd6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 13,
+              "key": "Description",
+              "value": "Microsoft Xbox One X 1TB 4k\nUltra HD Console black\ncontroller works great 1787"
+            }
+          ],
+          "reason": "The output value completely matches the expected item description for Item 1.",
+          "request_id": "f2f386f8cd63c65b3ccfbd0d72486d32f23fc4777acdbbb34833b4a0f229818b"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "The description is correctly extracted from the items table.",
+          "request_id": "d595597734b71debfe0d98e9b5271a1157c31e5973184be0693f8158d4dcbf87",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 13,
+              "key": "Description[0]",
+              "value": "Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787"
+            }
+          ],
+          "reason": "Output ID 13 provides the complete and correct description for Item 1.",
+          "request_id": "52087602c60777ea650707435026379717bc1749a35d112e5dd89f1d77c59f32"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 11,
+              "key": "items[0].description",
+              "value": "Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787"
+            }
+          ],
+          "reason": "Output ID 11 correctly identifies Item 1 description with matching value.",
+          "request_id": "67e3276eb91419dfa43dc070175a7ce8bd678e63bf09a4d2c5f865b8e94adc04"
         }
       ]
     },
@@ -9112,6 +9400,56 @@
           ],
           "reason": "Key 'Qty 1' correctly identifies Item 1 quantity; value matches exactly.",
           "request_id": "e464990d35c01672be5474c5129b16995e1c1fb573630f1f78440acab490ed84"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "The quantity is correctly extracted from the items table.",
+          "request_id": "d595597734b71debfe0d98e9b5271a1157c31e5973184be0693f8158d4dcbf87",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 18,
+              "key": "Qty[0]",
+              "value": "5,00"
+            }
+          ],
+          "reason": "Output ID 18 provides the complete and correct quantity for Item 1.",
+          "request_id": "52087602c60777ea650707435026379717bc1749a35d112e5dd89f1d77c59f32"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 12,
+              "key": "items[0].qty",
+              "value": "5"
+            }
+          ],
+          "reason": "Output ID 12 correctly identifies Item 1 quantity with matching value.",
+          "request_id": "67e3276eb91419dfa43dc070175a7ce8bd678e63bf09a4d2c5f865b8e94adc04"
         }
       ]
     },
@@ -9162,6 +9500,56 @@
           ],
           "reason": "Key 'UM 1' correctly identifies Item 1 unit of measure; value matches exactly.",
           "request_id": "e464990d35c01672be5474c5129b16995e1c1fb573630f1f78440acab490ed84"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "The unit of measure is correctly extracted from the items table.",
+          "request_id": "d595597734b71debfe0d98e9b5271a1157c31e5973184be0693f8158d4dcbf87",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 23,
+              "key": "UM[0]",
+              "value": "each"
+            }
+          ],
+          "reason": "Output ID 23 provides the complete and correct unit of measure for Item 1.",
+          "request_id": "52087602c60777ea650707435026379717bc1749a35d112e5dd89f1d77c59f32"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 13,
+              "key": "items[0].um",
+              "value": "each"
+            }
+          ],
+          "reason": "Output ID 13 correctly identifies Item 1 unit of measure with matching value.",
+          "request_id": "67e3276eb91419dfa43dc070175a7ce8bd678e63bf09a4d2c5f865b8e94adc04"
         }
       ]
     },
@@ -9212,6 +9600,56 @@
           ],
           "reason": "Key 'Net price 1' correctly identifies Item 1 net price; value matches exactly.",
           "request_id": "e464990d35c01672be5474c5129b16995e1c1fb573630f1f78440acab490ed84"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "The net price is correctly extracted from the items table.",
+          "request_id": "d595597734b71debfe0d98e9b5271a1157c31e5973184be0693f8158d4dcbf87",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 28,
+              "key": "Net price[0]",
+              "value": "249,00"
+            }
+          ],
+          "reason": "Output ID 28 provides the complete and correct net price for Item 1.",
+          "request_id": "52087602c60777ea650707435026379717bc1749a35d112e5dd89f1d77c59f32"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 14,
+              "key": "items[0].net_price",
+              "value": "249"
+            }
+          ],
+          "reason": "Output ID 14 correctly identifies Item 1 net price with matching value.",
+          "request_id": "67e3276eb91419dfa43dc070175a7ce8bd678e63bf09a4d2c5f865b8e94adc04"
         }
       ]
     },
@@ -9262,6 +9700,56 @@
           ],
           "reason": "Key 'Net worth 1' correctly identifies Item 1 net worth; value matches exactly.",
           "request_id": "e464990d35c01672be5474c5129b16995e1c1fb573630f1f78440acab490ed84"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "The net worth is correctly extracted from the items table.",
+          "request_id": "d595597734b71debfe0d98e9b5271a1157c31e5973184be0693f8158d4dcbf87",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 33,
+              "key": "Net worth[0]",
+              "value": "1 245,00"
+            }
+          ],
+          "reason": "Output ID 33 provides the complete and correct net worth for Item 1.",
+          "request_id": "52087602c60777ea650707435026379717bc1749a35d112e5dd89f1d77c59f32"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 15,
+              "key": "items[0].net_worth",
+              "value": "1245"
+            }
+          ],
+          "reason": "Output ID 15 correctly identifies Item 1 net worth with matching value.",
+          "request_id": "67e3276eb91419dfa43dc070175a7ce8bd678e63bf09a4d2c5f865b8e94adc04"
         }
       ]
     },
@@ -9335,6 +9823,89 @@
           ],
           "reason": "The VAT percentage for Item 1 is not explicitly extracted as a separate field.",
           "request_id": "03be84b99d80ca915b4b2b23e1a7f7388c7868cbbb78029062d93b79829732e5"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "188ef7cc81f38f79de5925a9baf497187f1e5ff855d62ecc6b604c0a0fe49f37",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 14,
+              "key": "VAT [%]",
+              "value": "10%"
+            }
+          ],
+          "reason": "Output ID 14 correctly provides the VAT percentage for Item 1.",
+          "request_id": "d13e93e8693c46e4e76edf4e2e517dfcf12f9a8dc2bbd44ffae73f087f870a40"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "64ce8de61bcfc647552f0276d3991b57c6646bdaacc349a86cbaca3fe18cccd6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 18,
+              "key": "VAT [%]",
+              "value": "10%"
+            }
+          ],
+          "reason": "The output value matches the expected VAT percentage for Item 1.",
+          "request_id": "f2f386f8cd63c65b3ccfbd0d72486d32f23fc4777acdbbb34833b4a0f229818b"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            },
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>3 172,99</td><td>317,30</td><td>3 490,29</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 3 172,99</strong></td><td><strong>$ 317,30</strong></td><td><strong>$ 3 490,29</strong></td></tr></tbody></table>"
+            }
+          ],
+          "reason": "The VAT percentage is correctly extracted from the items table.",
+          "request_id": "d595597734b71debfe0d98e9b5271a1157c31e5973184be0693f8158d4dcbf87",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 40,
+              "key": "VAT [%][0]",
+              "value": "10%"
+            }
+          ],
+          "reason": "Output ID 40 provides the complete and correct VAT percentage for Item 1.",
+          "request_id": "52087602c60777ea650707435026379717bc1749a35d112e5dd89f1d77c59f32"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 16,
+              "key": "items[0].vat_percent",
+              "value": "10%"
+            }
+          ],
+          "reason": "Output ID 16 correctly identifies Item 1 VAT percentage with matching value.",
+          "request_id": "67e3276eb91419dfa43dc070175a7ce8bd678e63bf09a4d2c5f865b8e94adc04"
         }
       ]
     },
@@ -9385,6 +9956,70 @@
           ],
           "reason": "Key 'Gross worth 1' correctly identifies Item 1 gross worth; value matches exactly.",
           "request_id": "e464990d35c01672be5474c5129b16995e1c1fb573630f1f78440acab490ed84"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "64ce8de61bcfc647552f0276d3991b57c6646bdaacc349a86cbaca3fe18cccd6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 19,
+              "key": "Gross\nworth",
+              "value": "1 369,50"
+            }
+          ],
+          "reason": "The output value completely matches the expected gross worth for Item 1.",
+          "request_id": "f2f386f8cd63c65b3ccfbd0d72486d32f23fc4777acdbbb34833b4a0f229818b"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "The gross worth is correctly extracted from the items table.",
+          "request_id": "d595597734b71debfe0d98e9b5271a1157c31e5973184be0693f8158d4dcbf87",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 46,
+              "key": "Gross worth[0]",
+              "value": "1 369,50"
+            }
+          ],
+          "reason": "Output ID 46 provides the complete and correct gross worth for Item 1.",
+          "request_id": "52087602c60777ea650707435026379717bc1749a35d112e5dd89f1d77c59f32"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "items[0].gross_worth",
+              "value": "1369.5"
+            }
+          ],
+          "reason": "Output ID 17 correctly identifies Item 1 gross worth with matching value.",
+          "request_id": "67e3276eb91419dfa43dc070175a7ce8bd678e63bf09a4d2c5f865b8e94adc04"
         }
       ]
     },
@@ -9449,6 +10084,56 @@
           ],
           "reason": "Item 2 number is mentioned in a table description, not as a distinct field.",
           "request_id": "03be84b99d80ca915b4b2b23e1a7f7388c7868cbbb78029062d93b79829732e5"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "The item number is correctly extracted from the items table.",
+          "request_id": "d595597734b71debfe0d98e9b5271a1157c31e5973184be0693f8158d4dcbf87",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 9,
+              "key": "No.[1]",
+              "value": "2."
+            }
+          ],
+          "reason": "Output ID 9 correctly identifies the item number '2.' for Item 2.",
+          "request_id": "52087602c60777ea650707435026379717bc1749a35d112e5dd89f1d77c59f32"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 18,
+              "key": "items[1].no",
+              "value": "2"
+            }
+          ],
+          "reason": "Output ID 18 correctly identifies Item 2 number with matching value.",
+          "request_id": "67e3276eb91419dfa43dc070175a7ce8bd678e63bf09a4d2c5f865b8e94adc04"
         }
       ]
     },
@@ -9528,6 +10213,70 @@
           ],
           "reason": "The description for Item 2 is not extracted as a distinct field.",
           "request_id": "03be84b99d80ca915b4b2b23e1a7f7388c7868cbbb78029062d93b79829732e5"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "64ce8de61bcfc647552f0276d3991b57c6646bdaacc349a86cbaca3fe18cccd6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 21,
+              "key": "Description",
+              "value": "Cables 500gb, Sony PlayStation\n4 PS4 CUH 1215A Jet Black\nConsole w/ Controller"
+            }
+          ],
+          "reason": "The output value completely matches the expected item description for Item 2.",
+          "request_id": "f2f386f8cd63c65b3ccfbd0d72486d32f23fc4777acdbbb34833b4a0f229818b"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "The description is correctly extracted from the items table.",
+          "request_id": "d595597734b71debfe0d98e9b5271a1157c31e5973184be0693f8158d4dcbf87",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 14,
+              "key": "Description[1]",
+              "value": "Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller"
+            }
+          ],
+          "reason": "Output ID 14 provides the complete and correct description for Item 2.",
+          "request_id": "52087602c60777ea650707435026379717bc1749a35d112e5dd89f1d77c59f32"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 19,
+              "key": "items[1].description",
+              "value": "Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller"
+            }
+          ],
+          "reason": "Output ID 19 correctly identifies Item 2 description with matching value.",
+          "request_id": "67e3276eb91419dfa43dc070175a7ce8bd678e63bf09a4d2c5f865b8e94adc04"
         }
       ]
     },
@@ -9587,6 +10336,84 @@
           ],
           "reason": "Key 'Qty 2' correctly identifies Item 2 quantity; value matches exactly.",
           "request_id": "e464990d35c01672be5474c5129b16995e1c1fb573630f1f78440acab490ed84"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "188ef7cc81f38f79de5925a9baf497187f1e5ff855d62ecc6b604c0a0fe49f37",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 18,
+              "key": "Qty",
+              "value": "5,00"
+            }
+          ],
+          "reason": "Output ID 18 correctly provides the quantity for Item 2.",
+          "request_id": "d13e93e8693c46e4e76edf4e2e517dfcf12f9a8dc2bbd44ffae73f087f870a40"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "64ce8de61bcfc647552f0276d3991b57c6646bdaacc349a86cbaca3fe18cccd6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "Qty",
+              "value": "5,00"
+            }
+          ],
+          "reason": "The output value completely matches the expected quantity for Item 2.",
+          "request_id": "f2f386f8cd63c65b3ccfbd0d72486d32f23fc4777acdbbb34833b4a0f229818b"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "The quantity is correctly extracted from the items table.",
+          "request_id": "d595597734b71debfe0d98e9b5271a1157c31e5973184be0693f8158d4dcbf87",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 19,
+              "key": "Qty[1]",
+              "value": "5,00"
+            }
+          ],
+          "reason": "Output ID 19 provides the complete and correct quantity for Item 2.",
+          "request_id": "52087602c60777ea650707435026379717bc1749a35d112e5dd89f1d77c59f32"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 20,
+              "key": "items[1].qty",
+              "value": "5"
+            }
+          ],
+          "reason": "Output ID 20 correctly identifies Item 2 quantity with matching value.",
+          "request_id": "67e3276eb91419dfa43dc070175a7ce8bd678e63bf09a4d2c5f865b8e94adc04"
         }
       ]
     },
@@ -9646,6 +10473,84 @@
           ],
           "reason": "Key 'UM 2' correctly identifies Item 2 unit of measure; value matches exactly.",
           "request_id": "e464990d35c01672be5474c5129b16995e1c1fb573630f1f78440acab490ed84"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "188ef7cc81f38f79de5925a9baf497187f1e5ff855d62ecc6b604c0a0fe49f37",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 19,
+              "key": "UM",
+              "value": "each"
+            }
+          ],
+          "reason": "Output ID 19 correctly provides the unit of measure for Item 2.",
+          "request_id": "d13e93e8693c46e4e76edf4e2e517dfcf12f9a8dc2bbd44ffae73f087f870a40"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "64ce8de61bcfc647552f0276d3991b57c6646bdaacc349a86cbaca3fe18cccd6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 23,
+              "key": "UM",
+              "value": "each"
+            }
+          ],
+          "reason": "The output value completely matches the expected unit of measure for Item 2.",
+          "request_id": "f2f386f8cd63c65b3ccfbd0d72486d32f23fc4777acdbbb34833b4a0f229818b"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "The unit of measure is correctly extracted from the items table.",
+          "request_id": "d595597734b71debfe0d98e9b5271a1157c31e5973184be0693f8158d4dcbf87",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 24,
+              "key": "UM[1]",
+              "value": "each"
+            }
+          ],
+          "reason": "Output ID 24 provides the complete and correct unit of measure for Item 2.",
+          "request_id": "52087602c60777ea650707435026379717bc1749a35d112e5dd89f1d77c59f32"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 21,
+              "key": "items[1].um",
+              "value": "each"
+            }
+          ],
+          "reason": "Output ID 21 correctly identifies Item 2 unit of measure with matching value.",
+          "request_id": "67e3276eb91419dfa43dc070175a7ce8bd678e63bf09a4d2c5f865b8e94adc04"
         }
       ]
     },
@@ -9696,6 +10601,56 @@
           ],
           "reason": "Key 'Net price 2' correctly identifies Item 2 net price; value matches exactly.",
           "request_id": "e464990d35c01672be5474c5129b16995e1c1fb573630f1f78440acab490ed84"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "The net price is correctly extracted from the items table.",
+          "request_id": "d595597734b71debfe0d98e9b5271a1157c31e5973184be0693f8158d4dcbf87",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 29,
+              "key": "Net price[1]",
+              "value": "100,00"
+            }
+          ],
+          "reason": "Output ID 29 provides the complete and correct net price for Item 2.",
+          "request_id": "52087602c60777ea650707435026379717bc1749a35d112e5dd89f1d77c59f32"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "items[1].net_price",
+              "value": "100"
+            }
+          ],
+          "reason": "Output ID 22 correctly identifies Item 2 net price with matching value.",
+          "request_id": "67e3276eb91419dfa43dc070175a7ce8bd678e63bf09a4d2c5f865b8e94adc04"
         }
       ]
     },
@@ -9775,6 +10730,56 @@
           ],
           "reason": "The net worth for Item 2 is not explicitly extracted as a separate field.",
           "request_id": "03be84b99d80ca915b4b2b23e1a7f7388c7868cbbb78029062d93b79829732e5"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "The net worth is correctly extracted from the items table.",
+          "request_id": "d595597734b71debfe0d98e9b5271a1157c31e5973184be0693f8158d4dcbf87",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 34,
+              "key": "Net worth[1]",
+              "value": "500,00"
+            }
+          ],
+          "reason": "Output ID 34 provides the complete and correct net worth for Item 2.",
+          "request_id": "52087602c60777ea650707435026379717bc1749a35d112e5dd89f1d77c59f32"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 23,
+              "key": "items[1].net_worth",
+              "value": "500"
+            }
+          ],
+          "reason": "Output ID 23 correctly identifies Item 2 net worth with matching value.",
+          "request_id": "67e3276eb91419dfa43dc070175a7ce8bd678e63bf09a4d2c5f865b8e94adc04"
         }
       ]
     },
@@ -9848,6 +10853,89 @@
           ],
           "reason": "The VAT percentage for Item 2 is not explicitly extracted as a separate field.",
           "request_id": "03be84b99d80ca915b4b2b23e1a7f7388c7868cbbb78029062d93b79829732e5"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "188ef7cc81f38f79de5925a9baf497187f1e5ff855d62ecc6b604c0a0fe49f37",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "VAT [%]",
+              "value": "10%"
+            }
+          ],
+          "reason": "Output ID 22 correctly provides the VAT percentage for Item 2.",
+          "request_id": "d13e93e8693c46e4e76edf4e2e517dfcf12f9a8dc2bbd44ffae73f087f870a40"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "64ce8de61bcfc647552f0276d3991b57c6646bdaacc349a86cbaca3fe18cccd6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 26,
+              "key": "VAT [%]",
+              "value": "10%"
+            }
+          ],
+          "reason": "The output value completely matches the expected VAT percentage for Item 2.",
+          "request_id": "f2f386f8cd63c65b3ccfbd0d72486d32f23fc4777acdbbb34833b4a0f229818b"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            },
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>3 172,99</td><td>317,30</td><td>3 490,29</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 3 172,99</strong></td><td><strong>$ 317,30</strong></td><td><strong>$ 3 490,29</strong></td></tr></tbody></table>"
+            }
+          ],
+          "reason": "The VAT percentage is correctly extracted from the items table.",
+          "request_id": "d595597734b71debfe0d98e9b5271a1157c31e5973184be0693f8158d4dcbf87",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 41,
+              "key": "VAT [%][1]",
+              "value": "10%"
+            }
+          ],
+          "reason": "Output ID 41 provides the complete and correct VAT percentage for Item 2.",
+          "request_id": "52087602c60777ea650707435026379717bc1749a35d112e5dd89f1d77c59f32"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 24,
+              "key": "items[1].vat_percent",
+              "value": "10%"
+            }
+          ],
+          "reason": "Output ID 24 correctly identifies Item 2 VAT percentage with matching value.",
+          "request_id": "67e3276eb91419dfa43dc070175a7ce8bd678e63bf09a4d2c5f865b8e94adc04"
         }
       ]
     },
@@ -9898,6 +10986,70 @@
           ],
           "reason": "Key 'Gross worth 2' correctly identifies Item 2 gross worth; value matches exactly.",
           "request_id": "e464990d35c01672be5474c5129b16995e1c1fb573630f1f78440acab490ed84"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "64ce8de61bcfc647552f0276d3991b57c6646bdaacc349a86cbaca3fe18cccd6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 27,
+              "key": "Gross\nworth",
+              "value": "550,00"
+            }
+          ],
+          "reason": "The output value completely matches the expected gross worth for Item 2.",
+          "request_id": "f2f386f8cd63c65b3ccfbd0d72486d32f23fc4777acdbbb34833b4a0f229818b"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "The gross worth is correctly extracted from the items table.",
+          "request_id": "d595597734b71debfe0d98e9b5271a1157c31e5973184be0693f8158d4dcbf87",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 47,
+              "key": "Gross worth[1]",
+              "value": "550,00"
+            }
+          ],
+          "reason": "Output ID 47 provides the complete and correct gross worth for Item 2.",
+          "request_id": "52087602c60777ea650707435026379717bc1749a35d112e5dd89f1d77c59f32"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 25,
+              "key": "items[1].gross_worth",
+              "value": "550"
+            }
+          ],
+          "reason": "Output ID 25 correctly identifies Item 2 gross worth with matching value.",
+          "request_id": "67e3276eb91419dfa43dc070175a7ce8bd678e63bf09a4d2c5f865b8e94adc04"
         }
       ]
     },
@@ -9972,6 +11124,61 @@
           ],
           "reason": "Item 3 number is mentioned in a table description, not as a distinct field.",
           "request_id": "03be84b99d80ca915b4b2b23e1a7f7388c7868cbbb78029062d93b79829732e5"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            },
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>3 172,99</td><td>317,30</td><td>3 490,29</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 3 172,99</strong></td><td><strong>$ 317,30</strong></td><td><strong>$ 3 490,29</strong></td></tr></tbody></table>"
+            }
+          ],
+          "reason": "The item number is correctly extracted from the items table.",
+          "request_id": "d595597734b71debfe0d98e9b5271a1157c31e5973184be0693f8158d4dcbf87",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 10,
+              "key": "No.[2]",
+              "value": "3."
+            }
+          ],
+          "reason": "Output ID 10 correctly identifies the item number '3.' for Item 3.",
+          "request_id": "52087602c60777ea650707435026379717bc1749a35d112e5dd89f1d77c59f32"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 26,
+              "key": "items[2].no",
+              "value": "3"
+            }
+          ],
+          "reason": "Output ID 26 correctly identifies Item 3 number with matching value.",
+          "request_id": "67e3276eb91419dfa43dc070175a7ce8bd678e63bf09a4d2c5f865b8e94adc04"
         }
       ]
     },
@@ -10022,6 +11229,70 @@
           ],
           "reason": "Key 'Description 3' correctly identifies Item 3 description; value matches exactly.",
           "request_id": "e464990d35c01672be5474c5129b16995e1c1fb573630f1f78440acab490ed84"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "64ce8de61bcfc647552f0276d3991b57c6646bdaacc349a86cbaca3fe18cccd6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 29,
+              "key": "Description",
+              "value": "PS2 Slim Console System\nSCPH-77000 PINK Playstation 2\nTested"
+            }
+          ],
+          "reason": "The output value completely matches the expected item description for Item 3.",
+          "request_id": "f2f386f8cd63c65b3ccfbd0d72486d32f23fc4777acdbbb34833b4a0f229818b"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "The description is correctly extracted from the items table.",
+          "request_id": "d595597734b71debfe0d98e9b5271a1157c31e5973184be0693f8158d4dcbf87",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 15,
+              "key": "Description[2]",
+              "value": "PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested"
+            }
+          ],
+          "reason": "Output ID 15 provides the complete and correct description for Item 3.",
+          "request_id": "52087602c60777ea650707435026379717bc1749a35d112e5dd89f1d77c59f32"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 27,
+              "key": "items[2].description",
+              "value": "PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested"
+            }
+          ],
+          "reason": "Output ID 27 correctly identifies Item 3 description with matching value.",
+          "request_id": "67e3276eb91419dfa43dc070175a7ce8bd678e63bf09a4d2c5f865b8e94adc04"
         }
       ]
     },
@@ -10072,6 +11343,56 @@
           ],
           "reason": "Key 'Qty 3' correctly identifies Item 3 quantity; value matches exactly.",
           "request_id": "e464990d35c01672be5474c5129b16995e1c1fb573630f1f78440acab490ed84"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "The quantity is correctly extracted from the items table.",
+          "request_id": "d595597734b71debfe0d98e9b5271a1157c31e5973184be0693f8158d4dcbf87",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 20,
+              "key": "Qty[2]",
+              "value": "4,00"
+            }
+          ],
+          "reason": "Output ID 20 provides the complete and correct quantity for Item 3.",
+          "request_id": "52087602c60777ea650707435026379717bc1749a35d112e5dd89f1d77c59f32"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 28,
+              "key": "items[2].qty",
+              "value": "4"
+            }
+          ],
+          "reason": "Output ID 28 correctly identifies Item 3 quantity with matching value.",
+          "request_id": "67e3276eb91419dfa43dc070175a7ce8bd678e63bf09a4d2c5f865b8e94adc04"
         }
       ]
     },
@@ -10131,6 +11452,84 @@
           ],
           "reason": "Key 'UM 3' correctly identifies Item 3 unit of measure; value matches exactly.",
           "request_id": "e464990d35c01672be5474c5129b16995e1c1fb573630f1f78440acab490ed84"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "188ef7cc81f38f79de5925a9baf497187f1e5ff855d62ecc6b604c0a0fe49f37",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 27,
+              "key": "UM",
+              "value": "each"
+            }
+          ],
+          "reason": "Output ID 27 correctly provides the unit of measure for Item 3.",
+          "request_id": "d13e93e8693c46e4e76edf4e2e517dfcf12f9a8dc2bbd44ffae73f087f870a40"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "64ce8de61bcfc647552f0276d3991b57c6646bdaacc349a86cbaca3fe18cccd6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 31,
+              "key": "UM",
+              "value": "each"
+            }
+          ],
+          "reason": "The output value completely matches the expected unit of measure for Item 3.",
+          "request_id": "f2f386f8cd63c65b3ccfbd0d72486d32f23fc4777acdbbb34833b4a0f229818b"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "The unit of measure is correctly extracted from the items table.",
+          "request_id": "d595597734b71debfe0d98e9b5271a1157c31e5973184be0693f8158d4dcbf87",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 25,
+              "key": "UM[2]",
+              "value": "each"
+            }
+          ],
+          "reason": "Output ID 25 provides the complete and correct unit of measure for Item 3.",
+          "request_id": "52087602c60777ea650707435026379717bc1749a35d112e5dd89f1d77c59f32"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 29,
+              "key": "items[2].um",
+              "value": "each"
+            }
+          ],
+          "reason": "Output ID 29 correctly identifies Item 3 unit of measure with matching value.",
+          "request_id": "67e3276eb91419dfa43dc070175a7ce8bd678e63bf09a4d2c5f865b8e94adc04"
         }
       ]
     },
@@ -10181,6 +11580,56 @@
           ],
           "reason": "Key 'Net price 3' correctly identifies Item 3 net price; value matches exactly.",
           "request_id": "e464990d35c01672be5474c5129b16995e1c1fb573630f1f78440acab490ed84"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "The net price is correctly extracted from the items table.",
+          "request_id": "d595597734b71debfe0d98e9b5271a1157c31e5973184be0693f8158d4dcbf87",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb,Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 30,
+              "key": "Net price[2]",
+              "value": "252,00"
+            }
+          ],
+          "reason": "Output ID 30 correctly provides the net price for Item 3.",
+          "request_id": "b10c378af5c2bc4c1ece51faf668bd511b105c6397c338a196dd344cac87b134"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 30,
+              "key": "items[2].net_price",
+              "value": "252"
+            }
+          ],
+          "reason": "Output ID 30 correctly identifies Item 3 net price with matching value.",
+          "request_id": "67e3276eb91419dfa43dc070175a7ce8bd678e63bf09a4d2c5f865b8e94adc04"
         }
       ]
     },
@@ -10231,6 +11680,34 @@
           ],
           "reason": "Output ID 29 correctly provides the net worth for Item 3.",
           "request_id": "2cb1a955664eaadd9bcb01d7ea5225dd4516f7d87d676373e0e034af95b8b9ca"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 35,
+              "key": "Net worth[2]",
+              "value": "1 008,00"
+            }
+          ],
+          "reason": "Output ID 35 correctly provides the net worth for Item 3.",
+          "request_id": "b10c378af5c2bc4c1ece51faf668bd511b105c6397c338a196dd344cac87b134"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 31,
+              "key": "items[2].net_worth",
+              "value": "1008"
+            }
+          ],
+          "reason": "Output ID 31 correctly identifies Item 3 net worth with matching value.",
+          "request_id": "67e3276eb91419dfa43dc070175a7ce8bd678e63bf09a4d2c5f865b8e94adc04"
         }
       ]
     },
@@ -10304,6 +11781,76 @@
           ],
           "reason": "The VAT percentage for Item 3 is not explicitly extracted as a separate field.",
           "request_id": "03be84b99d80ca915b4b2b23e1a7f7388c7868cbbb78029062d93b79829732e5"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "188ef7cc81f38f79de5925a9baf497187f1e5ff855d62ecc6b604c0a0fe49f37",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 30,
+              "key": "VAT [%]",
+              "value": "10%"
+            }
+          ],
+          "reason": "Output ID 30 correctly provides the VAT percentage for Item 3.",
+          "request_id": "d13e93e8693c46e4e76edf4e2e517dfcf12f9a8dc2bbd44ffae73f087f870a40"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "64ce8de61bcfc647552f0276d3991b57c6646bdaacc349a86cbaca3fe18cccd6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 34,
+              "key": "VAT [%]",
+              "value": "10%"
+            }
+          ],
+          "reason": "The output value completely matches the expected VAT percentage for Item 3.",
+          "request_id": "f2f386f8cd63c65b3ccfbd0d72486d32f23fc4777acdbbb34833b4a0f229818b"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>3 172,99</td><td>317,30</td><td>3 490,29</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 3 172,99</strong></td><td><strong>$ 317,30</strong></td><td><strong>$ 3 490,29</strong></td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Item 3 VAT is in the ITEMS table (ID 5), which is already assigned.",
+          "request_id": "389c71de0e94efd7f1afb17e544ff489209bb1776244a743220fddba1e6fc421"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 42,
+              "key": "VAT [%][2]",
+              "value": "10%"
+            }
+          ],
+          "reason": "Output ID 42 correctly provides the VAT percentage for Item 3.",
+          "request_id": "b10c378af5c2bc4c1ece51faf668bd511b105c6397c338a196dd344cac87b134"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 32,
+              "key": "items[2].vat_percent",
+              "value": "10%"
+            }
+          ],
+          "reason": "Correct VAT percentage for Item 3, key and value match.",
+          "request_id": "c79e1a5407ced065a0bb7a05dc4ab242b625e480fc0effd7d6b01a9f56344656"
         }
       ]
     },
@@ -10354,6 +11901,48 @@
           ],
           "reason": "Output ID 31 correctly provides the gross worth for Item 3.",
           "request_id": "2cb1a955664eaadd9bcb01d7ea5225dd4516f7d87d676373e0e034af95b8b9ca"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "64ce8de61bcfc647552f0276d3991b57c6646bdaacc349a86cbaca3fe18cccd6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 35,
+              "key": "Gross\nworth",
+              "value": "1 108,80"
+            }
+          ],
+          "reason": "The output value completely matches the expected gross worth for Item 3.",
+          "request_id": "f2f386f8cd63c65b3ccfbd0d72486d32f23fc4777acdbbb34833b4a0f229818b"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 48,
+              "key": "Gross worth[2]",
+              "value": "1 108,80"
+            }
+          ],
+          "reason": "Output ID 48 correctly provides the gross worth for Item 3.",
+          "request_id": "b10c378af5c2bc4c1ece51faf668bd511b105c6397c338a196dd344cac87b134"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 33,
+              "key": "items[2].gross_worth",
+              "value": "1108.8"
+            }
+          ],
+          "reason": "Correct gross worth for Item 3, key and value match.",
+          "request_id": "c79e1a5407ced065a0bb7a05dc4ab242b625e480fc0effd7d6b01a9f56344656"
         }
       ]
     },
@@ -10423,6 +12012,34 @@
           ],
           "reason": "Item 4 number is mentioned in a table description, not as a distinct field.",
           "request_id": "03be84b99d80ca915b4b2b23e1a7f7388c7868cbbb78029062d93b79829732e5"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 11,
+              "key": "No.[3]",
+              "value": "4."
+            }
+          ],
+          "reason": "Output ID 11 correctly provides the item number for Item 4.",
+          "request_id": "b10c378af5c2bc4c1ece51faf668bd511b105c6397c338a196dd344cac87b134"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 34,
+              "key": "items[3].no",
+              "value": "4"
+            }
+          ],
+          "reason": "Correct item number for Item 4, key and value match.",
+          "request_id": "c79e1a5407ced065a0bb7a05dc4ab242b625e480fc0effd7d6b01a9f56344656"
         }
       ]
     },
@@ -10473,6 +12090,48 @@
           ],
           "reason": "Output ID 33 correctly provides the description for Item 4.",
           "request_id": "2cb1a955664eaadd9bcb01d7ea5225dd4516f7d87d676373e0e034af95b8b9ca"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "64ce8de61bcfc647552f0276d3991b57c6646bdaacc349a86cbaca3fe18cccd6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 37,
+              "key": "Description",
+              "value": "Nintendo Game Boy Micro\nConsole - Black (OXYSFBB)"
+            }
+          ],
+          "reason": "The output value completely matches the expected item description for Item 4.",
+          "request_id": "f2f386f8cd63c65b3ccfbd0d72486d32f23fc4777acdbbb34833b4a0f229818b"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 16,
+              "key": "Description[3]",
+              "value": "Nintendo Game Boy Micro Console - Black (OXYSFBB)"
+            }
+          ],
+          "reason": "Output ID 16 correctly provides the description for Item 4.",
+          "request_id": "b10c378af5c2bc4c1ece51faf668bd511b105c6397c338a196dd344cac87b134"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 35,
+              "key": "items[3].description",
+              "value": "Nintendo Game Boy Micro Console - Black (OXYSFBB)"
+            }
+          ],
+          "reason": "Correct description for Item 4, key and value match.",
+          "request_id": "c79e1a5407ced065a0bb7a05dc4ab242b625e480fc0effd7d6b01a9f56344656"
         }
       ]
     },
@@ -10523,6 +12182,34 @@
           ],
           "reason": "Output ID 34 correctly provides the quantity for Item 4.",
           "request_id": "2cb1a955664eaadd9bcb01d7ea5225dd4516f7d87d676373e0e034af95b8b9ca"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 21,
+              "key": "Qty[3]",
+              "value": "2,00"
+            }
+          ],
+          "reason": "Output ID 21 correctly provides the quantity for Item 4.",
+          "request_id": "b10c378af5c2bc4c1ece51faf668bd511b105c6397c338a196dd344cac87b134"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 36,
+              "key": "items[3].qty",
+              "value": "2"
+            }
+          ],
+          "reason": "Correct quantity for Item 4, key and value match.",
+          "request_id": "c79e1a5407ced065a0bb7a05dc4ab242b625e480fc0effd7d6b01a9f56344656"
         }
       ]
     },
@@ -10582,6 +12269,62 @@
           ],
           "reason": "Output ID 35 correctly provides the unit of measure for Item 4.",
           "request_id": "2cb1a955664eaadd9bcb01d7ea5225dd4516f7d87d676373e0e034af95b8b9ca"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "188ef7cc81f38f79de5925a9baf497187f1e5ff855d62ecc6b604c0a0fe49f37",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 35,
+              "key": "UM",
+              "value": "each"
+            }
+          ],
+          "reason": "Output ID 35 correctly provides the unit of measure for Item 4.",
+          "request_id": "d13e93e8693c46e4e76edf4e2e517dfcf12f9a8dc2bbd44ffae73f087f870a40"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "64ce8de61bcfc647552f0276d3991b57c6646bdaacc349a86cbaca3fe18cccd6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 39,
+              "key": "UM",
+              "value": "each"
+            }
+          ],
+          "reason": "The output value completely matches the expected unit of measure for Item 4.",
+          "request_id": "f2f386f8cd63c65b3ccfbd0d72486d32f23fc4777acdbbb34833b4a0f229818b"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 26,
+              "key": "UM[3]",
+              "value": "each"
+            }
+          ],
+          "reason": "Output ID 26 correctly provides the unit of measure for Item 4.",
+          "request_id": "b10c378af5c2bc4c1ece51faf668bd511b105c6397c338a196dd344cac87b134"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 37,
+              "key": "items[3].um",
+              "value": "each"
+            }
+          ],
+          "reason": "Correct unit of measure for Item 4, key and value match.",
+          "request_id": "c79e1a5407ced065a0bb7a05dc4ab242b625e480fc0effd7d6b01a9f56344656"
         }
       ]
     },
@@ -10632,6 +12375,34 @@
           ],
           "reason": "Output ID 36 correctly provides the net price for Item 4.",
           "request_id": "2cb1a955664eaadd9bcb01d7ea5225dd4516f7d87d676373e0e034af95b8b9ca"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 31,
+              "key": "Net price[3]",
+              "value": "130,00"
+            }
+          ],
+          "reason": "Output ID 31 correctly provides the net price for Item 4.",
+          "request_id": "b10c378af5c2bc4c1ece51faf668bd511b105c6397c338a196dd344cac87b134"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 38,
+              "key": "items[3].net_price",
+              "value": "130"
+            }
+          ],
+          "reason": "Correct net price for Item 4, key and value match.",
+          "request_id": "c79e1a5407ced065a0bb7a05dc4ab242b625e480fc0effd7d6b01a9f56344656"
         }
       ]
     },
@@ -10682,6 +12453,34 @@
           ],
           "reason": "Output ID 37 correctly provides the net worth for Item 4.",
           "request_id": "2cb1a955664eaadd9bcb01d7ea5225dd4516f7d87d676373e0e034af95b8b9ca"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 36,
+              "key": "Net worth[3]",
+              "value": "260,00"
+            }
+          ],
+          "reason": "Output ID 36 correctly provides the net worth for Item 4.",
+          "request_id": "b10c378af5c2bc4c1ece51faf668bd511b105c6397c338a196dd344cac87b134"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 39,
+              "key": "items[3].net_worth",
+              "value": "260"
+            }
+          ],
+          "reason": "Correct net worth for Item 4, key and value match.",
+          "request_id": "c79e1a5407ced065a0bb7a05dc4ab242b625e480fc0effd7d6b01a9f56344656"
         }
       ]
     },
@@ -10755,6 +12554,76 @@
           ],
           "reason": "The VAT percentage for Item 4 is not explicitly extracted as a separate field.",
           "request_id": "03be84b99d80ca915b4b2b23e1a7f7388c7868cbbb78029062d93b79829732e5"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "188ef7cc81f38f79de5925a9baf497187f1e5ff855d62ecc6b604c0a0fe49f37",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 38,
+              "key": "VAT [%]",
+              "value": "10%"
+            }
+          ],
+          "reason": "Output ID 38 correctly provides the VAT percentage for Item 4.",
+          "request_id": "d13e93e8693c46e4e76edf4e2e517dfcf12f9a8dc2bbd44ffae73f087f870a40"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "64ce8de61bcfc647552f0276d3991b57c6646bdaacc349a86cbaca3fe18cccd6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 42,
+              "key": "VAT [%]",
+              "value": "10%"
+            }
+          ],
+          "reason": "The output value completely matches the expected VAT percentage for Item 4.",
+          "request_id": "f2f386f8cd63c65b3ccfbd0d72486d32f23fc4777acdbbb34833b4a0f229818b"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>3 172,99</td><td>317,30</td><td>3 490,29</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 3 172,99</strong></td><td><strong>$ 317,30</strong></td><td><strong>$ 3 490,29</strong></td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Item 4 VAT is in the ITEMS table (ID 5), which is already assigned.",
+          "request_id": "389c71de0e94efd7f1afb17e544ff489209bb1776244a743220fddba1e6fc421"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 43,
+              "key": "VAT [%][3]",
+              "value": "10%"
+            }
+          ],
+          "reason": "Output ID 43 correctly provides the VAT percentage for Item 4.",
+          "request_id": "b10c378af5c2bc4c1ece51faf668bd511b105c6397c338a196dd344cac87b134"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 40,
+              "key": "items[3].vat_percent",
+              "value": "10%"
+            }
+          ],
+          "reason": "Correct VAT percentage for Item 4, key and value match.",
+          "request_id": "c79e1a5407ced065a0bb7a05dc4ab242b625e480fc0effd7d6b01a9f56344656"
         }
       ]
     },
@@ -10805,6 +12674,48 @@
           ],
           "reason": "Output ID 39 correctly provides the gross worth for Item 4.",
           "request_id": "2cb1a955664eaadd9bcb01d7ea5225dd4516f7d87d676373e0e034af95b8b9ca"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "64ce8de61bcfc647552f0276d3991b57c6646bdaacc349a86cbaca3fe18cccd6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 43,
+              "key": "Gross\nworth",
+              "value": "286,00"
+            }
+          ],
+          "reason": "The output value completely matches the expected gross worth for Item 4.",
+          "request_id": "f2f386f8cd63c65b3ccfbd0d72486d32f23fc4777acdbbb34833b4a0f229818b"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 49,
+              "key": "Gross worth[3]",
+              "value": "286,00"
+            }
+          ],
+          "reason": "Output ID 49 correctly provides the gross worth for Item 4.",
+          "request_id": "b10c378af5c2bc4c1ece51faf668bd511b105c6397c338a196dd344cac87b134"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 41,
+              "key": "items[3].gross_worth",
+              "value": "286"
+            }
+          ],
+          "reason": "Correct gross worth for Item 4, key and value match.",
+          "request_id": "c79e1a5407ced065a0bb7a05dc4ab242b625e480fc0effd7d6b01a9f56344656"
         }
       ]
     },
@@ -10869,6 +12780,34 @@
           ],
           "reason": "Item 5 number is mentioned in a table description, not as a distinct field.",
           "request_id": "03be84b99d80ca915b4b2b23e1a7f7388c7868cbbb78029062d93b79829732e5"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 12,
+              "key": "No.[4]",
+              "value": "5."
+            }
+          ],
+          "reason": "Output ID 12 correctly provides the item number for Item 5.",
+          "request_id": "b10c378af5c2bc4c1ece51faf668bd511b105c6397c338a196dd344cac87b134"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 42,
+              "key": "items[4].no",
+              "value": "5"
+            }
+          ],
+          "reason": "Correct item number for Item 5, key and value match.",
+          "request_id": "c79e1a5407ced065a0bb7a05dc4ab242b625e480fc0effd7d6b01a9f56344656"
         }
       ]
     },
@@ -10919,6 +12858,48 @@
           ],
           "reason": "Output ID 41 correctly provides the description for Item 5.",
           "request_id": "2cb1a955664eaadd9bcb01d7ea5225dd4516f7d87d676373e0e034af95b8b9ca"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "64ce8de61bcfc647552f0276d3991b57c6646bdaacc349a86cbaca3fe18cccd6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 45,
+              "key": "Description",
+              "value": "Nintendo GameCube System\nConsole Bundle Mario Sunshine\n+ Genuine controller LOT"
+            }
+          ],
+          "reason": "The output value completely matches the expected item description for Item 5.",
+          "request_id": "f2f386f8cd63c65b3ccfbd0d72486d32f23fc4777acdbbb34833b4a0f229818b"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "Description[4]",
+              "value": "Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT"
+            }
+          ],
+          "reason": "Output ID 17 correctly provides the description for Item 5.",
+          "request_id": "b10c378af5c2bc4c1ece51faf668bd511b105c6397c338a196dd344cac87b134"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 43,
+              "key": "items[4].description",
+              "value": "Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT"
+            }
+          ],
+          "reason": "Correct description for Item 5, key and value match.",
+          "request_id": "c79e1a5407ced065a0bb7a05dc4ab242b625e480fc0effd7d6b01a9f56344656"
         }
       ]
     },
@@ -15303,6 +17284,34 @@
           ],
           "reason": "The candidate value '1' is associated with an incorrect key ('Gross worth').",
           "request_id": "ecf8eb62a9cac9b5118e128134e25203a8415dd74e87a0d68434ca18f57961ba"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "Qty[4]",
+              "value": "1,00"
+            }
+          ],
+          "reason": "Output ID 22 correctly provides the quantity for Item 5.",
+          "request_id": "b10c378af5c2bc4c1ece51faf668bd511b105c6397c338a196dd344cac87b134"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 44,
+              "key": "items[4].qty",
+              "value": "1"
+            }
+          ],
+          "reason": "Correct quantity for Item 5, key and value match.",
+          "request_id": "c79e1a5407ced065a0bb7a05dc4ab242b625e480fc0effd7d6b01a9f56344656"
         }
       ]
     },
@@ -15362,6 +17371,62 @@
           ],
           "reason": "Output ID 43 correctly provides the unit of measure for Item 5.",
           "request_id": "2cb1a955664eaadd9bcb01d7ea5225dd4516f7d87d676373e0e034af95b8b9ca"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "188ef7cc81f38f79de5925a9baf497187f1e5ff855d62ecc6b604c0a0fe49f37",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 43,
+              "key": "UM",
+              "value": "each"
+            }
+          ],
+          "reason": "Output ID 43 correctly provides the unit of measure for Item 5.",
+          "request_id": "d13e93e8693c46e4e76edf4e2e517dfcf12f9a8dc2bbd44ffae73f087f870a40"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "64ce8de61bcfc647552f0276d3991b57c6646bdaacc349a86cbaca3fe18cccd6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 47,
+              "key": "UM",
+              "value": "each"
+            }
+          ],
+          "reason": "The output value completely matches the expected unit of measure for Item 5.",
+          "request_id": "f2f386f8cd63c65b3ccfbd0d72486d32f23fc4777acdbbb34833b4a0f229818b"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 27,
+              "key": "UM[4]",
+              "value": "each"
+            }
+          ],
+          "reason": "Output ID 27 correctly provides the unit of measure for Item 5.",
+          "request_id": "b10c378af5c2bc4c1ece51faf668bd511b105c6397c338a196dd344cac87b134"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 45,
+              "key": "items[4].um",
+              "value": "each"
+            }
+          ],
+          "reason": "Correct unit of measure for Item 5, key and value match.",
+          "request_id": "c79e1a5407ced065a0bb7a05dc4ab242b625e480fc0effd7d6b01a9f56344656"
         }
       ]
     },
@@ -15412,6 +17477,34 @@
           ],
           "reason": "Output ID 44 correctly provides the net price for Item 5.",
           "request_id": "2cb1a955664eaadd9bcb01d7ea5225dd4516f7d87d676373e0e034af95b8b9ca"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 32,
+              "key": "Net price[4]",
+              "value": "159,99"
+            }
+          ],
+          "reason": "Output ID 32 correctly provides the net price for Item 5.",
+          "request_id": "b10c378af5c2bc4c1ece51faf668bd511b105c6397c338a196dd344cac87b134"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 46,
+              "key": "items[4].net_price",
+              "value": "159.99"
+            }
+          ],
+          "reason": "Correct net price for Item 5, key and value match.",
+          "request_id": "c79e1a5407ced065a0bb7a05dc4ab242b625e480fc0effd7d6b01a9f56344656"
         }
       ]
     },
@@ -15471,6 +17564,34 @@
           ],
           "reason": "Output ID 45 correctly provides the net worth for Item 5.",
           "request_id": "2cb1a955664eaadd9bcb01d7ea5225dd4516f7d87d676373e0e034af95b8b9ca"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 37,
+              "key": "Net worth[4]",
+              "value": "159,99"
+            }
+          ],
+          "reason": "Output ID 37 correctly provides the net worth for Item 5.",
+          "request_id": "b10c378af5c2bc4c1ece51faf668bd511b105c6397c338a196dd344cac87b134"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 47,
+              "key": "items[4].net_worth",
+              "value": "159.99"
+            }
+          ],
+          "reason": "Correct net worth for Item 5, key and value match.",
+          "request_id": "c79e1a5407ced065a0bb7a05dc4ab242b625e480fc0effd7d6b01a9f56344656"
         }
       ]
     },
@@ -15544,6 +17665,76 @@
           ],
           "reason": "The VAT percentage for Item 5 is not explicitly extracted as a separate field.",
           "request_id": "03be84b99d80ca915b4b2b23e1a7f7388c7868cbbb78029062d93b79829732e5"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "188ef7cc81f38f79de5925a9baf497187f1e5ff855d62ecc6b604c0a0fe49f37",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 46,
+              "key": "VAT [%]",
+              "value": "10%"
+            }
+          ],
+          "reason": "Output ID 46 correctly provides the VAT percentage for Item 5.",
+          "request_id": "d13e93e8693c46e4e76edf4e2e517dfcf12f9a8dc2bbd44ffae73f087f870a40"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "64ce8de61bcfc647552f0276d3991b57c6646bdaacc349a86cbaca3fe18cccd6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 50,
+              "key": "VAT [%]",
+              "value": "10%"
+            }
+          ],
+          "reason": "The output value completely matches the expected VAT percentage for Item 5.",
+          "request_id": "f2f386f8cd63c65b3ccfbd0d72486d32f23fc4777acdbbb34833b4a0f229818b"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>3 172,99</td><td>317,30</td><td>3 490,29</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 3 172,99</strong></td><td><strong>$ 317,30</strong></td><td><strong>$ 3 490,29</strong></td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Item 5 VAT is in the ITEMS table (ID 5), which is already assigned.",
+          "request_id": "389c71de0e94efd7f1afb17e544ff489209bb1776244a743220fddba1e6fc421"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 44,
+              "key": "VAT [%][4]",
+              "value": "10%"
+            }
+          ],
+          "reason": "Output ID 44 correctly provides the VAT percentage for Item 5.",
+          "request_id": "b10c378af5c2bc4c1ece51faf668bd511b105c6397c338a196dd344cac87b134"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 48,
+              "key": "items[4].vat_percent",
+              "value": "10%"
+            }
+          ],
+          "reason": "Correct VAT percentage for Item 5, key and value match.",
+          "request_id": "c79e1a5407ced065a0bb7a05dc4ab242b625e480fc0effd7d6b01a9f56344656"
         }
       ]
     },
@@ -15594,6 +17785,48 @@
           ],
           "reason": "Output ID 47 correctly provides the gross worth for Item 5.",
           "request_id": "2cb1a955664eaadd9bcb01d7ea5225dd4516f7d87d676373e0e034af95b8b9ca"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "64ce8de61bcfc647552f0276d3991b57c6646bdaacc349a86cbaca3fe18cccd6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 51,
+              "key": "Gross\nworth",
+              "value": "175,99"
+            }
+          ],
+          "reason": "The output value completely matches the expected gross worth for Item 5.",
+          "request_id": "f2f386f8cd63c65b3ccfbd0d72486d32f23fc4777acdbbb34833b4a0f229818b"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 50,
+              "key": "Gross worth[4]",
+              "value": "175,99"
+            }
+          ],
+          "reason": "Output ID 50 correctly provides the gross worth for Item 5.",
+          "request_id": "b10c378af5c2bc4c1ece51faf668bd511b105c6397c338a196dd344cac87b134"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 49,
+              "key": "items[4].gross_worth",
+              "value": "175.99"
+            }
+          ],
+          "reason": "Correct gross worth for Item 5, key and value match.",
+          "request_id": "c79e1a5407ced065a0bb7a05dc4ab242b625e480fc0effd7d6b01a9f56344656"
         }
       ]
     },
@@ -15662,6 +17895,76 @@
           ],
           "reason": "Output ID 189 contains the summary VAT percentage within its text value.",
           "request_id": "03be84b99d80ca915b4b2b23e1a7f7388c7868cbbb78029062d93b79829732e5"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "188ef7cc81f38f79de5925a9baf497187f1e5ff855d62ecc6b604c0a0fe49f37",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 49,
+              "key": "VAT [%]",
+              "value": "10%"
+            }
+          ],
+          "reason": "Output ID 49 correctly provides the summary VAT percentage.",
+          "request_id": "d13e93e8693c46e4e76edf4e2e517dfcf12f9a8dc2bbd44ffae73f087f870a40"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "64ce8de61bcfc647552f0276d3991b57c6646bdaacc349a86cbaca3fe18cccd6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 52,
+              "key": "VAT [%]",
+              "value": "10%"
+            }
+          ],
+          "reason": "The output value completely matches the expected summary VAT percentage.",
+          "request_id": "f2f386f8cd63c65b3ccfbd0d72486d32f23fc4777acdbbb34833b4a0f229818b"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>3 172,99</td><td>317,30</td><td>3 490,29</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 3 172,99</strong></td><td><strong>$ 317,30</strong></td><td><strong>$ 3 490,29</strong></td></tr></tbody></table>"
+            }
+          ],
+          "reason": "The SUMMARY table contains the correct VAT percentage for the summary line.",
+          "request_id": "389c71de0e94efd7f1afb17e544ff489209bb1776244a743220fddba1e6fc421"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 45,
+              "key": "VAT [%][5]",
+              "value": "10%"
+            }
+          ],
+          "reason": "Output ID 45 correctly provides the summary VAT percentage.",
+          "request_id": "b10c378af5c2bc4c1ece51faf668bd511b105c6397c338a196dd344cac87b134"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 50,
+              "key": "summary.vat_breakdown[0].vat_percent",
+              "value": "10%"
+            }
+          ],
+          "reason": "Correct VAT percentage for summary, key and value match.",
+          "request_id": "c79e1a5407ced065a0bb7a05dc4ab242b625e480fc0effd7d6b01a9f56344656"
         }
       ]
     },
@@ -15752,6 +18055,84 @@
           ],
           "reason": "Output ID 211 provides the complete 10% net worth for the summary.",
           "request_id": "03be84b99d80ca915b4b2b23e1a7f7388c7868cbbb78029062d93b79829732e5"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "188ef7cc81f38f79de5925a9baf497187f1e5ff855d62ecc6b604c0a0fe49f37",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 50,
+              "key": "Net worth",
+              "value": "3 172,99"
+            }
+          ],
+          "reason": "Output ID 50 correctly provides the net worth for the 10% VAT summary.",
+          "request_id": "d13e93e8693c46e4e76edf4e2e517dfcf12f9a8dc2bbd44ffae73f087f870a40"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "64ce8de61bcfc647552f0276d3991b57c6646bdaacc349a86cbaca3fe18cccd6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 53,
+              "key": "Net worth",
+              "value": "3 172,99"
+            }
+          ],
+          "reason": "The output value completely matches the expected summary net worth for 10% VAT.",
+          "request_id": "f2f386f8cd63c65b3ccfbd0d72486d32f23fc4777acdbbb34833b4a0f229818b"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>3 172,99</td><td>317,30</td><td>3 490,29</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 3 172,99</strong></td><td><strong>$ 317,30</strong></td><td><strong>$ 3 490,29</strong></td></tr></tbody></table>"
+            }
+          ],
+          "reason": "The SUMMARY table contains the correct net worth for the 10% summary line.",
+          "request_id": "389c71de0e94efd7f1afb17e544ff489209bb1776244a743220fddba1e6fc421",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>3 172,99</td><td>317,30</td><td>3 490,29</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 3 172,99</strong></td><td><strong>$ 317,30</strong></td><td><strong>$ 3 490,29</strong></td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 38,
+              "key": "Net worth[5]",
+              "value": "3 172,99"
+            }
+          ],
+          "reason": "Output ID 38 correctly provides the 10% net worth summary.",
+          "request_id": "b10c378af5c2bc4c1ece51faf668bd511b105c6397c338a196dd344cac87b134"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 51,
+              "key": "summary.vat_breakdown[0].net_worth",
+              "value": "3172.99"
+            }
+          ],
+          "reason": "Correct net worth for 10% VAT breakdown, key and value match.",
+          "request_id": "c79e1a5407ced065a0bb7a05dc4ab242b625e480fc0effd7d6b01a9f56344656"
         }
       ]
     },
@@ -15834,6 +18215,84 @@
           ],
           "reason": "Output ID 222 provides the complete 10% VAT amount for the summary.",
           "request_id": "03be84b99d80ca915b4b2b23e1a7f7388c7868cbbb78029062d93b79829732e5"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "188ef7cc81f38f79de5925a9baf497187f1e5ff855d62ecc6b604c0a0fe49f37",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 51,
+              "key": "VAT",
+              "value": "317,30"
+            }
+          ],
+          "reason": "Output ID 51 correctly provides the VAT amount for the 10% VAT summary.",
+          "request_id": "d13e93e8693c46e4e76edf4e2e517dfcf12f9a8dc2bbd44ffae73f087f870a40"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "64ce8de61bcfc647552f0276d3991b57c6646bdaacc349a86cbaca3fe18cccd6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 9,
+              "key": "VAT",
+              "value": "317,30"
+            }
+          ],
+          "reason": "Value and key match; 55 is assigned to another field, 59 has currency.",
+          "request_id": "c03a4bcbf1949e5470a39458afdb146b141a2d7be43f7f6498d28888e7364e53"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>3 172,99</td><td>317,30</td><td>3 490,29</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 3 172,99</strong></td><td><strong>$ 317,30</strong></td><td><strong>$ 3 490,29</strong></td></tr></tbody></table>"
+            }
+          ],
+          "reason": "The SUMMARY table contains the correct VAT amount for the 10% summary line.",
+          "request_id": "389c71de0e94efd7f1afb17e544ff489209bb1776244a743220fddba1e6fc421",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>3 172,99</td><td>317,30</td><td>3 490,29</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 3 172,99</strong></td><td><strong>$ 317,30</strong></td><td><strong>$ 3 490,29</strong></td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 53,
+              "key": "VAT[0]",
+              "value": "317,30"
+            }
+          ],
+          "reason": "Output ID 53 correctly provides the 10% VAT summary.",
+          "request_id": "b10c378af5c2bc4c1ece51faf668bd511b105c6397c338a196dd344cac87b134"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 52,
+              "key": "summary.vat_breakdown[0].vat",
+              "value": "317.3"
+            }
+          ],
+          "reason": "Correct VAT amount for 10% VAT breakdown, key and value match.",
+          "request_id": "c79e1a5407ced065a0bb7a05dc4ab242b625e480fc0effd7d6b01a9f56344656"
         }
       ]
     },
@@ -15924,6 +18383,84 @@
           ],
           "reason": "Output ID 233 provides the complete 10% gross worth for the summary.",
           "request_id": "03be84b99d80ca915b4b2b23e1a7f7388c7868cbbb78029062d93b79829732e5"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "188ef7cc81f38f79de5925a9baf497187f1e5ff855d62ecc6b604c0a0fe49f37",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 52,
+              "key": "Gross worth",
+              "value": "3 490,29"
+            }
+          ],
+          "reason": "Output ID 52 correctly provides the gross worth for the 10% VAT summary.",
+          "request_id": "d13e93e8693c46e4e76edf4e2e517dfcf12f9a8dc2bbd44ffae73f087f870a40"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "64ce8de61bcfc647552f0276d3991b57c6646bdaacc349a86cbaca3fe18cccd6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 11,
+              "key": "Gross worth",
+              "value": "3 490,29"
+            }
+          ],
+          "reason": "Value and key match; 56 is assigned to another field, 60 has currency.",
+          "request_id": "c03a4bcbf1949e5470a39458afdb146b141a2d7be43f7f6498d28888e7364e53"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>3 172,99</td><td>317,30</td><td>3 490,29</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 3 172,99</strong></td><td><strong>$ 317,30</strong></td><td><strong>$ 3 490,29</strong></td></tr></tbody></table>"
+            }
+          ],
+          "reason": "The SUMMARY table contains the correct gross worth for the 10% summary line.",
+          "request_id": "389c71de0e94efd7f1afb17e544ff489209bb1776244a743220fddba1e6fc421",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>3 172,99</td><td>317,30</td><td>3 490,29</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 3 172,99</strong></td><td><strong>$ 317,30</strong></td><td><strong>$ 3 490,29</strong></td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 51,
+              "key": "Gross worth[5]",
+              "value": "3 490,29"
+            }
+          ],
+          "reason": "Output ID 51 correctly provides the 10% gross worth summary.",
+          "request_id": "b10c378af5c2bc4c1ece51faf668bd511b105c6397c338a196dd344cac87b134"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "61e8316b7ce98afcf462eb3228e4335adc04cef6b1c351fd95ee32f6787f17b9",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 53,
+              "key": "summary.vat_breakdown[0].gross_worth",
+              "value": "3490.29"
+            }
+          ],
+          "reason": "Correct gross worth for 10% VAT breakdown, key and value match.",
+          "request_id": "c79e1a5407ced065a0bb7a05dc4ab242b625e480fc0effd7d6b01a9f56344656"
         }
       ]
     },
@@ -15965,6 +18502,42 @@
           ],
           "reason": "Value and key match the reference for summary Total Net worth.",
           "request_id": "727ab93d5f7b3bb92f0647c5378ec0c60804545d06ae0a61a05b6a34cd660bf0"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>3 172,99</td><td>317,30</td><td>3 490,29</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 3 172,99</strong></td><td><strong>$ 317,30</strong></td><td><strong>$ 3 490,29</strong></td></tr></tbody></table>"
+            }
+          ],
+          "reason": "The SUMMARY table contains the correct total net worth, including currency.",
+          "request_id": "389c71de0e94efd7f1afb17e544ff489209bb1776244a743220fddba1e6fc421",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>3 172,99</td><td>317,30</td><td>3 490,29</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 3 172,99</strong></td><td><strong>$ 317,30</strong></td><td><strong>$ 3 490,29</strong></td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 39,
+              "key": "Net worth[6]",
+              "value": "$ 3 172,99"
+            }
+          ],
+          "reason": "Output ID 39 provides the complete and correct total net worth value.",
+          "request_id": "bbeba336dfed71462ff75d56f16ef4a62002bf9e94566660a0929b3ccdcff9d7"
         }
       ]
     },
@@ -16023,6 +18596,56 @@
           ],
           "reason": "Value and key match the reference for summary Total VAT.",
           "request_id": "727ab93d5f7b3bb92f0647c5378ec0c60804545d06ae0a61a05b6a34cd660bf0"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "64ce8de61bcfc647552f0276d3991b57c6646bdaacc349a86cbaca3fe18cccd6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 59,
+              "key": "",
+              "value": "$ 317,30"
+            }
+          ],
+          "reason": "Value, key, and currency match; 9 and 55 are for the 10% VAT summary.",
+          "request_id": "c03a4bcbf1949e5470a39458afdb146b141a2d7be43f7f6498d28888e7364e53"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>3 172,99</td><td>317,30</td><td>3 490,29</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 3 172,99</strong></td><td><strong>$ 317,30</strong></td><td><strong>$ 3 490,29</strong></td></tr></tbody></table>"
+            }
+          ],
+          "reason": "The SUMMARY table contains the correct total VAT amount, including currency.",
+          "request_id": "389c71de0e94efd7f1afb17e544ff489209bb1776244a743220fddba1e6fc421",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>3 172,99</td><td>317,30</td><td>3 490,29</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 3 172,99</strong></td><td><strong>$ 317,30</strong></td><td><strong>$ 3 490,29</strong></td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 54,
+              "key": "VAT[1]",
+              "value": "$ 317,30"
+            }
+          ],
+          "reason": "Output ID 54 provides the complete and correct total VAT value.",
+          "request_id": "bbeba336dfed71462ff75d56f16ef4a62002bf9e94566660a0929b3ccdcff9d7"
         }
       ]
     },
@@ -16059,6 +18682,56 @@
           ],
           "reason": "Value and key match the reference for summary Total Gross worth.",
           "request_id": "727ab93d5f7b3bb92f0647c5378ec0c60804545d06ae0a61a05b6a34cd660bf0"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "64ce8de61bcfc647552f0276d3991b57c6646bdaacc349a86cbaca3fe18cccd6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 60,
+              "key": "VAT",
+              "value": "$ 3 490,29"
+            }
+          ],
+          "reason": "Value, key, and currency match; 11 and 56 are for the 10% gross worth.",
+          "request_id": "c03a4bcbf1949e5470a39458afdb146b141a2d7be43f7f6498d28888e7364e53"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>3 172,99</td><td>317,30</td><td>3 490,29</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 3 172,99</strong></td><td><strong>$ 317,30</strong></td><td><strong>$ 3 490,29</strong></td></tr></tbody></table>"
+            }
+          ],
+          "reason": "The SUMMARY table contains the correct total gross worth, including currency.",
+          "request_id": "389c71de0e94efd7f1afb17e544ff489209bb1776244a743220fddba1e6fc421",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>3 172,99</td><td>317,30</td><td>3 490,29</td></tr><tr><td><strong>Total</strong></td><td><strong>$ 3 172,99</strong></td><td><strong>$ 317,30</strong></td><td><strong>$ 3 490,29</strong></td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "37e0c8199bb7bf17b9a152ae586f66063527b6ccdc7a48a3c0fe65f6dbe235c0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 52,
+              "key": "Gross worth[6]",
+              "value": "$ 3 490,29"
+            }
+          ],
+          "reason": "Output ID 52 provides the complete and correct total gross worth value.",
+          "request_id": "bbeba336dfed71462ff75d56f16ef4a62002bf9e94566660a0929b3ccdcff9d7"
         }
       ]
     },
@@ -16078,6 +18751,20 @@
           ],
           "reason": "Output ID 2 contains the complete invoice number within its text value.",
           "request_id": "03be84b99d80ca915b4b2b23e1a7f7388c7868cbbb78029062d93b79829732e5"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "278f61a59515815652ee664745e016200d07e3435d2748fdfbf811c5d57e429a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "Invoice no: 26343874",
+              "value": "Invoice no: 26343874"
+            }
+          ],
+          "reason": "The expected value is contained within the output value.",
+          "request_id": "d595597734b71debfe0d98e9b5271a1157c31e5973184be0693f8158d4dcbf87"
         }
       ]
     },
@@ -16097,6 +18784,20 @@
           ],
           "reason": "Output ID 24 provides the exact date of issue.",
           "request_id": "03be84b99d80ca915b4b2b23e1a7f7388c7868cbbb78029062d93b79829732e5"
+        },
+        {
+          "engine": "lighton_ocr_3_0_8b",
+          "output": "58df2c92217d9fe9bdea01524be4fbf9390207a516f91b20a6150538da8c96de",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "Invoice no: 26343874",
+              "value": "Date of issue: 07/17/2013"
+            }
+          ],
+          "reason": "Value is present but associated with the wrong key in the OCR output.",
+          "request_id": "2429f2135aeb883674b5da629e6cb48410b757f87a230c742cd952cc1b9be0c9"
         }
       ]
     },

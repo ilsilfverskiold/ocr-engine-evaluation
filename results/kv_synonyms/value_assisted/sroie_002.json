@@ -10,6 +10,22 @@
           "value": "",
           "request_id": "bd5e4c979a5844a67b71d4e256d2a283e05e3da6ff05e38c62453e97a9df505d"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "8594bffabce7432f7b915927551c716a1b5326e3153d8cbfed62399fb7392d46",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 11,
+              "key": "cashier_no",
+              "value": ""
+            }
+          ],
+          "reason": "Key matches, and an empty string is correct for an expected null value.",
+          "request_id": "d03acb283551b4aa0e90a4b189fb74b67099772442704e0a8def33f58ffb3b5c"
+        }
       ]
     },
     "Item 1 — RM": {
@@ -45,6 +61,48 @@
           ],
           "reason": "Output 29 provides the correct RM value for Item 1.",
           "request_id": "ff8d2ed39d74133af0e8fb052351939dab99ba1f399879f538a871136ce9a19b"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a791784aefe8a9c4abdfb483bcfd90f62ecbd53dd45349e99ead65f6608c6c83",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "RM",
+              "value": "PPD 4MM DENLIME 1.887 1.000 PC x SR 2.00 6023# GARDEN 5.000 1.000 PC x SR 5.30 Subtotal : 7.30 Total Sales Excluding GST : 6.89 Total Sales Inclusive of GST : 7.30 Rounding Adjustment : 0.00 Payment : 7.30 Change Due : 0.00 Total Item(s) : 2"
+            }
+          ],
+          "reason": "Complete and correct item 1 RM value found within the extracted item list.",
+          "request_id": "5ac0030d7804ee8cf9abe72dbd1b70fab2771047127e584becea0693de44e90f"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "859b048b6b95671d92a2a79941cec09b341324941848613b40bac8a3543faf80",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 15,
+              "key": "PPD 4MM DENLIME",
+              "value": "1.000 PC x 2.00; 1.887; SR"
+            }
+          ],
+          "reason": "Output 15 contains the correct RM value for Item 1.",
+          "request_id": "104bf477ad8e01a4320d1f59ba0be382b4ec2acdd3afd755bd202ce007ec6cb0"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "8594bffabce7432f7b915927551c716a1b5326e3153d8cbfed62399fb7392d46",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 15,
+              "key": "line_items[0].unit_price",
+              "value": "1.887"
+            }
+          ],
+          "reason": "Key 'unit_price' correctly identifies the item's unit price. Value matches.",
+          "request_id": "d03acb283551b4aa0e90a4b189fb74b67099772442704e0a8def33f58ffb3b5c"
         }
       ]
     },
@@ -146,6 +204,107 @@
           ],
           "reason": "Ambiguous; 'SR' is a generic code and cannot be definitively assigned to Item 1.",
           "request_id": "63fb1b54304b884a5a481b95025efe247b00df93580100d8caf564383f5e0a8b"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "31ad96045837a063fe5ac6e7f2ae211f3c24cba7330c5a33ccc605f3ad9c59ea",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 18,
+              "key": "GST",
+              "value": "SR"
+            }
+          ],
+          "reason": "Output ID 18's key and value correctly identify Item 1 Code as SR.",
+          "request_id": "29e44e904a4658ad631223498a9f8f055a95a9b006a1e2b3cbe44c5cd49f0f64"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "d74bfc2beb1d3b1904ef0171ed831e6914dc96eb4b090acae3b450fa08c2029e",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 14,
+              "key": "Code",
+              "value": "SR"
+            }
+          ],
+          "reason": "Value 'SR' from 'Code' in row 2 correctly matches Item 1 code.",
+          "request_id": "f1b2b023ba46a27c59249254e3103964d8f10dbd774f69bd6f95fe38fe6ccd62"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a791784aefe8a9c4abdfb483bcfd90f62ecbd53dd45349e99ead65f6608c6c83",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "RM",
+              "value": "PPD 4MM DENLIME 1.887 1.000 PC x SR 2.00 6023# GARDEN 5.000 1.000 PC x SR 5.30 Subtotal : 7.30 Total Sales Excluding GST : 6.89 Total Sales Inclusive of GST : 7.30 Rounding Adjustment : 0.00 Payment : 7.30 Change Due : 0.00 Total Item(s) : 2"
+            },
+            {
+              "output_id": 4,
+              "key": "Code",
+              "value": "SR SR"
+            },
+            {
+              "output_id": 5,
+              "key": "GST Summary",
+              "value": "SR @ 6 Amount 6.89 Tax 0.41"
+            }
+          ],
+          "reason": "Complete and correct item 1 code found within the extracted item list.",
+          "request_id": "5ac0030d7804ee8cf9abe72dbd1b70fab2771047127e584becea0693de44e90f",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 3,
+              "key": "RM",
+              "value": "PPD 4MM DENLIME 1.887 1.000 PC x SR 2.00 6023# GARDEN 5.000 1.000 PC x SR 5.30 Subtotal : 7.30 Total Sales Excluding GST : 6.89 Total Sales Inclusive of GST : 7.30 Rounding Adjustment : 0.00 Payment : 7.30 Change Due : 0.00 Total Item(s) : 2"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "859b048b6b95671d92a2a79941cec09b341324941848613b40bac8a3543faf80",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 15,
+              "key": "PPD 4MM DENLIME",
+              "value": "1.000 PC x 2.00; 1.887; SR"
+            },
+            {
+              "output_id": 16,
+              "key": "6023# GARDEN",
+              "value": "1.000 PC x 5.30; 5.000; SR"
+            }
+          ],
+          "reason": "Output 15 contains the correct code 'SR' for Item 1.",
+          "request_id": "104bf477ad8e01a4320d1f59ba0be382b4ec2acdd3afd755bd202ce007ec6cb0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 15,
+              "key": "PPD 4MM DENLIME",
+              "value": "1.000 PC x 2.00; 1.887; SR"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "8594bffabce7432f7b915927551c716a1b5326e3153d8cbfed62399fb7392d46",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "line_items[0].tax_code",
+              "value": "SR"
+            }
+          ],
+          "reason": "Key 'tax_code' correctly identifies the item's tax code. Value matches.",
+          "request_id": "d03acb283551b4aa0e90a4b189fb74b67099772442704e0a8def33f58ffb3b5c"
         }
       ]
     },
@@ -207,6 +366,56 @@
           ],
           "reason": "Output 39 provides the correct RM value for Item 2.",
           "request_id": "ff8d2ed39d74133af0e8fb052351939dab99ba1f399879f538a871136ce9a19b"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a791784aefe8a9c4abdfb483bcfd90f62ecbd53dd45349e99ead65f6608c6c83",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "RM",
+              "value": "PPD 4MM DENLIME 1.887 1.000 PC x SR 2.00 6023# GARDEN 5.000 1.000 PC x SR 5.30 Subtotal : 7.30 Total Sales Excluding GST : 6.89 Total Sales Inclusive of GST : 7.30 Rounding Adjustment : 0.00 Payment : 7.30 Change Due : 0.00 Total Item(s) : 2"
+            }
+          ],
+          "reason": "Complete and correct item 2 RM value found within the extracted item list.",
+          "request_id": "5ac0030d7804ee8cf9abe72dbd1b70fab2771047127e584becea0693de44e90f",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 3,
+              "key": "RM",
+              "value": "PPD 4MM DENLIME 1.887 1.000 PC x SR 2.00 6023# GARDEN 5.000 1.000 PC x SR 5.30 Subtotal : 7.30 Total Sales Excluding GST : 6.89 Total Sales Inclusive of GST : 7.30 Rounding Adjustment : 0.00 Payment : 7.30 Change Due : 0.00 Total Item(s) : 2"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "859b048b6b95671d92a2a79941cec09b341324941848613b40bac8a3543faf80",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 16,
+              "key": "6023# GARDEN",
+              "value": "1.000 PC x 5.30; 5.000; SR"
+            }
+          ],
+          "reason": "Output 16 contains the correct RM value for Item 2.",
+          "request_id": "104bf477ad8e01a4320d1f59ba0be382b4ec2acdd3afd755bd202ce007ec6cb0"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "8594bffabce7432f7b915927551c716a1b5326e3153d8cbfed62399fb7392d46",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 21,
+              "key": "line_items[1].unit_price",
+              "value": "5"
+            }
+          ],
+          "reason": "Key 'unit_price' correctly identifies the item's unit price. Value matches.",
+          "request_id": "d03acb283551b4aa0e90a4b189fb74b67099772442704e0a8def33f58ffb3b5c"
         }
       ]
     },
@@ -308,6 +517,112 @@
           ],
           "reason": "Ambiguous; 'SR' is a generic code and cannot be definitively assigned to Item 2.",
           "request_id": "63fb1b54304b884a5a481b95025efe247b00df93580100d8caf564383f5e0a8b"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "31ad96045837a063fe5ac6e7f2ae211f3c24cba7330c5a33ccc605f3ad9c59ea",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 13,
+              "key": "GST\nSummary",
+              "value": "SR\n@6"
+            },
+            {
+              "output_id": 18,
+              "key": "GST",
+              "value": "SR"
+            }
+          ],
+          "reason": "Output ID 18 is already assigned to Item 1 Code; no other valid candidate.",
+          "request_id": "29e44e904a4658ad631223498a9f8f055a95a9b006a1e2b3cbe44c5cd49f0f64"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "d74bfc2beb1d3b1904ef0171ed831e6914dc96eb4b090acae3b450fa08c2029e",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 23,
+              "key": "Code",
+              "value": "SR"
+            }
+          ],
+          "reason": "Value 'SR' from 'Code' in row 5 correctly matches Item 2 code.",
+          "request_id": "f1b2b023ba46a27c59249254e3103964d8f10dbd774f69bd6f95fe38fe6ccd62"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a791784aefe8a9c4abdfb483bcfd90f62ecbd53dd45349e99ead65f6608c6c83",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "RM",
+              "value": "PPD 4MM DENLIME 1.887 1.000 PC x SR 2.00 6023# GARDEN 5.000 1.000 PC x SR 5.30 Subtotal : 7.30 Total Sales Excluding GST : 6.89 Total Sales Inclusive of GST : 7.30 Rounding Adjustment : 0.00 Payment : 7.30 Change Due : 0.00 Total Item(s) : 2"
+            },
+            {
+              "output_id": 4,
+              "key": "Code",
+              "value": "SR SR"
+            },
+            {
+              "output_id": 5,
+              "key": "GST Summary",
+              "value": "SR @ 6 Amount 6.89 Tax 0.41"
+            }
+          ],
+          "reason": "Complete and correct item 2 code found within the extracted item list.",
+          "request_id": "5ac0030d7804ee8cf9abe72dbd1b70fab2771047127e584becea0693de44e90f",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 3,
+              "key": "RM",
+              "value": "PPD 4MM DENLIME 1.887 1.000 PC x SR 2.00 6023# GARDEN 5.000 1.000 PC x SR 5.30 Subtotal : 7.30 Total Sales Excluding GST : 6.89 Total Sales Inclusive of GST : 7.30 Rounding Adjustment : 0.00 Payment : 7.30 Change Due : 0.00 Total Item(s) : 2"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "859b048b6b95671d92a2a79941cec09b341324941848613b40bac8a3543faf80",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 15,
+              "key": "PPD 4MM DENLIME",
+              "value": "1.000 PC x 2.00; 1.887; SR"
+            },
+            {
+              "output_id": 16,
+              "key": "6023# GARDEN",
+              "value": "1.000 PC x 5.30; 5.000; SR"
+            }
+          ],
+          "reason": "Output 16 contains the correct code 'SR' for Item 2.",
+          "request_id": "104bf477ad8e01a4320d1f59ba0be382b4ec2acdd3afd755bd202ce007ec6cb0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 16,
+              "key": "6023# GARDEN",
+              "value": "1.000 PC x 5.30; 5.000; SR"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "8594bffabce7432f7b915927551c716a1b5326e3153d8cbfed62399fb7392d46",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 23,
+              "key": "line_items[1].tax_code",
+              "value": "SR"
+            }
+          ],
+          "reason": "Key 'tax_code' correctly identifies the item's tax code. Value matches.",
+          "request_id": "d03acb283551b4aa0e90a4b189fb74b67099772442704e0a8def33f58ffb3b5c"
         }
       ]
     },
@@ -388,6 +703,68 @@
           ],
           "reason": "Output 49 contains the complete total sales excluding GST value.",
           "request_id": "ff8d2ed39d74133af0e8fb052351939dab99ba1f399879f538a871136ce9a19b"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "31ad96045837a063fe5ac6e7f2ae211f3c24cba7330c5a33ccc605f3ad9c59ea",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 20,
+              "key": "NS\nS",
+              "value": "6.89"
+            }
+          ],
+          "reason": "Output ID 20's value 6.89 is for GST Summary, not Total Sales Excluding GST.",
+          "request_id": "29e44e904a4658ad631223498a9f8f055a95a9b006a1e2b3cbe44c5cd49f0f64"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a791784aefe8a9c4abdfb483bcfd90f62ecbd53dd45349e99ead65f6608c6c83",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "RM",
+              "value": "PPD 4MM DENLIME 1.887 1.000 PC x SR 2.00 6023# GARDEN 5.000 1.000 PC x SR 5.30 Subtotal : 7.30 Total Sales Excluding GST : 6.89 Total Sales Inclusive of GST : 7.30 Rounding Adjustment : 0.00 Payment : 7.30 Change Due : 0.00 Total Item(s) : 2"
+            },
+            {
+              "output_id": 5,
+              "key": "GST Summary",
+              "value": "SR @ 6 Amount 6.89 Tax 0.41"
+            }
+          ],
+          "reason": "Complete and correct total sales excluding GST found within summary.",
+          "request_id": "5ac0030d7804ee8cf9abe72dbd1b70fab2771047127e584becea0693de44e90f",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 3,
+              "key": "RM",
+              "value": "PPD 4MM DENLIME 1.887 1.000 PC x SR 2.00 6023# GARDEN 5.000 1.000 PC x SR 5.30 Subtotal : 7.30 Total Sales Excluding GST : 6.89 Total Sales Inclusive of GST : 7.30 Rounding Adjustment : 0.00 Payment : 7.30 Change Due : 0.00 Total Item(s) : 2"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "8594bffabce7432f7b915927551c716a1b5326e3153d8cbfed62399fb7392d46",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 25,
+              "key": "summary.total_sales_excluding_gst",
+              "value": "6.89"
+            }
+          ],
+          "reason": "Key 'total_sales_excluding_gst' correctly identifies the value. Value matches.",
+          "request_id": "d03acb283551b4aa0e90a4b189fb74b67099772442704e0a8def33f58ffb3b5c"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "summary.total_sales_excluding_gst",
+          "value": "6.89",
+          "request_id": "d03acb283551b4aa0e90a4b189fb74b67099772442704e0a8def33f58ffb3b5c"
         }
       ]
     },
@@ -461,6 +838,62 @@
           ],
           "reason": "Output 69 provides the correct GST summary amount for SR.",
           "request_id": "ff8d2ed39d74133af0e8fb052351939dab99ba1f399879f538a871136ce9a19b"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "31ad96045837a063fe5ac6e7f2ae211f3c24cba7330c5a33ccc605f3ad9c59ea",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 20,
+              "key": "NS\nS",
+              "value": "6.89"
+            }
+          ],
+          "reason": "Output ID 20's value 6.89 correctly matches the GST Summary SR Amount.",
+          "request_id": "29e44e904a4658ad631223498a9f8f055a95a9b006a1e2b3cbe44c5cd49f0f64"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a791784aefe8a9c4abdfb483bcfd90f62ecbd53dd45349e99ead65f6608c6c83",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "GST Summary",
+              "value": "SR @ 6 Amount 6.89 Tax 0.41"
+            }
+          ],
+          "reason": "Complete and correct GST summary SR amount found within the GST summary.",
+          "request_id": "5ac0030d7804ee8cf9abe72dbd1b70fab2771047127e584becea0693de44e90f"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "859b048b6b95671d92a2a79941cec09b341324941848613b40bac8a3543faf80",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 25,
+              "key": "Amount",
+              "value": "6.89"
+            }
+          ],
+          "reason": "Output 25 provides the correct GST summary amount.",
+          "request_id": "104bf477ad8e01a4320d1f59ba0be382b4ec2acdd3afd755bd202ce007ec6cb0"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "8594bffabce7432f7b915927551c716a1b5326e3153d8cbfed62399fb7392d46",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 33,
+              "key": "gst_summary[0].amount",
+              "value": "6.89"
+            }
+          ],
+          "reason": "Key 'amount' within GST summary correctly identifies the SR amount. Value matches.",
+          "request_id": "d03acb283551b4aa0e90a4b189fb74b67099772442704e0a8def33f58ffb3b5c"
         }
       ]
     },
@@ -492,6 +925,49 @@
           ],
           "reason": "Output 71 provides the correct GST summary tax amount for SR.",
           "request_id": "ff8d2ed39d74133af0e8fb052351939dab99ba1f399879f538a871136ce9a19b"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a791784aefe8a9c4abdfb483bcfd90f62ecbd53dd45349e99ead65f6608c6c83",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "GST Summary",
+              "value": "SR @ 6 Amount 6.89 Tax 0.41"
+            }
+          ],
+          "reason": "Complete and correct GST summary SR tax found within the GST summary.",
+          "request_id": "5ac0030d7804ee8cf9abe72dbd1b70fab2771047127e584becea0693de44e90f",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "GST Summary",
+              "value": "SR @ 6 Amount 6.89 Tax 0.41"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "8594bffabce7432f7b915927551c716a1b5326e3153d8cbfed62399fb7392d46",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 34,
+              "key": "gst_summary[0].tax",
+              "value": "0.41"
+            }
+          ],
+          "reason": "Key 'tax' within GST summary correctly identifies the SR tax. Value matches.",
+          "request_id": "d03acb283551b4aa0e90a4b189fb74b67099772442704e0a8def33f58ffb3b5c"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "gst_summary[0].tax",
+          "value": "0.41",
+          "request_id": "d03acb283551b4aa0e90a4b189fb74b67099772442704e0a8def33f58ffb3b5c"
         }
       ]
     },
@@ -525,6 +1001,71 @@
           ],
           "reason": "Output 7 contains the complete and correct Company Reg No value within its label.",
           "request_id": "63fb1b54304b884a5a481b95025efe247b00df93580100d8caf564383f5e0a8b"
+        },
+        {
+          "engine": "lighton_ocr_3_0_8b",
+          "output": "36716581a0396429f7b1ed4f8acdfe7f8a11dd5213daa79a65842d901aba59f8",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "SIN LIANHAP SDN BHD",
+              "value": "LOT 13, JALAN IPOH, KG BATU 30, ULU YAM LAMA 44300 BTG KALI, SELANGOR. TEL: 03-60752222(HUNTING LINE) FAX: 03-60752572 ( Company Reg No: 284922-D ) (GST Reg No: 001610833920)"
+            }
+          ],
+          "reason": "The expected value is completely and correctly extracted from the output.",
+          "request_id": "ba13414b10230011f8c02a525ca9d0d235429f16bb1845019dd8f45594879cfa",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 1,
+              "key": "SIN LIANHAP SDN BHD",
+              "value": "LOT 13, JALAN IPOH, KG BATU 30, ULU YAM LAMA 44300 BTG KALI, SELANGOR. TEL: 03-60752222(HUNTING LINE) FAX: 03-60752572 ( Company Reg No: 284922-D ) (GST Reg No: 001610833920)"
+            }
+          ]
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a791784aefe8a9c4abdfb483bcfd90f62ecbd53dd45349e99ead65f6608c6c83",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "SIN LIANHAP SDN BHD",
+              "value": "LOT 13, JALAN IPOH, KG BATU 30, ULU YAM LAMA 44300 BTG KALI, SELANGOR. TEL: 03-60752222(HUNTING LINE) FAX: 03-60752572 (Company Reg No: 284922-D) (GST Reg No: 001610833920) TAX INVOICE"
+            }
+          ],
+          "reason": "Complete and correct company registration number found within merchant details.",
+          "request_id": "5ac0030d7804ee8cf9abe72dbd1b70fab2771047127e584becea0693de44e90f",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 1,
+              "key": "SIN LIANHAP SDN BHD",
+              "value": "LOT 13, JALAN IPOH, KG BATU 30, ULU YAM LAMA 44300 BTG KALI, SELANGOR. TEL: 03-60752222(HUNTING LINE) FAX: 03-60752572 (Company Reg No: 284922-D) (GST Reg No: 001610833920) TAX INVOICE"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "8594bffabce7432f7b915927551c716a1b5326e3153d8cbfed62399fb7392d46",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "merchant_details.company_reg_no",
+              "value": "284922-D"
+            }
+          ],
+          "reason": "Key and value match the reference for company registration number.",
+          "request_id": "d03acb283551b4aa0e90a4b189fb74b67099772442704e0a8def33f58ffb3b5c"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "merchant_details.company_reg_no",
+          "value": "284922-D",
+          "request_id": "d03acb283551b4aa0e90a4b189fb74b67099772442704e0a8def33f58ffb3b5c"
         }
       ]
     },
@@ -544,6 +1085,20 @@
           ],
           "reason": "Output 17 contains the complete invoice number with its label.",
           "request_id": "ff8d2ed39d74133af0e8fb052351939dab99ba1f399879f538a871136ce9a19b"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a791784aefe8a9c4abdfb483bcfd90f62ecbd53dd45349e99ead65f6608c6c83",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 2,
+              "key": "CASH CUSTOMER",
+              "value": "Invoice No. : H0003939 Date : 05/02/2018 Cashier# : "
+            }
+          ],
+          "reason": "Complete and correct invoice number found within the extracted customer details.",
+          "request_id": "5ac0030d7804ee8cf9abe72dbd1b70fab2771047127e584becea0693de44e90f"
         }
       ]
     },
@@ -563,6 +1118,28 @@
           ],
           "reason": "Output 19 contains the complete date with its label.",
           "request_id": "ff8d2ed39d74133af0e8fb052351939dab99ba1f399879f538a871136ce9a19b"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a791784aefe8a9c4abdfb483bcfd90f62ecbd53dd45349e99ead65f6608c6c83",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 2,
+              "key": "CASH CUSTOMER",
+              "value": "Invoice No. : H0003939 Date : 05/02/2018 Cashier# : "
+            }
+          ],
+          "reason": "Complete and correct date found within the extracted customer details.",
+          "request_id": "5ac0030d7804ee8cf9abe72dbd1b70fab2771047127e584becea0693de44e90f",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 2,
+              "key": "CASH CUSTOMER",
+              "value": "Invoice No. : H0003939 Date : 05/02/2018 Cashier# : "
+            }
+          ]
         }
       ]
     },
@@ -582,6 +1159,63 @@
           ],
           "reason": "Output 47 contains the complete subtotal value with its label.",
           "request_id": "ff8d2ed39d74133af0e8fb052351939dab99ba1f399879f538a871136ce9a19b"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "d74bfc2beb1d3b1904ef0171ed831e6914dc96eb4b090acae3b450fa08c2029e",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 29,
+              "key": "Code",
+              "value": "7.30"
+            }
+          ],
+          "reason": "Value '7.30' from 'Code' in row 7 correctly matches the Subtotal.",
+          "request_id": "f1b2b023ba46a27c59249254e3103964d8f10dbd774f69bd6f95fe38fe6ccd62"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a791784aefe8a9c4abdfb483bcfd90f62ecbd53dd45349e99ead65f6608c6c83",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "RM",
+              "value": "PPD 4MM DENLIME 1.887 1.000 PC x SR 2.00 6023# GARDEN 5.000 1.000 PC x SR 5.30 Subtotal : 7.30 Total Sales Excluding GST : 6.89 Total Sales Inclusive of GST : 7.30 Rounding Adjustment : 0.00 Payment : 7.30 Change Due : 0.00 Total Item(s) : 2"
+            }
+          ],
+          "reason": "Complete and correct subtotal value found within the extracted summary.",
+          "request_id": "5ac0030d7804ee8cf9abe72dbd1b70fab2771047127e584becea0693de44e90f",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 3,
+              "key": "RM",
+              "value": "PPD 4MM DENLIME 1.887 1.000 PC x SR 2.00 6023# GARDEN 5.000 1.000 PC x SR 5.30 Subtotal : 7.30 Total Sales Excluding GST : 6.89 Total Sales Inclusive of GST : 7.30 Rounding Adjustment : 0.00 Payment : 7.30 Change Due : 0.00 Total Item(s) : 2"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "8594bffabce7432f7b915927551c716a1b5326e3153d8cbfed62399fb7392d46",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 24,
+              "key": "summary.subtotal",
+              "value": "7.3"
+            }
+          ],
+          "reason": "Key 'subtotal' correctly identifies the subtotal. Value matches.",
+          "request_id": "d03acb283551b4aa0e90a4b189fb74b67099772442704e0a8def33f58ffb3b5c"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "summary.subtotal",
+          "value": "7.3",
+          "request_id": "d03acb283551b4aa0e90a4b189fb74b67099772442704e0a8def33f58ffb3b5c"
         }
       ]
     },
@@ -601,6 +1235,63 @@
           ],
           "reason": "Output 51 contains the complete total sales inclusive of GST value.",
           "request_id": "ff8d2ed39d74133af0e8fb052351939dab99ba1f399879f538a871136ce9a19b"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "d74bfc2beb1d3b1904ef0171ed831e6914dc96eb4b090acae3b450fa08c2029e",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 35,
+              "key": "Code",
+              "value": "7.30"
+            }
+          ],
+          "reason": "Value '7.30' from 'Code' in row 9 correctly matches Total Sales Inclusive of GST.",
+          "request_id": "f1b2b023ba46a27c59249254e3103964d8f10dbd774f69bd6f95fe38fe6ccd62"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a791784aefe8a9c4abdfb483bcfd90f62ecbd53dd45349e99ead65f6608c6c83",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "RM",
+              "value": "PPD 4MM DENLIME 1.887 1.000 PC x SR 2.00 6023# GARDEN 5.000 1.000 PC x SR 5.30 Subtotal : 7.30 Total Sales Excluding GST : 6.89 Total Sales Inclusive of GST : 7.30 Rounding Adjustment : 0.00 Payment : 7.30 Change Due : 0.00 Total Item(s) : 2"
+            }
+          ],
+          "reason": "Complete and correct total sales inclusive of GST found within summary.",
+          "request_id": "5ac0030d7804ee8cf9abe72dbd1b70fab2771047127e584becea0693de44e90f",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 3,
+              "key": "RM",
+              "value": "PPD 4MM DENLIME 1.887 1.000 PC x SR 2.00 6023# GARDEN 5.000 1.000 PC x SR 5.30 Subtotal : 7.30 Total Sales Excluding GST : 6.89 Total Sales Inclusive of GST : 7.30 Rounding Adjustment : 0.00 Payment : 7.30 Change Due : 0.00 Total Item(s) : 2"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "8594bffabce7432f7b915927551c716a1b5326e3153d8cbfed62399fb7392d46",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 26,
+              "key": "summary.total_sales_inclusive_of_gst",
+              "value": "7.3"
+            }
+          ],
+          "reason": "Key 'total_sales_inclusive_of_gst' correctly identifies the value. Value matches.",
+          "request_id": "d03acb283551b4aa0e90a4b189fb74b67099772442704e0a8def33f58ffb3b5c"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "summary.total_sales_inclusive_of_gst",
+          "value": "7.3",
+          "request_id": "d03acb283551b4aa0e90a4b189fb74b67099772442704e0a8def33f58ffb3b5c"
         }
       ]
     },
@@ -620,6 +1311,63 @@
           ],
           "reason": "Output 55 contains the complete payment value with its label.",
           "request_id": "ff8d2ed39d74133af0e8fb052351939dab99ba1f399879f538a871136ce9a19b"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "d74bfc2beb1d3b1904ef0171ed831e6914dc96eb4b090acae3b450fa08c2029e",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 41,
+              "key": "Code",
+              "value": "7.30"
+            }
+          ],
+          "reason": "Value '7.30' from 'Code' in row 11 correctly matches the Payment amount.",
+          "request_id": "f1b2b023ba46a27c59249254e3103964d8f10dbd774f69bd6f95fe38fe6ccd62"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a791784aefe8a9c4abdfb483bcfd90f62ecbd53dd45349e99ead65f6608c6c83",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "RM",
+              "value": "PPD 4MM DENLIME 1.887 1.000 PC x SR 2.00 6023# GARDEN 5.000 1.000 PC x SR 5.30 Subtotal : 7.30 Total Sales Excluding GST : 6.89 Total Sales Inclusive of GST : 7.30 Rounding Adjustment : 0.00 Payment : 7.30 Change Due : 0.00 Total Item(s) : 2"
+            }
+          ],
+          "reason": "Complete and correct payment amount found within the extracted summary.",
+          "request_id": "5ac0030d7804ee8cf9abe72dbd1b70fab2771047127e584becea0693de44e90f",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 3,
+              "key": "RM",
+              "value": "PPD 4MM DENLIME 1.887 1.000 PC x SR 2.00 6023# GARDEN 5.000 1.000 PC x SR 5.30 Subtotal : 7.30 Total Sales Excluding GST : 6.89 Total Sales Inclusive of GST : 7.30 Rounding Adjustment : 0.00 Payment : 7.30 Change Due : 0.00 Total Item(s) : 2"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "8594bffabce7432f7b915927551c716a1b5326e3153d8cbfed62399fb7392d46",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 28,
+              "key": "summary.payment",
+              "value": "7.3"
+            }
+          ],
+          "reason": "Key 'payment' correctly identifies the payment amount. Value matches.",
+          "request_id": "d03acb283551b4aa0e90a4b189fb74b67099772442704e0a8def33f58ffb3b5c"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "summary.payment",
+          "value": "7.3",
+          "request_id": "d03acb283551b4aa0e90a4b189fb74b67099772442704e0a8def33f58ffb3b5c"
         }
       ]
     },
@@ -639,6 +1387,63 @@
           ],
           "reason": "Output 57 contains the complete change due value with its label.",
           "request_id": "ff8d2ed39d74133af0e8fb052351939dab99ba1f399879f538a871136ce9a19b"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "d74bfc2beb1d3b1904ef0171ed831e6914dc96eb4b090acae3b450fa08c2029e",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 44,
+              "key": "Code",
+              "value": "0.00"
+            }
+          ],
+          "reason": "Value '0.00' from 'Code' in row 12 correctly matches the Change Due.",
+          "request_id": "f1b2b023ba46a27c59249254e3103964d8f10dbd774f69bd6f95fe38fe6ccd62"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a791784aefe8a9c4abdfb483bcfd90f62ecbd53dd45349e99ead65f6608c6c83",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "RM",
+              "value": "PPD 4MM DENLIME 1.887 1.000 PC x SR 2.00 6023# GARDEN 5.000 1.000 PC x SR 5.30 Subtotal : 7.30 Total Sales Excluding GST : 6.89 Total Sales Inclusive of GST : 7.30 Rounding Adjustment : 0.00 Payment : 7.30 Change Due : 0.00 Total Item(s) : 2"
+            }
+          ],
+          "reason": "Complete and correct change due amount found within the extracted summary.",
+          "request_id": "5ac0030d7804ee8cf9abe72dbd1b70fab2771047127e584becea0693de44e90f",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 3,
+              "key": "RM",
+              "value": "PPD 4MM DENLIME 1.887 1.000 PC x SR 2.00 6023# GARDEN 5.000 1.000 PC x SR 5.30 Subtotal : 7.30 Total Sales Excluding GST : 6.89 Total Sales Inclusive of GST : 7.30 Rounding Adjustment : 0.00 Payment : 7.30 Change Due : 0.00 Total Item(s) : 2"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "8594bffabce7432f7b915927551c716a1b5326e3153d8cbfed62399fb7392d46",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 29,
+              "key": "summary.change_due",
+              "value": "0"
+            }
+          ],
+          "reason": "Key 'change_due' correctly identifies the change due. Value matches.",
+          "request_id": "d03acb283551b4aa0e90a4b189fb74b67099772442704e0a8def33f58ffb3b5c"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "summary.change_due",
+          "value": "0",
+          "request_id": "d03acb283551b4aa0e90a4b189fb74b67099772442704e0a8def33f58ffb3b5c"
         }
       ]
     },
@@ -658,6 +1463,63 @@
           ],
           "reason": "Output 59 contains the complete total item(s) count with its label.",
           "request_id": "ff8d2ed39d74133af0e8fb052351939dab99ba1f399879f538a871136ce9a19b"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "d74bfc2beb1d3b1904ef0171ed831e6914dc96eb4b090acae3b450fa08c2029e",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "Code",
+              "value": "2.00"
+            }
+          ],
+          "reason": "No output ID provides the correct total item count of '2'.",
+          "request_id": "f1b2b023ba46a27c59249254e3103964d8f10dbd774f69bd6f95fe38fe6ccd62"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a791784aefe8a9c4abdfb483bcfd90f62ecbd53dd45349e99ead65f6608c6c83",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "RM",
+              "value": "PPD 4MM DENLIME 1.887 1.000 PC x SR 2.00 6023# GARDEN 5.000 1.000 PC x SR 5.30 Subtotal : 7.30 Total Sales Excluding GST : 6.89 Total Sales Inclusive of GST : 7.30 Rounding Adjustment : 0.00 Payment : 7.30 Change Due : 0.00 Total Item(s) : 2"
+            }
+          ],
+          "reason": "Complete and correct total number of items found within summary.",
+          "request_id": "5ac0030d7804ee8cf9abe72dbd1b70fab2771047127e584becea0693de44e90f",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 3,
+              "key": "RM",
+              "value": "PPD 4MM DENLIME 1.887 1.000 PC x SR 2.00 6023# GARDEN 5.000 1.000 PC x SR 5.30 Subtotal : 7.30 Total Sales Excluding GST : 6.89 Total Sales Inclusive of GST : 7.30 Rounding Adjustment : 0.00 Payment : 7.30 Change Due : 0.00 Total Item(s) : 2"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "8594bffabce7432f7b915927551c716a1b5326e3153d8cbfed62399fb7392d46",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 30,
+              "key": "summary.total_items",
+              "value": "2"
+            }
+          ],
+          "reason": "Key 'total_items' correctly identifies the total number of items. Value matches.",
+          "request_id": "d03acb283551b4aa0e90a4b189fb74b67099772442704e0a8def33f58ffb3b5c"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "summary.total_items",
+          "value": "2",
+          "request_id": "d03acb283551b4aa0e90a4b189fb74b67099772442704e0a8def33f58ffb3b5c"
         }
       ]
     },
@@ -677,6 +1539,69 @@
           ],
           "reason": "Output 5 contains the complete and correct TEL value within its label.",
           "request_id": "63fb1b54304b884a5a481b95025efe247b00df93580100d8caf564383f5e0a8b"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "31ad96045837a063fe5ac6e7f2ae211f3c24cba7330c5a33ccc605f3ad9c59ea",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 7,
+              "key": "TEL:",
+              "value": "03-60752222(HUNTING LINE) FAX: 03-60752572"
+            }
+          ],
+          "reason": "Output ID 7 contains extra FAX information not part of the TEL reference value.",
+          "request_id": "29e44e904a4658ad631223498a9f8f055a95a9b006a1e2b3cbe44c5cd49f0f64"
+        },
+        {
+          "engine": "lighton_ocr_3_0_8b",
+          "output": "36716581a0396429f7b1ed4f8acdfe7f8a11dd5213daa79a65842d901aba59f8",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "SIN LIANHAP SDN BHD",
+              "value": "LOT 13, JALAN IPOH, KG BATU 30, ULU YAM LAMA 44300 BTG KALI, SELANGOR. TEL: 03-60752222(HUNTING LINE) FAX: 03-60752572 ( Company Reg No: 284922-D ) (GST Reg No: 001610833920)"
+            }
+          ],
+          "reason": "The expected value is completely and correctly extracted from the output.",
+          "request_id": "ba13414b10230011f8c02a525ca9d0d235429f16bb1845019dd8f45594879cfa"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a791784aefe8a9c4abdfb483bcfd90f62ecbd53dd45349e99ead65f6608c6c83",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "SIN LIANHAP SDN BHD",
+              "value": "LOT 13, JALAN IPOH, KG BATU 30, ULU YAM LAMA 44300 BTG KALI, SELANGOR. TEL: 03-60752222(HUNTING LINE) FAX: 03-60752572 (Company Reg No: 284922-D) (GST Reg No: 001610833920) TAX INVOICE"
+            }
+          ],
+          "reason": "Complete and correct telephone number found within the extracted merchant details.",
+          "request_id": "5ac0030d7804ee8cf9abe72dbd1b70fab2771047127e584becea0693de44e90f"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "8594bffabce7432f7b915927551c716a1b5326e3153d8cbfed62399fb7392d46",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "merchant_details.tel",
+              "value": "03-60752222(HUNTING LINE)"
+            }
+          ],
+          "reason": "Key and value match the reference for merchant telephone number.",
+          "request_id": "d03acb283551b4aa0e90a4b189fb74b67099772442704e0a8def33f58ffb3b5c"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "merchant_details.tel",
+          "value": "03-60752222(HUNTING LINE)",
+          "request_id": "d03acb283551b4aa0e90a4b189fb74b67099772442704e0a8def33f58ffb3b5c"
         }
       ]
     },
@@ -709,6 +1634,71 @@
               "value": "TEL: 03-60752222(HUNTING LINE) FAX: 03-60752572"
             }
           ]
+        },
+        {
+          "engine": "lighton_ocr_3_0_8b",
+          "output": "36716581a0396429f7b1ed4f8acdfe7f8a11dd5213daa79a65842d901aba59f8",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "SIN LIANHAP SDN BHD",
+              "value": "LOT 13, JALAN IPOH, KG BATU 30, ULU YAM LAMA 44300 BTG KALI, SELANGOR. TEL: 03-60752222(HUNTING LINE) FAX: 03-60752572 ( Company Reg No: 284922-D ) (GST Reg No: 001610833920)"
+            }
+          ],
+          "reason": "The expected value is completely and correctly extracted from the output.",
+          "request_id": "ba13414b10230011f8c02a525ca9d0d235429f16bb1845019dd8f45594879cfa",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 1,
+              "key": "SIN LIANHAP SDN BHD",
+              "value": "LOT 13, JALAN IPOH, KG BATU 30, ULU YAM LAMA 44300 BTG KALI, SELANGOR. TEL: 03-60752222(HUNTING LINE) FAX: 03-60752572 ( Company Reg No: 284922-D ) (GST Reg No: 001610833920)"
+            }
+          ]
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a791784aefe8a9c4abdfb483bcfd90f62ecbd53dd45349e99ead65f6608c6c83",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "SIN LIANHAP SDN BHD",
+              "value": "LOT 13, JALAN IPOH, KG BATU 30, ULU YAM LAMA 44300 BTG KALI, SELANGOR. TEL: 03-60752222(HUNTING LINE) FAX: 03-60752572 (Company Reg No: 284922-D) (GST Reg No: 001610833920) TAX INVOICE"
+            }
+          ],
+          "reason": "Complete and correct fax number found within the extracted merchant details.",
+          "request_id": "5ac0030d7804ee8cf9abe72dbd1b70fab2771047127e584becea0693de44e90f",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 1,
+              "key": "SIN LIANHAP SDN BHD",
+              "value": "LOT 13, JALAN IPOH, KG BATU 30, ULU YAM LAMA 44300 BTG KALI, SELANGOR. TEL: 03-60752222(HUNTING LINE) FAX: 03-60752572 (Company Reg No: 284922-D) (GST Reg No: 001610833920) TAX INVOICE"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "8594bffabce7432f7b915927551c716a1b5326e3153d8cbfed62399fb7392d46",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "merchant_details.fax",
+              "value": "03-60752572"
+            }
+          ],
+          "reason": "Key and value match the reference for merchant fax number.",
+          "request_id": "d03acb283551b4aa0e90a4b189fb74b67099772442704e0a8def33f58ffb3b5c"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "merchant_details.fax",
+          "value": "03-60752572",
+          "request_id": "d03acb283551b4aa0e90a4b189fb74b67099772442704e0a8def33f58ffb3b5c"
         }
       ]
     }

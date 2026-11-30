@@ -88,6 +88,48 @@
           ],
           "reason": "The quantity '1' is correctly extracted from the item line.",
           "request_id": "1684a0290f2e8e6d87a27ab00d6a63c0f809b338e2d6663c7cace34ec226f2bc"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "8302cb18a4889b69d976eae97a11b3d690ac0a714888fe9d43596f782dfc543b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "Qty Description",
+              "value": "1"
+            }
+          ],
+          "reason": "Output ID 22 correctly provides the quantity for Item 1 from the table.",
+          "request_id": "b9cac4a857884111c91086310091a414a657433d814bad3d03ffb6e1034569e9"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "467507b45c0af56b95915d3adad67376ecc4caa3179c2104525e01a10c5970ae",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 7,
+              "key": "Qty Description[0]",
+              "value": "1 KO NABE INANIWA UDON @ 24.00"
+            }
+          ],
+          "reason": "Output ID 7 contains the quantity '1' for Item 1.",
+          "request_id": "ed4a555be9fa44cf5233012c5e8465334e0b9a848a4b4adddb593c68f8a27b9c"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "82af6dfb52552031f2353f242004a7120487457bb0dbc52f7f2c990ec6fd9b45",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 9,
+              "key": "line_items[0].qty",
+              "value": "1"
+            }
+          ],
+          "reason": "Correct quantity for Item 1 found in line_items[0].qty.",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9"
         }
       ]
     },
@@ -162,6 +204,69 @@
               "value": "1 KO NABE INANIWA UDON @ 24.00"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "8302cb18a4889b69d976eae97a11b3d690ac0a714888fe9d43596f782dfc543b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 23,
+              "key": "Amount",
+              "value": "KO NABE INANIWA"
+            }
+          ],
+          "reason": "Output IDs 23 and 25 together form the complete item description.",
+          "request_id": "b9cac4a857884111c91086310091a414a657433d814bad3d03ffb6e1034569e9",
+          "rejected_because": "selected output is not a value candidate",
+          "gemini_picked": [
+            {
+              "output_id": 23,
+              "key": "Amount",
+              "value": "KO NABE INANIWA"
+            },
+            {
+              "output_id": 25,
+              "key": "Qty Description",
+              "value": "UDON @ 24.00"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "467507b45c0af56b95915d3adad67376ecc4caa3179c2104525e01a10c5970ae",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 7,
+              "key": "Qty Description[0]",
+              "value": "1 KO NABE INANIWA UDON @ 24.00"
+            }
+          ],
+          "reason": "Output ID 7 contains the complete description for Item 1.",
+          "request_id": "ed4a555be9fa44cf5233012c5e8465334e0b9a848a4b4adddb593c68f8a27b9c",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 7,
+              "key": "Qty Description[0]",
+              "value": "1 KO NABE INANIWA UDON @ 24.00"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "82af6dfb52552031f2353f242004a7120487457bb0dbc52f7f2c990ec6fd9b45",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 10,
+              "key": "line_items[0].description",
+              "value": "KO NABE INANIWA UDON @ 24.00"
+            }
+          ],
+          "reason": "Output value contains the complete reference description for Item 1.",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9"
         }
       ]
     },
@@ -268,6 +373,88 @@
               "output_id": 22,
               "key": "value",
               "value": "1 KO NABE INANIWA UDON @ 24.00"
+            }
+          ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "8302cb18a4889b69d976eae97a11b3d690ac0a714888fe9d43596f782dfc543b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 25,
+              "key": "Qty Description",
+              "value": "UDON @ 24.00"
+            }
+          ],
+          "reason": "Output ID 25 contains the unit price for Item 1.",
+          "request_id": "b9cac4a857884111c91086310091a414a657433d814bad3d03ffb6e1034569e9"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "a2548d474ceed595677e7c274c4d997e0af26fe2976fe46ed074f64f8ec12a1a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "1 KO NABE INANIWA UDON @ 24.00",
+              "value": "24.00 SR"
+            }
+          ],
+          "reason": "The unit price '24.00' is explicitly marked with '@' in the key.",
+          "request_id": "b136ea2043c91804d9e34621c1d46cf22dc1de518732f2a4cfc71c9d8e575fc9"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "467507b45c0af56b95915d3adad67376ecc4caa3179c2104525e01a10c5970ae",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 7,
+              "key": "Qty Description[0]",
+              "value": "1 KO NABE INANIWA UDON @ 24.00"
+            },
+            {
+              "output_id": 11,
+              "key": "Amount[0]",
+              "value": "24.00 SR"
+            }
+          ],
+          "reason": "Output ID 7 contains the unit price '24.00' for Item 1.",
+          "request_id": "ed4a555be9fa44cf5233012c5e8465334e0b9a848a4b4adddb593c68f8a27b9c",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 7,
+              "key": "Qty Description[0]",
+              "value": "1 KO NABE INANIWA UDON @ 24.00"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "82af6dfb52552031f2353f242004a7120487457bb0dbc52f7f2c990ec6fd9b45",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 10,
+              "key": "line_items[0].description",
+              "value": "KO NABE INANIWA UDON @ 24.00"
+            },
+            {
+              "output_id": 11,
+              "key": "line_items[0].amount",
+              "value": "24"
+            }
+          ],
+          "reason": "The rate is embedded within the description field for Item 1.",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 10,
+              "key": "line_items[0].description",
+              "value": "KO NABE INANIWA UDON @ 24.00"
             }
           ]
         }
@@ -399,6 +586,62 @@
               "value": "1 KO NABE INANIWA UDON @ 24.00"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "8302cb18a4889b69d976eae97a11b3d690ac0a714888fe9d43596f782dfc543b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 24,
+              "key": "col3",
+              "value": "24.00 SR"
+            }
+          ],
+          "reason": "Output ID 24 provides the correct amount for Item 1.",
+          "request_id": "b9cac4a857884111c91086310091a414a657433d814bad3d03ffb6e1034569e9"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "a2548d474ceed595677e7c274c4d997e0af26fe2976fe46ed074f64f8ec12a1a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "1 KO NABE INANIWA UDON @ 24.00",
+              "value": "24.00 SR"
+            }
+          ],
+          "reason": "Output ID 6 is already assigned to 'Item 1 — @'. No other candidate.",
+          "request_id": "b136ea2043c91804d9e34621c1d46cf22dc1de518732f2a4cfc71c9d8e575fc9"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "467507b45c0af56b95915d3adad67376ecc4caa3179c2104525e01a10c5970ae",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 11,
+              "key": "Amount[0]",
+              "value": "24.00 SR"
+            }
+          ],
+          "reason": "Output ID 11 correctly provides the total amount '24.00' for Item 1.",
+          "request_id": "ed4a555be9fa44cf5233012c5e8465334e0b9a848a4b4adddb593c68f8a27b9c"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "82af6dfb52552031f2353f242004a7120487457bb0dbc52f7f2c990ec6fd9b45",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 11,
+              "key": "line_items[0].amount",
+              "value": "24"
+            }
+          ],
+          "reason": "Correct amount for Item 1 found in line_items[0].amount.",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9"
         }
       ]
     },
@@ -488,6 +731,48 @@
           ],
           "reason": "The quantity '1' is correctly extracted from the item line.",
           "request_id": "1684a0290f2e8e6d87a27ab00d6a63c0f809b338e2d6663c7cace34ec226f2bc"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "8302cb18a4889b69d976eae97a11b3d690ac0a714888fe9d43596f782dfc543b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 27,
+              "key": "Qty Description",
+              "value": "1"
+            }
+          ],
+          "reason": "Output ID 27 correctly provides the quantity for Item 2 from the table.",
+          "request_id": "b9cac4a857884111c91086310091a414a657433d814bad3d03ffb6e1034569e9"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "467507b45c0af56b95915d3adad67376ecc4caa3179c2104525e01a10c5970ae",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 8,
+              "key": "Qty Description[1]",
+              "value": "1 GREEN TEA @ 1.00"
+            }
+          ],
+          "reason": "Output ID 8 contains the quantity '1' for Item 2.",
+          "request_id": "ed4a555be9fa44cf5233012c5e8465334e0b9a848a4b4adddb593c68f8a27b9c"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "82af6dfb52552031f2353f242004a7120487457bb0dbc52f7f2c990ec6fd9b45",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 13,
+              "key": "line_items[1].qty",
+              "value": "1"
+            }
+          ],
+          "reason": "Correct quantity for Item 2 found in line_items[1].qty.",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9"
         }
       ]
     },
@@ -584,6 +869,56 @@
               "value": "1 GREEN TEA @ 1.00"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "8302cb18a4889b69d976eae97a11b3d690ac0a714888fe9d43596f782dfc543b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 28,
+              "key": "Amount",
+              "value": "GREEN TEA @ 1.00"
+            }
+          ],
+          "reason": "Output ID 28 contains the description for Item 2.",
+          "request_id": "b9cac4a857884111c91086310091a414a657433d814bad3d03ffb6e1034569e9"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "467507b45c0af56b95915d3adad67376ecc4caa3179c2104525e01a10c5970ae",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 8,
+              "key": "Qty Description[1]",
+              "value": "1 GREEN TEA @ 1.00"
+            }
+          ],
+          "reason": "Output ID 8 contains the complete description 'GREEN TEA' for Item 2.",
+          "request_id": "ed4a555be9fa44cf5233012c5e8465334e0b9a848a4b4adddb593c68f8a27b9c",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 8,
+              "key": "Qty Description[1]",
+              "value": "1 GREEN TEA @ 1.00"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "82af6dfb52552031f2353f242004a7120487457bb0dbc52f7f2c990ec6fd9b45",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 14,
+              "key": "line_items[1].description",
+              "value": "GREEN TEA @ 1.00"
+            }
+          ],
+          "reason": "Output value contains the complete reference description for Item 2.",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9"
         }
       ]
     },
@@ -867,6 +1202,131 @@
               "value": "1 GREEN TEA @ 1.00"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "8302cb18a4889b69d976eae97a11b3d690ac0a714888fe9d43596f782dfc543b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "Qty Description",
+              "value": "1"
+            },
+            {
+              "output_id": 27,
+              "key": "Qty Description",
+              "value": "1"
+            },
+            {
+              "output_id": 28,
+              "key": "Amount",
+              "value": "GREEN TEA @ 1.00"
+            },
+            {
+              "output_id": 29,
+              "key": "col3",
+              "value": "1.00 SR"
+            }
+          ],
+          "reason": "Output ID 28 contains the unit price for Item 2.",
+          "request_id": "b9cac4a857884111c91086310091a414a657433d814bad3d03ffb6e1034569e9",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 28,
+              "key": "Amount",
+              "value": "GREEN TEA @ 1.00"
+            }
+          ]
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "a2548d474ceed595677e7c274c4d997e0af26fe2976fe46ed074f64f8ec12a1a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 7,
+              "key": "1 GREEN TEA @ 1.00",
+              "value": "1.00 SR"
+            }
+          ],
+          "reason": "The unit price '1.00' is explicitly marked with '@' in the key.",
+          "request_id": "b136ea2043c91804d9e34621c1d46cf22dc1de518732f2a4cfc71c9d8e575fc9"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "467507b45c0af56b95915d3adad67376ecc4caa3179c2104525e01a10c5970ae",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 8,
+              "key": "Qty Description[1]",
+              "value": "1 GREEN TEA @ 1.00"
+            },
+            {
+              "output_id": 12,
+              "key": "Amount[1]",
+              "value": "1.00 SR"
+            }
+          ],
+          "reason": "Output ID 8 contains the unit price '1.00' for Item 2.",
+          "request_id": "ed4a555be9fa44cf5233012c5e8465334e0b9a848a4b4adddb593c68f8a27b9c",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 8,
+              "key": "Qty Description[1]",
+              "value": "1 GREEN TEA @ 1.00"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "82af6dfb52552031f2353f242004a7120487457bb0dbc52f7f2c990ec6fd9b45",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 9,
+              "key": "line_items[0].qty",
+              "value": "1"
+            },
+            {
+              "output_id": 13,
+              "key": "line_items[1].qty",
+              "value": "1"
+            },
+            {
+              "output_id": 14,
+              "key": "line_items[1].description",
+              "value": "GREEN TEA @ 1.00"
+            },
+            {
+              "output_id": 15,
+              "key": "line_items[1].amount",
+              "value": "1"
+            },
+            {
+              "output_id": 17,
+              "key": "line_items[2].qty",
+              "value": "1"
+            },
+            {
+              "output_id": 21,
+              "key": "line_items[3].qty",
+              "value": "1"
+            }
+          ],
+          "reason": "The rate is embedded within the description field for Item 2.",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 14,
+              "key": "line_items[1].description",
+              "value": "GREEN TEA @ 1.00"
+            }
+          ]
         }
       ]
     },
@@ -991,6 +1451,62 @@
               "value": "1 GREEN TEA @ 1.00"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "8302cb18a4889b69d976eae97a11b3d690ac0a714888fe9d43596f782dfc543b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 29,
+              "key": "col3",
+              "value": "1.00 SR"
+            }
+          ],
+          "reason": "Output ID 29 provides the correct amount for Item 2.",
+          "request_id": "b9cac4a857884111c91086310091a414a657433d814bad3d03ffb6e1034569e9"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "a2548d474ceed595677e7c274c4d997e0af26fe2976fe46ed074f64f8ec12a1a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 7,
+              "key": "1 GREEN TEA @ 1.00",
+              "value": "1.00 SR"
+            }
+          ],
+          "reason": "Output ID 7 is already assigned to 'Item 2 — @'. No other candidate.",
+          "request_id": "b136ea2043c91804d9e34621c1d46cf22dc1de518732f2a4cfc71c9d8e575fc9"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "467507b45c0af56b95915d3adad67376ecc4caa3179c2104525e01a10c5970ae",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 12,
+              "key": "Amount[1]",
+              "value": "1.00 SR"
+            }
+          ],
+          "reason": "Output ID 12 correctly provides the total amount '1.00' for Item 2.",
+          "request_id": "ed4a555be9fa44cf5233012c5e8465334e0b9a848a4b4adddb593c68f8a27b9c"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "82af6dfb52552031f2353f242004a7120487457bb0dbc52f7f2c990ec6fd9b45",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 15,
+              "key": "line_items[1].amount",
+              "value": "1"
+            }
+          ],
+          "reason": "Correct amount for Item 2 found in line_items[1].amount.",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9"
         }
       ]
     },
@@ -1080,6 +1596,48 @@
           ],
           "reason": "The quantity '1' is correctly extracted from the item line.",
           "request_id": "1684a0290f2e8e6d87a27ab00d6a63c0f809b338e2d6663c7cace34ec226f2bc"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "8302cb18a4889b69d976eae97a11b3d690ac0a714888fe9d43596f782dfc543b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 30,
+              "key": "Qty Description",
+              "value": "1 GYOZA 5pcs @\n15.00"
+            }
+          ],
+          "reason": "Output ID 30 contains the quantity for Item 3.",
+          "request_id": "b9cac4a857884111c91086310091a414a657433d814bad3d03ffb6e1034569e9"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "467507b45c0af56b95915d3adad67376ecc4caa3179c2104525e01a10c5970ae",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 9,
+              "key": "Qty Description[2]",
+              "value": "1 GYOZA 5pcs @ 15.00"
+            }
+          ],
+          "reason": "Output ID 9 contains the quantity '1' for Item 3.",
+          "request_id": "ed4a555be9fa44cf5233012c5e8465334e0b9a848a4b4adddb593c68f8a27b9c"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "82af6dfb52552031f2353f242004a7120487457bb0dbc52f7f2c990ec6fd9b45",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "line_items[2].qty",
+              "value": "1"
+            }
+          ],
+          "reason": "Correct quantity for Item 3 found in line_items[2].qty.",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9"
         }
       ]
     },
@@ -1176,6 +1734,64 @@
               "value": "1 GYOZA 5pcs @ 15.00"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "8302cb18a4889b69d976eae97a11b3d690ac0a714888fe9d43596f782dfc543b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 30,
+              "key": "Qty Description",
+              "value": "1 GYOZA 5pcs @\n15.00"
+            }
+          ],
+          "reason": "Output ID 30 contains the description for Item 3.",
+          "request_id": "b9cac4a857884111c91086310091a414a657433d814bad3d03ffb6e1034569e9",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 30,
+              "key": "Qty Description",
+              "value": "1 GYOZA 5pcs @\n15.00"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "467507b45c0af56b95915d3adad67376ecc4caa3179c2104525e01a10c5970ae",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 9,
+              "key": "Qty Description[2]",
+              "value": "1 GYOZA 5pcs @ 15.00"
+            }
+          ],
+          "reason": "Output ID 9 contains the complete description 'GYOZA 5pcs' for Item 3.",
+          "request_id": "ed4a555be9fa44cf5233012c5e8465334e0b9a848a4b4adddb593c68f8a27b9c",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 9,
+              "key": "Qty Description[2]",
+              "value": "1 GYOZA 5pcs @ 15.00"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "82af6dfb52552031f2353f242004a7120487457bb0dbc52f7f2c990ec6fd9b45",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 18,
+              "key": "line_items[2].description",
+              "value": "GYOZA 5pcs @ 15.00"
+            }
+          ],
+          "reason": "Output value contains the complete reference description for Item 3.",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9"
         }
       ]
     },
@@ -1359,6 +1975,101 @@
               "value": "1 GYOZA 5pcs @ 15.00"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "8302cb18a4889b69d976eae97a11b3d690ac0a714888fe9d43596f782dfc543b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 30,
+              "key": "Qty Description",
+              "value": "1 GYOZA 5pcs @\n15.00"
+            },
+            {
+              "output_id": 31,
+              "key": "Amount",
+              "value": "15.00 SR"
+            }
+          ],
+          "reason": "Output ID 30 contains the unit price for Item 3.",
+          "request_id": "b9cac4a857884111c91086310091a414a657433d814bad3d03ffb6e1034569e9",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 30,
+              "key": "Qty Description",
+              "value": "1 GYOZA 5pcs @\n15.00"
+            }
+          ]
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "a2548d474ceed595677e7c274c4d997e0af26fe2976fe46ed074f64f8ec12a1a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 8,
+              "key": "1 GYOZA 5pcs @ 15.00",
+              "value": "15.00 SR"
+            }
+          ],
+          "reason": "The unit price '15.00' is explicitly marked with '@' in the key.",
+          "request_id": "b136ea2043c91804d9e34621c1d46cf22dc1de518732f2a4cfc71c9d8e575fc9"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "467507b45c0af56b95915d3adad67376ecc4caa3179c2104525e01a10c5970ae",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 9,
+              "key": "Qty Description[2]",
+              "value": "1 GYOZA 5pcs @ 15.00"
+            },
+            {
+              "output_id": 13,
+              "key": "Amount[2]",
+              "value": "15.00 SR"
+            }
+          ],
+          "reason": "Output ID 9 contains the unit price '15.00' for Item 3.",
+          "request_id": "ed4a555be9fa44cf5233012c5e8465334e0b9a848a4b4adddb593c68f8a27b9c",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 9,
+              "key": "Qty Description[2]",
+              "value": "1 GYOZA 5pcs @ 15.00"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "82af6dfb52552031f2353f242004a7120487457bb0dbc52f7f2c990ec6fd9b45",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 18,
+              "key": "line_items[2].description",
+              "value": "GYOZA 5pcs @ 15.00"
+            },
+            {
+              "output_id": 19,
+              "key": "line_items[2].amount",
+              "value": "15"
+            }
+          ],
+          "reason": "The rate is embedded within the description field for Item 3.",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 18,
+              "key": "line_items[2].description",
+              "value": "GYOZA 5pcs @ 15.00"
+            }
+          ]
         }
       ]
     },
@@ -1483,6 +2194,62 @@
               "value": "1 GYOZA 5pcs @ 15.00"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "8302cb18a4889b69d976eae97a11b3d690ac0a714888fe9d43596f782dfc543b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 31,
+              "key": "Amount",
+              "value": "15.00 SR"
+            }
+          ],
+          "reason": "Output ID 31 provides the correct amount for Item 3.",
+          "request_id": "b9cac4a857884111c91086310091a414a657433d814bad3d03ffb6e1034569e9"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "a2548d474ceed595677e7c274c4d997e0af26fe2976fe46ed074f64f8ec12a1a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 8,
+              "key": "1 GYOZA 5pcs @ 15.00",
+              "value": "15.00 SR"
+            }
+          ],
+          "reason": "Output ID 8 is already assigned to 'Item 3 — @'. No other candidate.",
+          "request_id": "b136ea2043c91804d9e34621c1d46cf22dc1de518732f2a4cfc71c9d8e575fc9"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "467507b45c0af56b95915d3adad67376ecc4caa3179c2104525e01a10c5970ae",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 13,
+              "key": "Amount[2]",
+              "value": "15.00 SR"
+            }
+          ],
+          "reason": "Output ID 13 correctly provides the total amount '15.00' for Item 3.",
+          "request_id": "ed4a555be9fa44cf5233012c5e8465334e0b9a848a4b4adddb593c68f8a27b9c"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "82af6dfb52552031f2353f242004a7120487457bb0dbc52f7f2c990ec6fd9b45",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 19,
+              "key": "line_items[2].amount",
+              "value": "15"
+            }
+          ],
+          "reason": "Correct amount for Item 3 found in line_items[2].amount.",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9"
         }
       ]
     },
@@ -1572,6 +2339,48 @@
           ],
           "reason": "The quantity '1' is correctly extracted from the item line.",
           "request_id": "1684a0290f2e8e6d87a27ab00d6a63c0f809b338e2d6663c7cace34ec226f2bc"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "8302cb18a4889b69d976eae97a11b3d690ac0a714888fe9d43596f782dfc543b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 32,
+              "key": "Qty Description",
+              "value": "1 GARLIC CHAHAN @"
+            }
+          ],
+          "reason": "Output ID 32 contains the quantity for Item 4.",
+          "request_id": "b9cac4a857884111c91086310091a414a657433d814bad3d03ffb6e1034569e9"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "467507b45c0af56b95915d3adad67376ecc4caa3179c2104525e01a10c5970ae",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 10,
+              "key": "Qty Description[3]",
+              "value": "1 GARLIC CHAHAN @ 6.00"
+            }
+          ],
+          "reason": "Output ID 10 contains the quantity '1' for Item 4.",
+          "request_id": "ed4a555be9fa44cf5233012c5e8465334e0b9a848a4b4adddb593c68f8a27b9c"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "82af6dfb52552031f2353f242004a7120487457bb0dbc52f7f2c990ec6fd9b45",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 21,
+              "key": "line_items[3].qty",
+              "value": "1"
+            }
+          ],
+          "reason": "Correct quantity for Item 4 found in line_items[3].qty.",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9"
         }
       ]
     },
@@ -1668,6 +2477,69 @@
               "value": "1 GARLIC CHAHAN @ [T A]"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "8302cb18a4889b69d976eae97a11b3d690ac0a714888fe9d43596f782dfc543b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 15,
+              "key": "[T",
+              "value": "GARLIC CHAHAN @\n6.00 SR"
+            },
+            {
+              "output_id": 32,
+              "key": "Qty Description",
+              "value": "1 GARLIC CHAHAN @"
+            }
+          ],
+          "reason": "Output ID 32 contains the description for Item 4.",
+          "request_id": "b9cac4a857884111c91086310091a414a657433d814bad3d03ffb6e1034569e9",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 32,
+              "key": "Qty Description",
+              "value": "1 GARLIC CHAHAN @"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "467507b45c0af56b95915d3adad67376ecc4caa3179c2104525e01a10c5970ae",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 10,
+              "key": "Qty Description[3]",
+              "value": "1 GARLIC CHAHAN @ 6.00"
+            }
+          ],
+          "reason": "Output ID 10 contains the complete description 'GARLIC CHAHAN' for Item 4.",
+          "request_id": "ed4a555be9fa44cf5233012c5e8465334e0b9a848a4b4adddb593c68f8a27b9c",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 10,
+              "key": "Qty Description[3]",
+              "value": "1 GARLIC CHAHAN @ 6.00"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "82af6dfb52552031f2353f242004a7120487457bb0dbc52f7f2c990ec6fd9b45",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "line_items[3].description",
+              "value": "GARLIC CHAHAN @"
+            }
+          ],
+          "reason": "Output value contains the complete reference description for Item 4.",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9"
         }
       ]
     },
@@ -1770,6 +2642,62 @@
               "value": "1 GARLIC CHAHAN @ [T 6.00 SR"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "8302cb18a4889b69d976eae97a11b3d690ac0a714888fe9d43596f782dfc543b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 34,
+              "key": "col3",
+              "value": "6.00 SR"
+            }
+          ],
+          "reason": "Output ID 34 provides the correct amount for Item 4.",
+          "request_id": "b9cac4a857884111c91086310091a414a657433d814bad3d03ffb6e1034569e9"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "a2548d474ceed595677e7c274c4d997e0af26fe2976fe46ed074f64f8ec12a1a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 9,
+              "key": "1 GARLIC CHAHAN @ [T A]",
+              "value": "6.00 SR"
+            }
+          ],
+          "reason": "The item amount '6.00' is the value for the 'GARLIC CHAHAN' item.",
+          "request_id": "b136ea2043c91804d9e34621c1d46cf22dc1de518732f2a4cfc71c9d8e575fc9"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "467507b45c0af56b95915d3adad67376ecc4caa3179c2104525e01a10c5970ae",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 14,
+              "key": "Amount[3]",
+              "value": "6.00 SR"
+            }
+          ],
+          "reason": "Output ID 14 correctly provides the total amount '6.00' for Item 4.",
+          "request_id": "ed4a555be9fa44cf5233012c5e8465334e0b9a848a4b4adddb593c68f8a27b9c"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "82af6dfb52552031f2353f242004a7120487457bb0dbc52f7f2c990ec6fd9b45",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 23,
+              "key": "line_items[3].amount",
+              "value": "6"
+            }
+          ],
+          "reason": "Correct amount for Item 4 found in line_items[3].amount.",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9"
         }
       ]
     },
@@ -1845,6 +2773,66 @@
               "value": "6.00"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "8302cb18a4889b69d976eae97a11b3d690ac0a714888fe9d43596f782dfc543b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 15,
+              "key": "[T",
+              "value": "GARLIC CHAHAN @\n6.00 SR"
+            },
+            {
+              "output_id": 34,
+              "key": "col3",
+              "value": "6.00 SR"
+            }
+          ],
+          "reason": "No output ID provides the complete and correct GST Summary percentage.",
+          "request_id": "b9cac4a857884111c91086310091a414a657433d814bad3d03ffb6e1034569e9"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "467507b45c0af56b95915d3adad67376ecc4caa3179c2104525e01a10c5970ae",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 10,
+              "key": "Qty Description[3]",
+              "value": "1 GARLIC CHAHAN @ 6.00"
+            },
+            {
+              "output_id": 14,
+              "key": "Amount[3]",
+              "value": "6.00 SR"
+            }
+          ],
+          "reason": "Output ID 22 correctly provides the GST summary percentage '6.00'.",
+          "request_id": "ed4a555be9fa44cf5233012c5e8465334e0b9a848a4b4adddb593c68f8a27b9c",
+          "rejected_because": "selected output is not a value candidate",
+          "gemini_picked": [
+            {
+              "output_id": 22,
+              "key": "%",
+              "value": "6.00"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "82af6dfb52552031f2353f242004a7120487457bb0dbc52f7f2c990ec6fd9b45",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 34,
+              "key": "gst_summary[0].percent",
+              "value": "6"
+            }
+          ],
+          "reason": "Output ID 34 directly matches the GST Summary percentage key and value.",
+          "request_id": "ff35d810463dcceb744693da9a56addfcfc52a5b9772341255d13d7d8e906402"
         }
       ]
     },
@@ -1884,6 +2872,46 @@
               "value": "SR 6.00 50.00 3.00"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "8302cb18a4889b69d976eae97a11b3d690ac0a714888fe9d43596f782dfc543b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 8,
+              "key": "Amount(RM",
+              "value": "50.00"
+            }
+          ],
+          "reason": "Key and value match the reference field exactly.",
+          "request_id": "b9cac4a857884111c91086310091a414a657433d814bad3d03ffb6e1034569e9"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "82af6dfb52552031f2353f242004a7120487457bb0dbc52f7f2c990ec6fd9b45",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 35,
+              "key": "gst_summary[0].amount_rm",
+              "value": "50"
+            }
+          ],
+          "reason": "Output ID 35 directly matches the GST Summary amount key and value.",
+          "request_id": "ff35d810463dcceb744693da9a56addfcfc52a5b9772341255d13d7d8e906402"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "Amount(RM",
+          "value": "50.00",
+          "request_id": "b9cac4a857884111c91086310091a414a657433d814bad3d03ffb6e1034569e9"
+        },
+        {
+          "key": "gst_summary[0].amount_rm",
+          "value": "50",
+          "request_id": "ff35d810463dcceb744693da9a56addfcfc52a5b9772341255d13d7d8e906402"
         }
       ]
     },
@@ -1932,6 +2960,27 @@
           ],
           "reason": "Output 35's key 'GST' is not specific enough for 'GST Summary - SR - Tax(RM)'.",
           "request_id": "52fadff6b1fbc6a1e4e6e4a80a81182c77b9eede4fd2111ed9212b3497a39827"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "82af6dfb52552031f2353f242004a7120487457bb0dbc52f7f2c990ec6fd9b45",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 36,
+              "key": "gst_summary[0].tax_rm",
+              "value": "3"
+            }
+          ],
+          "reason": "Output ID 36 directly matches the GST Summary tax key and value.",
+          "request_id": "ff35d810463dcceb744693da9a56addfcfc52a5b9772341255d13d7d8e906402"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "gst_summary[0].tax_rm",
+          "value": "3",
+          "request_id": "ff35d810463dcceb744693da9a56addfcfc52a5b9772341255d13d7d8e906402"
         }
       ]
     },
@@ -2000,6 +3049,46 @@
               "value": "4 Total : 46.00"
             }
           ]
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "a2548d474ceed595677e7c274c4d997e0af26fe2976fe46ed074f64f8ec12a1a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 10,
+              "key": "4 Total :",
+              "value": "46.00"
+            }
+          ],
+          "reason": "Key 'Total :' directly matches the reference field 'Total' with correct value.",
+          "request_id": "b136ea2043c91804d9e34621c1d46cf22dc1de518732f2a4cfc71c9d8e575fc9"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "82af6dfb52552031f2353f242004a7120487457bb0dbc52f7f2c990ec6fd9b45",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 26,
+              "key": "totals.subtotal",
+              "value": "46"
+            }
+          ],
+          "reason": "Output value and key perfectly match the reference.",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "4 Total :",
+          "value": "46.00",
+          "request_id": "b136ea2043c91804d9e34621c1d46cf22dc1de518732f2a4cfc71c9d8e575fc9"
+        },
+        {
+          "key": "totals.subtotal",
+          "value": "46",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9"
         }
       ]
     },
@@ -2047,6 +3136,27 @@
           ],
           "reason": "Output value contains the complete and correct bill number.",
           "request_id": "1684a0290f2e8e6d87a27ab00d6a63c0f809b338e2d6663c7cace34ec226f2bc"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "82af6dfb52552031f2353f242004a7120487457bb0dbc52f7f2c990ec6fd9b45",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "bill_info.bill_no",
+              "value": "01H-25029"
+            }
+          ],
+          "reason": "Output value and key perfectly match the reference.",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "bill_info.bill_no",
+          "value": "01H-25029",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9"
         }
       ]
     },
@@ -2094,6 +3204,20 @@
           ],
           "reason": "Output value contains the complete and correct table number.",
           "request_id": "1684a0290f2e8e6d87a27ab00d6a63c0f809b338e2d6663c7cace34ec226f2bc"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "82af6dfb52552031f2353f242004a7120487457bb0dbc52f7f2c990ec6fd9b45",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 8,
+              "key": "bill_info.table_no",
+              "value": "S09"
+            }
+          ],
+          "reason": "Output value and key perfectly match the reference.",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9"
         }
       ],
       "synonyms": [
@@ -2101,6 +3225,11 @@
           "key": "table",
           "value": "S09",
           "request_id": "4a719b2df2436505a1d049e44790160344f9d0ab83365891ba22211f09d8e488"
+        },
+        {
+          "key": "bill_info.table_no",
+          "value": "S09",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9"
         }
       ]
     },
@@ -2148,6 +3277,46 @@
           ],
           "reason": "Output value contains the complete and correct date and time.",
           "request_id": "1684a0290f2e8e6d87a27ab00d6a63c0f809b338e2d6663c7cace34ec226f2bc"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "8302cb18a4889b69d976eae97a11b3d690ac0a714888fe9d43596f782dfc543b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "Date\n:",
+              "value": "20/03/2018 6:41:02 PM"
+            }
+          ],
+          "reason": "Key and value match the reference field exactly.",
+          "request_id": "b9cac4a857884111c91086310091a414a657433d814bad3d03ffb6e1034569e9"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "82af6dfb52552031f2353f242004a7120487457bb0dbc52f7f2c990ec6fd9b45",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "bill_info.date",
+              "value": "20/03/2018 6:41:02 PM"
+            }
+          ],
+          "reason": "Output value and key perfectly match the reference.",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "Date\n:",
+          "value": "20/03/2018 6:41:02 PM",
+          "request_id": "b9cac4a857884111c91086310091a414a657433d814bad3d03ffb6e1034569e9"
+        },
+        {
+          "key": "bill_info.date",
+          "value": "20/03/2018 6:41:02 PM",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9"
         }
       ]
     },
@@ -2181,6 +3350,27 @@
           ],
           "reason": "Output value contains the complete and correct GST registration number.",
           "request_id": "1684a0290f2e8e6d87a27ab00d6a63c0f809b338e2d6663c7cace34ec226f2bc"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "82af6dfb52552031f2353f242004a7120487457bb0dbc52f7f2c990ec6fd9b45",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "merchant_info.gst_reg_no",
+              "value": "001126838272"
+            }
+          ],
+          "reason": "Output value and key perfectly match the reference.",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "merchant_info.gst_reg_no",
+          "value": "001126838272",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9"
         }
       ]
     },
@@ -2214,6 +3404,27 @@
           ],
           "reason": "Output value contains the complete and correct cashier name.",
           "request_id": "1684a0290f2e8e6d87a27ab00d6a63c0f809b338e2d6663c7cace34ec226f2bc"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "82af6dfb52552031f2353f242004a7120487457bb0dbc52f7f2c990ec6fd9b45",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 7,
+              "key": "bill_info.cashier",
+              "value": "RESAN"
+            }
+          ],
+          "reason": "Output value and key perfectly match the reference.",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "bill_info.cashier",
+          "value": "RESAN",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9"
         }
       ]
     },
@@ -2247,6 +3458,34 @@
           ],
           "reason": "The total quantity '4' is correctly extracted from the total line.",
           "request_id": "1684a0290f2e8e6d87a27ab00d6a63c0f809b338e2d6663c7cace34ec226f2bc"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "8302cb18a4889b69d976eae97a11b3d690ac0a714888fe9d43596f782dfc543b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 38,
+              "key": "Amount",
+              "value": "Total\n4"
+            }
+          ],
+          "reason": "Output ID 38 contains the total quantity from the table.",
+          "request_id": "b9cac4a857884111c91086310091a414a657433d814bad3d03ffb6e1034569e9"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "82af6dfb52552031f2353f242004a7120487457bb0dbc52f7f2c990ec6fd9b45",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 25,
+              "key": "totals.total_qty",
+              "value": "4"
+            }
+          ],
+          "reason": "Output value and key perfectly match the reference.",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9"
         }
       ]
     },
@@ -2280,6 +3519,27 @@
           ],
           "reason": "The discount amount '(.00)' is correctly extracted.",
           "request_id": "1684a0290f2e8e6d87a27ab00d6a63c0f809b338e2d6663c7cace34ec226f2bc"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "8302cb18a4889b69d976eae97a11b3d690ac0a714888fe9d43596f782dfc543b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 41,
+              "key": "Amount",
+              "value": "(.00)"
+            }
+          ],
+          "reason": "Key and value match the reference field exactly.",
+          "request_id": "b9cac4a857884111c91086310091a414a657433d814bad3d03ffb6e1034569e9"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "Amount",
+          "value": "(.00)",
+          "request_id": "b9cac4a857884111c91086310091a414a657433d814bad3d03ffb6e1034569e9"
         }
       ]
     },
@@ -2313,6 +3573,46 @@
           ],
           "reason": "The service charge '4.00' is correctly extracted.",
           "request_id": "1684a0290f2e8e6d87a27ab00d6a63c0f809b338e2d6663c7cace34ec226f2bc"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "8302cb18a4889b69d976eae97a11b3d690ac0a714888fe9d43596f782dfc543b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 43,
+              "key": "Amount",
+              "value": "4.00"
+            }
+          ],
+          "reason": "Key and value match the reference field exactly.",
+          "request_id": "b9cac4a857884111c91086310091a414a657433d814bad3d03ffb6e1034569e9"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "82af6dfb52552031f2353f242004a7120487457bb0dbc52f7f2c990ec6fd9b45",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 29,
+              "key": "totals.service_charge_amount",
+              "value": "4"
+            }
+          ],
+          "reason": "Output value and key perfectly match the reference.",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "Amount",
+          "value": "4.00",
+          "request_id": "b9cac4a857884111c91086310091a414a657433d814bad3d03ffb6e1034569e9"
+        },
+        {
+          "key": "totals.service_charge_amount",
+          "value": "4",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9"
         }
       ]
     },
@@ -2346,6 +3646,46 @@
           ],
           "reason": "The GST amount '3.00' is correctly extracted.",
           "request_id": "1684a0290f2e8e6d87a27ab00d6a63c0f809b338e2d6663c7cace34ec226f2bc"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "8302cb18a4889b69d976eae97a11b3d690ac0a714888fe9d43596f782dfc543b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 45,
+              "key": "Amount",
+              "value": "3.00"
+            }
+          ],
+          "reason": "Key and value match the reference field exactly.",
+          "request_id": "b9cac4a857884111c91086310091a414a657433d814bad3d03ffb6e1034569e9"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "82af6dfb52552031f2353f242004a7120487457bb0dbc52f7f2c990ec6fd9b45",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 30,
+              "key": "totals.gst",
+              "value": "3"
+            }
+          ],
+          "reason": "Output value and key perfectly match the reference.",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "Amount",
+          "value": "3.00",
+          "request_id": "b9cac4a857884111c91086310091a414a657433d814bad3d03ffb6e1034569e9"
+        },
+        {
+          "key": "totals.gst",
+          "value": "3",
+          "request_id": "e339fb1a33899e332c4e4da257e8aa9fab7e86b65e4d9d325fe30499f9cafcf9"
         }
       ]
     },
@@ -2407,6 +3747,46 @@
               "value": "Grand Total : 53.00"
             }
           ]
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "8302cb18a4889b69d976eae97a11b3d690ac0a714888fe9d43596f782dfc543b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 47,
+              "key": "Amount",
+              "value": "53.00"
+            }
+          ],
+          "reason": "Key and value match the reference field exactly.",
+          "request_id": "b9cac4a857884111c91086310091a414a657433d814bad3d03ffb6e1034569e9"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "82af6dfb52552031f2353f242004a7120487457bb0dbc52f7f2c990ec6fd9b45",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 31,
+              "key": "totals.grand_total",
+              "value": "53"
+            }
+          ],
+          "reason": "Output ID 31 directly matches the Grand Total key and value.",
+          "request_id": "ff35d810463dcceb744693da9a56addfcfc52a5b9772341255d13d7d8e906402"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "Amount",
+          "value": "53.00",
+          "request_id": "b9cac4a857884111c91086310091a414a657433d814bad3d03ffb6e1034569e9"
+        },
+        {
+          "key": "totals.grand_total",
+          "value": "53",
+          "request_id": "ff35d810463dcceb744693da9a56addfcfc52a5b9772341255d13d7d8e906402"
         }
       ]
     },
@@ -2468,6 +3848,27 @@
               "value": "Net Total : 53.00"
             }
           ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "82af6dfb52552031f2353f242004a7120487457bb0dbc52f7f2c990ec6fd9b45",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 32,
+              "key": "totals.net_total",
+              "value": "53"
+            }
+          ],
+          "reason": "Output ID 32 directly matches the Net Total key and value.",
+          "request_id": "ff35d810463dcceb744693da9a56addfcfc52a5b9772341255d13d7d8e906402"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "totals.net_total",
+          "value": "53",
+          "request_id": "ff35d810463dcceb744693da9a56addfcfc52a5b9772341255d13d7d8e906402"
         }
       ]
     }

@@ -82,6 +82,11 @@
           "key": "Business:",
           "value": "+1-506-980-6485",
           "request_id": "02ed2311da6ab07c6ef4b9ba44defb8f76b14aecd39f0290893da1e307054e7a"
+        },
+        {
+          "key": "client_service_information.contact_information.business",
+          "value": "+1-506-980-6485",
+          "request_id": "25675f96d6cc3e90e899ca5ae61d0c596f31db0527b730dfe75577519c0e8b6c"
         }
       ],
       "pairs": [
@@ -105,6 +110,20 @@
           ],
           "reason": "Output contains the complete and correct business contact number.",
           "request_id": "bb952f8a2bbd6f8eb52ff3df788ae83d200eb68f56bf457542237b3219ea95b9"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 141,
+              "key": "client_service_information.contact_information.business",
+              "value": "+1-506-980-6485"
+            }
+          ],
+          "reason": "Output value matches the expected business contact number.",
+          "request_id": "25675f96d6cc3e90e899ca5ae61d0c596f31db0527b730dfe75577519c0e8b6c"
         }
       ]
     },
@@ -146,6 +165,48 @@
               "value": "1 Net Change in Portfolio is the difference between the ending account value and beginning account value after activity."
             }
           ]
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "883b057ab018e42cb001de3fc09b9115767113a0510ab1eb0e3e05b98d946570",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 30,
+              "key": "",
+              "value": "Net Change in Portfolio"
+            }
+          ],
+          "reason": "No output contains the complete footnote text for this field.",
+          "request_id": "20b100a5badc460c27b23a40ed8f49aed9bfc9235aa942537929d8bb4ac3412a"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "a8c281b089b14d1b1327bd49e6650229d0b69decee9bac76fe66abe5b253de24",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 21,
+              "key": "col6",
+              "value": "Net Change in Portfolio"
+            }
+          ],
+          "reason": "No complete and correct value found for the footnote.",
+          "request_id": "ba1f319c88b46f708479b7e20deeec437765ea00d7c503a80ce143bf253e9446"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 24,
+              "key": "account_overview.metrics[7].category",
+              "value": "Net Change in Portfolio"
+            }
+          ],
+          "reason": "Output is only a fragment of the footnote and from a category field.",
+          "request_id": "25675f96d6cc3e90e899ca5ae61d0c596f31db0527b730dfe75577519c0e8b6c"
         }
       ]
     },
@@ -201,6 +262,34 @@
           ],
           "reason": "Value and key match the beginning balance for the current period.",
           "request_id": "a2477c2d3594c20394c3af87383f2eeba33b491798338963244fcdc11faee819"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "45df49ae9d4b5637d4bc4f6c1a0ee26517195ba6ca4e9d636e0f1aa4fa8ac7c4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "BEGINNING BALANCE.Current Period",
+              "value": "$399,316.00"
+            }
+          ],
+          "reason": "Output ID 6 correctly provides the beginning balance for the current period.",
+          "request_id": "63b3e199d1424c0ed54e6a241950fe310afeac248881008273fea38664001b49"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "account_overview.metrics[0].current_period",
+              "value": "399316"
+            }
+          ],
+          "reason": "Output value matches the expected beginning balance for the current period.",
+          "request_id": "25675f96d6cc3e90e899ca5ae61d0c596f31db0527b730dfe75577519c0e8b6c"
         }
       ]
     },
@@ -260,6 +349,34 @@
           ],
           "reason": "Value matches, but the key is too generic for 'Beginning Balance - YTD Period'.",
           "request_id": "a2477c2d3594c20394c3af87383f2eeba33b491798338963244fcdc11faee819"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "45df49ae9d4b5637d4bc4f6c1a0ee26517195ba6ca4e9d636e0f1aa4fa8ac7c4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 7,
+              "key": "BEGINNING BALANCE.YTD Period",
+              "value": "$542,988.00"
+            }
+          ],
+          "reason": "Output ID 7 correctly provides the beginning balance for the YTD period.",
+          "request_id": "63b3e199d1424c0ed54e6a241950fe310afeac248881008273fea38664001b49"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "account_overview.metrics[0].ytd_period",
+              "value": "542988"
+            }
+          ],
+          "reason": "Output value matches the expected beginning balance for the YTD period.",
+          "request_id": "25675f96d6cc3e90e899ca5ae61d0c596f31db0527b730dfe75577519c0e8b6c"
         }
       ]
     },
@@ -310,6 +427,48 @@
           ],
           "reason": "Value and key match the dividend/interest income for the current period.",
           "request_id": "a2477c2d3594c20394c3af87383f2eeba33b491798338963244fcdc11faee819"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "a8c281b089b14d1b1327bd49e6650229d0b69decee9bac76fe66abe5b253de24",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 14,
+              "key": "",
+              "value": "$36,951.35"
+            }
+          ],
+          "reason": "Value matches exactly and is correctly located in the table for Current Period.",
+          "request_id": "ba1f319c88b46f708479b7e20deeec437765ea00d7c503a80ce143bf253e9446"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "45df49ae9d4b5637d4bc4f6c1a0ee26517195ba6ca4e9d636e0f1aa4fa8ac7c4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 8,
+              "key": "Dividend / Interest Income.Current Period",
+              "value": "$36,951.35"
+            }
+          ],
+          "reason": "Output ID 8 correctly provides the dividend/interest income for the current period.",
+          "request_id": "63b3e199d1424c0ed54e6a241950fe310afeac248881008273fea38664001b49"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 7,
+              "key": "account_overview.metrics[1].current_period",
+              "value": "36951.35"
+            }
+          ],
+          "reason": "Output value matches the expected dividend/interest income for the current period.",
+          "request_id": "25675f96d6cc3e90e899ca5ae61d0c596f31db0527b730dfe75577519c0e8b6c"
         }
       ]
     },
@@ -355,6 +514,34 @@
           ],
           "reason": "Correct value for YTD dividend/interest income.",
           "request_id": "bfc660f3b49c6f27642f1b119b9590070b44734e35dcef52f42d546a5f931e0e"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "45df49ae9d4b5637d4bc4f6c1a0ee26517195ba6ca4e9d636e0f1aa4fa8ac7c4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 9,
+              "key": "Dividend / Interest Income.YTD Period",
+              "value": "$54,678.15"
+            }
+          ],
+          "reason": "Output ID 9 correctly provides the dividend/interest income for the YTD period.",
+          "request_id": "63b3e199d1424c0ed54e6a241950fe310afeac248881008273fea38664001b49"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 8,
+              "key": "account_overview.metrics[1].ytd_period",
+              "value": "54678.15"
+            }
+          ],
+          "reason": "Output value matches the expected dividend/interest income for the YTD period.",
+          "request_id": "25675f96d6cc3e90e899ca5ae61d0c596f31db0527b730dfe75577519c0e8b6c"
         }
       ]
     },
@@ -405,6 +592,48 @@
           ],
           "reason": "Value matches, and key is specific to 'Additional Contributions'.",
           "request_id": "a2477c2d3594c20394c3af87383f2eeba33b491798338963244fcdc11faee819"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "a8c281b089b14d1b1327bd49e6650229d0b69decee9bac76fe66abe5b253de24",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 27,
+              "key": "col12",
+              "value": "$0.00"
+            }
+          ],
+          "reason": "Value matches exactly and is correctly located in the table for Current Period.",
+          "request_id": "ba1f319c88b46f708479b7e20deeec437765ea00d7c503a80ce143bf253e9446"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "45df49ae9d4b5637d4bc4f6c1a0ee26517195ba6ca4e9d636e0f1aa4fa8ac7c4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 10,
+              "key": "Additional Contributions.Current Period",
+              "value": "$0.00"
+            }
+          ],
+          "reason": "Output ID 10 correctly provides additional contributions for the current period.",
+          "request_id": "63b3e199d1424c0ed54e6a241950fe310afeac248881008273fea38664001b49"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 10,
+              "key": "account_overview.metrics[2].current_period",
+              "value": "0"
+            }
+          ],
+          "reason": "Output value matches the expected additional contributions for the current period.",
+          "request_id": "25675f96d6cc3e90e899ca5ae61d0c596f31db0527b730dfe75577519c0e8b6c"
         }
       ]
     },
@@ -450,6 +679,48 @@
           ],
           "reason": "Correct value for YTD additional contributions.",
           "request_id": "bfc660f3b49c6f27642f1b119b9590070b44734e35dcef52f42d546a5f931e0e"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "a8c281b089b14d1b1327bd49e6650229d0b69decee9bac76fe66abe5b253de24",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 33,
+              "key": "col18",
+              "value": "$275,922.80\n$73,416.98\n-$\n-$29,207.75\n$53,738.00\n-$233,536.80\n8,144.65"
+            }
+          ],
+          "reason": "Value matches exactly and is correctly located in the table for YTD Period.",
+          "request_id": "ba1f319c88b46f708479b7e20deeec437765ea00d7c503a80ce143bf253e9446"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "45df49ae9d4b5637d4bc4f6c1a0ee26517195ba6ca4e9d636e0f1aa4fa8ac7c4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 11,
+              "key": "Additional Contributions.YTD Period",
+              "value": "$275,922.80"
+            }
+          ],
+          "reason": "Output ID 11 correctly provides additional contributions for the YTD period.",
+          "request_id": "63b3e199d1424c0ed54e6a241950fe310afeac248881008273fea38664001b49"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 11,
+              "key": "account_overview.metrics[2].ytd_period",
+              "value": "275922.8"
+            }
+          ],
+          "reason": "Output value matches the expected additional contributions for the YTD period.",
+          "request_id": "25675f96d6cc3e90e899ca5ae61d0c596f31db0527b730dfe75577519c0e8b6c"
         }
       ]
     },
@@ -486,6 +757,34 @@
           ],
           "reason": "Complete value match with correct key and table context.",
           "request_id": "237ac932dd422164dad23d44dfd62dd20cae538124677d4f81f5322d4fc31e45"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "45df49ae9d4b5637d4bc4f6c1a0ee26517195ba6ca4e9d636e0f1aa4fa8ac7c4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 12,
+              "key": "Tactical Rebalancing.Current Period",
+              "value": "$17,707.92"
+            }
+          ],
+          "reason": "Output ID 12 correctly provides tactical rebalancing for the current period.",
+          "request_id": "63b3e199d1424c0ed54e6a241950fe310afeac248881008273fea38664001b49"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 13,
+              "key": "account_overview.metrics[3].current_period",
+              "value": "17707.92"
+            }
+          ],
+          "reason": "Output value matches the expected tactical rebalancing for the current period.",
+          "request_id": "25675f96d6cc3e90e899ca5ae61d0c596f31db0527b730dfe75577519c0e8b6c"
         }
       ]
     },
@@ -531,6 +830,48 @@
           ],
           "reason": "Correct value for YTD tactical rebalancing.",
           "request_id": "bfc660f3b49c6f27642f1b119b9590070b44734e35dcef52f42d546a5f931e0e"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "a8c281b089b14d1b1327bd49e6650229d0b69decee9bac76fe66abe5b253de24",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 34,
+              "key": "col19",
+              "value": "$73,416.98"
+            }
+          ],
+          "reason": "Value matches exactly and is correctly located in the table for YTD Period.",
+          "request_id": "ba1f319c88b46f708479b7e20deeec437765ea00d7c503a80ce143bf253e9446"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "45df49ae9d4b5637d4bc4f6c1a0ee26517195ba6ca4e9d636e0f1aa4fa8ac7c4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 13,
+              "key": "Tactical Rebalancing.YTD Period",
+              "value": "$73,416.98"
+            }
+          ],
+          "reason": "Output ID 13 correctly provides tactical rebalancing for the YTD period.",
+          "request_id": "63b3e199d1424c0ed54e6a241950fe310afeac248881008273fea38664001b49"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 14,
+              "key": "account_overview.metrics[3].ytd_period",
+              "value": "73416.98"
+            }
+          ],
+          "reason": "Output value matches the expected tactical rebalancing for the YTD period.",
+          "request_id": "25675f96d6cc3e90e899ca5ae61d0c596f31db0527b730dfe75577519c0e8b6c"
         }
       ]
     },
@@ -590,6 +931,62 @@
           ],
           "reason": "Value matches, and key is specific to 'Other - Current Period'.",
           "request_id": "a2477c2d3594c20394c3af87383f2eeba33b491798338963244fcdc11faee819"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "883b057ab018e42cb001de3fc09b9115767113a0510ab1eb0e3e05b98d946570",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "Current Period",
+              "value": "$0.00"
+            }
+          ],
+          "reason": "Output 22 correctly provides the value for 'Other - Current Period'.",
+          "request_id": "20b100a5badc460c27b23a40ed8f49aed9bfc9235aa942537929d8bb4ac3412a"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "a8c281b089b14d1b1327bd49e6650229d0b69decee9bac76fe66abe5b253de24",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 29,
+              "key": "col14",
+              "value": "$0.00"
+            }
+          ],
+          "reason": "Value matches exactly and is correctly located in the table for Current Period.",
+          "request_id": "ba1f319c88b46f708479b7e20deeec437765ea00d7c503a80ce143bf253e9446"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "45df49ae9d4b5637d4bc4f6c1a0ee26517195ba6ca4e9d636e0f1aa4fa8ac7c4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 14,
+              "key": "Other.Current Period",
+              "value": "$0.00"
+            }
+          ],
+          "reason": "Output ID 14 correctly provides other income/expense for the current period.",
+          "request_id": "63b3e199d1424c0ed54e6a241950fe310afeac248881008273fea38664001b49"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 16,
+              "key": "account_overview.metrics[4].current_period",
+              "value": "0"
+            }
+          ],
+          "reason": "Output value matches the expected other amount for the current period.",
+          "request_id": "25675f96d6cc3e90e899ca5ae61d0c596f31db0527b730dfe75577519c0e8b6c"
         }
       ]
     },
@@ -635,6 +1032,48 @@
           ],
           "reason": "Correct value for YTD other.",
           "request_id": "bfc660f3b49c6f27642f1b119b9590070b44734e35dcef52f42d546a5f931e0e"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "a8c281b089b14d1b1327bd49e6650229d0b69decee9bac76fe66abe5b253de24",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 35,
+              "key": "col20",
+              "value": "-$\n8,144.65"
+            }
+          ],
+          "reason": "Value matches exactly and is correctly located in the table for YTD Period.",
+          "request_id": "ba1f319c88b46f708479b7e20deeec437765ea00d7c503a80ce143bf253e9446"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "45df49ae9d4b5637d4bc4f6c1a0ee26517195ba6ca4e9d636e0f1aa4fa8ac7c4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 15,
+              "key": "Other.YTD Period",
+              "value": "-$8,144.65"
+            }
+          ],
+          "reason": "Output ID 15 correctly provides other income/expense for the YTD period.",
+          "request_id": "63b3e199d1424c0ed54e6a241950fe310afeac248881008273fea38664001b49"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "account_overview.metrics[4].ytd_period",
+              "value": "-8144.65"
+            }
+          ],
+          "reason": "Output value matches the expected other amount for the YTD period.",
+          "request_id": "25675f96d6cc3e90e899ca5ae61d0c596f31db0527b730dfe75577519c0e8b6c"
         }
       ]
     },
@@ -694,6 +1133,62 @@
           ],
           "reason": "Value matches, and key is specific to 'Transaction Fees - Current Period'.",
           "request_id": "a2477c2d3594c20394c3af87383f2eeba33b491798338963244fcdc11faee819"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "883b057ab018e42cb001de3fc09b9115767113a0510ab1eb0e3e05b98d946570",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 25,
+              "key": "Current Period",
+              "value": "$0.00"
+            }
+          ],
+          "reason": "Output 25 correctly provides the value for 'Transaction Fees - Current Period'.",
+          "request_id": "20b100a5badc460c27b23a40ed8f49aed9bfc9235aa942537929d8bb4ac3412a"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "a8c281b089b14d1b1327bd49e6650229d0b69decee9bac76fe66abe5b253de24",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 30,
+              "key": "col15",
+              "value": "$0.00"
+            }
+          ],
+          "reason": "Value matches exactly and is correctly located in the table for Current Period.",
+          "request_id": "ba1f319c88b46f708479b7e20deeec437765ea00d7c503a80ce143bf253e9446"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "45df49ae9d4b5637d4bc4f6c1a0ee26517195ba6ca4e9d636e0f1aa4fa8ac7c4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 16,
+              "key": "Transaction Fees.Current Period",
+              "value": "$0.00"
+            }
+          ],
+          "reason": "Output ID 16 correctly provides transaction fees for the current period.",
+          "request_id": "63b3e199d1424c0ed54e6a241950fe310afeac248881008273fea38664001b49"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 19,
+              "key": "account_overview.metrics[5].current_period",
+              "value": "0"
+            }
+          ],
+          "reason": "Output value matches the expected transaction fees for the current period.",
+          "request_id": "25675f96d6cc3e90e899ca5ae61d0c596f31db0527b730dfe75577519c0e8b6c"
         }
       ]
     },
@@ -739,6 +1234,48 @@
           ],
           "reason": "Correct value for YTD transaction fees.",
           "request_id": "bfc660f3b49c6f27642f1b119b9590070b44734e35dcef52f42d546a5f931e0e"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "a8c281b089b14d1b1327bd49e6650229d0b69decee9bac76fe66abe5b253de24",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 36,
+              "key": "col21",
+              "value": "-$29,207.75"
+            }
+          ],
+          "reason": "Value matches exactly and is correctly located in the table for YTD Period.",
+          "request_id": "ba1f319c88b46f708479b7e20deeec437765ea00d7c503a80ce143bf253e9446"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "45df49ae9d4b5637d4bc4f6c1a0ee26517195ba6ca4e9d636e0f1aa4fa8ac7c4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "Transaction Fees.YTD Period",
+              "value": "-$29,207.75"
+            }
+          ],
+          "reason": "Output ID 17 correctly provides transaction fees for the YTD period.",
+          "request_id": "63b3e199d1424c0ed54e6a241950fe310afeac248881008273fea38664001b49"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 20,
+              "key": "account_overview.metrics[5].ytd_period",
+              "value": "-29207.75"
+            }
+          ],
+          "reason": "Output value matches the expected transaction fees for the YTD period.",
+          "request_id": "25675f96d6cc3e90e899ca5ae61d0c596f31db0527b730dfe75577519c0e8b6c"
         }
       ]
     },
@@ -775,6 +1312,48 @@
           ],
           "reason": "Complete value match with correct key and table context.",
           "request_id": "237ac932dd422164dad23d44dfd62dd20cae538124677d4f81f5322d4fc31e45"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "a8c281b089b14d1b1327bd49e6650229d0b69decee9bac76fe66abe5b253de24",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 31,
+              "key": "col16",
+              "value": "$30,822.64"
+            }
+          ],
+          "reason": "Value matches exactly and is correctly located in the table for Current Period.",
+          "request_id": "ba1f319c88b46f708479b7e20deeec437765ea00d7c503a80ce143bf253e9446"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "45df49ae9d4b5637d4bc4f6c1a0ee26517195ba6ca4e9d636e0f1aa4fa8ac7c4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 18,
+              "key": "Realized Capital Gains.Current Period",
+              "value": "$30,822.64"
+            }
+          ],
+          "reason": "Output ID 18 correctly provides realized capital gains for the current period.",
+          "request_id": "63b3e199d1424c0ed54e6a241950fe310afeac248881008273fea38664001b49"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "account_overview.metrics[6].current_period",
+              "value": "30822.64"
+            }
+          ],
+          "reason": "Output value matches the expected realized capital gains for the current period.",
+          "request_id": "25675f96d6cc3e90e899ca5ae61d0c596f31db0527b730dfe75577519c0e8b6c"
         }
       ]
     },
@@ -820,6 +1399,48 @@
           ],
           "reason": "Correct value for YTD realized capital gains.",
           "request_id": "bfc660f3b49c6f27642f1b119b9590070b44734e35dcef52f42d546a5f931e0e"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "a8c281b089b14d1b1327bd49e6650229d0b69decee9bac76fe66abe5b253de24",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 37,
+              "key": "col22",
+              "value": "$53,738.00"
+            }
+          ],
+          "reason": "Value matches exactly and is correctly located in the table for YTD Period.",
+          "request_id": "ba1f319c88b46f708479b7e20deeec437765ea00d7c503a80ce143bf253e9446"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "45df49ae9d4b5637d4bc4f6c1a0ee26517195ba6ca4e9d636e0f1aa4fa8ac7c4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 19,
+              "key": "Realized Capital Gains.YTD Period",
+              "value": "$53,738.00"
+            }
+          ],
+          "reason": "Output ID 19 correctly provides realized capital gains for the YTD period.",
+          "request_id": "63b3e199d1424c0ed54e6a241950fe310afeac248881008273fea38664001b49"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 23,
+              "key": "account_overview.metrics[6].ytd_period",
+              "value": "53738"
+            }
+          ],
+          "reason": "Output value matches the expected realized capital gains for the YTD period.",
+          "request_id": "25675f96d6cc3e90e899ca5ae61d0c596f31db0527b730dfe75577519c0e8b6c"
         }
       ]
     },
@@ -856,6 +1477,34 @@
           ],
           "reason": "Complete value match with correct key and table context.",
           "request_id": "237ac932dd422164dad23d44dfd62dd20cae538124677d4f81f5322d4fc31e45"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "45df49ae9d4b5637d4bc4f6c1a0ee26517195ba6ca4e9d636e0f1aa4fa8ac7c4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 20,
+              "key": "Net Change in Portfolio.Current Period",
+              "value": "-$116,363.19"
+            }
+          ],
+          "reason": "Output ID 20 correctly provides net change in portfolio for the current period.",
+          "request_id": "63b3e199d1424c0ed54e6a241950fe310afeac248881008273fea38664001b49"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 25,
+              "key": "account_overview.metrics[7].current_period",
+              "value": "-116363.19"
+            }
+          ],
+          "reason": "Output value matches the expected net change in portfolio for the current period.",
+          "request_id": "25675f96d6cc3e90e899ca5ae61d0c596f31db0527b730dfe75577519c0e8b6c"
         }
       ]
     },
@@ -901,6 +1550,56 @@
           ],
           "reason": "Correct value for YTD net change in portfolio.",
           "request_id": "bfc660f3b49c6f27642f1b119b9590070b44734e35dcef52f42d546a5f931e0e"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "a8c281b089b14d1b1327bd49e6650229d0b69decee9bac76fe66abe5b253de24",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 33,
+              "key": "col18",
+              "value": "$275,922.80\n$73,416.98\n-$\n-$29,207.75\n$53,738.00\n-$233,536.80\n8,144.65"
+            }
+          ],
+          "reason": "Value matches exactly and is correctly located in the table for YTD Period.",
+          "request_id": "ba1f319c88b46f708479b7e20deeec437765ea00d7c503a80ce143bf253e9446",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 33,
+              "key": "col18",
+              "value": "$275,922.80\n$73,416.98\n-$\n-$29,207.75\n$53,738.00\n-$233,536.80\n8,144.65"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "45df49ae9d4b5637d4bc4f6c1a0ee26517195ba6ca4e9d636e0f1aa4fa8ac7c4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 21,
+              "key": "Net Change in Portfolio.YTD Period",
+              "value": "-$233,536.80"
+            }
+          ],
+          "reason": "Output ID 21 correctly provides net change in portfolio for the YTD period.",
+          "request_id": "63b3e199d1424c0ed54e6a241950fe310afeac248881008273fea38664001b49"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 26,
+              "key": "account_overview.metrics[7].ytd_period",
+              "value": "-233536.8"
+            }
+          ],
+          "reason": "Output value matches the expected net change in portfolio for the YTD period.",
+          "request_id": "25675f96d6cc3e90e899ca5ae61d0c596f31db0527b730dfe75577519c0e8b6c"
         }
       ]
     },
@@ -960,6 +1659,62 @@
           ],
           "reason": "Value matches, and key is specific to 'Withdrawals - Current Period'.",
           "request_id": "a2477c2d3594c20394c3af87383f2eeba33b491798338963244fcdc11faee819"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "883b057ab018e42cb001de3fc09b9115767113a0510ab1eb0e3e05b98d946570",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 34,
+              "key": "Current Period",
+              "value": "$0.00"
+            }
+          ],
+          "reason": "Output 34 correctly provides the value for 'Withdrawals - Current Period'.",
+          "request_id": "20b100a5badc460c27b23a40ed8f49aed9bfc9235aa942537929d8bb4ac3412a"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "a8c281b089b14d1b1327bd49e6650229d0b69decee9bac76fe66abe5b253de24",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 40,
+              "key": "",
+              "value": "$0.00"
+            }
+          ],
+          "reason": "Value matches exactly and is correctly located in the table for Current Period.",
+          "request_id": "ba1f319c88b46f708479b7e20deeec437765ea00d7c503a80ce143bf253e9446"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "45df49ae9d4b5637d4bc4f6c1a0ee26517195ba6ca4e9d636e0f1aa4fa8ac7c4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "Withdrawals.Current Period",
+              "value": "$0.00"
+            }
+          ],
+          "reason": "Output ID 22 correctly provides withdrawals for the current period.",
+          "request_id": "63b3e199d1424c0ed54e6a241950fe310afeac248881008273fea38664001b49"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 28,
+              "key": "account_overview.metrics[8].current_period",
+              "value": "0"
+            }
+          ],
+          "reason": "Output value matches the expected withdrawals for the current period.",
+          "request_id": "25675f96d6cc3e90e899ca5ae61d0c596f31db0527b730dfe75577519c0e8b6c"
         }
       ]
     },
@@ -1005,6 +1760,34 @@
           ],
           "reason": "Correct value for YTD withdrawals.",
           "request_id": "bfc660f3b49c6f27642f1b119b9590070b44734e35dcef52f42d546a5f931e0e"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "45df49ae9d4b5637d4bc4f6c1a0ee26517195ba6ca4e9d636e0f1aa4fa8ac7c4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 23,
+              "key": "Withdrawals.YTD Period",
+              "value": "-$156,408.75"
+            }
+          ],
+          "reason": "Output ID 23 correctly provides withdrawals for the YTD period.",
+          "request_id": "63b3e199d1424c0ed54e6a241950fe310afeac248881008273fea38664001b49"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 29,
+              "key": "account_overview.metrics[8].ytd_period",
+              "value": "-156408.75"
+            }
+          ],
+          "reason": "Output value matches the expected withdrawals for the YTD period.",
+          "request_id": "25675f96d6cc3e90e899ca5ae61d0c596f31db0527b730dfe75577519c0e8b6c"
         }
       ]
     },
@@ -1055,6 +1838,34 @@
           ],
           "reason": "Value and key match the end of period balance for the current period.",
           "request_id": "a2477c2d3594c20394c3af87383f2eeba33b491798338963244fcdc11faee819"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "45df49ae9d4b5637d4bc4f6c1a0ee26517195ba6ca4e9d636e0f1aa4fa8ac7c4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 24,
+              "key": "END OF PERIOD.Current Period",
+              "value": "$368,434.72"
+            }
+          ],
+          "reason": "Output ID 24 correctly provides the end of period balance for the current period.",
+          "request_id": "63b3e199d1424c0ed54e6a241950fe310afeac248881008273fea38664001b49"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 31,
+              "key": "account_overview.metrics[9].current_period",
+              "value": "368434.72"
+            }
+          ],
+          "reason": "Output value matches the expected end of period balance for the current period.",
+          "request_id": "25675f96d6cc3e90e899ca5ae61d0c596f31db0527b730dfe75577519c0e8b6c"
         }
       ]
     },
@@ -1114,6 +1925,34 @@
           ],
           "reason": "Value matches, but the key is too generic for 'End of Period - YTD Period'.",
           "request_id": "a2477c2d3594c20394c3af87383f2eeba33b491798338963244fcdc11faee819"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "45df49ae9d4b5637d4bc4f6c1a0ee26517195ba6ca4e9d636e0f1aa4fa8ac7c4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 25,
+              "key": "END OF PERIOD.YTD Period",
+              "value": "$573,445.98"
+            }
+          ],
+          "reason": "Output ID 25 correctly provides the end of period balance for the YTD period.",
+          "request_id": "63b3e199d1424c0ed54e6a241950fe310afeac248881008273fea38664001b49"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 32,
+              "key": "account_overview.metrics[9].ytd_period",
+              "value": "573445.98"
+            }
+          ],
+          "reason": "Output value matches the expected end of period balance for the YTD period.",
+          "request_id": "25675f96d6cc3e90e899ca5ae61d0c596f31db0527b730dfe75577519c0e8b6c"
         }
       ]
     },
@@ -1140,6 +1979,20 @@
           ],
           "reason": "Output 12 is a table description, not the specific security identifier VTV.",
           "request_id": "bb952f8a2bbd6f8eb52ff3df788ae83d200eb68f56bf457542237b3219ea95b9"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 33,
+              "key": "securities_performance[0].security_identifier",
+              "value": "VTV"
+            }
+          ],
+          "reason": "Output ID 33 correctly provides the security identifier for VTV.",
+          "request_id": "ea18f447da8e610c40b026aa6ec8cf033341f8ea76a12188f30d9b354be04d45"
         }
       ]
     },
@@ -1166,6 +2019,20 @@
           ],
           "reason": "Correct exchange fund for VTV.",
           "request_id": "bfc660f3b49c6f27642f1b119b9590070b44734e35dcef52f42d546a5f931e0e"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 34,
+              "key": "securities_performance[0].exchange_fund",
+              "value": "Vanguard Value ETF"
+            }
+          ],
+          "reason": "Output ID 34 correctly provides the exchange fund name for VTV.",
+          "request_id": "ea18f447da8e610c40b026aa6ec8cf033341f8ea76a12188f30d9b354be04d45"
         }
       ]
     },
@@ -1177,6 +2044,22 @@
           "value": "168.94",
           "request_id": "0145700e1e0fc53c6f96ec8ed7d5ad8264631918b2a67b2735e4ebbf580f910c"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 35,
+              "key": "securities_performance[0].price_last_close",
+              "value": "168.94"
+            }
+          ],
+          "reason": "Output ID 35 correctly provides the price (last close) for VTV.",
+          "request_id": "ea18f447da8e610c40b026aa6ec8cf033341f8ea76a12188f30d9b354be04d45"
+        }
       ]
     },
     "VTV — Price Change (YTD)": {
@@ -1186,6 +2069,22 @@
           "key": "Price Change (YTD)",
           "value": "0.1571",
           "request_id": "0145700e1e0fc53c6f96ec8ed7d5ad8264631918b2a67b2735e4ebbf580f910c"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 36,
+              "key": "securities_performance[0].price_change_ytd",
+              "value": "0.1571"
+            }
+          ],
+          "reason": "Output ID 36 correctly provides the price change (YTD) for VTV.",
+          "request_id": "ea18f447da8e610c40b026aa6ec8cf033341f8ea76a12188f30d9b354be04d45"
         }
       ]
     },
@@ -1197,6 +2096,22 @@
           "value": "1827734",
           "request_id": "0145700e1e0fc53c6f96ec8ed7d5ad8264631918b2a67b2735e4ebbf580f910c"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 37,
+              "key": "securities_performance[0].avg_daily_volume",
+              "value": "1827734"
+            }
+          ],
+          "reason": "Output ID 37 correctly provides the average daily volume for VTV.",
+          "request_id": "ea18f447da8e610c40b026aa6ec8cf033341f8ea76a12188f30d9b354be04d45"
+        }
       ]
     },
     "VTV — One Day Change": {
@@ -1207,6 +2122,22 @@
           "value": "-0.0101",
           "request_id": "0145700e1e0fc53c6f96ec8ed7d5ad8264631918b2a67b2735e4ebbf580f910c"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 38,
+              "key": "securities_performance[0].one_day_change",
+              "value": "-0.0101"
+            }
+          ],
+          "reason": "Output ID 38 correctly provides the one day change for VTV.",
+          "request_id": "ea18f447da8e610c40b026aa6ec8cf033341f8ea76a12188f30d9b354be04d45"
+        }
       ]
     },
     "VTV — Classification": {
@@ -1216,6 +2147,22 @@
           "key": "Classification",
           "value": "Equity",
           "request_id": "0145700e1e0fc53c6f96ec8ed7d5ad8264631918b2a67b2735e4ebbf580f910c"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 39,
+              "key": "securities_performance[0].classification",
+              "value": "Equity"
+            }
+          ],
+          "reason": "Output ID 39 correctly provides the classification for VTV.",
+          "request_id": "ea18f447da8e610c40b026aa6ec8cf033341f8ea76a12188f30d9b354be04d45"
         }
       ]
     },
@@ -1242,6 +2189,20 @@
           ],
           "reason": "Output 12 is a table description, not the specific security identifier VTI.",
           "request_id": "bb952f8a2bbd6f8eb52ff3df788ae83d200eb68f56bf457542237b3219ea95b9"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 40,
+              "key": "securities_performance[1].security_identifier",
+              "value": "VTI"
+            }
+          ],
+          "reason": "Output ID 40 correctly provides the security identifier for VTI.",
+          "request_id": "ea18f447da8e610c40b026aa6ec8cf033341f8ea76a12188f30d9b354be04d45"
         }
       ]
     },
@@ -1268,6 +2229,20 @@
           ],
           "reason": "Correct exchange fund for VTI.",
           "request_id": "bfc660f3b49c6f27642f1b119b9590070b44734e35dcef52f42d546a5f931e0e"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 41,
+              "key": "securities_performance[1].exchange_fund",
+              "value": "Vanguard Total Stock Market ETF"
+            }
+          ],
+          "reason": "Output ID 41 correctly provides the exchange fund name for VTI.",
+          "request_id": "ea18f447da8e610c40b026aa6ec8cf033341f8ea76a12188f30d9b354be04d45"
         }
       ]
     },
@@ -1279,6 +2254,22 @@
           "value": "290.82",
           "request_id": "0145700e1e0fc53c6f96ec8ed7d5ad8264631918b2a67b2735e4ebbf580f910c"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 42,
+              "key": "securities_performance[1].price_last_close",
+              "value": "290.82"
+            }
+          ],
+          "reason": "Output ID 42 correctly provides the price (last close) for VTI.",
+          "request_id": "ea18f447da8e610c40b026aa6ec8cf033341f8ea76a12188f30d9b354be04d45"
+        }
       ]
     },
     "VTI — Price Change (YTD)": {
@@ -1288,6 +2279,22 @@
           "key": "Price Change (YTD)",
           "value": "0.2424",
           "request_id": "0145700e1e0fc53c6f96ec8ed7d5ad8264631918b2a67b2735e4ebbf580f910c"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 43,
+              "key": "securities_performance[1].price_change_ytd",
+              "value": "0.2424"
+            }
+          ],
+          "reason": "Output ID 43 correctly provides the price change (YTD) for VTI.",
+          "request_id": "ea18f447da8e610c40b026aa6ec8cf033341f8ea76a12188f30d9b354be04d45"
         }
       ]
     },
@@ -1299,6 +2306,22 @@
           "value": "3046583",
           "request_id": "0145700e1e0fc53c6f96ec8ed7d5ad8264631918b2a67b2735e4ebbf580f910c"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 44,
+              "key": "securities_performance[1].avg_daily_volume",
+              "value": "3046583"
+            }
+          ],
+          "reason": "Output ID 44 correctly provides the average daily volume for VTI.",
+          "request_id": "ea18f447da8e610c40b026aa6ec8cf033341f8ea76a12188f30d9b354be04d45"
+        }
       ]
     },
     "VTI — One Day Change": {
@@ -1308,6 +2331,22 @@
           "key": "One Day Change",
           "value": "-0.0111",
           "request_id": "0145700e1e0fc53c6f96ec8ed7d5ad8264631918b2a67b2735e4ebbf580f910c"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 45,
+              "key": "securities_performance[1].one_day_change",
+              "value": "-0.0111"
+            }
+          ],
+          "reason": "Output ID 45 correctly provides the one day change for VTI.",
+          "request_id": "ea18f447da8e610c40b026aa6ec8cf033341f8ea76a12188f30d9b354be04d45"
         }
       ]
     },
@@ -1341,6 +2380,20 @@
           ],
           "reason": "Correct classification for VTI.",
           "request_id": "bfc660f3b49c6f27642f1b119b9590070b44734e35dcef52f42d546a5f931e0e"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 46,
+              "key": "securities_performance[1].classification",
+              "value": "Equity"
+            }
+          ],
+          "reason": "Output ID 46 correctly provides the classification for VTI.",
+          "request_id": "ea18f447da8e610c40b026aa6ec8cf033341f8ea76a12188f30d9b354be04d45"
         }
       ]
     },
@@ -1367,6 +2420,20 @@
           ],
           "reason": "Output 12 is a table description, not the specific security identifier VUG.",
           "request_id": "bb952f8a2bbd6f8eb52ff3df788ae83d200eb68f56bf457542237b3219ea95b9"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 47,
+              "key": "securities_performance[2].security_identifier",
+              "value": "VUG"
+            }
+          ],
+          "reason": "Output ID 47 correctly provides the security identifier for VUG.",
+          "request_id": "ea18f447da8e610c40b026aa6ec8cf033341f8ea76a12188f30d9b354be04d45"
         }
       ]
     },
@@ -1393,6 +2460,20 @@
           ],
           "reason": "Correct exchange fund for VUG.",
           "request_id": "bfc660f3b49c6f27642f1b119b9590070b44734e35dcef52f42d546a5f931e0e"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 48,
+              "key": "securities_performance[2].exchange_fund",
+              "value": "Vanguard Growth ETF"
+            }
+          ],
+          "reason": "Output ID 48 correctly provides the exchange fund name for VUG.",
+          "request_id": "ea18f447da8e610c40b026aa6ec8cf033341f8ea76a12188f30d9b354be04d45"
         }
       ]
     },
@@ -1404,6 +2485,22 @@
           "value": "414.19",
           "request_id": "0145700e1e0fc53c6f96ec8ed7d5ad8264631918b2a67b2735e4ebbf580f910c"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 49,
+              "key": "securities_performance[2].price_last_close",
+              "value": "414.19"
+            }
+          ],
+          "reason": "Output ID 49 correctly provides the price (last close) for VUG.",
+          "request_id": "ea18f447da8e610c40b026aa6ec8cf033341f8ea76a12188f30d9b354be04d45"
+        }
       ]
     },
     "VUG — Price Change (YTD)": {
@@ -1413,6 +2510,22 @@
           "key": "Price Change (YTD)",
           "value": "0.339",
           "request_id": "0145700e1e0fc53c6f96ec8ed7d5ad8264631918b2a67b2735e4ebbf580f910c"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 50,
+              "key": "securities_performance[2].price_change_ytd",
+              "value": "0.339"
+            }
+          ],
+          "reason": "Output ID 50 correctly provides the price change (YTD) for VUG.",
+          "request_id": "ea18f447da8e610c40b026aa6ec8cf033341f8ea76a12188f30d9b354be04d45"
         }
       ]
     },
@@ -1424,6 +2537,22 @@
           "value": "1145739",
           "request_id": "0145700e1e0fc53c6f96ec8ed7d5ad8264631918b2a67b2735e4ebbf580f910c"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 51,
+              "key": "securities_performance[2].avg_daily_volume",
+              "value": "1145739"
+            }
+          ],
+          "reason": "Output ID 51 correctly provides the average daily volume for VUG.",
+          "request_id": "ea18f447da8e610c40b026aa6ec8cf033341f8ea76a12188f30d9b354be04d45"
+        }
       ]
     },
     "VUG — One Day Change": {
@@ -1433,6 +2562,22 @@
           "key": "One Day Change",
           "value": "-0.0126",
           "request_id": "0145700e1e0fc53c6f96ec8ed7d5ad8264631918b2a67b2735e4ebbf580f910c"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 52,
+              "key": "securities_performance[2].one_day_change",
+              "value": "-0.0126"
+            }
+          ],
+          "reason": "Output ID 52 correctly provides the one day change for VUG.",
+          "request_id": "ea18f447da8e610c40b026aa6ec8cf033341f8ea76a12188f30d9b354be04d45"
         }
       ]
     },
@@ -1466,6 +2611,20 @@
           ],
           "reason": "Correct classification for VUG.",
           "request_id": "bfc660f3b49c6f27642f1b119b9590070b44734e35dcef52f42d546a5f931e0e"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 53,
+              "key": "securities_performance[2].classification",
+              "value": "Equity"
+            }
+          ],
+          "reason": "Output ID 53 correctly provides the classification for VUG.",
+          "request_id": "ea18f447da8e610c40b026aa6ec8cf033341f8ea76a12188f30d9b354be04d45"
         }
       ]
     },
@@ -1492,6 +2651,20 @@
           ],
           "reason": "Output 12 is a table description, not the specific security identifier VIG.",
           "request_id": "bb952f8a2bbd6f8eb52ff3df788ae83d200eb68f56bf457542237b3219ea95b9"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 54,
+              "key": "securities_performance[3].security_identifier",
+              "value": "VIG"
+            }
+          ],
+          "reason": "Output ID 54 correctly provides the security identifier for VIG.",
+          "request_id": "ea18f447da8e610c40b026aa6ec8cf033341f8ea76a12188f30d9b354be04d45"
         }
       ]
     },
@@ -1518,6 +2691,20 @@
           ],
           "reason": "Correct exchange fund for VIG.",
           "request_id": "bfc660f3b49c6f27642f1b119b9590070b44734e35dcef52f42d546a5f931e0e"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 55,
+              "key": "securities_performance[3].exchange_fund",
+              "value": "Vanguard Dividend Appreciation ETF"
+            }
+          ],
+          "reason": "Output ID 55 correctly provides the exchange fund name for VIG.",
+          "request_id": "ea18f447da8e610c40b026aa6ec8cf033341f8ea76a12188f30d9b354be04d45"
         }
       ]
     },
@@ -1529,6 +2716,22 @@
           "value": "195.8",
           "request_id": "b3196c3ebe40b2e4f0ec8c1e40e01bff8df8a8d81d097d13dda19cabc12a5852"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 56,
+              "key": "securities_performance[3].price_last_close",
+              "value": "195.8"
+            }
+          ],
+          "reason": "Output ID 56 correctly provides the price (last close) for VIG.",
+          "request_id": "ea18f447da8e610c40b026aa6ec8cf033341f8ea76a12188f30d9b354be04d45"
+        }
       ]
     },
     "VIG — Price Change (YTD)": {
@@ -1539,6 +2742,22 @@
           "value": "0.1697",
           "request_id": "b3196c3ebe40b2e4f0ec8c1e40e01bff8df8a8d81d097d13dda19cabc12a5852"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 57,
+              "key": "securities_performance[3].price_change_ytd",
+              "value": "0.1697"
+            }
+          ],
+          "reason": "The output ID 57 correctly provides the complete and accurate value for the VIG Price Change (YTD).",
+          "request_id": "333dfc996980dff3ef4e634f941550897d67946a50f4b74037cbae1089a60b5a"
+        }
       ]
     },
     "VIG — Avg. Daily Volume": {
@@ -1548,6 +2767,22 @@
           "key": "Avg. Daily Volume",
           "value": "965248",
           "request_id": "b3196c3ebe40b2e4f0ec8c1e40e01bff8df8a8d81d097d13dda19cabc12a5852"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 58,
+              "key": "securities_performance[3].avg_daily_volume",
+              "value": "965248"
+            }
+          ],
+          "reason": "The output ID 58 correctly provides the complete and accurate value for the VIG Avg. Daily Volume.",
+          "request_id": "333dfc996980dff3ef4e634f941550897d67946a50f4b74037cbae1089a60b5a"
         }
       ]
     },
@@ -1641,6 +2876,20 @@
           ],
           "reason": "Correct classification for VIG.",
           "request_id": "bfc660f3b49c6f27642f1b119b9590070b44734e35dcef52f42d546a5f931e0e"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 60,
+              "key": "securities_performance[3].classification",
+              "value": "Equity"
+            }
+          ],
+          "reason": "The output ID 60 correctly provides the complete and accurate value for the VIG Classification.",
+          "request_id": "333dfc996980dff3ef4e634f941550897d67946a50f4b74037cbae1089a60b5a"
         }
       ]
     },
@@ -1667,6 +2916,20 @@
           ],
           "reason": "Output 12 is a table description, not the specific security identifier VOO.",
           "request_id": "bb952f8a2bbd6f8eb52ff3df788ae83d200eb68f56bf457542237b3219ea95b9"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 61,
+              "key": "securities_performance[4].security_identifier",
+              "value": "VOO"
+            }
+          ],
+          "reason": "The output ID 61 correctly provides the complete and accurate value for the VOO Security Identifier.",
+          "request_id": "333dfc996980dff3ef4e634f941550897d67946a50f4b74037cbae1089a60b5a"
         }
       ]
     },
@@ -1693,6 +2956,20 @@
           ],
           "reason": "Correct exchange fund for VOO.",
           "request_id": "bfc660f3b49c6f27642f1b119b9590070b44734e35dcef52f42d546a5f931e0e"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 62,
+              "key": "securities_performance[4].exchange_fund",
+              "value": "Vanguard S&P 500 ETF"
+            }
+          ],
+          "reason": "The output ID 62 correctly provides the complete and accurate value for the VOO Exchange Fund.",
+          "request_id": "333dfc996980dff3ef4e634f941550897d67946a50f4b74037cbae1089a60b5a"
         }
       ]
     },
@@ -1704,6 +2981,22 @@
           "value": "540.99",
           "request_id": "994a342831afb92396cd5add9704ce2cdf4790f6bdf38f6a14ce4bc60ef86f93"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 63,
+              "key": "securities_performance[4].price_last_close",
+              "value": "540.99"
+            }
+          ],
+          "reason": "The output ID 63 correctly provides the complete and accurate value for the VOO Price (Last Close).",
+          "request_id": "333dfc996980dff3ef4e634f941550897d67946a50f4b74037cbae1089a60b5a"
+        }
       ]
     },
     "VOO — Price Change (YTD)": {
@@ -1714,6 +3007,22 @@
           "value": "0.2548",
           "request_id": "994a342831afb92396cd5add9704ce2cdf4790f6bdf38f6a14ce4bc60ef86f93"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 64,
+              "key": "securities_performance[4].price_change_ytd",
+              "value": "0.2548"
+            }
+          ],
+          "reason": "The output ID 64 correctly provides the complete and accurate value for the VOO Price Change (YTD).",
+          "request_id": "333dfc996980dff3ef4e634f941550897d67946a50f4b74037cbae1089a60b5a"
+        }
       ]
     },
     "VOO — Avg. Daily Volume": {
@@ -1723,6 +3032,22 @@
           "key": "Avg. Daily Volume",
           "value": "5594505",
           "request_id": "994a342831afb92396cd5add9704ce2cdf4790f6bdf38f6a14ce4bc60ef86f93"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 65,
+              "key": "securities_performance[4].avg_daily_volume",
+              "value": "5594505"
+            }
+          ],
+          "reason": "The output ID 65 correctly provides the complete and accurate value for the VOO Avg. Daily Volume.",
+          "request_id": "333dfc996980dff3ef4e634f941550897d67946a50f4b74037cbae1089a60b5a"
         }
       ]
     },
@@ -1756,6 +3081,20 @@
           ],
           "reason": "Correct one day change for VOO.",
           "request_id": "bfc660f3b49c6f27642f1b119b9590070b44734e35dcef52f42d546a5f931e0e"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 66,
+              "key": "securities_performance[4].one_day_change",
+              "value": "-0.0111"
+            }
+          ],
+          "reason": "The output ID 66 correctly provides the complete and accurate value for the VOO One Day Change.",
+          "request_id": "333dfc996980dff3ef4e634f941550897d67946a50f4b74037cbae1089a60b5a"
         }
       ]
     },
@@ -1789,6 +3128,20 @@
           ],
           "reason": "Correct classification for VOO.",
           "request_id": "bfc660f3b49c6f27642f1b119b9590070b44734e35dcef52f42d546a5f931e0e"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 67,
+              "key": "securities_performance[4].classification",
+              "value": "Equity"
+            }
+          ],
+          "reason": "The output ID 67 correctly provides the complete and accurate value for the VOO Classification.",
+          "request_id": "333dfc996980dff3ef4e634f941550897d67946a50f4b74037cbae1089a60b5a"
         }
       ]
     },
@@ -1829,6 +3182,20 @@
           ],
           "reason": "Output 12 is a table description, not the specific security identifier QQQ.",
           "request_id": "bb952f8a2bbd6f8eb52ff3df788ae83d200eb68f56bf457542237b3219ea95b9"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 68,
+              "key": "securities_performance[5].security_identifier",
+              "value": "QQQ"
+            }
+          ],
+          "reason": "The output ID 68 correctly provides the complete and accurate value for the QQQ Security Identifier.",
+          "request_id": "333dfc996980dff3ef4e634f941550897d67946a50f4b74037cbae1089a60b5a"
         }
       ]
     },
@@ -1874,6 +3241,34 @@
           ],
           "reason": "No output provides the complete exchange fund name for QQQ.",
           "request_id": "bb952f8a2bbd6f8eb52ff3df788ae83d200eb68f56bf457542237b3219ea95b9"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "4d6c916525e49842454c8236dbbe4db878b3ad0cf6d94c0d27c9b58b5354635d",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "title",
+              "value": "Invesco"
+            }
+          ],
+          "reason": "The output 'Invesco' is only a partial match for the expected value.",
+          "request_id": "bb23573a7f914282dc2fcf3b84d7f871c1d973253e48b9c0a174d08e14b1fd4a"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 69,
+              "key": "securities_performance[5].exchange_fund",
+              "value": "Invesco QQQ Trust Series I"
+            }
+          ],
+          "reason": "The output ID 69 correctly provides the complete and accurate value for the QQQ Exchange Fund.",
+          "request_id": "333dfc996980dff3ef4e634f941550897d67946a50f4b74037cbae1089a60b5a"
         }
       ]
     },
@@ -1885,6 +3280,22 @@
           "value": "515.61",
           "request_id": "994a342831afb92396cd5add9704ce2cdf4790f6bdf38f6a14ce4bc60ef86f93"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 70,
+              "key": "securities_performance[5].price_last_close",
+              "value": "515.61"
+            }
+          ],
+          "reason": "The output ID 70 correctly provides the complete and accurate value for the QQQ Price (Last Close).",
+          "request_id": "333dfc996980dff3ef4e634f941550897d67946a50f4b74037cbae1089a60b5a"
+        }
       ]
     },
     "QQQ — Price Change (YTD)": {
@@ -1894,6 +3305,22 @@
           "key": "Price Change (YTD)",
           "value": "0.2665",
           "request_id": "994a342831afb92396cd5add9704ce2cdf4790f6bdf38f6a14ce4bc60ef86f93"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 71,
+              "key": "securities_performance[5].price_change_ytd",
+              "value": "0.2665"
+            }
+          ],
+          "reason": "The output ID 71 correctly provides the complete and accurate value for the QQQ Price Change (YTD).",
+          "request_id": "333dfc996980dff3ef4e634f941550897d67946a50f4b74037cbae1089a60b5a"
         }
       ]
     },
@@ -1905,6 +3332,22 @@
           "value": "29009270",
           "request_id": "994a342831afb92396cd5add9704ce2cdf4790f6bdf38f6a14ce4bc60ef86f93"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 72,
+              "key": "securities_performance[5].avg_daily_volume",
+              "value": "29009270"
+            }
+          ],
+          "reason": "The output ID 72 correctly provides the complete and accurate value for the QQQ Avg. Daily Volume.",
+          "request_id": "333dfc996980dff3ef4e634f941550897d67946a50f4b74037cbae1089a60b5a"
+        }
       ]
     },
     "QQQ — One Day Change": {
@@ -1914,6 +3357,22 @@
           "key": "One Day Change",
           "value": "-0.0133",
           "request_id": "994a342831afb92396cd5add9704ce2cdf4790f6bdf38f6a14ce4bc60ef86f93"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 73,
+              "key": "securities_performance[5].one_day_change",
+              "value": "-0.0133"
+            }
+          ],
+          "reason": "The output ID 73 correctly provides the complete and accurate value for the QQQ One Day Change.",
+          "request_id": "333dfc996980dff3ef4e634f941550897d67946a50f4b74037cbae1089a60b5a"
         }
       ]
     },
@@ -1992,6 +3451,20 @@
           ],
           "reason": "All candidate output IDs are already assigned to other fields.",
           "request_id": "79b40b6c64467be04bedd879ef56485866dcf530d6bddc43cefd1921ebc49e48"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 74,
+              "key": "securities_performance[5].classification",
+              "value": "Equity"
+            }
+          ],
+          "reason": "The output ID 74 correctly provides the complete and accurate value for the QQQ Classification.",
+          "request_id": "333dfc996980dff3ef4e634f941550897d67946a50f4b74037cbae1089a60b5a"
         }
       ]
     },
@@ -2018,6 +3491,20 @@
           ],
           "reason": "Output 12 is a table description, not the specific security identifier IWF.",
           "request_id": "bb952f8a2bbd6f8eb52ff3df788ae83d200eb68f56bf457542237b3219ea95b9"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 75,
+              "key": "securities_performance[6].security_identifier",
+              "value": "IWF"
+            }
+          ],
+          "reason": "The output ID 75 correctly provides the complete and accurate value for the IWF Security Identifier.",
+          "request_id": "333dfc996980dff3ef4e634f941550897d67946a50f4b74037cbae1089a60b5a"
         }
       ]
     },
@@ -2044,6 +3531,20 @@
           ],
           "reason": "Output ID 61 correctly provides the complete exchange fund name for IWF.",
           "request_id": "79b40b6c64467be04bedd879ef56485866dcf530d6bddc43cefd1921ebc49e48"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 76,
+              "key": "securities_performance[6].exchange_fund",
+              "value": "iShares Russell 1000 Growth ETF"
+            }
+          ],
+          "reason": "The output ID 76 correctly provides the complete and accurate value for the IWF Exchange Fund.",
+          "request_id": "333dfc996980dff3ef4e634f941550897d67946a50f4b74037cbae1089a60b5a"
         }
       ]
     },
@@ -2055,6 +3556,22 @@
           "value": "405.2",
           "request_id": "994a342831afb92396cd5add9704ce2cdf4790f6bdf38f6a14ce4bc60ef86f93"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 77,
+              "key": "securities_performance[6].price_last_close",
+              "value": "405.2"
+            }
+          ],
+          "reason": "The output ID 77 correctly provides the complete and accurate value for the IWF Price (Last Close).",
+          "request_id": "333dfc996980dff3ef4e634f941550897d67946a50f4b74037cbae1089a60b5a"
+        }
       ]
     },
     "IWF — Price Change (YTD)": {
@@ -2064,6 +3581,22 @@
           "key": "Price Change (YTD)",
           "value": "0.3432",
           "request_id": "994a342831afb92396cd5add9704ce2cdf4790f6bdf38f6a14ce4bc60ef86f93"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 78,
+              "key": "securities_performance[6].price_change_ytd",
+              "value": "0.3432"
+            }
+          ],
+          "reason": "The output ID 78 correctly provides the complete and accurate value for the IWF Price Change (YTD).",
+          "request_id": "333dfc996980dff3ef4e634f941550897d67946a50f4b74037cbae1089a60b5a"
         }
       ]
     },
@@ -2075,6 +3608,22 @@
           "value": "1349642",
           "request_id": "994a342831afb92396cd5add9704ce2cdf4790f6bdf38f6a14ce4bc60ef86f93"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 79,
+              "key": "securities_performance[6].avg_daily_volume",
+              "value": "1349642"
+            }
+          ],
+          "reason": "The output ID 79 correctly provides the complete and accurate value for the IWF Avg. Daily Volume.",
+          "request_id": "333dfc996980dff3ef4e634f941550897d67946a50f4b74037cbae1089a60b5a"
+        }
       ]
     },
     "IWF — One Day Change": {
@@ -2084,6 +3633,22 @@
           "key": "One Day Change",
           "value": "-0.0119",
           "request_id": "994a342831afb92396cd5add9704ce2cdf4790f6bdf38f6a14ce4bc60ef86f93"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 80,
+              "key": "securities_performance[6].one_day_change",
+              "value": "-0.0119"
+            }
+          ],
+          "reason": "The output ID 80 correctly provides the complete and accurate value for the IWF One Day Change.",
+          "request_id": "333dfc996980dff3ef4e634f941550897d67946a50f4b74037cbae1089a60b5a"
         }
       ]
     },
@@ -2162,6 +3727,20 @@
           ],
           "reason": "All candidate output IDs are already assigned to other fields.",
           "request_id": "79b40b6c64467be04bedd879ef56485866dcf530d6bddc43cefd1921ebc49e48"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 81,
+              "key": "securities_performance[6].classification",
+              "value": "Equity"
+            }
+          ],
+          "reason": "The output ID correctly provides the classification for IWF as Equity.",
+          "request_id": "556609d9facfacda83ab8c998f1f6c6a0c537ff71355ace976e93819a2604ee2"
         }
       ]
     },
@@ -2188,6 +3767,20 @@
           ],
           "reason": "Output 12 is a table description, not the specific security identifier VGT.",
           "request_id": "bb952f8a2bbd6f8eb52ff3df788ae83d200eb68f56bf457542237b3219ea95b9"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 82,
+              "key": "securities_performance[7].security_identifier",
+              "value": "VGT"
+            }
+          ],
+          "reason": "The output ID correctly provides the security identifier for VGT.",
+          "request_id": "556609d9facfacda83ab8c998f1f6c6a0c537ff71355ace976e93819a2604ee2"
         }
       ]
     },
@@ -2214,6 +3807,20 @@
           ],
           "reason": "Output ID 67 correctly provides the complete exchange fund name for VGT.",
           "request_id": "79b40b6c64467be04bedd879ef56485866dcf530d6bddc43cefd1921ebc49e48"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 83,
+              "key": "securities_performance[7].exchange_fund",
+              "value": "Vanguard Information Technology ETF"
+            }
+          ],
+          "reason": "The output ID correctly provides the exchange fund name for VGT.",
+          "request_id": "556609d9facfacda83ab8c998f1f6c6a0c537ff71355ace976e93819a2604ee2"
         }
       ]
     },
@@ -2225,6 +3832,22 @@
           "value": "627.57",
           "request_id": "994a342831afb92396cd5add9704ce2cdf4790f6bdf38f6a14ce4bc60ef86f93"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 84,
+              "key": "securities_performance[7].price_last_close",
+              "value": "627.57"
+            }
+          ],
+          "reason": "The output ID correctly provides the price (last close) for VGT.",
+          "request_id": "556609d9facfacda83ab8c998f1f6c6a0c537ff71355ace976e93819a2604ee2"
+        }
       ]
     },
     "VGT — Price Change (YTD)": {
@@ -2234,6 +3857,22 @@
           "key": "Price Change (YTD)",
           "value": "0.305",
           "request_id": "994a342831afb92396cd5add9704ce2cdf4790f6bdf38f6a14ce4bc60ef86f93"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 85,
+              "key": "securities_performance[7].price_change_ytd",
+              "value": "0.305"
+            }
+          ],
+          "reason": "The output ID correctly provides the price change (YTD) for VGT.",
+          "request_id": "556609d9facfacda83ab8c998f1f6c6a0c537ff71355ace976e93819a2604ee2"
         }
       ]
     },
@@ -2245,6 +3884,22 @@
           "value": "453405",
           "request_id": "994a342831afb92396cd5add9704ce2cdf4790f6bdf38f6a14ce4bc60ef86f93"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 86,
+              "key": "securities_performance[7].avg_daily_volume",
+              "value": "453405"
+            }
+          ],
+          "reason": "The output ID correctly provides the average daily volume for VGT.",
+          "request_id": "556609d9facfacda83ab8c998f1f6c6a0c537ff71355ace976e93819a2604ee2"
+        }
       ]
     },
     "VGT — One Day Change": {
@@ -2254,6 +3909,22 @@
           "key": "One Day Change",
           "value": "-0.0125",
           "request_id": "994a342831afb92396cd5add9704ce2cdf4790f6bdf38f6a14ce4bc60ef86f93"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 87,
+              "key": "securities_performance[7].one_day_change",
+              "value": "-0.0125"
+            }
+          ],
+          "reason": "The output ID correctly provides the one day change for VGT.",
+          "request_id": "556609d9facfacda83ab8c998f1f6c6a0c537ff71355ace976e93819a2604ee2"
         }
       ]
     },
@@ -2332,6 +4003,20 @@
           ],
           "reason": "All candidate output IDs are already assigned to other fields.",
           "request_id": "79b40b6c64467be04bedd879ef56485866dcf530d6bddc43cefd1921ebc49e48"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 88,
+              "key": "securities_performance[7].classification",
+              "value": "Equity"
+            }
+          ],
+          "reason": "The output ID correctly provides the classification for VGT as Equity.",
+          "request_id": "556609d9facfacda83ab8c998f1f6c6a0c537ff71355ace976e93819a2604ee2"
         }
       ]
     },
@@ -2358,6 +4043,20 @@
           ],
           "reason": "Output 12 is a table description, not the specific security identifier VWO.",
           "request_id": "bb952f8a2bbd6f8eb52ff3df788ae83d200eb68f56bf457542237b3219ea95b9"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 89,
+              "key": "securities_performance[8].security_identifier",
+              "value": "VWO"
+            }
+          ],
+          "reason": "The output ID correctly provides the security identifier for VWO.",
+          "request_id": "556609d9facfacda83ab8c998f1f6c6a0c537ff71355ace976e93819a2604ee2"
         }
       ]
     },
@@ -2384,6 +4083,20 @@
           ],
           "reason": "Output ID 73 correctly provides the complete exchange fund name for VWO.",
           "request_id": "79b40b6c64467be04bedd879ef56485866dcf530d6bddc43cefd1921ebc49e48"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 90,
+              "key": "securities_performance[8].exchange_fund",
+              "value": "Vanguard FTSE Emerging Markets ETF"
+            }
+          ],
+          "reason": "The output ID correctly provides the exchange fund name for VWO.",
+          "request_id": "556609d9facfacda83ab8c998f1f6c6a0c537ff71355ace976e93819a2604ee2"
         }
       ]
     },
@@ -2395,6 +4108,22 @@
           "value": "44.11",
           "request_id": "994a342831afb92396cd5add9704ce2cdf4790f6bdf38f6a14ce4bc60ef86f93"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 91,
+              "key": "securities_performance[8].price_last_close",
+              "value": "44.11"
+            }
+          ],
+          "reason": "The output ID correctly provides the price (last close) for VWO.",
+          "request_id": "556609d9facfacda83ab8c998f1f6c6a0c537ff71355ace976e93819a2604ee2"
+        }
       ]
     },
     "VWO — Price Change (YTD)": {
@@ -2404,6 +4133,22 @@
           "key": "Price Change (YTD)",
           "value": "0.1076",
           "request_id": "994a342831afb92396cd5add9704ce2cdf4790f6bdf38f6a14ce4bc60ef86f93"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 92,
+              "key": "securities_performance[8].price_change_ytd",
+              "value": "0.1076"
+            }
+          ],
+          "reason": "The output ID correctly provides the price change (YTD) for VWO.",
+          "request_id": "556609d9facfacda83ab8c998f1f6c6a0c537ff71355ace976e93819a2604ee2"
         }
       ]
     },
@@ -2415,6 +4160,22 @@
           "value": "8214263",
           "request_id": "994a342831afb92396cd5add9704ce2cdf4790f6bdf38f6a14ce4bc60ef86f93"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 93,
+              "key": "securities_performance[8].avg_daily_volume",
+              "value": "8214263"
+            }
+          ],
+          "reason": "The output ID correctly provides the average daily volume for VWO.",
+          "request_id": "556609d9facfacda83ab8c998f1f6c6a0c537ff71355ace976e93819a2604ee2"
+        }
       ]
     },
     "VWO — One Day Change": {
@@ -2424,6 +4185,22 @@
           "key": "One Day Change",
           "value": "-0.0088",
           "request_id": "994a342831afb92396cd5add9704ce2cdf4790f6bdf38f6a14ce4bc60ef86f93"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 94,
+              "key": "securities_performance[8].one_day_change",
+              "value": "-0.0088"
+            }
+          ],
+          "reason": "The output ID correctly provides the one day change for VWO.",
+          "request_id": "556609d9facfacda83ab8c998f1f6c6a0c537ff71355ace976e93819a2604ee2"
         }
       ]
     },
@@ -2502,6 +4279,20 @@
           ],
           "reason": "All candidate output IDs are already assigned to other fields.",
           "request_id": "79b40b6c64467be04bedd879ef56485866dcf530d6bddc43cefd1921ebc49e48"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 95,
+              "key": "securities_performance[8].classification",
+              "value": "Equity"
+            }
+          ],
+          "reason": "The output ID correctly provides the classification for VWO as Equity.",
+          "request_id": "556609d9facfacda83ab8c998f1f6c6a0c537ff71355ace976e93819a2604ee2"
         }
       ]
     },
@@ -2528,6 +4319,20 @@
           ],
           "reason": "Output 12 is a table description, not the specific security identifier IVV.",
           "request_id": "bb952f8a2bbd6f8eb52ff3df788ae83d200eb68f56bf457542237b3219ea95b9"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 96,
+              "key": "securities_performance[9].security_identifier",
+              "value": "IVV"
+            }
+          ],
+          "reason": "The output ID correctly provides the security identifier for IVV.",
+          "request_id": "556609d9facfacda83ab8c998f1f6c6a0c537ff71355ace976e93819a2604ee2"
         }
       ]
     },
@@ -2554,6 +4359,20 @@
           ],
           "reason": "Output ID 79 correctly provides the complete exchange fund name for IVV.",
           "request_id": "79b40b6c64467be04bedd879ef56485866dcf530d6bddc43cefd1921ebc49e48"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 97,
+              "key": "securities_performance[9].exchange_fund",
+              "value": "iShares Core S&P 500 ETF"
+            }
+          ],
+          "reason": "The output ID correctly provides the exchange fund name for IVV.",
+          "request_id": "556609d9facfacda83ab8c998f1f6c6a0c537ff71355ace976e93819a2604ee2"
         }
       ]
     },
@@ -2565,6 +4384,22 @@
           "value": "590.98",
           "request_id": "994a342831afb92396cd5add9704ce2cdf4790f6bdf38f6a14ce4bc60ef86f93"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 98,
+              "key": "securities_performance[9].price_last_close",
+              "value": "590.98"
+            }
+          ],
+          "reason": "The output ID correctly provides the price (last close) for IVV.",
+          "request_id": "556609d9facfacda83ab8c998f1f6c6a0c537ff71355ace976e93819a2604ee2"
+        }
       ]
     },
     "IVV — Price Change (YTD)": {
@@ -2575,6 +4410,22 @@
           "value": "0.2542",
           "request_id": "2659fe32890dce196006409d755706be73e54227511b786b1e4f0f8f8e4a378f"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 99,
+              "key": "securities_performance[9].price_change_ytd",
+              "value": "0.2542"
+            }
+          ],
+          "reason": "The output ID correctly provides the price change (YTD) for IVV.",
+          "request_id": "556609d9facfacda83ab8c998f1f6c6a0c537ff71355ace976e93819a2604ee2"
+        }
       ]
     },
     "IVV — Avg. Daily Volume": {
@@ -2584,6 +4435,22 @@
           "key": "Avg. Daily Volume",
           "value": "5875330",
           "request_id": "2659fe32890dce196006409d755706be73e54227511b786b1e4f0f8f8e4a378f"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 100,
+              "key": "securities_performance[9].avg_daily_volume",
+              "value": "5875330"
+            }
+          ],
+          "reason": "The output ID correctly provides the average daily volume for IVV.",
+          "request_id": "556609d9facfacda83ab8c998f1f6c6a0c537ff71355ace976e93819a2604ee2"
         }
       ]
     },
@@ -2662,6 +4529,20 @@
           ],
           "reason": "All candidate output IDs are already assigned to other fields.",
           "request_id": "79b40b6c64467be04bedd879ef56485866dcf530d6bddc43cefd1921ebc49e48"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 102,
+              "key": "securities_performance[9].classification",
+              "value": "Equity"
+            }
+          ],
+          "reason": "The output ID correctly provides the classification for IVV as Equity.",
+          "request_id": "556609d9facfacda83ab8c998f1f6c6a0c537ff71355ace976e93819a2604ee2"
         }
       ]
     },
@@ -2688,6 +4569,20 @@
           ],
           "reason": "Output 12 is a table description, not the specific security identifier VXUS.",
           "request_id": "bb952f8a2bbd6f8eb52ff3df788ae83d200eb68f56bf457542237b3219ea95b9"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 103,
+              "key": "securities_performance[10].security_identifier",
+              "value": "VXUS"
+            }
+          ],
+          "reason": "The output ID correctly provides the security identifier for VXUS.",
+          "request_id": "556609d9facfacda83ab8c998f1f6c6a0c537ff71355ace976e93819a2604ee2"
         }
       ]
     },
@@ -2714,6 +4609,20 @@
           ],
           "reason": "Output ID 85 correctly provides the complete exchange fund name for VXUS.",
           "request_id": "79b40b6c64467be04bedd879ef56485866dcf530d6bddc43cefd1921ebc49e48"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 104,
+              "key": "securities_performance[10].exchange_fund",
+              "value": "Vanguard Total International Stock ETF"
+            }
+          ],
+          "reason": "The output ID correctly provides the exchange fund name for VXUS.",
+          "request_id": "556609d9facfacda83ab8c998f1f6c6a0c537ff71355ace976e93819a2604ee2"
         }
       ]
     },
@@ -2725,6 +4634,22 @@
           "value": "59",
           "request_id": "2659fe32890dce196006409d755706be73e54227511b786b1e4f0f8f8e4a378f"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 105,
+              "key": "securities_performance[10].price_last_close",
+              "value": "59"
+            }
+          ],
+          "reason": "Output ID 105 correctly provides the 'Price (Last Close)' for VXUS.",
+          "request_id": "42b73959074d544e754381f4fffdc8d54c2791441dcf140705dc8f96838139e5"
+        }
       ]
     },
     "VXUS — Price Change (YTD)": {
@@ -2734,6 +4659,22 @@
           "key": "Price Change (YTD)",
           "value": "0.052",
           "request_id": "2659fe32890dce196006409d755706be73e54227511b786b1e4f0f8f8e4a378f"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 106,
+              "key": "securities_performance[10].price_change_ytd",
+              "value": "0.052"
+            }
+          ],
+          "reason": "Output ID 106 correctly provides the 'Price Change (YTD)' for VXUS.",
+          "request_id": "42b73959074d544e754381f4fffdc8d54c2791441dcf140705dc8f96838139e5"
         }
       ]
     },
@@ -2745,6 +4686,22 @@
           "value": "3544059",
           "request_id": "2659fe32890dce196006409d755706be73e54227511b786b1e4f0f8f8e4a378f"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 107,
+              "key": "securities_performance[10].avg_daily_volume",
+              "value": "3544059"
+            }
+          ],
+          "reason": "Output ID 107 correctly provides the 'Avg. Daily Volume' for VXUS.",
+          "request_id": "42b73959074d544e754381f4fffdc8d54c2791441dcf140705dc8f96838139e5"
+        }
       ]
     },
     "VXUS — One Day Change": {
@@ -2754,6 +4711,22 @@
           "key": "One Day Change",
           "value": "-0.0067",
           "request_id": "2659fe32890dce196006409d755706be73e54227511b786b1e4f0f8f8e4a378f"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 108,
+              "key": "securities_performance[10].one_day_change",
+              "value": "-0.0067"
+            }
+          ],
+          "reason": "Output ID 108 correctly provides the 'One Day Change' for VXUS.",
+          "request_id": "42b73959074d544e754381f4fffdc8d54c2791441dcf140705dc8f96838139e5"
         }
       ]
     },
@@ -2832,6 +4805,20 @@
           ],
           "reason": "All candidate output IDs are already assigned to other fields.",
           "request_id": "79b40b6c64467be04bedd879ef56485866dcf530d6bddc43cefd1921ebc49e48"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 109,
+              "key": "securities_performance[10].classification",
+              "value": "Equity"
+            }
+          ],
+          "reason": "Output ID 109 correctly provides the 'Classification' for VXUS.",
+          "request_id": "42b73959074d544e754381f4fffdc8d54c2791441dcf140705dc8f96838139e5"
         }
       ]
     },
@@ -2858,6 +4845,20 @@
           ],
           "reason": "Output 12 is a table description, not the specific security identifier IJR.",
           "request_id": "bb952f8a2bbd6f8eb52ff3df788ae83d200eb68f56bf457542237b3219ea95b9"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 110,
+              "key": "securities_performance[11].security_identifier",
+              "value": "IJR"
+            }
+          ],
+          "reason": "Output ID 110 correctly provides the 'Security Identifier' for IJR.",
+          "request_id": "42b73959074d544e754381f4fffdc8d54c2791441dcf140705dc8f96838139e5"
         }
       ]
     },
@@ -2884,6 +4885,20 @@
           ],
           "reason": "Output ID 91 correctly provides the complete exchange fund name for IJR.",
           "request_id": "79b40b6c64467be04bedd879ef56485866dcf530d6bddc43cefd1921ebc49e48"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 111,
+              "key": "securities_performance[11].exchange_fund",
+              "value": "iShares Core S&P Small-Cap ETF"
+            }
+          ],
+          "reason": "Output ID 111 correctly provides the 'Exchange Fund' for IJR.",
+          "request_id": "42b73959074d544e754381f4fffdc8d54c2791441dcf140705dc8f96838139e5"
         }
       ]
     },
@@ -2895,6 +4910,22 @@
           "value": "114.97",
           "request_id": "2659fe32890dce196006409d755706be73e54227511b786b1e4f0f8f8e4a378f"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 112,
+              "key": "securities_performance[11].price_last_close",
+              "value": "114.97"
+            }
+          ],
+          "reason": "Output ID 112 correctly provides the 'Price (Last Close)' for IJR.",
+          "request_id": "42b73959074d544e754381f4fffdc8d54c2791441dcf140705dc8f96838139e5"
+        }
       ]
     },
     "IJR — Price Change (YTD)": {
@@ -2904,6 +4935,22 @@
           "key": "Price Change (YTD)",
           "value": "0.0839",
           "request_id": "2659fe32890dce196006409d755706be73e54227511b786b1e4f0f8f8e4a378f"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 113,
+              "key": "securities_performance[11].price_change_ytd",
+              "value": "0.0839"
+            }
+          ],
+          "reason": "Output ID 113 correctly provides the 'Price Change (YTD)' for IJR.",
+          "request_id": "42b73959074d544e754381f4fffdc8d54c2791441dcf140705dc8f96838139e5"
         }
       ]
     },
@@ -2915,6 +4962,22 @@
           "value": "3509577",
           "request_id": "2659fe32890dce196006409d755706be73e54227511b786b1e4f0f8f8e4a378f"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 114,
+              "key": "securities_performance[11].avg_daily_volume",
+              "value": "3509577"
+            }
+          ],
+          "reason": "Output ID 114 correctly provides the 'Avg. Daily Volume' for IJR.",
+          "request_id": "42b73959074d544e754381f4fffdc8d54c2791441dcf140705dc8f96838139e5"
+        }
       ]
     },
     "IJR — One Day Change": {
@@ -2924,6 +4987,22 @@
           "key": "One Day Change",
           "value": "-0.0072",
           "request_id": "2659fe32890dce196006409d755706be73e54227511b786b1e4f0f8f8e4a378f"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 115,
+              "key": "securities_performance[11].one_day_change",
+              "value": "-0.0072"
+            }
+          ],
+          "reason": "Output ID 115 correctly provides the 'One Day Change' for IJR.",
+          "request_id": "42b73959074d544e754381f4fffdc8d54c2791441dcf140705dc8f96838139e5"
         }
       ]
     },
@@ -3002,6 +5081,20 @@
           ],
           "reason": "All candidate output IDs are already assigned to other fields.",
           "request_id": "79b40b6c64467be04bedd879ef56485866dcf530d6bddc43cefd1921ebc49e48"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 116,
+              "key": "securities_performance[11].classification",
+              "value": "Equity"
+            }
+          ],
+          "reason": "Output ID 116 correctly provides the 'Classification' for IJR.",
+          "request_id": "42b73959074d544e754381f4fffdc8d54c2791441dcf140705dc8f96838139e5"
         }
       ]
     },
@@ -3028,6 +5121,20 @@
           ],
           "reason": "Output 12 is a table description, not the specific security identifier IJH.",
           "request_id": "bb952f8a2bbd6f8eb52ff3df788ae83d200eb68f56bf457542237b3219ea95b9"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 117,
+              "key": "securities_performance[12].security_identifier",
+              "value": "IJH"
+            }
+          ],
+          "reason": "Output ID 117 correctly provides the 'Security Identifier' for IJH.",
+          "request_id": "42b73959074d544e754381f4fffdc8d54c2791441dcf140705dc8f96838139e5"
         }
       ]
     },
@@ -3054,6 +5161,20 @@
           ],
           "reason": "Output ID 97 correctly provides the complete exchange fund name for IJH.",
           "request_id": "79b40b6c64467be04bedd879ef56485866dcf530d6bddc43cefd1921ebc49e48"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 118,
+              "key": "securities_performance[12].exchange_fund",
+              "value": "iShares Core S&P Mid-Cap ETF"
+            }
+          ],
+          "reason": "Output ID 118 correctly provides the 'Exchange Fund' for IJH.",
+          "request_id": "42b73959074d544e754381f4fffdc8d54c2791441dcf140705dc8f96838139e5"
         }
       ]
     },
@@ -3065,6 +5186,22 @@
           "value": "62.17",
           "request_id": "2659fe32890dce196006409d755706be73e54227511b786b1e4f0f8f8e4a378f"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 119,
+              "key": "securities_performance[12].price_last_close",
+              "value": "62.17"
+            }
+          ],
+          "reason": "Output ID 119 correctly provides the 'Price (Last Close)' for IJH.",
+          "request_id": "42b73959074d544e754381f4fffdc8d54c2791441dcf140705dc8f96838139e5"
+        }
       ]
     },
     "IJH — Price Change (YTD)": {
@@ -3074,6 +5211,22 @@
           "key": "Price Change (YTD)",
           "value": "0.1366",
           "request_id": "2659fe32890dce196006409d755706be73e54227511b786b1e4f0f8f8e4a378f"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 120,
+              "key": "securities_performance[12].price_change_ytd",
+              "value": "0.1366"
+            }
+          ],
+          "reason": "Output ID 120 correctly provides the 'Price Change (YTD)' for IJH.",
+          "request_id": "42b73959074d544e754381f4fffdc8d54c2791441dcf140705dc8f96838139e5"
         }
       ]
     },
@@ -3085,6 +5238,22 @@
           "value": "7659450",
           "request_id": "2659fe32890dce196006409d755706be73e54227511b786b1e4f0f8f8e4a378f"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 121,
+              "key": "securities_performance[12].avg_daily_volume",
+              "value": "7659450"
+            }
+          ],
+          "reason": "Output ID 121 correctly provides the 'Avg. Daily Volume' for IJH.",
+          "request_id": "42b73959074d544e754381f4fffdc8d54c2791441dcf140705dc8f96838139e5"
+        }
       ]
     },
     "IJH — One Day Change": {
@@ -3094,6 +5263,22 @@
           "key": "One Day Change",
           "value": "-0.007",
           "request_id": "2659fe32890dce196006409d755706be73e54227511b786b1e4f0f8f8e4a378f"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 122,
+              "key": "securities_performance[12].one_day_change",
+              "value": "-0.007"
+            }
+          ],
+          "reason": "Output ID 122 correctly provides the 'One Day Change' for IJH.",
+          "request_id": "42b73959074d544e754381f4fffdc8d54c2791441dcf140705dc8f96838139e5"
         }
       ]
     },
@@ -3172,6 +5357,20 @@
           ],
           "reason": "All candidate output IDs are already assigned to other fields.",
           "request_id": "79b40b6c64467be04bedd879ef56485866dcf530d6bddc43cefd1921ebc49e48"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 123,
+              "key": "securities_performance[12].classification",
+              "value": "Equity"
+            }
+          ],
+          "reason": "Output ID 123 correctly provides the 'Classification' for IJH.",
+          "request_id": "42b73959074d544e754381f4fffdc8d54c2791441dcf140705dc8f96838139e5"
         }
       ]
     },
@@ -3198,6 +5397,20 @@
           ],
           "reason": "Output 12 is a table description, not the specific security identifier IEFA.",
           "request_id": "bb952f8a2bbd6f8eb52ff3df788ae83d200eb68f56bf457542237b3219ea95b9"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 124,
+              "key": "securities_performance[13].security_identifier",
+              "value": "IEFA"
+            }
+          ],
+          "reason": "Output ID 124 correctly provides the 'Security Identifier' for IEFA.",
+          "request_id": "42b73959074d544e754381f4fffdc8d54c2791441dcf140705dc8f96838139e5"
         }
       ]
     },
@@ -3224,6 +5437,20 @@
           ],
           "reason": "Output ID 103 correctly provides the complete exchange fund name for IEFA.",
           "request_id": "79b40b6c64467be04bedd879ef56485866dcf530d6bddc43cefd1921ebc49e48"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 125,
+              "key": "securities_performance[13].exchange_fund",
+              "value": "iShares Core MSCI EAFE ETF"
+            }
+          ],
+          "reason": "Output ID 125 correctly provides the 'Exchange Fund' for IEFA.",
+          "request_id": "42b73959074d544e754381f4fffdc8d54c2791441dcf140705dc8f96838139e5"
         }
       ]
     },
@@ -3235,6 +5462,22 @@
           "value": "70.32",
           "request_id": "2659fe32890dce196006409d755706be73e54227511b786b1e4f0f8f8e4a378f"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 126,
+              "key": "securities_performance[13].price_last_close",
+              "value": "70.32"
+            }
+          ],
+          "reason": "Output ID 126 correctly provides the 'Price (Last Close)' for IEFA.",
+          "request_id": "42b73959074d544e754381f4fffdc8d54c2791441dcf140705dc8f96838139e5"
+        }
       ]
     },
     "IEFA — Price Change (YTD)": {
@@ -3244,6 +5487,22 @@
           "key": "Price Change (YTD)",
           "value": "0.0332",
           "request_id": "2659fe32890dce196006409d755706be73e54227511b786b1e4f0f8f8e4a378f"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 127,
+              "key": "securities_performance[13].price_change_ytd",
+              "value": "0.0332"
+            }
+          ],
+          "reason": "Output ID 127 correctly provides the 'Price Change (YTD)' for IEFA.",
+          "request_id": "42b73959074d544e754381f4fffdc8d54c2791441dcf140705dc8f96838139e5"
         }
       ]
     },
@@ -3255,6 +5514,22 @@
           "value": "8199248",
           "request_id": "2659fe32890dce196006409d755706be73e54227511b786b1e4f0f8f8e4a378f"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 128,
+              "key": "securities_performance[13].avg_daily_volume",
+              "value": "8199248"
+            }
+          ],
+          "reason": "Output ID 128 correctly provides the 'Avg. Daily Volume' for IEFA.",
+          "request_id": "42b73959074d544e754381f4fffdc8d54c2791441dcf140705dc8f96838139e5"
+        }
       ]
     },
     "IEFA — One Day Change": {
@@ -3264,6 +5539,22 @@
           "key": "One Day Change",
           "value": "-0.0066",
           "request_id": "2659fe32890dce196006409d755706be73e54227511b786b1e4f0f8f8e4a378f"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 129,
+              "key": "securities_performance[13].one_day_change",
+              "value": "-0.0066"
+            }
+          ],
+          "reason": "Output ID 129 provides the complete and correct value for 'IEFA - One Day Change'.",
+          "request_id": "72e7bd3884c80ba056fe21e0f008db6324effa3a4e6419ebfa728eda9288c102"
         }
       ]
     },
@@ -3342,6 +5633,20 @@
           ],
           "reason": "All candidate output IDs are already assigned to other fields.",
           "request_id": "79b40b6c64467be04bedd879ef56485866dcf530d6bddc43cefd1921ebc49e48"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 130,
+              "key": "securities_performance[13].classification",
+              "value": "Equity"
+            }
+          ],
+          "reason": "Output ID 130 provides the complete and correct value for 'IEFA - Classification'.",
+          "request_id": "72e7bd3884c80ba056fe21e0f008db6324effa3a4e6419ebfa728eda9288c102"
         }
       ]
     },
@@ -3368,6 +5673,20 @@
           ],
           "reason": "Output 12 is a table description, not the specific security identifier SPY.",
           "request_id": "bb952f8a2bbd6f8eb52ff3df788ae83d200eb68f56bf457542237b3219ea95b9"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 131,
+              "key": "securities_performance[14].security_identifier",
+              "value": "SPY"
+            }
+          ],
+          "reason": "Output ID 131 provides the complete and correct value for 'SPY - Security Identifier'.",
+          "request_id": "72e7bd3884c80ba056fe21e0f008db6324effa3a4e6419ebfa728eda9288c102"
         }
       ]
     },
@@ -3394,6 +5713,20 @@
           ],
           "reason": "Output ID 109 correctly provides the complete exchange fund name for SPY.",
           "request_id": "79b40b6c64467be04bedd879ef56485866dcf530d6bddc43cefd1921ebc49e48"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 132,
+              "key": "securities_performance[14].exchange_fund",
+              "value": "SPDR S&P 500 ETF Trust"
+            }
+          ],
+          "reason": "Output ID 132 provides the complete and correct value for 'SPY - Exchange Fund'.",
+          "request_id": "72e7bd3884c80ba056fe21e0f008db6324effa3a4e6419ebfa728eda9288c102"
         }
       ]
     },
@@ -3405,6 +5738,22 @@
           "value": "588.22",
           "request_id": "2659fe32890dce196006409d755706be73e54227511b786b1e4f0f8f8e4a378f"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 133,
+              "key": "securities_performance[14].price_last_close",
+              "value": "588.22"
+            }
+          ],
+          "reason": "Output ID 133 provides the complete and correct value for 'SPY - Price (Last Close)'.",
+          "request_id": "72e7bd3884c80ba056fe21e0f008db6324effa3a4e6419ebfa728eda9288c102"
+        }
       ]
     },
     "SPY — Price Change (YTD)": {
@@ -3414,6 +5763,22 @@
           "key": "Price Change (YTD)",
           "value": "0.2534",
           "request_id": "2659fe32890dce196006409d755706be73e54227511b786b1e4f0f8f8e4a378f"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 134,
+              "key": "securities_performance[14].price_change_ytd",
+              "value": "0.2534"
+            }
+          ],
+          "reason": "Output ID 134 provides the complete and correct value for 'SPY - Price Change (YTD)'.",
+          "request_id": "72e7bd3884c80ba056fe21e0f008db6324effa3a4e6419ebfa728eda9288c102"
         }
       ]
     },
@@ -3425,6 +5790,36 @@
           "value": "46003064",
           "request_id": "2659fe32890dce196006409d755706be73e54227511b786b1e4f0f8f8e4a378f"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "google_form_parser",
+          "output": "a8c281b089b14d1b1327bd49e6650229d0b69decee9bac76fe66abe5b253de24",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 145,
+              "key": "col9",
+              "value": "46003064"
+            }
+          ],
+          "reason": "Value matches exactly and is correctly located in the table for SPY.",
+          "request_id": "ba1f319c88b46f708479b7e20deeec437765ea00d7c503a80ce143bf253e9446"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 135,
+              "key": "securities_performance[14].avg_daily_volume",
+              "value": "46003064"
+            }
+          ],
+          "reason": "Output ID 135 provides the complete and correct value for 'SPY - Avg. Daily Volume'.",
+          "request_id": "72e7bd3884c80ba056fe21e0f008db6324effa3a4e6419ebfa728eda9288c102"
+        }
       ]
     },
     "SPY — One Day Change": {
@@ -3434,6 +5829,36 @@
           "key": "One Day Change",
           "value": "-0.0114",
           "request_id": "2659fe32890dce196006409d755706be73e54227511b786b1e4f0f8f8e4a378f"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "google_form_parser",
+          "output": "a8c281b089b14d1b1327bd49e6650229d0b69decee9bac76fe66abe5b253de24",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 147,
+              "key": "col11",
+              "value": "-0.0114"
+            }
+          ],
+          "reason": "Value matches exactly and is correctly located in the table for SPY.",
+          "request_id": "ba1f319c88b46f708479b7e20deeec437765ea00d7c503a80ce143bf253e9446"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 136,
+              "key": "securities_performance[14].one_day_change",
+              "value": "-0.0114"
+            }
+          ],
+          "reason": "Output ID 136 provides the complete and correct value for 'SPY - One Day Change'.",
+          "request_id": "72e7bd3884c80ba056fe21e0f008db6324effa3a4e6419ebfa728eda9288c102"
         }
       ]
     },
@@ -3512,6 +5937,34 @@
           ],
           "reason": "All candidate output IDs are already assigned to other fields.",
           "request_id": "79b40b6c64467be04bedd879ef56485866dcf530d6bddc43cefd1921ebc49e48"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "a8c281b089b14d1b1327bd49e6650229d0b69decee9bac76fe66abe5b253de24",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 149,
+              "key": "col13",
+              "value": "Equity"
+            }
+          ],
+          "reason": "Value matches exactly and is correctly located in the table for SPY.",
+          "request_id": "ba1f319c88b46f708479b7e20deeec437765ea00d7c503a80ce143bf253e9446"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 137,
+              "key": "securities_performance[14].classification",
+              "value": "Equity"
+            }
+          ],
+          "reason": "Output ID 137 provides the complete and correct value for 'SPY - Classification'.",
+          "request_id": "72e7bd3884c80ba056fe21e0f008db6324effa3a4e6419ebfa728eda9288c102"
         }
       ]
     },
@@ -3543,6 +5996,20 @@
           ],
           "reason": "Complete value match with correct key and table context.",
           "request_id": "237ac932dd422164dad23d44dfd62dd20cae538124677d4f81f5322d4fc31e45"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 143,
+              "key": "daily_balances[0].amount",
+              "value": "368773"
+            }
+          ],
+          "reason": "Output ID 143 provides the complete and correct value for 'DAILY BALANCES - 2023-12-30 - Amount'.",
+          "request_id": "72e7bd3884c80ba056fe21e0f008db6324effa3a4e6419ebfa728eda9288c102"
         }
       ]
     },
@@ -3574,6 +6041,20 @@
           ],
           "reason": "Complete value match with correct key and table context.",
           "request_id": "237ac932dd422164dad23d44dfd62dd20cae538124677d4f81f5322d4fc31e45"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 145,
+              "key": "daily_balances[1].amount",
+              "value": "368621"
+            }
+          ],
+          "reason": "Output ID 145 provides the complete and correct value for 'DAILY BALANCES - 2023-12-29 - Amount'.",
+          "request_id": "72e7bd3884c80ba056fe21e0f008db6324effa3a4e6419ebfa728eda9288c102"
         }
       ]
     },
@@ -3605,6 +6086,20 @@
           ],
           "reason": "Complete value match with correct key and table context.",
           "request_id": "237ac932dd422164dad23d44dfd62dd20cae538124677d4f81f5322d4fc31e45"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 147,
+              "key": "daily_balances[2].amount",
+              "value": "368950"
+            }
+          ],
+          "reason": "Output ID 147 provides the complete and correct value for 'DAILY BALANCES - 2023-12-28 - Amount'.",
+          "request_id": "72e7bd3884c80ba056fe21e0f008db6324effa3a4e6419ebfa728eda9288c102"
         }
       ]
     },
@@ -3636,6 +6131,20 @@
           ],
           "reason": "Complete value match with correct key and table context.",
           "request_id": "237ac932dd422164dad23d44dfd62dd20cae538124677d4f81f5322d4fc31e45"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 149,
+              "key": "daily_balances[3].amount",
+              "value": "368771"
+            }
+          ],
+          "reason": "Output ID 149 provides the complete and correct value for 'DAILY BALANCES - 2023-12-27 - Amount'.",
+          "request_id": "72e7bd3884c80ba056fe21e0f008db6324effa3a4e6419ebfa728eda9288c102"
         }
       ]
     },
@@ -3667,6 +6176,20 @@
           ],
           "reason": "Output ID 168 provides the correct amount for the specified date.",
           "request_id": "7f471ea9e9e64407ef7cd1d3db928d8dc43fe81c9a91838f74bf0e43413adb50"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 151,
+              "key": "daily_balances[4].amount",
+              "value": "368732"
+            }
+          ],
+          "reason": "Output ID 151 provides the complete and correct value for 'DAILY BALANCES - 2023-12-26 - Amount'.",
+          "request_id": "72e7bd3884c80ba056fe21e0f008db6324effa3a4e6419ebfa728eda9288c102"
         }
       ]
     },
@@ -3698,6 +6221,20 @@
           ],
           "reason": "Output ID 172 provides the correct amount for the specified date.",
           "request_id": "7f471ea9e9e64407ef7cd1d3db928d8dc43fe81c9a91838f74bf0e43413adb50"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 153,
+              "key": "daily_balances[5].amount",
+              "value": "368823"
+            }
+          ],
+          "reason": "Output ID 153 provides the complete and correct value for 'DAILY BALANCES - 2023-12-23 - Amount'.",
+          "request_id": "72e7bd3884c80ba056fe21e0f008db6324effa3a4e6419ebfa728eda9288c102"
         }
       ]
     },
@@ -3729,6 +6266,20 @@
           ],
           "reason": "Output ID 176 provides the correct amount for the specified date.",
           "request_id": "7f471ea9e9e64407ef7cd1d3db928d8dc43fe81c9a91838f74bf0e43413adb50"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 155,
+              "key": "daily_balances[6].amount",
+              "value": "368944"
+            }
+          ],
+          "reason": "Output ID 155 provides the complete and correct value for 'DAILY BALANCES - 2023-12-22 - Amount'.",
+          "request_id": "72e7bd3884c80ba056fe21e0f008db6324effa3a4e6419ebfa728eda9288c102"
         }
       ]
     },
@@ -3760,6 +6311,20 @@
           ],
           "reason": "Output ID 180 provides the correct amount for the specified date.",
           "request_id": "7f471ea9e9e64407ef7cd1d3db928d8dc43fe81c9a91838f74bf0e43413adb50"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 157,
+              "key": "daily_balances[7].amount",
+              "value": "368855"
+            }
+          ],
+          "reason": "Output ID 157 provides the complete and correct value for 'DAILY BALANCES - 2023-12-21 - Amount'.",
+          "request_id": "72e7bd3884c80ba056fe21e0f008db6324effa3a4e6419ebfa728eda9288c102"
         }
       ]
     },
@@ -3791,6 +6356,20 @@
           ],
           "reason": "Output ID 184 provides the correct amount for the specified date.",
           "request_id": "7f471ea9e9e64407ef7cd1d3db928d8dc43fe81c9a91838f74bf0e43413adb50"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 159,
+              "key": "daily_balances[8].amount",
+              "value": "368646"
+            }
+          ],
+          "reason": "Output ID 159 provides the complete and correct value for 'DAILY BALANCES - 2023-12-20 - Amount'.",
+          "request_id": "72e7bd3884c80ba056fe21e0f008db6324effa3a4e6419ebfa728eda9288c102"
         }
       ]
     },
@@ -3822,6 +6401,20 @@
           ],
           "reason": "Output ID 188 provides the correct amount for the specified date.",
           "request_id": "7f471ea9e9e64407ef7cd1d3db928d8dc43fe81c9a91838f74bf0e43413adb50"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 161,
+              "key": "daily_balances[9].amount",
+              "value": "372662"
+            }
+          ],
+          "reason": "Output ID 161 provides the complete and correct value for 'DAILY BALANCES - 2023-12-19 - Amount'.",
+          "request_id": "72e7bd3884c80ba056fe21e0f008db6324effa3a4e6419ebfa728eda9288c102"
         }
       ]
     },
@@ -3853,6 +6446,20 @@
           ],
           "reason": "Output ID 192 provides the correct amount for the specified date.",
           "request_id": "7f471ea9e9e64407ef7cd1d3db928d8dc43fe81c9a91838f74bf0e43413adb50"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 163,
+              "key": "daily_balances[10].amount",
+              "value": "372821"
+            }
+          ],
+          "reason": "Output ID 163 provides the complete and correct value for 'DAILY BALANCES - 2023-12-16 - Amount'.",
+          "request_id": "72e7bd3884c80ba056fe21e0f008db6324effa3a4e6419ebfa728eda9288c102"
         }
       ]
     },
@@ -3884,6 +6491,20 @@
           ],
           "reason": "Output ID 154 provides the correct amount for the specified date.",
           "request_id": "7f471ea9e9e64407ef7cd1d3db928d8dc43fe81c9a91838f74bf0e43413adb50"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 165,
+              "key": "daily_balances[11].amount",
+              "value": "372887"
+            }
+          ],
+          "reason": "Output ID 165 provides the complete and correct value for 'DAILY BALANCES - 2023-12-15 - Amount'.",
+          "request_id": "72e7bd3884c80ba056fe21e0f008db6324effa3a4e6419ebfa728eda9288c102"
         }
       ]
     },
@@ -3915,6 +6536,20 @@
           ],
           "reason": "Output ID 158 provides the correct amount for the specified date.",
           "request_id": "7f471ea9e9e64407ef7cd1d3db928d8dc43fe81c9a91838f74bf0e43413adb50"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 167,
+              "key": "daily_balances[12].amount",
+              "value": "369366"
+            }
+          ],
+          "reason": "Output ID 167 provides the complete and correct value for 'DAILY BALANCES - 2023-12-14 - Amount'.",
+          "request_id": "72e7bd3884c80ba056fe21e0f008db6324effa3a4e6419ebfa728eda9288c102"
         }
       ]
     },
@@ -3946,6 +6581,20 @@
           ],
           "reason": "Output ID 162 provides the correct amount for the specified date.",
           "request_id": "7f471ea9e9e64407ef7cd1d3db928d8dc43fe81c9a91838f74bf0e43413adb50"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 169,
+              "key": "daily_balances[13].amount",
+              "value": "369403"
+            }
+          ],
+          "reason": "Output ID 169 provides the complete and correct value for 'DAILY BALANCES - 2023-12-13 - Amount'.",
+          "request_id": "72e7bd3884c80ba056fe21e0f008db6324effa3a4e6419ebfa728eda9288c102"
         }
       ]
     },
@@ -3977,6 +6626,20 @@
           ],
           "reason": "Output ID 166 provides the correct amount for the specified date.",
           "request_id": "7f471ea9e9e64407ef7cd1d3db928d8dc43fe81c9a91838f74bf0e43413adb50"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 171,
+              "key": "daily_balances[14].amount",
+              "value": "369215"
+            }
+          ],
+          "reason": "Output ID 171 provides the complete and correct value for 'DAILY BALANCES - 2023-12-12 - Amount'.",
+          "request_id": "72e7bd3884c80ba056fe21e0f008db6324effa3a4e6419ebfa728eda9288c102"
         }
       ]
     },
@@ -4008,6 +6671,20 @@
           ],
           "reason": "Output ID 170 provides the correct amount for the specified date.",
           "request_id": "7f471ea9e9e64407ef7cd1d3db928d8dc43fe81c9a91838f74bf0e43413adb50"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 173,
+              "key": "daily_balances[15].amount",
+              "value": "369473"
+            }
+          ],
+          "reason": "Value matches expected amount for the specified date.",
+          "request_id": "3768c0a33a419710b4ed300cf6230daa0d53152f105be55b5a480c335ad2a61a"
         }
       ]
     },
@@ -4039,6 +6716,20 @@
           ],
           "reason": "Output ID 174 provides the correct amount for the specified date.",
           "request_id": "7f471ea9e9e64407ef7cd1d3db928d8dc43fe81c9a91838f74bf0e43413adb50"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 175,
+              "key": "daily_balances[16].amount",
+              "value": "369784"
+            }
+          ],
+          "reason": "Value matches expected amount for the specified date.",
+          "request_id": "3768c0a33a419710b4ed300cf6230daa0d53152f105be55b5a480c335ad2a61a"
         }
       ]
     },
@@ -4070,6 +6761,20 @@
           ],
           "reason": "Output ID 178 provides the correct amount for the specified date.",
           "request_id": "7f471ea9e9e64407ef7cd1d3db928d8dc43fe81c9a91838f74bf0e43413adb50"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 177,
+              "key": "daily_balances[17].amount",
+              "value": "369600"
+            }
+          ],
+          "reason": "Value matches expected amount for the specified date.",
+          "request_id": "3768c0a33a419710b4ed300cf6230daa0d53152f105be55b5a480c335ad2a61a"
         }
       ]
     },
@@ -4101,6 +6806,20 @@
           ],
           "reason": "Output ID 182 provides the correct amount for the specified date.",
           "request_id": "7f471ea9e9e64407ef7cd1d3db928d8dc43fe81c9a91838f74bf0e43413adb50"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 179,
+              "key": "daily_balances[18].amount",
+              "value": "369766"
+            }
+          ],
+          "reason": "Value matches expected amount for the specified date.",
+          "request_id": "3768c0a33a419710b4ed300cf6230daa0d53152f105be55b5a480c335ad2a61a"
         }
       ]
     },
@@ -4132,6 +6851,20 @@
           ],
           "reason": "Output ID 186 provides the correct amount for the specified date.",
           "request_id": "7f471ea9e9e64407ef7cd1d3db928d8dc43fe81c9a91838f74bf0e43413adb50"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 181,
+              "key": "daily_balances[19].amount",
+              "value": "369695"
+            }
+          ],
+          "reason": "Value matches expected amount for the specified date.",
+          "request_id": "3768c0a33a419710b4ed300cf6230daa0d53152f105be55b5a480c335ad2a61a"
         }
       ]
     },
@@ -4163,6 +6896,20 @@
           ],
           "reason": "Output ID 190 provides the correct amount for the specified date.",
           "request_id": "7f471ea9e9e64407ef7cd1d3db928d8dc43fe81c9a91838f74bf0e43413adb50"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 183,
+              "key": "daily_balances[20].amount",
+              "value": "369751"
+            }
+          ],
+          "reason": "Value matches expected amount for the specified date.",
+          "request_id": "3768c0a33a419710b4ed300cf6230daa0d53152f105be55b5a480c335ad2a61a"
         }
       ]
     },
@@ -4194,6 +6941,20 @@
           ],
           "reason": "Output ID 194 provides the correct amount for the specified date.",
           "request_id": "7f471ea9e9e64407ef7cd1d3db928d8dc43fe81c9a91838f74bf0e43413adb50"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 185,
+              "key": "daily_balances[21].amount",
+              "value": "369988"
+            }
+          ],
+          "reason": "Value matches expected amount for the specified date.",
+          "request_id": "3768c0a33a419710b4ed300cf6230daa0d53152f105be55b5a480c335ad2a61a"
         }
       ]
     },
@@ -4205,6 +6966,22 @@
           "value": "SELECTED",
           "request_id": "02ed2311da6ab07c6ef4b9ba44defb8f76b14aecd39f0290893da1e307054e7a"
         }
+      ],
+      "output_rulings": [
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "45df49ae9d4b5637d4bc4f6c1a0ee26517195ba6ca4e9d636e0f1aa4fa8ac7c4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 159,
+              "key": "Individual",
+              "value": "True"
+            }
+          ],
+          "reason": "Output ID 159 correctly indicates 'Individual' as the main recipient.",
+          "request_id": "63b3e199d1424c0ed54e6a241950fe310afeac248881008273fea38664001b49"
+        }
       ]
     },
     "Main designated recipient of account proceeds — Trust": {
@@ -4214,6 +6991,22 @@
           "key": "Trust",
           "value": "NOT_SELECTED",
           "request_id": "02ed2311da6ab07c6ef4b9ba44defb8f76b14aecd39f0290893da1e307054e7a"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "45df49ae9d4b5637d4bc4f6c1a0ee26517195ba6ca4e9d636e0f1aa4fa8ac7c4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 160,
+              "key": "Trust",
+              "value": "False"
+            }
+          ],
+          "reason": "Output ID 160 correctly indicates 'Trust' as false for main recipient.",
+          "request_id": "63b3e199d1424c0ed54e6a241950fe310afeac248881008273fea38664001b49"
         }
       ]
     },
@@ -4247,6 +7040,20 @@
           ],
           "reason": "Output ID 8 correctly indicates 'Estate' is NOT_SELECTED for this field.",
           "request_id": "7f471ea9e9e64407ef7cd1d3db928d8dc43fe81c9a91838f74bf0e43413adb50"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "45df49ae9d4b5637d4bc4f6c1a0ee26517195ba6ca4e9d636e0f1aa4fa8ac7c4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 161,
+              "key": "Estate",
+              "value": "False"
+            }
+          ],
+          "reason": "Output ID 161 correctly indicates 'Estate' as false for main recipient.",
+          "request_id": "63b3e199d1424c0ed54e6a241950fe310afeac248881008273fea38664001b49"
         }
       ]
     },
@@ -4257,6 +7064,27 @@
           "key": "Charity",
           "value": "NOT_SELECTED",
           "request_id": "02ed2311da6ab07c6ef4b9ba44defb8f76b14aecd39f0290893da1e307054e7a"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "45df49ae9d4b5637d4bc4f6c1a0ee26517195ba6ca4e9d636e0f1aa4fa8ac7c4",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 160,
+              "key": "Trust",
+              "value": "False"
+            },
+            {
+              "output_id": 161,
+              "key": "Estate",
+              "value": "False"
+            }
+          ],
+          "reason": "Output ID 162 is for backup beneficiary, not main designated recipient.",
+          "request_id": "63b3e199d1424c0ed54e6a241950fe310afeac248881008273fea38664001b49"
         }
       ]
     },
@@ -4320,6 +7148,22 @@
           "key": "Charity",
           "value": "SELECTED",
           "request_id": "02ed2311da6ab07c6ef4b9ba44defb8f76b14aecd39f0290893da1e307054e7a"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "45df49ae9d4b5637d4bc4f6c1a0ee26517195ba6ca4e9d636e0f1aa4fa8ac7c4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 162,
+              "key": "Charity",
+              "value": "True"
+            }
+          ],
+          "reason": "Output 162's key 'Charity' and value 'True' correctly match the reference field.",
+          "request_id": "0e1c3a46f824fb1e94c21b501dcf2ef09a05bc671bfda2fd245251bc20ce6d57"
         }
       ]
     },
@@ -4426,6 +7270,20 @@
           ],
           "reason": "Output provides the complete and correct preferred tax-lot selection.",
           "request_id": "bb952f8a2bbd6f8eb52ff3df788ae83d200eb68f56bf457542237b3219ea95b9"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 190,
+              "key": "investment_elections.tax_lot_default_disposition_method.general_securities",
+              "value": "Specific"
+            }
+          ],
+          "reason": "Returned value matches expected tax-lot selection for general securities.",
+          "request_id": "3768c0a33a419710b4ed300cf6230daa0d53152f105be55b5a480c335ad2a61a"
         }
       ]
     },
@@ -4445,6 +7303,20 @@
           ],
           "reason": "Output ID 71 is already assigned to another field.",
           "request_id": "bfc660f3b49c6f27642f1b119b9590070b44734e35dcef52f42d546a5f931e0e"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 59,
+              "key": "securities_performance[3].one_day_change",
+              "value": "-0.0125"
+            }
+          ],
+          "reason": "The output ID 59 correctly provides the complete and accurate value for the VIG One Day Change.",
+          "request_id": "333dfc996980dff3ef4e634f941550897d67946a50f4b74037cbae1089a60b5a"
         }
       ]
     },
@@ -4464,6 +7336,20 @@
           ],
           "reason": "Output ID 83 correctly provides the complete one day change for IVV.",
           "request_id": "79b40b6c64467be04bedd879ef56485866dcf530d6bddc43cefd1921ebc49e48"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 101,
+              "key": "securities_performance[9].one_day_change",
+              "value": "-0.011"
+            }
+          ],
+          "reason": "The output ID correctly provides the one day change for IVV.",
+          "request_id": "556609d9facfacda83ab8c998f1f6c6a0c537ff71355ace976e93819a2604ee2"
         }
       ]
     },
@@ -4497,6 +7383,27 @@
           ],
           "reason": "The output value contains the complete reference value, despite a generic key.",
           "request_id": "c9986bf1a14b136e9be0523f8f512c681e7538732274c18591767f8c605aa361"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 2,
+              "key": "account_overview.period_range",
+              "value": "2023-07-01 - 2024-02-29"
+            }
+          ],
+          "reason": "Output value matches the expected period range for the account.",
+          "request_id": "25675f96d6cc3e90e899ca5ae61d0c596f31db0527b730dfe75577519c0e8b6c"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "account_overview.period_range",
+          "value": "2023-07-01 - 2024-02-29",
+          "request_id": "25675f96d6cc3e90e899ca5ae61d0c596f31db0527b730dfe75577519c0e8b6c"
         }
       ]
     },
@@ -4516,6 +7423,27 @@
           ],
           "reason": "Output contains the complete and correct financial consultant name.",
           "request_id": "bb952f8a2bbd6f8eb52ff3df788ae83d200eb68f56bf457542237b3219ea95b9"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 138,
+              "key": "client_service_information.financial_consultant",
+              "value": "Della Marquardt"
+            }
+          ],
+          "reason": "Output value matches the expected financial consultant name.",
+          "request_id": "25675f96d6cc3e90e899ca5ae61d0c596f31db0527b730dfe75577519c0e8b6c"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "client_service_information.financial_consultant",
+          "value": "Della Marquardt",
+          "request_id": "25675f96d6cc3e90e899ca5ae61d0c596f31db0527b730dfe75577519c0e8b6c"
         }
       ]
     },
@@ -4535,6 +7463,34 @@
           ],
           "reason": "Output provides the complete and correct tax-lot method for DRIPs.",
           "request_id": "bb952f8a2bbd6f8eb52ff3df788ae83d200eb68f56bf457542237b3219ea95b9"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "a8c281b089b14d1b1327bd49e6650229d0b69decee9bac76fe66abe5b253de24",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "Standard tax-lot method for stocks in DRIPs:",
+              "value": "Preferred tax-lot selection for general securities (e.g., FIFO, HIFO):\nFIFO\nSpecific"
+            }
+          ],
+          "reason": "Key and value match exactly, and the key is a direct synonym.",
+          "request_id": "ba1f319c88b46f708479b7e20deeec437765ea00d7c503a80ce143bf253e9446"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "a49ac86853f7297579fd70f065139b23f214dba082e2ab1b593294be2412896f",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 189,
+              "key": "investment_elections.tax_lot_default_disposition_method.stocks_in_drips",
+              "value": "FIFO"
+            }
+          ],
+          "reason": "Returned value matches expected tax-lot method for stocks in DRIPs.",
+          "request_id": "3768c0a33a419710b4ed300cf6230daa0d53152f105be55b5a480c335ad2a61a"
         }
       ]
     }

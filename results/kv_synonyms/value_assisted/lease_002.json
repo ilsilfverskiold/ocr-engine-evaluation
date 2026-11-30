@@ -38,6 +38,41 @@
               "value": "This Lease Agreement made the <u>2025-05-11</u>, by and between <u>Jackie Gerhold</u> [name of lessor], of <u>653 Woodside Road</u> [street address], State of <u>California</u>, hereinafter referred to as "
             }
           ]
+        },
+        {
+          "engine": "ovisocr3",
+          "output": "73f3a10b57ccd1697c8370769a52104f3b009ba0c5c617bce19cd58e6336c6b5",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "name of lessor",
+              "value": "Jackie Gerhold [name of lessor] of 653 Woodside Road [street address], State of California, hereinafter referred to as \"Lessor\", and Lemke Inc [name of lessee], of 152 Letitia Landing [street address], State of California, hereinafter referred to as \"Lessee\", collectively referred to herein as the \"Parties\", agree as follows: 1. DESCRIPTION OF LEASED PREMISES: The Lessor agrees to lease to the Lessee the following described 9388 square feet (SF) of Office Space located at 17803 Gorczany Throughway [street address], State of California. 2. TERM OF LEASE: The term of this Lease shall be for a period of 2 year(s) 10 month(s) commencing on the 11 day of May 2025 day of May 2025 , and expiring at Midnight on the 11 day of March 2028 day of March 2028 . (\"Initial Term\") 3. BASE RENT: The net monthly payment shall be $34.00 dollars ($3400) per month. A security deposit of $2089 dollars ($2089) is required. payable monthly with the first payment due upon the is required. payable monthly with the first payment due upon the commencement of the Lease and each monthly installment payable thereafter on the 1st day of each month 4. Options to Renew (Check one): Lessee may not renew the Lease. The Lessee may have the right to renew the Lease with a total of ____ renewal period(s) with each term being ____ year(s) ____ month(s) which may be exercised by giving written notice to Lessor no less than 60 days prior to the expiration of the Lease or renewal period."
+            }
+          ],
+          "reason": "Output ID 1 provides the complete and correct name of the lessor.",
+          "request_id": "5c9329d5f36416daa11f54c1444888f01c4b6c2b9ed9e84d4c3ed559be7208ed"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "d09ccb692788333f9dc260121e77e01c757e6db09ca94b2b27db8623c62c6458",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "parties.lessor.name",
+              "value": "Jackie Gerhold"
+            }
+          ],
+          "reason": "Key \"parties.lessor.name\" correctly extracts the lessor's name.",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "parties.lessor.name",
+          "value": "Jackie Gerhold",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
         }
       ]
     },
@@ -48,6 +83,11 @@
           "key": "[street address]",
           "value": "653 Woodside Road",
           "request_id": "64500ab8acc56ba2c3d39597befcd0df9e4f25f47a57e1136310aa0fca902551"
+        },
+        {
+          "key": "parties.lessor.address",
+          "value": "653 Woodside Road",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
         }
       ],
       "pairs": [
@@ -98,6 +138,34 @@
               "value": "This Lease Agreement made the <u>2025-05-11</u>, by and between <u>Jackie Gerhold</u> [name of lessor], of <u>653 Woodside Road</u> [street address], State of <u>California</u>, hereinafter referred to as "
             }
           ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3decca080984a85ae823173c19f3e079d3f469db5ec48d77d63c81b615ec4b8b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "of [street address]",
+              "value": "653 Woodside Road"
+            }
+          ],
+          "reason": "Value and key match the lessor's street address.",
+          "request_id": "207df83247f1d143cab58f2e30b7ba953d09d06593092c5847d6e4f9005c6023"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "d09ccb692788333f9dc260121e77e01c757e6db09ca94b2b27db8623c62c6458",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "parties.lessor.address",
+              "value": "653 Woodside Road"
+            }
+          ],
+          "reason": "Key \"parties.lessor.address\" correctly extracts the lessor's street address.",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
         }
       ]
     },
@@ -217,6 +285,48 @@
           ],
           "reason": "The candidate values are from the document title, not the lessor's state.",
           "request_id": "5edbdacc648c797b09051c8a18d0515d22cfc3621cdbc5825803c813a5487e39"
+        },
+        {
+          "engine": "lighton_ocr_3_0_8b",
+          "output": "32e547b74b73f41c01ddb8b09903d02e8591b0070c8f9b831379026dc2357ffa",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "title",
+              "value": "CALIFORNIA COMMERCIAL LEASE AGREEMENT"
+            }
+          ],
+          "reason": "The candidate value is part of the document title, not the lessor's state.",
+          "request_id": "83b7891e963966d733907bf7b38db92bd490d562d2a2429e7e6986cd21319458"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3decca080984a85ae823173c19f3e079d3f469db5ec48d77d63c81b615ec4b8b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "State of",
+              "value": "California"
+            }
+          ],
+          "reason": "Value and key correctly identify the Lessor's state.",
+          "request_id": "207df83247f1d143cab58f2e30b7ba953d09d06593092c5847d6e4f9005c6023"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "d09ccb692788333f9dc260121e77e01c757e6db09ca94b2b27db8623c62c6458",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "parties.lessor.state",
+              "value": "California"
+            }
+          ],
+          "reason": "Key \"parties.lessor.state\" correctly extracts the lessor's state.",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
         }
       ]
     },
@@ -227,6 +337,29 @@
           "key": "hereinafter referred to as \"Lessor\", and",
           "value": "Lemke Inc",
           "request_id": "64500ab8acc56ba2c3d39597befcd0df9e4f25f47a57e1136310aa0fca902551"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "d09ccb692788333f9dc260121e77e01c757e6db09ca94b2b27db8623c62c6458",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "parties.lessee.name",
+              "value": "Lemke Inc"
+            }
+          ],
+          "reason": "Key \"parties.lessee.name\" correctly extracts the lessee's name.",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "parties.lessee.name",
+          "value": "Lemke Inc",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
         }
       ]
     },
@@ -324,6 +457,48 @@
           ],
           "reason": "The candidate values are from the document title, not the lessee's state.",
           "request_id": "5edbdacc648c797b09051c8a18d0515d22cfc3621cdbc5825803c813a5487e39"
+        },
+        {
+          "engine": "lighton_ocr_3_0_8b",
+          "output": "32e547b74b73f41c01ddb8b09903d02e8591b0070c8f9b831379026dc2357ffa",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "title",
+              "value": "CALIFORNIA COMMERCIAL LEASE AGREEMENT"
+            }
+          ],
+          "reason": "The candidate value is part of the document title, not the lessee's state.",
+          "request_id": "83b7891e963966d733907bf7b38db92bd490d562d2a2429e7e6986cd21319458"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3decca080984a85ae823173c19f3e079d3f469db5ec48d77d63c81b615ec4b8b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 7,
+              "key": "State of (lessee)",
+              "value": "California"
+            }
+          ],
+          "reason": "Value and key explicitly identify the Lessee's state.",
+          "request_id": "207df83247f1d143cab58f2e30b7ba953d09d06593092c5847d6e4f9005c6023"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "d09ccb692788333f9dc260121e77e01c757e6db09ca94b2b27db8623c62c6458",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 8,
+              "key": "parties.lessee.state",
+              "value": "California"
+            }
+          ],
+          "reason": "Key \"parties.lessee.state\" correctly extracts the lessee's state.",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
         }
       ]
     },
@@ -355,6 +530,27 @@
           ],
           "reason": "Output 7 provides the correct square footage for the leased premises.",
           "request_id": "4c90f7cb6aaa00cd7b97a889d7331f5e18cd4d5834cd2ebe900fa18fbe5ebbd7"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "d09ccb692788333f9dc260121e77e01c757e6db09ca94b2b27db8623c62c6458",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 9,
+              "key": "description_of_leased_premises.square_feet",
+              "value": "9388"
+            }
+          ],
+          "reason": "Key \"description_of_leased_premises.square_feet\" correctly extracts the square footage.",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "description_of_leased_premises.square_feet",
+          "value": "9388",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
         }
       ]
     },
@@ -365,6 +561,11 @@
           "key": "type of space",
           "value": "Office Space",
           "request_id": "8f82dd9e2bc355e2f976c66475d32c24bef3887d28d051706d9d8cf08d63f008"
+        },
+        {
+          "key": "description_of_leased_premises.type",
+          "value": "Office Space",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
         }
       ],
       "pairs": [
@@ -377,6 +578,36 @@
           "key": "square feet (SF) of",
           "value": "Office Space",
           "request_id": "afb2a62363569173987ad0cec48ee02a659d86bdebcea569065023d12820ec7b"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "google_form_parser",
+          "output": "51cf37ff8f6a56a9597a1743bcdc1441116a4616a6178044765b694dc6ed96d1",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "square feet (SF) of",
+              "value": "office Space located"
+            }
+          ],
+          "reason": "The output value 'office Space' correctly provides the expected 'office space'.",
+          "request_id": "c617ec0123e96b9622ef54817a90282ab6b16bb9c95e1c897526797a90d3b60b"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "d09ccb692788333f9dc260121e77e01c757e6db09ca94b2b27db8623c62c6458",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 10,
+              "key": "description_of_leased_premises.type",
+              "value": "Office Space"
+            }
+          ],
+          "reason": "Key \"description_of_leased_premises.type\" correctly extracts the premises type.",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
         }
       ]
     },
@@ -499,6 +730,53 @@
           ],
           "reason": "The candidate values are from the document title, not the premises' state.",
           "request_id": "5edbdacc648c797b09051c8a18d0515d22cfc3621cdbc5825803c813a5487e39"
+        },
+        {
+          "engine": "lighton_ocr_3_0_8b",
+          "output": "32e547b74b73f41c01ddb8b09903d02e8591b0070c8f9b831379026dc2357ffa",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "title",
+              "value": "CALIFORNIA COMMERCIAL LEASE AGREEMENT"
+            }
+          ],
+          "reason": "The candidate value is part of the document title, not the premises' state.",
+          "request_id": "83b7891e963966d733907bf7b38db92bd490d562d2a2429e7e6986cd21319458"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3decca080984a85ae823173c19f3e079d3f469db5ec48d77d63c81b615ec4b8b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "State of",
+              "value": "California"
+            },
+            {
+              "output_id": 7,
+              "key": "State of (lessee)",
+              "value": "California"
+            }
+          ],
+          "reason": "No output ID explicitly links 'California' to the leased premises description.",
+          "request_id": "207df83247f1d143cab58f2e30b7ba953d09d06593092c5847d6e4f9005c6023"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "d09ccb692788333f9dc260121e77e01c757e6db09ca94b2b27db8623c62c6458",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 12,
+              "key": "description_of_leased_premises.state",
+              "value": "California"
+            }
+          ],
+          "reason": "Key \"description_of_leased_premises.state\" correctly extracts the premises state.",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
         }
       ]
     },
@@ -535,6 +813,34 @@
           ],
           "reason": "Output 10 contains the correct number of years for the lease term.",
           "request_id": "4c90f7cb6aaa00cd7b97a889d7331f5e18cd4d5834cd2ebe900fa18fbe5ebbd7"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3decca080984a85ae823173c19f3e079d3f469db5ec48d77d63c81b615ec4b8b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 11,
+              "key": "period of",
+              "value": "2"
+            }
+          ],
+          "reason": "Value and key correctly identify the term of lease in years.",
+          "request_id": "207df83247f1d143cab58f2e30b7ba953d09d06593092c5847d6e4f9005c6023"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "d09ccb692788333f9dc260121e77e01c757e6db09ca94b2b27db8623c62c6458",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 13,
+              "key": "term_of_lease.duration.years",
+              "value": "2"
+            }
+          ],
+          "reason": "Key \"term_of_lease.duration.years\" correctly extracts the lease term in years.",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
         }
       ]
     },
@@ -588,6 +894,34 @@
           ],
           "reason": "No output ID provides the value \"10\" for months; candidates are formatting properties.",
           "request_id": "fb4cc83b1e9f1e1905d0c4d612c987658bd3989f8cb833e45ca645acfdd611d5"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3decca080984a85ae823173c19f3e079d3f469db5ec48d77d63c81b615ec4b8b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 12,
+              "key": "year(s)",
+              "value": "10"
+            }
+          ],
+          "reason": "Value and key correctly identify the term of lease in months.",
+          "request_id": "207df83247f1d143cab58f2e30b7ba953d09d06593092c5847d6e4f9005c6023"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "d09ccb692788333f9dc260121e77e01c757e6db09ca94b2b27db8623c62c6458",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 14,
+              "key": "term_of_lease.duration.months",
+              "value": "10"
+            }
+          ],
+          "reason": "Key \"term_of_lease.duration.months\" correctly extracts the lease term in months.",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
         }
       ]
     },
@@ -633,6 +967,25 @@
           ],
           "reason": "Value \"11\" from output ID 2 matches the expected commencing day.",
           "request_id": "802785713700657fa7332a0af4d8e972775dcf9b10b5a26593b50d8db022f93e"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "d09ccb692788333f9dc260121e77e01c757e6db09ca94b2b27db8623c62c6458",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 15,
+              "key": "term_of_lease.commencement_date",
+              "value": "May 11, 2025"
+            },
+            {
+              "output_id": 16,
+              "key": "term_of_lease.expiration_date",
+              "value": "March 11, 2028"
+            }
+          ],
+          "reason": "The exact day '11' for commencement is not isolated in candidates.",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
         }
       ]
     },
@@ -714,6 +1067,20 @@
           ],
           "reason": "No output ID provides the complete expected value \"May 2025\".",
           "request_id": "802785713700657fa7332a0af4d8e972775dcf9b10b5a26593b50d8db022f93e"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3decca080984a85ae823173c19f3e079d3f469db5ec48d77d63c81b615ec4b8b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 15,
+              "key": "month and year of commencement",
+              "value": "May 2025"
+            }
+          ],
+          "reason": "Value and key correctly identify the first day of commencement.",
+          "request_id": "207df83247f1d143cab58f2e30b7ba953d09d06593092c5847d6e4f9005c6023"
         }
       ]
     },
@@ -775,6 +1142,20 @@
           ],
           "reason": "No output ID provides the complete expected value \"May 2025\".",
           "request_id": "802785713700657fa7332a0af4d8e972775dcf9b10b5a26593b50d8db022f93e"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3decca080984a85ae823173c19f3e079d3f469db5ec48d77d63c81b615ec4b8b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 17,
+              "key": "month and year (commencement date)",
+              "value": "May 2025"
+            }
+          ],
+          "reason": "Value and key correctly identify the second day of commencement.",
+          "request_id": "207df83247f1d143cab58f2e30b7ba953d09d06593092c5847d6e4f9005c6023"
         }
       ]
     },
@@ -828,6 +1209,39 @@
               "value": "11"
             }
           ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3decca080984a85ae823173c19f3e079d3f469db5ec48d77d63c81b615ec4b8b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 18,
+              "key": "day of (expiration)",
+              "value": "11"
+            }
+          ],
+          "reason": "Value and key correctly identify the expiration day.",
+          "request_id": "207df83247f1d143cab58f2e30b7ba953d09d06593092c5847d6e4f9005c6023"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "d09ccb692788333f9dc260121e77e01c757e6db09ca94b2b27db8623c62c6458",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 15,
+              "key": "term_of_lease.commencement_date",
+              "value": "May 11, 2025"
+            },
+            {
+              "output_id": 16,
+              "key": "term_of_lease.expiration_date",
+              "value": "March 11, 2028"
+            }
+          ],
+          "reason": "The exact day '11' for expiration is not isolated in candidates.",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
         }
       ]
     },
@@ -886,6 +1300,20 @@
               "value": "11 day of March 2028"
             }
           ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3decca080984a85ae823173c19f3e079d3f469db5ec48d77d63c81b615ec4b8b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 19,
+              "key": "month and year of expiration",
+              "value": "March 2028"
+            }
+          ],
+          "reason": "Value and key correctly identify the first day of expiration.",
+          "request_id": "207df83247f1d143cab58f2e30b7ba953d09d06593092c5847d6e4f9005c6023"
         }
       ]
     },
@@ -961,6 +1389,20 @@
           ],
           "reason": "Output ID 18 is already assigned. No other valid candidate exists.",
           "request_id": "4c90f7cb6aaa00cd7b97a889d7331f5e18cd4d5834cd2ebe900fa18fbe5ebbd7"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3decca080984a85ae823173c19f3e079d3f469db5ec48d77d63c81b615ec4b8b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 21,
+              "key": "month and year (expiration date)",
+              "value": "March 2028"
+            }
+          ],
+          "reason": "Value and key correctly identify the second day of expiration.",
+          "request_id": "207df83247f1d143cab58f2e30b7ba953d09d06593092c5847d6e4f9005c6023"
         }
       ]
     },
@@ -997,6 +1439,41 @@
           ],
           "reason": "Output 14 contains the correct net monthly payment amount.",
           "request_id": "4c90f7cb6aaa00cd7b97a889d7331f5e18cd4d5834cd2ebe900fa18fbe5ebbd7"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3decca080984a85ae823173c19f3e079d3f469db5ec48d77d63c81b615ec4b8b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "net monthly payment shall be",
+              "value": "3400"
+            }
+          ],
+          "reason": "Value and key correctly identify the net monthly payment.",
+          "request_id": "207df83247f1d143cab58f2e30b7ba953d09d06593092c5847d6e4f9005c6023"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "d09ccb692788333f9dc260121e77e01c757e6db09ca94b2b27db8623c62c6458",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 18,
+              "key": "base_rent.monthly_payment_amount",
+              "value": "3400"
+            }
+          ],
+          "reason": "Key \"base_rent.monthly_payment_amount\" correctly extracts the monthly payment.",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "base_rent.monthly_payment_amount",
+          "value": "3400",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
         }
       ]
     },
@@ -1031,6 +1508,34 @@
               "value": "34.00 dollars ($3400)"
             }
           ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3decca080984a85ae823173c19f3e079d3f469db5ec48d77d63c81b615ec4b8b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "net monthly payment shall be",
+              "value": "3400"
+            }
+          ],
+          "reason": "The expected value includes a currency symbol not present in the candidate.",
+          "request_id": "207df83247f1d143cab58f2e30b7ba953d09d06593092c5847d6e4f9005c6023"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "d09ccb692788333f9dc260121e77e01c757e6db09ca94b2b27db8623c62c6458",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 18,
+              "key": "base_rent.monthly_payment_amount",
+              "value": "3400"
+            }
+          ],
+          "reason": "The expected value includes a currency symbol not present in the candidate.",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
         }
       ]
     },
@@ -1067,6 +1572,41 @@
           ],
           "reason": "Output 15 contains the correct security deposit amount.",
           "request_id": "4c90f7cb6aaa00cd7b97a889d7331f5e18cd4d5834cd2ebe900fa18fbe5ebbd7"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3decca080984a85ae823173c19f3e079d3f469db5ec48d77d63c81b615ec4b8b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 23,
+              "key": "A security deposit of",
+              "value": "2089"
+            }
+          ],
+          "reason": "Value and key correctly identify the security deposit amount.",
+          "request_id": "207df83247f1d143cab58f2e30b7ba953d09d06593092c5847d6e4f9005c6023"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "d09ccb692788333f9dc260121e77e01c757e6db09ca94b2b27db8623c62c6458",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 19,
+              "key": "base_rent.security_deposit_amount",
+              "value": "2089"
+            }
+          ],
+          "reason": "Key \"base_rent.security_deposit_amount\" correctly extracts the security deposit.",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "base_rent.security_deposit_amount",
+          "value": "2089",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
         }
       ]
     },
@@ -1115,6 +1655,34 @@
               "value": "2089 dollars ($2089)"
             }
           ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3decca080984a85ae823173c19f3e079d3f469db5ec48d77d63c81b615ec4b8b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 23,
+              "key": "A security deposit of",
+              "value": "2089"
+            }
+          ],
+          "reason": "The expected value includes a currency symbol not present in the candidate.",
+          "request_id": "207df83247f1d143cab58f2e30b7ba953d09d06593092c5847d6e4f9005c6023"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "d09ccb692788333f9dc260121e77e01c757e6db09ca94b2b27db8623c62c6458",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 19,
+              "key": "base_rent.security_deposit_amount",
+              "value": "2089"
+            }
+          ],
+          "reason": "The expected value includes a currency symbol not present in the candidate.",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
         }
       ]
     },
@@ -1125,6 +1693,11 @@
           "key": "Lessee may not renew the Lease.",
           "value": "SELECTED",
           "request_id": "2ba59206ec8a8b074838e06873a0f363cd47e75be01a08f29256100921d93a82"
+        },
+        {
+          "key": "options_to_renew.lessee_may_not_renew",
+          "value": "True",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
         }
       ],
       "pairs": [
@@ -1132,6 +1705,22 @@
           "key": "Lessee may not renew the Lease",
           "value": "checked",
           "request_id": "8f82dd9e2bc355e2f976c66475d32c24bef3887d28d051706d9d8cf08d63f008"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "d09ccb692788333f9dc260121e77e01c757e6db09ca94b2b27db8623c62c6458",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 21,
+              "key": "options_to_renew.lessee_may_not_renew",
+              "value": "True"
+            }
+          ],
+          "reason": "Key \"options_to_renew.lessee_may_not_renew\" correctly indicates no renewal option.",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
         }
       ]
     },
@@ -1142,6 +1731,43 @@
           "key": "The Lessee may have the right to renew the Lease with a total of renewal period(s)",
           "value": "checked",
           "request_id": "8f82dd9e2bc355e2f976c66475d32c24bef3887d28d051706d9d8cf08d63f008"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3decca080984a85ae823173c19f3e079d3f469db5ec48d77d63c81b615ec4b8b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 28,
+              "key": "The Lessee may have the right to renew the Lease",
+              "value": "True"
+            }
+          ],
+          "reason": "Value and key correctly indicate the lessee may have renewal rights.",
+          "request_id": "207df83247f1d143cab58f2e30b7ba953d09d06593092c5847d6e4f9005c6023"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "d09ccb692788333f9dc260121e77e01c757e6db09ca94b2b27db8623c62c6458",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "options_to_renew.lessee_right_to_renew.selected",
+              "value": "True"
+            }
+          ],
+          "reason": "Key \"options_to_renew.lessee_right_to_renew.selected\" correctly indicates renewal right.",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "options_to_renew.lessee_right_to_renew.selected",
+          "value": "True",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
         }
       ]
     },
@@ -1339,6 +1965,53 @@
           ],
           "reason": "The document indicates renewal options exist but does not specify a total number.",
           "request_id": "1ad13e6f1b195598804ab82054139c08b0621b30b1437203b807902a938bc0eb"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "51cf37ff8f6a56a9597a1743bcdc1441116a4616a6178044765b694dc6ed96d1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "Lessee may not renew the Lease",
+              "value": "☑"
+            },
+            {
+              "output_id": 4,
+              "key": "The Lessee may have the right to renew the Lease with a total of\nrenewal period(s) with each term being",
+              "value": "☑"
+            }
+          ],
+          "reason": "No output ID provides a numerical value for 'total of renewal period(s)'.",
+          "request_id": "c617ec0123e96b9622ef54817a90282ab6b16bb9c95e1c897526797a90d3b60b"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3decca080984a85ae823173c19f3e079d3f469db5ec48d77d63c81b615ec4b8b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 25,
+              "key": "a total of ____ renewal period(s)",
+              "value": ""
+            }
+          ],
+          "reason": "Key matches the reference for total renewal periods, and value is null.",
+          "request_id": "207df83247f1d143cab58f2e30b7ba953d09d06593092c5847d6e4f9005c6023"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "d09ccb692788333f9dc260121e77e01c757e6db09ca94b2b27db8623c62c6458",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 23,
+              "key": "options_to_renew.lessee_right_to_renew.total_renewal_periods",
+              "value": ""
+            }
+          ],
+          "reason": "Key \"options_to_renew.lessee_right_to_renew.total_renewal_periods\" is an empty field.",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
         }
       ]
     },
@@ -1536,6 +2209,53 @@
           ],
           "reason": "The document indicates renewal options exist but does not specify years per term.",
           "request_id": "1ad13e6f1b195598804ab82054139c08b0621b30b1437203b807902a938bc0eb"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "51cf37ff8f6a56a9597a1743bcdc1441116a4616a6178044765b694dc6ed96d1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "Lessee may not renew the Lease",
+              "value": "☑"
+            },
+            {
+              "output_id": 4,
+              "key": "The Lessee may have the right to renew the Lease with a total of\nrenewal period(s) with each term being",
+              "value": "☑"
+            }
+          ],
+          "reason": "No output ID provides a numerical value for 'each term — year(s)'.",
+          "request_id": "c617ec0123e96b9622ef54817a90282ab6b16bb9c95e1c897526797a90d3b60b"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3decca080984a85ae823173c19f3e079d3f469db5ec48d77d63c81b615ec4b8b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 26,
+              "key": "each term being ____ year(s)",
+              "value": ""
+            }
+          ],
+          "reason": "Key matches the reference for each term in years, and value is null.",
+          "request_id": "207df83247f1d143cab58f2e30b7ba953d09d06593092c5847d6e4f9005c6023"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "d09ccb692788333f9dc260121e77e01c757e6db09ca94b2b27db8623c62c6458",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 24,
+              "key": "options_to_renew.lessee_right_to_renew.term_years",
+              "value": ""
+            }
+          ],
+          "reason": "Key \"options_to_renew.lessee_right_to_renew.term_years\" is an empty field.",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
         }
       ]
     },
@@ -1733,6 +2453,53 @@
           ],
           "reason": "The document indicates renewal options exist but does not specify months per term.",
           "request_id": "1ad13e6f1b195598804ab82054139c08b0621b30b1437203b807902a938bc0eb"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "51cf37ff8f6a56a9597a1743bcdc1441116a4616a6178044765b694dc6ed96d1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "Lessee may not renew the Lease",
+              "value": "☑"
+            },
+            {
+              "output_id": 4,
+              "key": "The Lessee may have the right to renew the Lease with a total of\nrenewal period(s) with each term being",
+              "value": "☑"
+            }
+          ],
+          "reason": "No output ID provides a numerical value for 'each term — month(s)'.",
+          "request_id": "c617ec0123e96b9622ef54817a90282ab6b16bb9c95e1c897526797a90d3b60b"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "3decca080984a85ae823173c19f3e079d3f469db5ec48d77d63c81b615ec4b8b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 27,
+              "key": "____ month(s)",
+              "value": ""
+            }
+          ],
+          "reason": "Key matches the reference for each term in months, and value is null.",
+          "request_id": "207df83247f1d143cab58f2e30b7ba953d09d06593092c5847d6e4f9005c6023"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "d09ccb692788333f9dc260121e77e01c757e6db09ca94b2b27db8623c62c6458",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 25,
+              "key": "options_to_renew.lessee_right_to_renew.term_months",
+              "value": ""
+            }
+          ],
+          "reason": "Key \"options_to_renew.lessee_right_to_renew.term_months\" is an empty field.",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
         }
       ]
     },
@@ -1752,6 +2519,27 @@
           ],
           "reason": "Output 6 contains the complete expected value 'zipForm® software'.",
           "request_id": "e268a25350477f92df6beec7dee0e2dbd5e769fbc34a4d3cc5fcfa44160e8936"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "d09ccb692788333f9dc260121e77e01c757e6db09ca94b2b27db8623c62c6458",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 27,
+              "key": "footer.software",
+              "value": "zipForm® software"
+            }
+          ],
+          "reason": "The output key and value correctly identify the software used for preparation.",
+          "request_id": "0211817673cca4acca2d2298b829f7f86127a4f9a9f89501dbc25b72289c529d"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "footer.software",
+          "value": "zipForm® software",
+          "request_id": "0211817673cca4acca2d2298b829f7f86127a4f9a9f89501dbc25b72289c529d"
         }
       ]
     },
@@ -1789,6 +2577,20 @@
               "value": "1st day of each month"
             }
           ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "d09ccb692788333f9dc260121e77e01c757e6db09ca94b2b27db8623c62c6458",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 20,
+              "key": "base_rent.payment_due_day",
+              "value": "1st day of each month"
+            }
+          ],
+          "reason": "The candidate value is only a fragment of the full expected text.",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
         }
       ]
     },
@@ -1822,6 +2624,34 @@
           ],
           "reason": "The candidate value \"60\" is only a fragment of the complete expected value.",
           "request_id": "a7b2248eea9be434113d9ae0b88721c0c899b59d1bdd959b18820571ed3c8f15"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "3f9328d477c53480366058251c9f1a861fe3a355e4752a7823d7f5e378dbd9c2",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "4. Options to Renew (Check one):",
+              "value": "Lessee may not renew the Lease., The Lessee may have the right to renew the Lease with a total of  renewal period(s) with each term being  year(s)  month(s) which may be exercised by giving written notice to Lessor no less than 60 days prior to the expiration of the Lease or renewal period."
+            }
+          ],
+          "reason": "The output contains the complete and correct value for the notice period.",
+          "request_id": "a068cc6156b67566abf67c639850f8f49ea6511ad247c6a605a6a262e68b1f0e"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "d09ccb692788333f9dc260121e77e01c757e6db09ca94b2b27db8623c62c6458",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 26,
+              "key": "options_to_renew.lessee_right_to_renew.notice_period_days",
+              "value": "60"
+            }
+          ],
+          "reason": "The candidate value is only a fragment of the full expected text.",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
         }
       ]
     },
@@ -1855,6 +2685,46 @@
           ],
           "reason": "Value is correctly extracted from the text containing the reference key.",
           "request_id": "fb4cc83b1e9f1e1905d0c4d612c987658bd3989f8cb833e45ca645acfdd611d5"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "d09ccb692788333f9dc260121e77e01c757e6db09ca94b2b27db8623c62c6458",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 2,
+              "key": "agreement_date",
+              "value": "2025-05-11"
+            }
+          ],
+          "reason": "Key \"agreement_date\" correctly extracts the lease agreement date.",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "agreement_date",
+          "value": "2025-05-11",
+          "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
+        }
+      ]
+    },
+    "Page": {
+      "expected": "5 of 8",
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "d09ccb692788333f9dc260121e77e01c757e6db09ca94b2b27db8623c62c6458",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 28,
+              "key": "footer.page_number",
+              "value": "Page 5 of 8"
+            }
+          ],
+          "reason": "The output key and value correctly identify the page number.",
+          "request_id": "0211817673cca4acca2d2298b829f7f86127a4f9a9f89501dbc25b72289c529d"
         }
       ]
     }

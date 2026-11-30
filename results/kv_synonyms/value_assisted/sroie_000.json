@@ -9,6 +9,11 @@
           "key": "Date :",
           "value": "15/01/2019 11:05:16 AM",
           "request_id": "86357a0bfec82b9402a672d541370c0578edf5cfa512c973b81d4ad7d2dfba30"
+        },
+        {
+          "key": "invoice_details.date",
+          "value": "15/01/2019 11:05:16 AM",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
         }
       ],
       "output_rulings": [
@@ -39,6 +44,20 @@
           ],
           "reason": "Output 21 provides the complete and exact date and time value.",
           "request_id": "537a602079154a42a3f24a83c6aaced902691b1554112fcdb3c92f492b1dd769"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "87c7767c04113b852771bdb03d302ee3967ce10b957c4a90546755f2533dd243",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 11,
+              "key": "invoice_details.date",
+              "value": "15/01/2019 11:05:16 AM"
+            }
+          ],
+          "reason": "Output key and value perfectly match the reference field.",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
         }
       ]
     },
@@ -49,6 +68,27 @@
           "key": "Sales Persor:",
           "value": "FATIN",
           "request_id": "45461a4219a1d81249c8374dfb10c316757cd7b057759b84be75bfbf531e99d1"
+        },
+        {
+          "key": "invoice_details.sales_person",
+          "value": "FATIN",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "87c7767c04113b852771bdb03d302ee3967ce10b957c4a90546755f2533dd243",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 13,
+              "key": "invoice_details.sales_person",
+              "value": "FATIN"
+            }
+          ],
+          "reason": "Output key and value perfectly match the reference field.",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
         }
       ]
     },
@@ -110,6 +150,55 @@
           ],
           "reason": "Output 26's value is the item code, despite its key including 'Description'.",
           "request_id": "537a602079154a42a3f24a83c6aaced902691b1554112fcdb3c92f492b1dd769"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "d8547871013ac954e359139b8f6c0a11af0507427feaf6f429803399a758818e",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 12,
+              "key": "Description",
+              "value": "000000111"
+            }
+          ],
+          "reason": "Output ID 12 provides the correct item code value.",
+          "request_id": "76586344a07ac884e34242a29d7a3083baa44e25521358c14bded27e6e539b16"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "9b7c0be1aa38791d5e7de1606911c41682d47a5d5e2ecfb95736606f5c2d67e0",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 11,
+              "key": "Description",
+              "value": "000000111 — KINGS SAFETY SHOES KWD B05"
+            }
+          ],
+          "reason": "Output ID 11 contains both code and description; it is assigned to description.",
+          "request_id": "63de34b006d799f6f804e9e628be7e7704477d765cce24baa52883e5db909cf1"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "87c7767c04113b852771bdb03d302ee3967ce10b957c4a90546755f2533dd243",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 16,
+              "key": "line_items[0].item_code",
+              "value": "000000111"
+            }
+          ],
+          "reason": "Output key and value perfectly match the reference field.",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "line_items[0].item_code",
+          "value": "000000111",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
         }
       ]
     },
@@ -162,6 +251,44 @@
           ],
           "reason": "The candidate keys 'id' and 'value' are too generic to confirm 'Item 1 — Qty'.",
           "request_id": "ec2d8633c4ff4b022b1de927785bf3c773cc3e72e46dd69959cc9ffa6cc233c8"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "d8547871013ac954e359139b8f6c0a11af0507427feaf6f429803399a758818e",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 20,
+              "key": "Description",
+              "value": "Qty: 1 Total Exclude GST:"
+            },
+            {
+              "output_id": 21,
+              "key": "Qty",
+              "value": "Qty: 1 Total Exclude GST:"
+            },
+            {
+              "output_id": 22,
+              "key": "Price",
+              "value": "Qty: 1 Total Exclude GST:"
+            }
+          ],
+          "reason": "The correct quantity for Item 1 (ID 13) is already assigned.",
+          "request_id": "76586344a07ac884e34242a29d7a3083baa44e25521358c14bded27e6e539b16"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "87c7767c04113b852771bdb03d302ee3967ce10b957c4a90546755f2533dd243",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 18,
+              "key": "line_items[0].qty",
+              "value": "1"
+            }
+          ],
+          "reason": "Correct quantity for Item 1. Output 22 is a summary quantity.",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
         }
       ]
     },
@@ -172,6 +299,44 @@
           "key": "Price",
           "value": "193.00",
           "request_id": "45461a4219a1d81249c8374dfb10c316757cd7b057759b84be75bfbf531e99d1"
+        }
+      ],
+      "output_rulings": [
+        {
+          "engine": "google_form_parser",
+          "output": "30fe575fa6a6d787bbfd7279591c59b21b4a029bcb18f40354bc238e21a7f89a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 19,
+              "key": "Amount",
+              "value": "193.00 SR"
+            }
+          ],
+          "reason": "Output ID 18 contains the price '193.00' for Item 1.",
+          "request_id": "fe8f0062a6b5180281bf5dcccea5c07e8a4f8b8d49c6a1ffb21aa54cbd8f537e",
+          "rejected_because": "selected output is not a value candidate",
+          "gemini_picked": [
+            {
+              "output_id": 18,
+              "key": "Description\nPrice\nQty",
+              "value": "1 193.00\n000000111"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "87c7767c04113b852771bdb03d302ee3967ce10b957c4a90546755f2533dd243",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 19,
+              "key": "line_items[0].price",
+              "value": "193"
+            }
+          ],
+          "reason": "Correct price for Item 1. Value matches exactly.",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
         }
       ]
     },
@@ -257,6 +422,62 @@
           ],
           "reason": "Output value contains the complete and correct amount for the item.",
           "request_id": "a23685e0652f22986f7fc336d842fe2392beb7f61a10c78ed3b8222ffe293915"
+        },
+        {
+          "engine": "google_form_parser",
+          "output": "30fe575fa6a6d787bbfd7279591c59b21b4a029bcb18f40354bc238e21a7f89a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 19,
+              "key": "Amount",
+              "value": "193.00 SR"
+            }
+          ],
+          "reason": "Output ID 19 contains the amount '193.00' for Item 1.",
+          "request_id": "fe8f0062a6b5180281bf5dcccea5c07e8a4f8b8d49c6a1ffb21aa54cbd8f537e"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "d8547871013ac954e359139b8f6c0a11af0507427feaf6f429803399a758818e",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 15,
+              "key": "Amount",
+              "value": "193.00 SR"
+            }
+          ],
+          "reason": "Output ID 15 provides the correct item amount value.",
+          "request_id": "76586344a07ac884e34242a29d7a3083baa44e25521358c14bded27e6e539b16"
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "9b7c0be1aa38791d5e7de1606911c41682d47a5d5e2ecfb95736606f5c2d67e0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 14,
+              "key": "Amount",
+              "value": "193.00 SR"
+            }
+          ],
+          "reason": "The item amount is correctly extracted, ignoring the appended tax code.",
+          "request_id": "63de34b006d799f6f804e9e628be7e7704477d765cce24baa52883e5db909cf1"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "87c7767c04113b852771bdb03d302ee3967ce10b957c4a90546755f2533dd243",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 20,
+              "key": "line_items[0].amount",
+              "value": "193"
+            }
+          ],
+          "reason": "Correct amount for Item 1. Value matches exactly.",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
         }
       ]
     },
@@ -281,6 +502,665 @@
           ],
           "reason": "The candidate keys 'id' and 'value' are too generic to confirm 'Qty'.",
           "request_id": "ec2d8633c4ff4b022b1de927785bf3c773cc3e72e46dd69959cc9ffa6cc233c8"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "87c7767c04113b852771bdb03d302ee3967ce10b957c4a90546755f2533dd243",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "summary.total_qty",
+              "value": "1"
+            }
+          ],
+          "reason": "Correct total quantity. Output 18 is for a specific line item.",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
+        }
+      ]
+    },
+    "Tel": {
+      "expected": "07-388 2218",
+      "output_rulings": [
+        {
+          "engine": "google_form_parser",
+          "output": "30fe575fa6a6d787bbfd7279591c59b21b4a029bcb18f40354bc238e21a7f89a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 12,
+              "key": "Tel:",
+              "value": "07-388 2218 Fax:"
+            }
+          ],
+          "reason": "Output ID 12 contains the complete expected value for Tel.",
+          "request_id": "fe8f0062a6b5180281bf5dcccea5c07e8a4f8b8d49c6a1ffb21aa54cbd8f537e"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "87c7767c04113b852771bdb03d302ee3967ce10b957c4a90546755f2533dd243",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "header.tel",
+              "value": "07-388 2218"
+            }
+          ],
+          "reason": "Output key and value perfectly match the reference field.",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "header.tel",
+          "value": "07-388 2218",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
+        }
+      ]
+    },
+    "Cashier": {
+      "expected": "NG CHUAN MIN",
+      "output_rulings": [
+        {
+          "engine": "google_form_parser",
+          "output": "30fe575fa6a6d787bbfd7279591c59b21b4a029bcb18f40354bc238e21a7f89a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": ": NG Cashier",
+              "value": "CHUAN MIN"
+            }
+          ],
+          "reason": "Output ID 3 provides 'CHUAN MIN', completing 'NG CHUAN MIN' from its key.",
+          "request_id": "fe8f0062a6b5180281bf5dcccea5c07e8a4f8b8d49c6a1ffb21aa54cbd8f537e",
+          "rejected_because": "incomplete value coverage",
+          "gemini_picked": [
+            {
+              "output_id": 3,
+              "key": ": NG Cashier",
+              "value": "CHUAN MIN"
+            }
+          ]
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "87c7767c04113b852771bdb03d302ee3967ce10b957c4a90546755f2533dd243",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 12,
+              "key": "invoice_details.cashier",
+              "value": "NG CHUAN MIN"
+            }
+          ],
+          "reason": "Output key and value perfectly match the reference field.",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "invoice_details.cashier",
+          "value": "NG CHUAN MIN",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
+        }
+      ]
+    },
+    "Address": {
+      "expected": ".",
+      "output_rulings": [
+        {
+          "engine": "google_form_parser",
+          "output": "30fe575fa6a6d787bbfd7279591c59b21b4a029bcb18f40354bc238e21a7f89a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "col3",
+              "value": ""
+            }
+          ],
+          "reason": "No output ID correctly provides the expected value '.' for Address. Output 17 is for Item 1.",
+          "request_id": "fe8f0062a6b5180281bf5dcccea5c07e8a4f8b8d49c6a1ffb21aa54cbd8f537e"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "87c7767c04113b852771bdb03d302ee3967ce10b957c4a90546755f2533dd243",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 15,
+              "key": "invoice_details.address",
+              "value": "."
+            }
+          ],
+          "reason": "Output key and value perfectly match the reference field.",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "invoice_details.address",
+          "value": ".",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
+        }
+      ]
+    },
+    "Item 1 — Description": {
+      "expected": "KINGS SAFETY SHOES KWD B05",
+      "output_rulings": [
+        {
+          "engine": "google_form_parser",
+          "output": "30fe575fa6a6d787bbfd7279591c59b21b4a029bcb18f40354bc238e21a7f89a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 20,
+              "key": "Description\nPrice\nQty",
+              "value": "KINGS SAFETY"
+            }
+          ],
+          "reason": "Output IDs 20 and 21 combine to form the complete item description.",
+          "request_id": "fe8f0062a6b5180281bf5dcccea5c07e8a4f8b8d49c6a1ffb21aa54cbd8f537e",
+          "rejected_because": "selected output is not a value candidate",
+          "gemini_picked": [
+            {
+              "output_id": 20,
+              "key": "Description\nPrice\nQty",
+              "value": "KINGS SAFETY"
+            },
+            {
+              "output_id": 21,
+              "key": "Amount",
+              "value": "SHOES KWD 805"
+            }
+          ]
+        },
+        {
+          "engine": "gpt_6_luna_low",
+          "output": "9b7c0be1aa38791d5e7de1606911c41682d47a5d5e2ecfb95736606f5c2d67e0",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 11,
+              "key": "Description",
+              "value": "000000111 — KINGS SAFETY SHOES KWD B05"
+            }
+          ],
+          "reason": "The item description is correctly extracted from the combined description field.",
+          "request_id": "63de34b006d799f6f804e9e628be7e7704477d765cce24baa52883e5db909cf1"
+        }
+      ]
+    },
+    "Total Exclude GST": {
+      "expected": "193.00",
+      "output_rulings": [
+        {
+          "engine": "google_form_parser",
+          "output": "30fe575fa6a6d787bbfd7279591c59b21b4a029bcb18f40354bc238e21a7f89a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 19,
+              "key": "Amount",
+              "value": "193.00 SR"
+            }
+          ],
+          "reason": "No output ID correctly provides '193.00' for Total Exclude GST without ambiguity.",
+          "request_id": "fe8f0062a6b5180281bf5dcccea5c07e8a4f8b8d49c6a1ffb21aa54cbd8f537e"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "d8547871013ac954e359139b8f6c0a11af0507427feaf6f429803399a758818e",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 23,
+              "key": "Amount",
+              "value": "193.00"
+            }
+          ],
+          "reason": "Output ID 23 correctly provides the total exclude GST value.",
+          "request_id": "76586344a07ac884e34242a29d7a3083baa44e25521358c14bded27e6e539b16"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "87c7767c04113b852771bdb03d302ee3967ce10b957c4a90546755f2533dd243",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 23,
+              "key": "summary.total_exclude_gst",
+              "value": "193"
+            }
+          ],
+          "reason": "Correct total exclude GST. Value matches exactly.",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "summary.total_exclude_gst",
+          "value": "193",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
+        }
+      ]
+    },
+    "VISA CARD": {
+      "expected": "193.00",
+      "output_rulings": [
+        {
+          "engine": "google_form_parser",
+          "output": "30fe575fa6a6d787bbfd7279591c59b21b4a029bcb18f40354bc238e21a7f89a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 19,
+              "key": "Amount",
+              "value": "193.00 SR"
+            }
+          ],
+          "reason": "No output ID correctly provides '193.00' for VISA CARD without ambiguity.",
+          "request_id": "fe8f0062a6b5180281bf5dcccea5c07e8a4f8b8d49c6a1ffb21aa54cbd8f537e"
+        },
+        {
+          "engine": "extend_parse_2_5",
+          "output": "d8547871013ac954e359139b8f6c0a11af0507427feaf6f429803399a758818e",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 15,
+              "key": "Amount",
+              "value": "193.00 SR"
+            },
+            {
+              "output_id": 23,
+              "key": "Amount",
+              "value": "193.00"
+            },
+            {
+              "output_id": 31,
+              "key": "Amount",
+              "value": "193.00"
+            },
+            {
+              "output_id": 39,
+              "key": "Amount",
+              "value": "193.00"
+            }
+          ],
+          "reason": "No output ID explicitly represents 'VISA CARD' with the expected value.",
+          "request_id": "76586344a07ac884e34242a29d7a3083baa44e25521358c14bded27e6e539b16"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "87c7767c04113b852771bdb03d302ee3967ce10b957c4a90546755f2533dd243",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 19,
+              "key": "line_items[0].price",
+              "value": "193"
+            },
+            {
+              "output_id": 20,
+              "key": "line_items[0].amount",
+              "value": "193"
+            },
+            {
+              "output_id": 23,
+              "key": "summary.total_exclude_gst",
+              "value": "193"
+            },
+            {
+              "output_id": 25,
+              "key": "summary.total_inclusive_gst",
+              "value": "193"
+            },
+            {
+              "output_id": 27,
+              "key": "summary.total",
+              "value": "193"
+            },
+            {
+              "output_id": 29,
+              "key": "payment_details.amount_paid",
+              "value": "193"
+            }
+          ],
+          "reason": "No output ID provides the payment amount for VISA CARD.",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
+        }
+      ]
+    },
+    "Approval Code": {
+      "expected": "000",
+      "output_rulings": [
+        {
+          "engine": "google_form_parser",
+          "output": "30fe575fa6a6d787bbfd7279591c59b21b4a029bcb18f40354bc238e21a7f89a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 13,
+              "key": "Approval Code:",
+              "value": "VISA CARD\nXXXXXXX000x4318\n000\n193,00\n193.00"
+            }
+          ],
+          "reason": "Output ID 13 contains the complete expected value '000' for Approval Code.",
+          "request_id": "fe8f0062a6b5180281bf5dcccea5c07e8a4f8b8d49c6a1ffb21aa54cbd8f537e"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "87c7767c04113b852771bdb03d302ee3967ce10b957c4a90546755f2533dd243",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 31,
+              "key": "payment_details.approval_code",
+              "value": "000"
+            }
+          ],
+          "reason": "Output key 'approval_code' is a direct synonym. Value matches.",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "payment_details.approval_code",
+          "value": "000",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
+        }
+      ]
+    },
+    "Total GST @6%": {
+      "expected": "0.00",
+      "output_rulings": [
+        {
+          "engine": "extend_parse_2_5",
+          "output": "d8547871013ac954e359139b8f6c0a11af0507427feaf6f429803399a758818e",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 27,
+              "key": "Amount",
+              "value": "0.00"
+            }
+          ],
+          "reason": "Output ID 27 correctly provides the total GST @6% value.",
+          "request_id": "76586344a07ac884e34242a29d7a3083baa44e25521358c14bded27e6e539b16"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "87c7767c04113b852771bdb03d302ee3967ce10b957c4a90546755f2533dd243",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 24,
+              "key": "summary.total_gst_at_6_percent",
+              "value": "0"
+            }
+          ],
+          "reason": "Correct total GST amount. Value matches exactly.",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "summary.total_gst_at_6_percent",
+          "value": "0",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
+        }
+      ]
+    },
+    "Total Inclusive GST": {
+      "expected": "193.00",
+      "output_rulings": [
+        {
+          "engine": "extend_parse_2_5",
+          "output": "d8547871013ac954e359139b8f6c0a11af0507427feaf6f429803399a758818e",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 31,
+              "key": "Amount",
+              "value": "193.00"
+            }
+          ],
+          "reason": "Output ID 31 correctly provides the total inclusive GST value.",
+          "request_id": "76586344a07ac884e34242a29d7a3083baa44e25521358c14bded27e6e539b16"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "87c7767c04113b852771bdb03d302ee3967ce10b957c4a90546755f2533dd243",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 25,
+              "key": "summary.total_inclusive_gst",
+              "value": "193"
+            }
+          ],
+          "reason": "Correct total inclusive GST. Value matches exactly.",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "summary.total_inclusive_gst",
+          "value": "193",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
+        }
+      ]
+    },
+    "Round Amt": {
+      "expected": "0.00",
+      "output_rulings": [
+        {
+          "engine": "extend_parse_2_5",
+          "output": "d8547871013ac954e359139b8f6c0a11af0507427feaf6f429803399a758818e",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 35,
+              "key": "Amount",
+              "value": "0.00"
+            }
+          ],
+          "reason": "Output ID 35 correctly provides the round amount value.",
+          "request_id": "76586344a07ac884e34242a29d7a3083baa44e25521358c14bded27e6e539b16"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "87c7767c04113b852771bdb03d302ee3967ce10b957c4a90546755f2533dd243",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 26,
+              "key": "summary.round_amt",
+              "value": "0"
+            }
+          ],
+          "reason": "Correct round amount. Value matches exactly.",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "summary.round_amt",
+          "value": "0",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
+        }
+      ]
+    },
+    "TOTAL": {
+      "expected": "193.00",
+      "output_rulings": [
+        {
+          "engine": "extend_parse_2_5",
+          "output": "d8547871013ac954e359139b8f6c0a11af0507427feaf6f429803399a758818e",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 39,
+              "key": "Amount",
+              "value": "193.00"
+            }
+          ],
+          "reason": "Output ID 39 correctly provides the total amount value.",
+          "request_id": "76586344a07ac884e34242a29d7a3083baa44e25521358c14bded27e6e539b16"
+        },
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "87c7767c04113b852771bdb03d302ee3967ce10b957c4a90546755f2533dd243",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 27,
+              "key": "summary.total",
+              "value": "193"
+            }
+          ],
+          "reason": "Correct total amount. Value matches exactly.",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "summary.total",
+          "value": "193",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
+        }
+      ]
+    },
+    "ROC NO": {
+      "expected": "538358-H",
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "87c7767c04113b852771bdb03d302ee3967ce10b957c4a90546755f2533dd243",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "header.roc_no",
+              "value": "538358-H"
+            }
+          ],
+          "reason": "Output key and value perfectly match the reference field.",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "header.roc_no",
+          "value": "538358-H",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
+        }
+      ]
+    },
+    "Fax": {
+      "expected": "07-388 8218",
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "87c7767c04113b852771bdb03d302ee3967ce10b957c4a90546755f2533dd243",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 7,
+              "key": "header.fax",
+              "value": "07-388 8218"
+            }
+          ],
+          "reason": "Output key and value perfectly match the reference field.",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "header.fax",
+          "value": "07-388 8218",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
+        }
+      ]
+    },
+    "Email": {
+      "expected": "ng@ojcgroup.com",
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "87c7767c04113b852771bdb03d302ee3967ce10b957c4a90546755f2533dd243",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 8,
+              "key": "header.email",
+              "value": "ng@ojcgroup.com"
+            }
+          ],
+          "reason": "Output key and value perfectly match the reference field.",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "header.email",
+          "value": "ng@ojcgroup.com",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
+        }
+      ]
+    },
+    "Invoice No": {
+      "expected": "PEGIV-1030765",
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "87c7767c04113b852771bdb03d302ee3967ce10b957c4a90546755f2533dd243",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 10,
+              "key": "invoice_details.invoice_no",
+              "value": "PEGIV-1030765"
+            }
+          ],
+          "reason": "Output key and value perfectly match the reference field.",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "invoice_details.invoice_no",
+          "value": "PEGIV-1030765",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
+        }
+      ]
+    },
+    "Bill To": {
+      "expected": "THE PEAK QUARRY WORKS",
+      "output_rulings": [
+        {
+          "engine": "nanonets_ocr_3",
+          "output": "87c7767c04113b852771bdb03d302ee3967ce10b957c4a90546755f2533dd243",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 14,
+              "key": "invoice_details.bill_to",
+              "value": "THE PEAK QUARRY WORKS"
+            }
+          ],
+          "reason": "Output key and value perfectly match the reference field.",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "invoice_details.bill_to",
+          "value": "THE PEAK QUARRY WORKS",
+          "request_id": "28cd54ec1a96e38e7c5e4c85645a7daba6ca1b1859e92d76c61dd4190b86d545"
         }
       ]
     }
