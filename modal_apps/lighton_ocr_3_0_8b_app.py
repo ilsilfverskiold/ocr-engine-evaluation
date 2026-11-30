@@ -32,6 +32,8 @@ SERVER_URL = f"http://{SERVER_HOST}:{SERVER_PORT}/v1"
 # `grounding`" - the generic key_value/schema asks still run and score what
 # they score (that is the measurement).
 GROUNDING_PROMPT = "grounding"
+# xgrammar whitespace guard for response_format requests (see server flags).
+STRUCTURED_OUTPUTS_CONFIG = '{"backend": "xgrammar", "disable_any_whitespace": true}'
 
 # --- Sampling (vendor client models.py @36755d46, version-aware) -----------------
 # Profile for LightOnOCR-3 non-Pixtral checkpoints: temperature 0.2, top_p 1.0
@@ -91,7 +93,8 @@ image = (
 _MODEL_VERSION = (
     f"{MODEL_ID}@{MODEL_REVISION[:12]} vllm=={VLLM_VERSION} openai-server bf16 "
     f"thinking=off T={TEMPERATURE} top_p={TOP_P} max_tokens={MAX_TOKENS} "
-    f"max_model_len={MAX_MODEL_LEN} longest_edge={LONGEST_EDGE}(app LANCZOS)"
+    f"max_model_len={MAX_MODEL_LEN} longest_edge={LONGEST_EDGE}(app LANCZOS) "
+    f"json_ws=off"
 )
 
 # Verbatim port of the vendor marker regex (lightonocr/grounding.py @36755d46).
@@ -184,6 +187,11 @@ class LightOnOCR3_0_8BInference:
                 "--mm-processor-cache-gb", "0",
                 "--no-enable-prefix-caching",
                 "--default-chat-template-kwargs", '{"enable_thinking": false}',
+                # JSON legs burned the whole 12,288-token budget on literal
+                # whitespace inside legal JSON on first probe (finish=length,
+                # '{"TO: "' then thousands of newlines). The ovis apps guard
+                # this at engine level; same guard here, server-side.
+                "--structured-outputs-config", STRUCTURED_OUTPUTS_CONFIG,
                 # --- deployment bounds (see arithmetic above) ---
                 "--max-model-len", str(MAX_MODEL_LEN),
                 "--gpu-memory-utilization", f"{GPU_MEMORY_UTILIZATION:.2f}",

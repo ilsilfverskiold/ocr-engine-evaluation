@@ -156,6 +156,17 @@ class ExpansionContractsTest(unittest.TestCase):
         # Visual-region descriptions are model-written, never text geometry.
         self.assertEqual(so["visual_regions"][0]["text"], "a photo of a stamp")
         self.assertEqual(l4b.GROUNDING_PROMPT, GROUNDING_PROMPT)
+        # JSON requests must carry the engine-level whitespace guard: the
+        # first probe burned the full output budget on whitespace without it.
+        root = Path(__file__).resolve().parents[1]
+        from modal_apps import lighton_ocr_3_0_8b_app as l08b_mod
+        for module, engine in ((l08b_mod, "lighton_ocr_3_0_8b"),
+                               (l4b, "lighton_ocr_3_4b")):
+            self.assertEqual(json.loads(module.STRUCTURED_OUTPUTS_CONFIG),
+                             {"backend": "xgrammar", "disable_any_whitespace": True})
+            source = (root / ENGINES[engine].modal_app_file).read_text()
+            self.assertIn('"--structured-outputs-config", STRUCTURED_OUTPUTS_CONFIG',
+                          source)
         for engine in ("lighton_ocr_3_0_8b", "lighton_ocr_3_4b"):
             task = LEGS["geometry"].task_for(engine=engine)
             self.assertEqual(task.prompt, GROUNDING_PROMPT)
