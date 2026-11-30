@@ -704,7 +704,7 @@ function outputPanel(row, call, engine, name) {
             ${sub("each table cell becomes a pair (row label + column header → value), form fields are pairs as returned; the verdicts below match every reference field against these. Raw text is not parsed for form engines.")}
             ${forms.length ? `<div class="muted">Form fields returned (${forms.length})</div><div class="vwrap"><table class="v"><tr><th>key</th><th>value</th></tr>
             ${forms.map(p => `<tr><td>${esc(p.key ?? "")}</td><td>${esc(p.value ?? "")}</td></tr>`).join("")}</table></div>` : ""}
-            ${soTables.map((t, i) => `<div class="muted">Table ${i} returned — every cell is offered as a pair</div><div class="tablebox">${clean(t.html || "")}</div>`).join("")}
+            ${soTables.map((t, i) => `<div class="muted">Table ${i} returned — every cell is offered as a pair</div><div class="tablebox clamped">${clean(t.html || "")}</div>`).join("")}
             ${!forms.length && !soTables.length ? `<p class="muted">Nothing parseable returned.</p>` : ""}</div>`;
       }
       if (state.leg === "key_value" && engine === "textract_structured") {
