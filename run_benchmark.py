@@ -188,12 +188,13 @@ def print_estimate(
             continue
 
     def eligible_docs(plan) -> int:
+        scope = ENGINES[plan.engine].doc_scope
+        gts = [g for g in gt_by_doc.values()
+               if not scope or g.has_gt_for(scope)]
         if plan.leg_for_task is None:
-            return doc_count  # default conversion runs on every document
-        return sum(
-            1 for g in gt_by_doc.values()
-            if any(g.has_gt_for(leg) for leg in plan.legs)
-        )
+            # default conversion runs on every document the engine is scoped to
+            return len(gts) if scope else doc_count
+        return sum(1 for g in gts if any(g.has_gt_for(leg) for leg in plan.legs))
     header = (
         f"{'Engine':<{col_e}} | {'passes':>6} | {'$/page':>{col_p}} | "
         f"{'calls':>7} | {'total':>10} | notes"
@@ -714,6 +715,16 @@ def _score_pass_legs(
     (scored later from the persisted `.call.json`), so both paths produce
     byte-compatible result rows. Returns the terminal summary parts.
     """
+    spec = ENGINES.get(engine)
+    if spec is not None:
+        # Registry scope applies at scoring time too, so stored calls that an
+        # earlier (or unscoped) run collected outside the engine's current
+        # doc_scope / leg set never become result rows — a --rescore merge
+        # rolls back to the registry's scope without re-running anything.
+        if spec.doc_scope and not gt.has_gt_for(spec.doc_scope):
+            return []
+        allowed = set(spec.native_legs) | set(spec.prompted_legs)
+        legs = [leg for leg in legs if leg in allowed]
     parts = []
     for leg in legs:
         contract = {}
@@ -2337,6 +2348,9 @@ def inference_needs_stop(result, stop_on_truncation=False):
 
 def pass_is_eligible(plan, gt, collect_only=False):
     """One eligibility rule for request planning and actual execution."""
+    scope = ENGINES[plan.engine].doc_scope
+    if scope and not gt.has_gt_for(scope):
+        return False  # doc-scoped engine: out-of-scope documents are never sent
     return (not plan.leg_for_task or any(gt.has_gt_for(leg) for leg in plan.legs)
             or (collect_only and 'text' in plan.legs
                 and not LEGS[plan.leg_for_task].needs_schema))

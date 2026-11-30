@@ -56,6 +56,14 @@ class EngineSpec:
     # Legs this engine answers only when given that leg's task. Requires
     # accepts_task=True; each distinct task is one extra inference pass.
     prompted_legs: tuple[str, ...] = ()
+    # Restrict this engine to documents that have ground truth for ONE leg
+    # (e.g. "geometry" -> only the geometry-GT documents are collected and
+    # scored, for every pass including the default conversion). This encodes
+    # a deliberate board-scope decision in the registry so an unscoped CLI
+    # invocation cannot silently expand the engine's sample (2026-11-30:
+    # a fleet re-run grew ppocrv5/mineru_pipeline from their published 17
+    # geometry docs to 93). None = all documents.
+    doc_scope: str | None = None
     # Human-readable reason an engine sits out the legs it cannot answer.
     # Printed in the report so a blank cell is never unexplained.
     leg_notes: str = ""
@@ -501,9 +509,13 @@ ENGINES: dict[str, EngineSpec] = {
         default=False,
         # PP-OCRv5_server_det polygons per text line -> text_regions (line);
         # words when the pipeline's return_word_box fields are present.
-        native_legs=("text", "geometry"),
+        # Geometry-only by owner decision (2026-10): the engine was added for
+        # the geometry leg and the published board has only its geometry rows.
+        native_legs=("geometry",),
+        doc_scope="geometry",
         leg_notes="PP-OCRv5 det+rec (text-line OCR, no layout): flat lines, "
-                  "no markdown or table structure, no prompt",
+                  "no markdown or table structure, no prompt; scoped to the "
+                  "geometry-GT documents",
     ),
     "mineru_pipeline": EngineSpec(
         name="mineru_pipeline", kind="modal", engine_type="pipeline",
@@ -518,7 +530,11 @@ ENGINES: dict[str, EngineSpec] = {
         default=False,
         # middle.json lines (bbox + span text) -> text_regions (line);
         # markdown and HTML tables come from the same pass.
+        # Scoped to the geometry-GT documents by owner decision (2026-10):
+        # the published board has its text/markdown/geometry rows on those
+        # 17 docs only.
         native_legs=("text", "markdown", "tables", "geometry"),
+        doc_scope="geometry",
         table_format="html",
         leg_notes="MinerU 2.5 pipeline backend (layout + text-line OCR + "
                   "formula + table models), lang=en, method=ocr; no prompt",

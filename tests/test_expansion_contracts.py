@@ -373,6 +373,59 @@ class ExpansionContractsTest(unittest.TestCase):
             with patch.object(rb, "RUNS_DIR", runs), self.assertRaises(SystemExit):
                 rb.settle_pending_run(src, "20300101T020000Z", Mock())
 
+    def test_doc_scope_restricts_planning_to_scoped_documents(self):
+        import run_benchmark as rb
+        from engines import ENGINES
+        from evaluation.legs import plan_passes
+
+        # Registry encodes the owner's scoping decision for the two engines.
+        self.assertEqual(ENGINES["paddleocr_ppocrv5"].native_legs, ("geometry",))
+        self.assertEqual(ENGINES["paddleocr_ppocrv5"].doc_scope, "geometry")
+        self.assertEqual(ENGINES["mineru_pipeline"].doc_scope, "geometry")
+        self.assertIn("markdown", ENGINES["mineru_pipeline"].native_legs)
+
+        geom_doc = SimpleNamespace(has_gt_for=lambda leg: True)
+        text_only_doc = SimpleNamespace(has_gt_for=lambda leg: leg == "text")
+        for engine in ("paddleocr_ppocrv5", "mineru_pipeline"):
+            for plan in plan_passes(engine, list(ENGINES[engine].native_legs)):
+                self.assertTrue(rb.pass_is_eligible(plan, geom_doc))
+                self.assertFalse(rb.pass_is_eligible(plan, text_only_doc))
+                self.assertFalse(
+                    rb.pass_is_eligible(plan, text_only_doc, collect_only=True))
+        # An unscoped engine keeps the old rule: default pass runs everywhere.
+        default_plan = plan_passes("rapidocr", ["text", "geometry"])[0]
+        self.assertTrue(rb.pass_is_eligible(default_plan, text_only_doc))
+
+    def test_score_pass_legs_applies_registry_scope_to_stored_calls(self):
+        import run_benchmark as rb
+
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / "results.jsonl"
+            base = {"engine_name": "paddleocr_ppocrv5", "document_path": "x"}
+            good = SimpleNamespace(
+                applicable=True, score=1.0, reason="",
+                as_metrics=lambda: {"reply_condition": "ok"},
+                as_detail=lambda: {})
+            with patch.object(rb, "score_leg", return_value=good) as scorer:
+                # Out-of-scope document: nothing scored, nothing written.
+                no_geom = SimpleNamespace(
+                    has_gt_for=lambda leg: leg != "geometry", plain_text="")
+                parts = rb._score_pass_legs(
+                    "paddleocr_ppocrv5", Path("d.png"), no_geom, base, "default",
+                    ["text", "geometry"], "words", None, 1.0, 0.001, "m",
+                    False, out)
+                self.assertEqual(parts, [])
+                self.assertFalse(out.exists())
+                # In-scope document: the registry no longer lists text for this
+                # engine, so a stored text+geometry pass scores only geometry.
+                geom = SimpleNamespace(has_gt_for=lambda leg: True, plain_text="")
+                parts = rb._score_pass_legs(
+                    "paddleocr_ppocrv5", Path("d.png"), geom, base, "default",
+                    ["text", "geometry"], "words", None, 1.0, 0.001, "m",
+                    False, out)
+                self.assertEqual(parts, ["geometry=1.000"])
+                self.assertEqual(scorer.call_count, 1)
+
     def test_modal_audit_counts_failed_work_and_actual_gpu_without_hiding_nan(self):
         import run_benchmark as rb
         from evaluation.modal_metrics import audit_modal_records
