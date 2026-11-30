@@ -61,6 +61,9 @@ LONGEST_EDGE = 2048
 # benchmark harness value) <= 262,144 (max_position_embeddings).
 MAX_MODEL_LEN = 24576
 GPU_MEMORY_UTILIZATION = 0.90
+# Prefill of a full-size page must not block decode of the queue
+# (saturation recipe, probe 2026-11-30): at least one max-size image.
+MAX_NUM_BATCHED_TOKENS = 16384
 
 # --- Memory / concurrency --------------------------------------------------------
 # KV per token (bf16): 6 full-attention layers (of 24; rest Gated DeltaNet)
@@ -93,8 +96,8 @@ image = (
 _MODEL_VERSION = (
     f"{MODEL_ID}@{MODEL_REVISION[:12]} vllm=={VLLM_VERSION} openai-server bf16 "
     f"thinking=off T={TEMPERATURE} top_p={TOP_P} max_tokens={MAX_TOKENS} "
-    f"max_model_len={MAX_MODEL_LEN} longest_edge={LONGEST_EDGE}(app LANCZOS) "
-    f"json_ws=off"
+    f"max_model_len={MAX_MODEL_LEN} mnbt={MAX_NUM_BATCHED_TOKENS} "
+    f"longest_edge={LONGEST_EDGE}(app LANCZOS) json_ws=off"
 )
 
 # Verbatim port of the vendor marker regex (lightonocr/grounding.py @36755d46).
@@ -194,6 +197,7 @@ class LightOnOCR3_0_8BInference:
                 "--structured-outputs-config", STRUCTURED_OUTPUTS_CONFIG,
                 # --- deployment bounds (see arithmetic above) ---
                 "--max-model-len", str(MAX_MODEL_LEN),
+                "--max-num-batched-tokens", str(MAX_NUM_BATCHED_TOKENS),
                 "--gpu-memory-utilization", f"{GPU_MEMORY_UTILIZATION:.2f}",
             ],
             env={**os.environ, "VLLM_USE_FLASHINFER_SAMPLER": "0"},
@@ -234,15 +238,17 @@ class LightOnOCR3_0_8BInference:
 
     @modal.method()
     def run_ocr_batch(self, files: list[dict], prompt: str | None = None,
-                      response_format: dict | None = None) -> dict:
+                      response_format: dict | None = None,
+                      in_flight: int | None = None) -> dict:
         """One measured batch on one GPU; vLLM continuous batching over
-        BATCH_CONCURRENCY in-flight requests."""
+        BATCH_CONCURRENCY in-flight requests. `in_flight` overrides the
+        client-side depth for saturation sweeps (the knee probe)."""
         import time
         from concurrent.futures import ThreadPoolExecutor
 
         started = time.perf_counter()
         try:
-            with ThreadPoolExecutor(max_workers=BATCH_CONCURRENCY) as pool:
+            with ThreadPoolExecutor(max_workers=in_flight or BATCH_CONCURRENCY) as pool:
                 results = list(pool.map(
                     lambda item: self._run_item(item, prompt, response_format), files))
         except Exception as exc:  # whole-batch failure: one error item per input
