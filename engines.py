@@ -1232,7 +1232,11 @@ ENGINES: dict[str, EngineSpec] = {
                   "content): key_value has no recipe without supplying keys, "
                   "geometry has no coordinate output - both not applicable; "
                   "schema via the card's template contract (typed leaves: "
-                  "dates normalise to ISO-8601, scored as emitted)",
+                  "dates normalise to ISO-8601, scored as emitted). The "
+                  "template language cannot express multi-type unions: the "
+                  "SDK's documented degradation omits those branches (441 of "
+                  "3,316 corpus fields across 37/65 schemas, measured "
+                  "2026-11-30), which are never asked and score as missing",
     ),
     "apple_vision": EngineSpec(
         name="apple_vision", kind="local", engine_type="pipeline",

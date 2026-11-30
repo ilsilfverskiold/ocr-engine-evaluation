@@ -257,12 +257,21 @@ class NuExtract3Inference:
         schema = (response_format.get("json_schema") or {}).get("schema")
         if not isinstance(schema, dict):
             raise ValueError("response_format json_schema has no 'schema' object")
-        conversion = convert_json_schema_to_nuextract_template(schema)
+        # omit_unsupported_branches=True is the SDK's documented degradation:
+        # 37/65 corpus schemas carry multi-type nullable unions (e.g.
+        # ["string","boolean","null"]) that the template language cannot
+        # express; strict mode raises on all of them. With the flag, those
+        # branches are omitted (441 of 3,316 corpus fields, measured
+        # 2026-11-30) and never asked - they score as missing, which is this
+        # interface's honest capability. schema_status records it per call.
+        conversion = convert_json_schema_to_nuextract_template(
+            schema, omit_unsupported_branches=True)
         status = conversion.get("schema_status")
-        if status == "not_convertible":
+        template = conversion.get("template")
+        if status == "not_convertible" or template is None:
             raise ValueError("vendor SDK reports the JSON Schema is not "
                              "convertible to a NuExtract template")
-        return (json.dumps(conversion["template"], indent=4, ensure_ascii=False),
+        return (json.dumps(template, indent=4, ensure_ascii=False),
                 {"schema_status": status})
 
     def _convert(self, image_bytes: bytes, document_path, prompt: str | None,
