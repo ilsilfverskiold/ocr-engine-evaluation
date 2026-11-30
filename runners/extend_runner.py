@@ -160,6 +160,81 @@ def _omit_union_fields(node, dropped: list[str], prefix: str = ""):
     return out
 
 
+import re as _re
+
+_SAFE_KEY_RE = _re.compile(r"[^A-Za-z0-9_\- ()]")
+
+
+def _alias_keys(node, prefix: str = ""):
+    """Render property keys in the charset Extend's validator enforces - its
+    400s name the rule verbatim: "letters, numbers, underscores, hyphens,
+    spaces, and parentheses" (probes E3/E4, 2026-11-30). The rule applies to
+    extend:name values too (the second 400 rejected the em dash THERE), so
+    the documented name override cannot carry the printed label - instead the
+    key itself becomes the closest legal rendering (each disallowed character
+    becomes "-": "Item 1 — Item" -> "Item 1 - Item"), which is what the model
+    sees. Returns the rewritten schema and a rename tree used to map the
+    extraction back to the ORIGINAL keys, so the scored JSON carries the same
+    labels as every other engine's answer; a key already in the charset is
+    sent untouched."""
+    if not isinstance(node, dict):
+        return node, {}
+    out = dict(node)
+    tree: dict = {}
+    props = node.get("properties")
+    if isinstance(props, dict):
+        new_props, used = {}, set()
+        for key, child in props.items():
+            safe = _SAFE_KEY_RE.sub("-", key) or "field"
+            if safe != key:
+                base, n = safe, 2
+                while safe in used or (safe in props and safe != key):
+                    safe = f"{base}-{n}"
+                    n += 1
+            used.add(safe)
+            child_aliased, child_tree = _alias_keys(child, f"{prefix}{key}.")
+            new_props[safe] = child_aliased
+            tree[safe] = (key, child_tree)
+        out["properties"] = new_props
+        required = node.get("required")
+        if isinstance(required, list):
+            rename = {orig: safe for safe, (orig, _t) in tree.items()}
+            out["required"] = [rename.get(k, k) for k in required]
+    if isinstance(node.get("items"), dict):
+        items_aliased, items_tree = _alias_keys(node["items"], prefix + "[].")
+        out["items"] = items_aliased
+        if items_tree:
+            tree["[]"] = (None, items_tree)
+    return out, tree
+
+
+def _flatten_renames(tree: dict, prefix: str = "") -> list[dict]:
+    """The rename tree as flat {safe, original} pairs, renamed keys only."""
+    pairs = []
+    for safe, (original, child) in tree.items():
+        if safe == "[]":
+            pairs += _flatten_renames(child, prefix + "[].")
+            continue
+        if original is not None and original != safe:
+            pairs.append({"safe": prefix + safe, "original": prefix + original})
+        pairs += _flatten_renames(child, f"{prefix}{original or safe}.")
+    return pairs
+
+
+def _restore_keys(value, tree: dict):
+    """Extraction output with safe keys -> the original printed labels."""
+    if isinstance(value, list):
+        child_tree = tree.get("[]", (None, tree))[1] if "[]" in tree else tree
+        return [_restore_keys(v, child_tree) for v in value]
+    if not isinstance(value, dict):
+        return value
+    out = {}
+    for key, child in value.items():
+        original, child_tree = tree.get(key, (key, {}))
+        out[original if original is not None else key] = _restore_keys(child, child_tree)
+    return out
+
+
 def _run_error(run: dict) -> str | None:
     status = run.get("status")
     if status in ("FAILED", "CANCELLED"):
@@ -399,6 +474,7 @@ class ExtendRunner(OCRRunner):
         t0 = self._timer()
         dropped: list[str] = []
         sent_schema = _omit_union_fields(schema, dropped)
+        sent_schema, rename_tree = _alias_keys(sent_schema)
         config = {
             "baseProcessor": EXTRACT_PROCESSOR,
             "baseVersion": EXTRACT_VERSION,
@@ -420,6 +496,10 @@ class ExtendRunner(OCRRunner):
         value = output.get("value")
         if not error and value is None:
             error = "ExtendError: PROCESSED extract run returned no output.value"
+        if isinstance(value, (dict, list)):
+            # Safe keys -> the original printed labels, so the scored JSON
+            # carries the same keys as every other engine's answer.
+            value = _restore_keys(value, rename_tree)
         raw_text = (json.dumps(value, ensure_ascii=False)
                     if isinstance(value, (dict, list)) else "")
 
@@ -433,6 +513,13 @@ class ExtendRunner(OCRRunner):
             structured_output={
                 # Citations/metadata are saved with the call, never scored.
                 "extract_metadata": provider_payload(output.get("metadata")),
+                # Audit trail: the raw (safe-key) value before key restoration
+                # and the rename pairs; the config echo in raw_response keeps
+                # the full aliased schema with its extend:name labels.
+                "raw_model_output": json.dumps(output.get("value"),
+                                               ensure_ascii=False)
+                                    if output.get("value") is not None else None,
+                "key_aliases": _flatten_renames(rename_tree),
             },
             latency_seconds=latency,
             cost_per_page=cost,

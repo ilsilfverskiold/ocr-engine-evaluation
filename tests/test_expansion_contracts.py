@@ -944,6 +944,46 @@ class CloudPreflightTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             runner.run(Path("page.png"), OCRTask("key_value", "extract"))
 
+    def test_extend_key_aliasing_round_trips_printed_labels(self):
+        from runners.base import OCRTask
+        from runners.extend_runner import ExtendRunner
+
+        runner = ExtendRunner.__new__(ExtendRunner)
+        runner._upload = Mock(return_value={"id": "file_1"})
+        captured = {}
+        runner._create_run = Mock(side_effect=lambda ep, payload:
+                                  captured.update({ep: payload}) or {"id": "run_1"})
+        # The server's own output uses the LEGAL keys; the runner must map
+        # them back to the printed labels before the reply is scored.
+        runner._poll = Mock(return_value={
+            "id": "run_1", "status": "PROCESSED", "usage": {"totalCredits": 4},
+            "output": {"value": {"Item 1 - Item": "NASI", "Total (RM)": "9.00",
+                                 "Lines": [{"Qty-": "2"}]},
+                       "metadata": {}}})
+        schema = {"type": "object", "properties": {
+            "Item 1 — Item": {"type": ["string", "null"]},
+            "Total (RM)": {"type": ["string", "null"]},     # parens are charset-legal
+            "Lines": {"type": "array", "items": {"type": "object", "properties": {
+                "Qty#": {"type": ["string", "null"]}}}},
+        }, "required": ["Item 1 — Item"]}
+        result = runner.run(Path("page.png"), OCRTask("schema", "ignored", schema))
+        sent = captured["extract_runs"]["config"]["schema"]
+        # Disallowed characters become "-" in the key itself (the charset rule
+        # applies to extend:name values too, so no name override is sent);
+        # keys already in the charset go untouched.
+        self.assertIn("Item 1 - Item", sent["properties"])
+        self.assertNotIn("extend:name", sent["properties"]["Item 1 - Item"])
+        self.assertEqual(sent["required"], ["Item 1 - Item"])
+        self.assertIn("Total (RM)", sent["properties"])
+        self.assertIn("Qty-", sent["properties"]["Lines"]["items"]["properties"])
+        answer = json.loads(result.raw_text)
+        self.assertEqual(answer["Item 1 — Item"], "NASI")
+        self.assertEqual(answer["Total (RM)"], "9.00")
+        self.assertEqual(answer["Lines"], [{"Qty#": "2"}])
+        aliases = result.structured_output["key_aliases"]
+        self.assertIn({"safe": "Item 1 - Item", "original": "Item 1 — Item"}, aliases)
+        self.assertIn({"safe": "Lines.[].Qty-", "original": "Lines.[].Qty#"}, aliases)
+
     def test_azure_layout_reply_feeds_five_legs_from_one_call(self):
         from runners.base import OCRTask
         from runners.azure_di_runner import AzureDIRunner
