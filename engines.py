@@ -952,7 +952,11 @@ ENGINES: dict[str, EngineSpec] = {
                    "does both layout and crop recognition",
         modal_app="ocr-bench-teleocr", modal_class="TeleOCRInference",
         modal_app_file="modal_apps/teleocr_app.py",
-        gpu_type="A10", batch_size=24,
+        # batch 24->96 (2026-11-30): the vendor client admits 100 concurrent
+        # requests (TeleOCR_model.py max_concurrency=100, read from source),
+        # so the whole corpus in one call keeps that pool fed; 24-item calls
+        # starved it between batches. App code unchanged.
+        gpu_type="A10", batch_size=96,
         model_size="1.2B (model card)",
         default=False,
         # The official pipeline: the VLM is asked "\nAnalyze the image
