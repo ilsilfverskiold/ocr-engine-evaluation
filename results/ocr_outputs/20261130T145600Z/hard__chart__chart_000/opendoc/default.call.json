@@ -1,0 +1,289 @@
+{
+ "engine": "opendoc",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/hard/chart/chart_000.png",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": null,
+ "sent": {
+  "source": "none from us: fixed pipeline; any internal prompts are set by the library",
+  "constraint": "none (native output)",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "topdu/unirec_0_1b_onnx@e8f55f72013d + topdu/PP_DoclayoutV2_onnx@4de0e57bf2a3 openocr-python==0.1.5 task=doc layout=on (onnxruntime==1.24.1, FP32, CPU)",
+ "latency_seconds": 345.2435002080165,
+ "cost_per_page": 0.0030075587156952,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "Global Metal Prices (USD/ton, 2015–2020)\n2,500\n2400\n2300\n2500\n2200\n2300\n2300\n2,000\n2000\n2100\n2000\n1800\n1800\n1900\n1,500\n1600\n1,000\n500\n0\n2015\n2016\n2017\n2018\n2019\n2020\nSource: World Bank, London Metal Exchange",
+ "structured_output": {
+  "markdown": "Global Metal Prices (USD/ton, 2015–2020)\n\n2,500\n2400\n2300\n2500\n2200\n2300\n2300\n2,000\n2000\n2100\n2000\n1800\n1800\n1900\n1,500\n1600\n1,000\n500\n0\n2015\n2016\n2017\n2018\n2019\n2020\n\nSource: World Bank, London Metal Exchange\n\n",
+  "native_json": {
+   "input_path": "/tmp/tmpu203yxhb/0007.png",
+   "width": 950,
+   "height": 603,
+   "recognition_results": [
+    {
+     "label": "figure_title_01",
+     "bbox": [
+      61.499549865722656,
+      26.57990074157715,
+      735.51904296875,
+      65.24995422363281
+     ],
+     "score": 0.650830864906311,
+     "text": "Global Metal Prices (USD/ton, 2015–2020)",
+     "text_unirec": "Global Metal Prices (USD/ton, 2015–2020)",
+     "is_image": false,
+     "is_merged_continuation": false
+    },
+    {
+     "label": "chart_02",
+     "bbox": [
+      108.5621337890625,
+      75.57417297363281,
+      834.40625,
+      495.1117858886719
+     ],
+     "score": 0.9646188616752625,
+     "text": "\n2,500\n2400\n2300\n2500\n2200\n2300\n2300\n2,000\n2000\n2100\n2000\n1800\n1800\n1900\n1,500\n1600\n1,000\n500\n0\n2015\n2016\n2017\n2018\n2019\n2020\n",
+     "text_unirec": "\n2,500\n2400\n2300\n2500\n2200\n2300\n2300\n2,000\n2000\n2100\n2000\n1800\n1800\n1900\n1,500\n1600\n1,000\n500\n0\n2015\n2016\n2017\n2018\n2019\n2020\n",
+     "is_image": false,
+     "is_merged_continuation": false
+    },
+    {
+     "label": "vision_footnote_03",
+     "bbox": [
+      59.72001266479492,
+      540.4786376953125,
+      662.926513671875,
+      577.9564819335938
+     ],
+     "score": 0.8493756055831909,
+     "text": "Source: World Bank, London Metal Exchange",
+     "text_unirec": "Source: World Bank, London Metal Exchange",
+     "is_image": false,
+     "is_merged_continuation": false
+    }
+   ],
+   "timing": {
+    "total": 2.864746332168579
+   }
+  },
+  "preprocessing": {
+   "exif_transpose": true,
+   "mode": "RGB",
+   "resize": null,
+   "coordinate_space": "original image after EXIF transpose",
+   "internal": "layout input exactly 800x800 (resize patched per upstream PR #192); crops fit to 960x1408 (boxes returned in original pixels)"
+  },
+  "pipeline_config": {
+   "task": "doc",
+   "use_layout_detection": true,
+   "layout_threshold": 0.5,
+   "markdown_ignore_labels": [],
+   "use_chart_recognition": true,
+   "merge_layout_blocks": true,
+   "max_parallel_blocks": 4,
+   "max_length": 2048,
+   "providers": {
+    "cuda_preload": null,
+    "layout": [
+     "CPUExecutionProvider"
+    ],
+    "unirec_encoder": [
+     "CPUExecutionProvider"
+    ],
+    "unirec_decoder": [
+     "CPUExecutionProvider"
+    ]
+   },
+   "assets": {
+    "unirec": {
+     "repo": "topdu/unirec_0_1b_onnx",
+     "revision": "e8f55f72013d544cbd6c27c576946ac63da247ed",
+     "files": {
+      "unirec_encoder.onnx": "eb6b5d38f16c4f1abc39bab47e8d4ec83103b3246f642bde599edf6634289392",
+      "unirec_decoder.onnx": "334326c877856d7595614424f1e15d6b1aab6ba24c26c769f09ab38901d5021c",
+      "unirec_tokenizer_mapping.json": "769c66284765415c022ec213ea7b5e5266824aef5c5ea61d72b9ef087da525cc"
+     }
+    },
+    "layout": {
+     "repo": "topdu/PP_DoclayoutV2_onnx",
+     "revision": "4de0e57bf2a3f7e818f1ad0cbf2961c33818a07b",
+     "files": {
+      "PP-DoclayoutV2.onnx": "2009fcb35e64085ab9f6f2b27aca550edc29a040a24f7d6a0f05b74a2f804860"
+     }
+    }
+   },
+   "runtime": {
+    "os_cpu_count": 20,
+    "cpu_affinity": 20
+   }
+  },
+  "generation": {
+   "max_length_per_region": 2048,
+   "regions": [
+    {
+     "index": 0,
+     "label": "figure_title_01",
+     "max_length": 2048,
+     "raw_recognition": "Global Metal Prices (USD/ton, 2015–2020)",
+     "token_count_including_bos": 26,
+     "eos_emitted": true,
+     "finish_reason": "stop"
+    },
+    {
+     "index": 1,
+     "label": "chart_02",
+     "max_length": 2048,
+     "raw_recognition": "<table>\n<tr>\n<td colspan=\"2\" rowspan=\"2\">2,500</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td>2400</td>\n<td>2300</td>\n<td>2500</td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td>2200</td>\n<td>2300</td>\n<td>2300</td>\n</tr>\n<tr>\n<td rowspan=\"2\">2,000</td>\n<td>2000</td>\n<td></td>\n<td>2100</td>\n<td></td>\n<td></td>\n<td>2000</td>\n<td></td>\n</tr>\n<tr>\n<td>1800</td>\n<td>1800</td>\n<td>1900</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td rowspan=\"2\">1,500</td>\n<td></td>\n<td></td>\n<td>1600</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td rowspan=\"2\">1,000</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td rowspan=\"2\">500</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td rowspan=\"2\">0</td>\n<td>2015</td>\n<td>2016</td>\n<td>2017</td>\n<td>2018</td>\n<td>2019</td>\n<td>2020</td>\n</tr>\n</table>",
+     "token_count_including_bos": 216,
+     "eos_emitted": true,
+     "finish_reason": "stop"
+    },
+    {
+     "index": 2,
+     "label": "vision_footnote_03",
+     "max_length": 2048,
+     "raw_recognition": "Source: World Bank, London Metal Exchange",
+     "token_count_including_bos": 16,
+     "eos_emitted": true,
+     "finish_reason": "stop"
+    }
+   ]
+  },
+  "layout_blocks": [
+   {
+    "label": "figure_title",
+    "raw_label": "figure_title_01",
+    "bbox": [
+     0.06473636827970806,
+     0.04407943738238333,
+     0.7742305715460527,
+     0.10820887930950715
+    ],
+    "bbox_px": [
+     61.499549865722656,
+     26.57990074157715,
+     735.51904296875,
+     65.24995422363281
+    ],
+    "order": 0,
+    "score": 0.650830864906311,
+    "content": "Global Metal Prices (USD/ton, 2015–2020)",
+    "is_image": false,
+    "is_merged_continuation": false
+   },
+   {
+    "label": "chart",
+    "raw_label": "chart_02",
+    "bbox": [
+     0.11427593030427631,
+     0.1253303034388604,
+     0.8783223684210526,
+     0.821080905288013
+    ],
+    "bbox_px": [
+     108.5621337890625,
+     75.57417297363281,
+     834.40625,
+     495.1117858886719
+    ],
+    "order": 1,
+    "score": 0.9646188616752625,
+    "content": "\n2,500\n2400\n2300\n2500\n2200\n2300\n2300\n2,000\n2000\n2100\n2000\n1800\n1800\n1900\n1,500\n1600\n1,000\n500\n0\n2015\n2016\n2017\n2018\n2019\n2020\n",
+    "is_image": false,
+    "is_merged_continuation": false
+   },
+   {
+    "label": "vision_footnote",
+    "raw_label": "vision_footnote_03",
+    "bbox": [
+     0.06286317122609991,
+     0.8963161487484452,
+     0.6978173828125,
+     0.9584684609180659
+    ],
+    "bbox_px": [
+     59.72001266479492,
+     540.4786376953125,
+     662.926513671875,
+     577.9564819335938
+    ],
+    "order": 2,
+    "score": 0.8493756055831909,
+    "content": "Source: World Bank, London Metal Exchange",
+    "is_image": false,
+    "is_merged_continuation": false
+   }
+  ],
+  "text_regions": [
+   {
+    "text": "Global Metal Prices (USD/ton, 2015–2020)",
+    "bbox": [
+     0.06473636827970806,
+     0.04407943738238333,
+     0.7742305715460527,
+     0.10820887930950715
+    ],
+    "label": "figure_title"
+   },
+   {
+    "text": "2,500\n2400\n2300\n2500\n2200\n2300\n2300\n2,000\n2000\n2100\n2000\n1800\n1800\n1900\n1,500\n1600\n1,000\n500\n0\n2015\n2016\n2017\n2018\n2019\n2020",
+    "bbox": [
+     0.11427593030427631,
+     0.1253303034388604,
+     0.8783223684210526,
+     0.821080905288013
+    ],
+    "label": "chart"
+   },
+   {
+    "text": "Source: World Bank, London Metal Exchange",
+    "bbox": [
+     0.06286317122609991,
+     0.8963161487484452,
+     0.6978173828125,
+     0.9584684609180659
+    ],
+    "label": "vision_footnote"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy"
+ },
+ "metadata": {
+  "gpu_type": "CPU",
+  "gpu_seconds": 42.867142470000005,
+  "startup_gpu_seconds": 0.0,
+  "is_cold_start": false,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 345.2435002080165,
+  "warm_batch_wall_seconds": 342.93713976000004,
+  "item_execution_seconds": null,
+  "effective_compute_seconds_per_item": 42.867142470000005,
+  "cost_scope": "cpu_memory_requested_floor",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "7fb0ee2d961d4e8a8a1dabd0d6c7d4b3",
+  "batch_gpu_seconds": 342.93713976000004,
+  "batch_size": 8,
+  "batch_unique_documents": 8,
+  "batch_distinct_prompts": 1,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 42.867142470000005,
+  "gpu_rate_usd_per_second": 7.015999999999999e-05
+ },
+ "raw_response": {
+  "gpu_type": "CPU"
+ }
+}

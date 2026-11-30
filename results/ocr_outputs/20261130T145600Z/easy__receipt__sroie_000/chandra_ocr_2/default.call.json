@@ -1,0 +1,791 @@
+{
+ "engine": "chandra_ocr_2",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/easy/receipt/sroie_000.jpg",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "OCR this image to HTML, arranged as layout blocks.  Each layout block should be a div with the data-bbox attribute representing the bounding box of the block in x0 y0 x1 y1 format.  Bboxes are normalized 0-1000. The data-label attribute is the label for the block.\n\nUse the following labels:\n- Caption\n- Footnote\n- Equation-Block\n- List-Group\n- Page-Header\n- Page-Footer\n- Image\n- Section-Header\n- Table\n- Text\n- Complex-Block\n- Code-Block\n- Form\n- Table-Of-Contents\n- Figure\n- Chemical-Block\n- Diagram\n- Bibliography\n- Blank-Page\n\nOnly use these tags ['math', 'br', 'i', 'b', 'u', 'del', 'sup', 'sub', 'table', 'tr', 'td', 'p', 'th', 'div', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'ul', 'ol', 'li', 'input', 'a', 'span', 'img', 'hr', 'tbody', 'small', 'caption', 'strong', 'thead', 'big', 'code', 'chem'], and these attributes ['class', 'colspan', 'rowspan', 'display', 'checked', 'type', 'border', 'value', 'style', 'href', 'alt', 'align', 'data-bbox', 'data-label'].\n\nGuidelines:\n* Inline math: Surround math with <math>...</math> tags. Math expressions should be rendered in KaTeX-compatible LaTeX. Use display for block math.\n* Tables: Use colspan and rowspan attributes to match table structure.\n* Formatting: Maintain consistent formatting with the image, including spacing, indentation, subscripts/superscripts, and special characters.\n* Images: Include a description of any images in the alt attribute of an <img> tag. Do not fill out the src property. Describe in detail inside the div tag. Also convert charts to high fidelity data, and convert diagrams to mermaid.\n* Forms: Mark checkboxes and radio buttons properly.\n* Text: join lines together properly into paragraphs using <p>...</p> tags.  Use <br> tags for line breaks within paragraphs, but only when absolutely necessary to maintain meaning.\n* Chemistry: Use <chem>...</chem> tags for chemical formulas with reactive SMILES.\n* Lists: Preserve indents and proper list markers.\n* Use the simplest possible HTML structure that accurately represents the content of the block.\n* Make sure the text is accurate and easy for a human to read and interpret.  Reading order should be correct and natural.",
+ "sent": {
+  "source": "app built-in default prompt (ocr_layout (chandra OCR_LAYOUT_PROMPT))",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "datalab-to/chandra-ocr-2@af93b47dba1b chandra-ocr==0.2.0 InferenceManager(vllm) ocr_layout headers_footers=True, vllm==0.17.0 bf16 ctx=18000 max_tokens=12384 workers=24",
+ "latency_seconds": 1641.4948963329662,
+ "cost_per_page": 0.0038782705443273957,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "# **tan chay yee**\n\n**\\*\\*\\* COPY \\*\\*\\***\n\n**OJC MARKETING SDN BHD**\n\n**ROC NO: 538358-H**\n\n**NO 2 & 4, JALAN BAYU 4,**\n\n**BANDAR SERI ALAM,**\n\n**81750 MASAI, JOHOR**\n\n**Tel:07-388 2218 Fax:07-388 8218**\n\n**Email: ng@ojcgroup.com**\n\n## **TAX INVOICE**\n\nInvoice No : PEGIV-1030765\n\nDate : 15/01/2019 11:05:16 AM\n\nCashier : NG CHUAN MIN\n\nSales Persor : FATIN\n\nBill To : **THE PEAK QUARRY WORKS**\n\nAddress : .\n\n<table><thead><tr><th>Description</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead><tbody><tr><td>000000111</td><td>1</td><td>193.00</td><td>193.00 SR</td></tr></tbody></table>\n\nKINGS SAFETY SHOES KWD 805\n\n<table><tbody><tr><td>Qty: 1</td><td>Total Exclude GST:</td><td>193.00</td></tr><tr><td></td><td>Total GST @6%:</td><td>0.00</td></tr><tr><td></td><td>Total Inclusive GST:</td><td>193.00</td></tr><tr><td></td><td>Round Amt:</td><td>0.00</td></tr></tbody></table>\n\n**TOTAL: 193.00**\n\nVISA CARD 193.00\n\nxxxxxxxxxxxx4318\n\nApproval Code:000\n\nGoods Sold Are Not Returnable & Refundable\n\n\\*\\*\\*\\*Thank You. Please Come Again.\\*\\*\\*\\*",
+ "structured_output": {
+  "html": "<h1><b>tan chay yee</b></h1><p><b>*** COPY ***</b></p><p><b>OJC MARKETING SDN BHD</b></p><p><b>ROC NO: 538358-H</b></p><p><b>NO 2 &amp; 4, JALAN BAYU 4,</b></p><p><b>BANDAR SERI ALAM,</b></p><p><b>81750 MASAI, JOHOR</b></p><p><b>Tel:07-388 2218 Fax:07-388 8218</b></p><p><b>Email: ng@ojcgroup.com</b></p><h2><b>TAX INVOICE</b></h2><p>Invoice No : PEGIV-1030765</p><p>Date : 15/01/2019 11:05:16 AM</p><p>Cashier : NG CHUAN MIN</p><p>Sales Persor : FATIN</p><p>Bill To : <b>THE PEAK QUARRY WORKS</b></p><p>Address : .</p><table><thead><tr><th>Description</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead><tbody><tr><td>000000111</td><td>1</td><td>193.00</td><td>193.00 SR</td></tr></tbody></table><p>KINGS SAFETY SHOES KWD 805</p><table><tbody><tr><td>Qty: 1</td><td>Total Exclude GST:</td><td>193.00</td></tr><tr><td></td><td>Total GST @6%:</td><td>0.00</td></tr><tr><td></td><td>Total Inclusive GST:</td><td>193.00</td></tr><tr><td></td><td>Round Amt:</td><td>0.00</td></tr></tbody></table><p><b>TOTAL: 193.00</b></p><p>VISA CARD 193.00</p><p>xxxxxxxxxxxx4318</p><p>Approval Code:000</p><p></p><p>Goods Sold Are Not Returnable &amp; Refundable</p><p>****Thank You. Please Come Again.****</p>",
+  "layout_blocks": [
+   {
+    "label": "Section-Header",
+    "order": 0,
+    "bbox": [
+     0.21354166666666666,
+     0.022934232715008433,
+     0.6705729166666666,
+     0.0657672849915683
+    ],
+    "bbox_px": [
+     328,
+     68,
+     1030,
+     195
+    ],
+    "content": "<h1><b>tan chay yee</b></h1>"
+   },
+   {
+    "label": "Text",
+    "order": 1,
+    "bbox": [
+     0.2955729166666667,
+     0.10489038785834738,
+     0.5865885416666666,
+     0.1278246205733558
+    ],
+    "bbox_px": [
+     454,
+     311,
+     901,
+     379
+    ],
+    "content": "<p><b>*** COPY ***</b></p>"
+   },
+   {
+    "label": "Text",
+    "order": 2,
+    "bbox": [
+     0.18684895833333334,
+     0.13086003372681282,
+     0.7024739583333334,
+     0.15177065767284992
+    ],
+    "bbox_px": [
+     287,
+     388,
+     1079,
+     450
+    ],
+    "content": "<p><b>OJC MARKETING SDN BHD</b></p>"
+   },
+   {
+    "label": "Text",
+    "order": 3,
+    "bbox": [
+     0.2734375,
+     0.15682967959527824,
+     0.6165364583333334,
+     0.17672849915682967
+    ],
+    "bbox_px": [
+     420,
+     465,
+     947,
+     524
+    ],
+    "content": "<p><b>ROC NO: 538358-H</b></p>"
+   },
+   {
+    "label": "Text",
+    "order": 4,
+    "bbox": [
+     0.23046875,
+     0.181787521079258,
+     0.6555989583333334,
+     0.20370994940978077
+    ],
+    "bbox_px": [
+     354,
+     539,
+     1007,
+     604
+    ],
+    "content": "<p><b>NO 2 &amp; 4, JALAN BAYU 4,</b></p>"
+   },
+   {
+    "label": "Text",
+    "order": 5,
+    "bbox": [
+     0.26953125,
+     0.2057335581787521,
+     0.6184895833333334,
+     0.2269814502529511
+    ],
+    "bbox_px": [
+     414,
+     610,
+     950,
+     673
+    ],
+    "content": "<p><b>BANDAR SERI ALAM,</b></p>"
+   },
+   {
+    "label": "Text",
+    "order": 6,
+    "bbox": [
+     0.2604166666666667,
+     0.22866779089376055,
+     0.6276041666666666,
+     0.24991568296795952
+    ],
+    "bbox_px": [
+     400,
+     678,
+     964,
+     741
+    ],
+    "content": "<p><b>81750 MASAI, JOHOR</b></p>"
+   },
+   {
+    "label": "Text",
+    "order": 7,
+    "bbox": [
+     0.15755208333333334,
+     0.25193929173693086,
+     0.7265625,
+     0.27386172006745363
+    ],
+    "bbox_px": [
+     242,
+     747,
+     1116,
+     812
+    ],
+    "content": "<p><b>Tel:07-388 2218 Fax:07-388 8218</b></p>"
+   },
+   {
+    "label": "Text",
+    "order": 8,
+    "bbox": [
+     0.23893229166666666,
+     0.27588532883642497,
+     0.6484375,
+     0.29780775716694774
+    ],
+    "bbox_px": [
+     367,
+     818,
+     996,
+     883
+    ],
+    "content": "<p><b>Email: ng@ojcgroup.com</b></p>"
+   },
+   {
+    "label": "Section-Header",
+    "order": 9,
+    "bbox": [
+     0.314453125,
+     0.32377740303541314,
+     0.5716145833333334,
+     0.3456998313659359
+    ],
+    "bbox_px": [
+     483,
+     960,
+     878,
+     1025
+    ],
+    "content": "<h2><b>TAX INVOICE</b></h2>"
+   },
+   {
+    "label": "Text",
+    "order": 10,
+    "bbox": [
+     0.053385416666666664,
+     0.35986509274873524,
+     0.5475260416666666,
+     0.38077571669477234
+    ],
+    "bbox_px": [
+     82,
+     1067,
+     841,
+     1129
+    ],
+    "content": "<p>Invoice No : PEGIV-1030765</p>"
+   },
+   {
+    "label": "Text",
+    "order": 11,
+    "bbox": [
+     0.053385416666666664,
+     0.384822934232715,
+     0.7024739583333334,
+     0.4057335581787521
+    ],
+    "bbox_px": [
+     82,
+     1141,
+     1079,
+     1203
+    ],
+    "content": "<p>Date : 15/01/2019 11:05:16 AM</p>"
+   },
+   {
+    "label": "Text",
+    "order": 12,
+    "bbox": [
+     0.053385416666666664,
+     0.40876897133220913,
+     0.5416666666666666,
+     0.42967959527824623
+    ],
+    "bbox_px": [
+     82,
+     1212,
+     832,
+     1274
+    ],
+    "content": "<p>Cashier : NG CHUAN MIN</p>"
+   },
+   {
+    "label": "Text",
+    "order": 13,
+    "bbox": [
+     0.053385416666666664,
+     0.43372681281618886,
+     0.3873697916666667,
+     0.4539629005059022
+    ],
+    "bbox_px": [
+     82,
+     1286,
+     595,
+     1346
+    ],
+    "content": "<p>Sales Persor : FATIN</p>"
+   },
+   {
+    "label": "Text",
+    "order": 14,
+    "bbox": [
+     0.053385416666666664,
+     0.45699831365935917,
+     0.7916666666666666,
+     0.47790893760539627
+    ],
+    "bbox_px": [
+     82,
+     1355,
+     1216,
+     1417
+    ],
+    "content": "<p>Bill To : <b>THE PEAK QUARRY WORKS</b></p>"
+   },
+   {
+    "label": "Text",
+    "order": 15,
+    "bbox": [
+     0.053385416666666664,
+     0.4917369308600337,
+     0.2975260416666667,
+     0.5129848229342328
+    ],
+    "bbox_px": [
+     82,
+     1458,
+     457,
+     1521
+    ],
+    "content": "<p>Address : .</p>"
+   },
+   {
+    "label": "Text",
+    "order": 16,
+    "bbox": [
+     0.053385416666666664,
+     0.5868465430016864,
+     0.8385416666666666,
+     0.6306913996627319
+    ],
+    "bbox_px": [
+     82,
+     1740,
+     1288,
+     1870
+    ],
+    "content": "<table><thead><tr><th>Description</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead><tbody><tr><td>000000111</td><td>1</td><td>193.00</td><td>193.00 SR</td></tr></tbody></table>"
+   },
+   {
+    "label": "Text",
+    "order": 17,
+    "bbox": [
+     0.053385416666666664,
+     0.6397976391231028,
+     0.5533854166666666,
+     0.6596964586846543
+    ],
+    "bbox_px": [
+     82,
+     1897,
+     850,
+     1956
+    ],
+    "content": "<p>KINGS SAFETY SHOES KWD 805</p>"
+   },
+   {
+    "label": "Text",
+    "order": 18,
+    "bbox": [
+     0.053385416666666664,
+     0.681956155143339,
+     0.76953125,
+     0.7736930860033727
+    ],
+    "bbox_px": [
+     82,
+     2022,
+     1182,
+     2294
+    ],
+    "content": "<table><tbody><tr><td>Qty: 1</td><td>Total Exclude GST:</td><td>193.00</td></tr><tr><td></td><td>Total GST @6%:</td><td>0.00</td></tr><tr><td></td><td>Total Inclusive GST:</td><td>193.00</td></tr><tr><td></td><td>Round Amt:</td><td>0.00</td></tr></tbody></table>"
+   },
+   {
+    "label": "Text",
+    "order": 19,
+    "bbox": [
+     0.3684895833333333,
+     0.778752107925801,
+     0.76953125,
+     0.8016863406408095
+    ],
+    "bbox_px": [
+     566,
+     2309,
+     1182,
+     2377
+    ],
+    "content": "<p><b>TOTAL: 193.00</b></p>"
+   },
+   {
+    "label": "Text",
+    "order": 20,
+    "bbox": [
+     0.30859375,
+     0.811804384485666,
+     0.76953125,
+     0.8327150084317032
+    ],
+    "bbox_px": [
+     474,
+     2407,
+     1182,
+     2469
+    ],
+    "content": "<p>VISA CARD 193.00</p>"
+   },
+   {
+    "label": "Text",
+    "order": 21,
+    "bbox": [
+     0.19661458333333334,
+     0.8367622259696459,
+     0.5,
+     0.8559865092748735
+    ],
+    "bbox_px": [
+     302,
+     2481,
+     768,
+     2538
+    ],
+    "content": "<p>xxxxxxxxxxxx4318</p>"
+   },
+   {
+    "label": "Text",
+    "order": 22,
+    "bbox": [
+     0.18359375,
+     0.8586846543001686,
+     0.5,
+     0.8809443507588532
+    ],
+    "bbox_px": [
+     282,
+     2546,
+     768,
+     2612
+    ],
+    "content": "<p>Approval Code:000</p>"
+   },
+   {
+    "label": "Text",
+    "order": 23,
+    "bbox": [
+     0.599609375,
+     0.8148397976391231,
+     0.8697916666666666,
+     0.9349072512647555
+    ],
+    "bbox_px": [
+     921,
+     2416,
+     1336,
+     2772
+    ],
+    "content": "<img alt=\"Handwritten 193.00 inside a circle\"/>"
+   },
+   {
+    "label": "Text",
+    "order": 24,
+    "bbox": [
+     0.06640625,
+     0.9419898819561552,
+     0.8014322916666666,
+     0.9639123102866779
+    ],
+    "bbox_px": [
+     102,
+     2793,
+     1231,
+     2858
+    ],
+    "content": "<p>Goods Sold Are Not Returnable &amp; Refundable</p>"
+   },
+   {
+    "label": "Text",
+    "order": 25,
+    "bbox": [
+     0.09440104166666667,
+     0.9649241146711636,
+     0.7734375,
+     0.9858347386172007
+    ],
+    "bbox_px": [
+     145,
+     2861,
+     1188,
+     2923
+    ],
+    "content": "<p>****Thank You. Please Come Again.****</p>"
+   }
+  ],
+  "raw_model_output": "<div data-bbox=\"214 23 671 66\" data-label=\"Section-Header\"><h1><b>tan chay yee</b></h1></div><div data-bbox=\"296 105 587 128\" data-label=\"Text\"><p><b>*** COPY ***</b></p></div><div data-bbox=\"187 131 703 152\" data-label=\"Text\"><p><b>OJC MARKETING SDN BHD</b></p></div><div data-bbox=\"274 157 617 177\" data-label=\"Text\"><p><b>ROC NO: 538358-H</b></p></div><div data-bbox=\"231 182 656 204\" data-label=\"Text\"><p><b>NO 2 &amp; 4, JALAN BAYU 4,</b></p></div><div data-bbox=\"270 206 619 227\" data-label=\"Text\"><p><b>BANDAR SERI ALAM,</b></p></div><div data-bbox=\"261 229 628 250\" data-label=\"Text\"><p><b>81750 MASAI, JOHOR</b></p></div><div data-bbox=\"158 252 727 274\" data-label=\"Text\"><p><b>Tel:07-388 2218 Fax:07-388 8218</b></p></div><div data-bbox=\"239 276 649 298\" data-label=\"Text\"><p><b>Email: ng@ojcgroup.com</b></p></div><div data-bbox=\"315 324 572 346\" data-label=\"Section-Header\"><h2><b>TAX INVOICE</b></h2></div><div data-bbox=\"54 360 548 381\" data-label=\"Text\"><p>Invoice No : PEGIV-1030765</p></div><div data-bbox=\"54 385 703 406\" data-label=\"Text\"><p>Date : 15/01/2019 11:05:16 AM</p></div><div data-bbox=\"54 409 542 430\" data-label=\"Text\"><p>Cashier : NG CHUAN MIN</p></div><div data-bbox=\"54 434 388 454\" data-label=\"Text\"><p>Sales Persor : FATIN</p></div><div data-bbox=\"54 457 792 478\" data-label=\"Text\"><p>Bill To : <b>THE PEAK QUARRY WORKS</b></p></div><div data-bbox=\"54 492 298 513\" data-label=\"Text\"><p>Address : .</p></div><div data-bbox=\"54 587 839 631\" data-label=\"Text\"><table><thead><tr><th>Description</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead><tbody><tr><td>000000111</td><td>1</td><td>193.00</td><td>193.00 SR</td></tr></tbody></table></div><div data-bbox=\"54 640 554 660\" data-label=\"Text\"><p>KINGS SAFETY SHOES KWD 805</p></div><div data-bbox=\"54 682 770 774\" data-label=\"Text\"><table><tbody><tr><td>Qty: 1</td><td>Total Exclude GST:</td><td>193.00</td></tr><tr><td></td><td>Total GST @6%:</td><td>0.00</td></tr><tr><td></td><td>Total Inclusive GST:</td><td>193.00</td></tr><tr><td></td><td>Round Amt:</td><td>0.00</td></tr></tbody></table></div><div data-bbox=\"369 779 770 802\" data-label=\"Text\"><p><b>TOTAL: 193.00</b></p></div><div data-bbox=\"309 812 770 833\" data-label=\"Text\"><p>VISA CARD 193.00</p></div><div data-bbox=\"197 837 500 856\" data-label=\"Text\"><p>xxxxxxxxxxxx4318</p></div><div data-bbox=\"184 859 500 881\" data-label=\"Text\"><p>Approval Code:000</p></div><div data-bbox=\"600 815 870 935\" data-label=\"Text\"><img alt=\"Handwritten 193.00 inside a circle\" data-bbox=\"600 815 870 935\"/></div><div data-bbox=\"67 942 802 964\" data-label=\"Text\"><p>Goods Sold Are Not Returnable &amp; Refundable</p></div><div data-bbox=\"95 965 774 986\" data-label=\"Text\"><p>****Thank You. Please Come Again.****</p></div>",
+  "generation": {
+   "finish_reason": null,
+   "finish_reason_note": "not exposed by chandra generate_vllm",
+   "completion_tokens": 1344,
+   "max_tokens": 12384,
+   "max_model_len": 18000,
+   "visual_tokens_estimate": 4464,
+   "effective_cap_estimate": 12384,
+   "possible_truncation": false,
+   "error": false,
+   "client_retry_policy": "chandra generate_vllm: up to MAX_VLLM_RETRIES=6 retries on error or detected repetition; retry temperature min(0.2*(n+1), 0.8), top_p 0.95"
+  },
+  "preprocessing": {
+   "exif_transpose": true,
+   "chandra_load_image": "short side upsampled to 1536 px when either side < 1536",
+   "original_size": [
+    463,
+    894
+   ],
+   "loaded_size": [
+    1536,
+    2965
+   ],
+   "client_resize": "chandra scale_to_fit (<=6,291,456 px, 28 px grid); bboxes are 0-1000 page-relative, mapped by chandra parse_layout to loaded-image pixels"
+  },
+  "render_options": {
+   "include_headers_footers": true,
+   "include_images": true
+  },
+  "tables": [
+   {
+    "html": "<table><thead><tr><th>Description</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead><tbody><tr><td>000000111</td><td>1</td><td>193.00</td><td>193.00 SR</td></tr></tbody></table>"
+   },
+   {
+    "html": "<table><tbody><tr><td>Qty: 1</td><td>Total Exclude GST:</td><td>193.00</td></tr><tr><td></td><td>Total GST @6%:</td><td>0.00</td></tr><tr><td></td><td>Total Inclusive GST:</td><td>193.00</td></tr><tr><td></td><td>Round Amt:</td><td>0.00</td></tr></tbody></table>"
+   }
+  ],
+  "text_regions": [
+   {
+    "text": "tan chay yee",
+    "bbox": [
+     0.21354166666666666,
+     0.022934232715008433,
+     0.6705729166666666,
+     0.0657672849915683
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "*** COPY ***",
+    "bbox": [
+     0.2955729166666667,
+     0.10489038785834738,
+     0.5865885416666666,
+     0.1278246205733558
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "OJC MARKETING SDN BHD",
+    "bbox": [
+     0.18684895833333334,
+     0.13086003372681282,
+     0.7024739583333334,
+     0.15177065767284992
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "ROC NO: 538358-H",
+    "bbox": [
+     0.2734375,
+     0.15682967959527824,
+     0.6165364583333334,
+     0.17672849915682967
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "NO 2 & 4, JALAN BAYU 4,",
+    "bbox": [
+     0.23046875,
+     0.181787521079258,
+     0.6555989583333334,
+     0.20370994940978077
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "BANDAR SERI ALAM,",
+    "bbox": [
+     0.26953125,
+     0.2057335581787521,
+     0.6184895833333334,
+     0.2269814502529511
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "81750 MASAI, JOHOR",
+    "bbox": [
+     0.2604166666666667,
+     0.22866779089376055,
+     0.6276041666666666,
+     0.24991568296795952
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Tel:07-388 2218 Fax:07-388 8218",
+    "bbox": [
+     0.15755208333333334,
+     0.25193929173693086,
+     0.7265625,
+     0.27386172006745363
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Email: ng@ojcgroup.com",
+    "bbox": [
+     0.23893229166666666,
+     0.27588532883642497,
+     0.6484375,
+     0.29780775716694774
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "TAX INVOICE",
+    "bbox": [
+     0.314453125,
+     0.32377740303541314,
+     0.5716145833333334,
+     0.3456998313659359
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "Invoice No : PEGIV-1030765",
+    "bbox": [
+     0.053385416666666664,
+     0.35986509274873524,
+     0.5475260416666666,
+     0.38077571669477234
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Date : 15/01/2019 11:05:16 AM",
+    "bbox": [
+     0.053385416666666664,
+     0.384822934232715,
+     0.7024739583333334,
+     0.4057335581787521
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Cashier : NG CHUAN MIN",
+    "bbox": [
+     0.053385416666666664,
+     0.40876897133220913,
+     0.5416666666666666,
+     0.42967959527824623
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Sales Persor : FATIN",
+    "bbox": [
+     0.053385416666666664,
+     0.43372681281618886,
+     0.3873697916666667,
+     0.4539629005059022
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Bill To : THE PEAK QUARRY WORKS",
+    "bbox": [
+     0.053385416666666664,
+     0.45699831365935917,
+     0.7916666666666666,
+     0.47790893760539627
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Address : .",
+    "bbox": [
+     0.053385416666666664,
+     0.4917369308600337,
+     0.2975260416666667,
+     0.5129848229342328
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Description Qty Price Amount 000000111 1 193.00 193.00 SR",
+    "bbox": [
+     0.053385416666666664,
+     0.5868465430016864,
+     0.8385416666666666,
+     0.6306913996627319
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "KINGS SAFETY SHOES KWD 805",
+    "bbox": [
+     0.053385416666666664,
+     0.6397976391231028,
+     0.5533854166666666,
+     0.6596964586846543
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Qty: 1 Total Exclude GST: 193.00 Total GST @6%: 0.00 Total Inclusive GST: 193.00 Round Amt: 0.00",
+    "bbox": [
+     0.053385416666666664,
+     0.681956155143339,
+     0.76953125,
+     0.7736930860033727
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "TOTAL: 193.00",
+    "bbox": [
+     0.3684895833333333,
+     0.778752107925801,
+     0.76953125,
+     0.8016863406408095
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "VISA CARD 193.00",
+    "bbox": [
+     0.30859375,
+     0.811804384485666,
+     0.76953125,
+     0.8327150084317032
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "xxxxxxxxxxxx4318",
+    "bbox": [
+     0.19661458333333334,
+     0.8367622259696459,
+     0.5,
+     0.8559865092748735
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Approval Code:000",
+    "bbox": [
+     0.18359375,
+     0.8586846543001686,
+     0.5,
+     0.8809443507588532
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Goods Sold Are Not Returnable & Refundable",
+    "bbox": [
+     0.06640625,
+     0.9419898819561552,
+     0.8014322916666666,
+     0.9639123102866779
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "****Thank You. Please Come Again.****",
+    "bbox": [
+     0.09440104166666667,
+     0.9649241146711636,
+     0.7734375,
+     0.9858347386172007
+    ],
+    "label": "Text"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy"
+ },
+ "metadata": {
+  "gpu_type": "A100-80GB",
+  "gpu_seconds": 5.588286086927083,
+  "startup_gpu_seconds": 305.99894271899996,
+  "is_cold_start": true,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 1641.4948963329662,
+  "warm_batch_wall_seconds": 536.475464345,
+  "item_execution_seconds": null,
+  "effective_compute_seconds_per_item": 5.588286086927083,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "7362ad524cbd4f45beeaff17087143d4",
+  "batch_gpu_seconds": 536.475464345,
+  "batch_size": 96,
+  "batch_unique_documents": 93,
+  "batch_distinct_prompts": 2,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 5.588286086927083,
+  "gpu_rate_usd_per_second": 0.000694
+ },
+ "raw_response": {
+  "prompt_label": "ocr_layout (chandra OCR_LAYOUT_PROMPT)"
+ }
+}

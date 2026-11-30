@@ -1,0 +1,501 @@
+{
+ "engine": "chandra_ocr_2",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/easy/receipt/sroie_003.jpg",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "OCR this image to HTML, arranged as layout blocks.  Each layout block should be a div with the data-bbox attribute representing the bounding box of the block in x0 y0 x1 y1 format.  Bboxes are normalized 0-1000. The data-label attribute is the label for the block.\n\nUse the following labels:\n- Caption\n- Footnote\n- Equation-Block\n- List-Group\n- Page-Header\n- Page-Footer\n- Image\n- Section-Header\n- Table\n- Text\n- Complex-Block\n- Code-Block\n- Form\n- Table-Of-Contents\n- Figure\n- Chemical-Block\n- Diagram\n- Bibliography\n- Blank-Page\n\nOnly use these tags ['math', 'br', 'i', 'b', 'u', 'del', 'sup', 'sub', 'table', 'tr', 'td', 'p', 'th', 'div', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'ul', 'ol', 'li', 'input', 'a', 'span', 'img', 'hr', 'tbody', 'small', 'caption', 'strong', 'thead', 'big', 'code', 'chem'], and these attributes ['class', 'colspan', 'rowspan', 'display', 'checked', 'type', 'border', 'value', 'style', 'href', 'alt', 'align', 'data-bbox', 'data-label'].\n\nGuidelines:\n* Inline math: Surround math with <math>...</math> tags. Math expressions should be rendered in KaTeX-compatible LaTeX. Use display for block math.\n* Tables: Use colspan and rowspan attributes to match table structure.\n* Formatting: Maintain consistent formatting with the image, including spacing, indentation, subscripts/superscripts, and special characters.\n* Images: Include a description of any images in the alt attribute of an <img> tag. Do not fill out the src property. Describe in detail inside the div tag. Also convert charts to high fidelity data, and convert diagrams to mermaid.\n* Forms: Mark checkboxes and radio buttons properly.\n* Text: join lines together properly into paragraphs using <p>...</p> tags.  Use <br> tags for line breaks within paragraphs, but only when absolutely necessary to maintain meaning.\n* Chemistry: Use <chem>...</chem> tags for chemical formulas with reactive SMILES.\n* Lists: Preserve indents and proper list markers.\n* Use the simplest possible HTML structure that accurately represents the content of the block.\n* Make sure the text is accurate and easy for a human to read and interpret.  Reading order should be correct and natural.",
+ "sent": {
+  "source": "app built-in default prompt (ocr_layout (chandra OCR_LAYOUT_PROMPT))",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "datalab-to/chandra-ocr-2@af93b47dba1b chandra-ocr==0.2.0 InferenceManager(vllm) ocr_layout headers_footers=True, vllm==0.17.0 bf16 ctx=18000 max_tokens=12384 workers=96",
+ "latency_seconds": 916.0007593749324,
+ "cost_per_page": 0.0043974997669637495,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "**SWC ENTERPRISE SDN BHD**  \n(1125830-V)\n\nNo. 5-7, Jalan Mahagoni 7/1,  \nSekysen 4, Bandar Utama, 44300  \nBatang Kali, Selangor.\n\nTel : 03-6057 1377\n\n**TAX INVOICE**\n\n(GST ID No. : 002017808384)\n\n08/01/2018\n\nCashier: 123\n\n11:07:06\n\nNo:0100080332\n\n<table><thead><tr><th>Item/Desc.</th><th>Qty</th><th>Price</th><th>Amt.</th></tr></thead><tbody><tr><td colspan=\"4\"><hr/></td></tr><tr><td colspan=\"4\">20X30 BEG 1KG91X30)</td></tr><tr><td>20X30 1KG</td><td>1</td><td>8.00</td><td>8.00</td></tr><tr><td>Total Qty :</td><td>1</td><td></td><td></td></tr><tr><td colspan=\"4\"><hr/></td></tr></tbody></table>\n\n**TOTAL AMOUNT** 8.00\n\n**CASH** 10.00\n\n**CHANGE** 2.00\n\n**G 20% Included In Total** 0.45\n\nThank You ! Please Come Again !  \nGoods Sold Only Exchangable  \nWithin 3 Days !",
+ "structured_output": {
+  "html": "<p><b>SWC ENTERPRISE SDN BHD</b><br/>(1125830-V)</p><p>No. 5-7, Jalan Mahagoni 7/1,<br/>Sekysen 4, Bandar Utama, 44300<br/>Batang Kali, Selangor.</p><p>Tel : 03-6057 1377</p><p><b>TAX INVOICE</b></p><p>(GST ID No. : 002017808384)</p><p>08/01/2018</p><p>Cashier: 123</p><p>11:07:06</p><p>No:0100080332</p><table><thead><tr><th>Item/Desc.</th><th>Qty</th><th>Price</th><th>Amt.</th></tr></thead><tbody><tr><td colspan=\"4\"><hr/></td></tr><tr><td colspan=\"4\">20X30 BEG 1KG91X30)</td></tr><tr><td>20X30 1KG</td><td>1</td><td>8.00</td><td>8.00</td></tr><tr><td>Total Qty :</td><td>1</td><td></td><td></td></tr><tr><td colspan=\"4\"><hr/></td></tr></tbody></table><p><b>TOTAL AMOUNT</b> 8.00</p><p><b>CASH</b> 10.00</p><p><b>CHANGE</b> 2.00</p><p><b>G 20% Included In Total</b> 0.45</p><p>Thank You ! Please Come Again !<br/>Goods Sold Only Exchangable<br/>Within 3 Days !</p>",
+  "layout_blocks": [
+   {
+    "label": "Section-Header",
+    "order": 0,
+    "bbox": [
+     0.09440104166666667,
+     0.1708132194578537,
+     0.8795572916666666,
+     0.23393984404010398
+    ],
+    "bbox_px": [
+     145,
+     460,
+     1351,
+     630
+    ],
+    "content": "<p><b>SWC ENTERPRISE SDN BHD</b><br/>(1125830-V)</p>"
+   },
+   {
+    "label": "Text",
+    "order": 1,
+    "bbox": [
+     0.099609375,
+     0.2499071667285555,
+     0.8795572916666666,
+     0.34274043817304123
+    ],
+    "bbox_px": [
+     153,
+     673,
+     1351,
+     923
+    ],
+    "content": "<p>No. 5-7, Jalan Mahagoni 7/1,<br/>Sekysen 4, Bandar Utama, 44300<br/>Batang Kali, Selangor.</p>"
+   },
+   {
+    "label": "Text",
+    "order": 2,
+    "bbox": [
+     0.2545572916666667,
+     0.3479391013739324,
+     0.72265625,
+     0.3746750835499443
+    ],
+    "bbox_px": [
+     391,
+     937,
+     1110,
+     1009
+    ],
+    "content": "<p>Tel : 03-6057 1377</p>"
+   },
+   {
+    "label": "Section-Header",
+    "order": 3,
+    "bbox": [
+     0.3854166666666667,
+     0.3858150761232826,
+     0.6653645833333334,
+     0.41069439287040477
+    ],
+    "bbox_px": [
+     592,
+     1039,
+     1022,
+     1106
+    ],
+    "content": "<p><b>TAX INVOICE</b></p>"
+   },
+   {
+    "label": "Text",
+    "order": 4,
+    "bbox": [
+     0.14453125,
+     0.41663572224285184,
+     0.8365885416666666,
+     0.4459710360193093
+    ],
+    "bbox_px": [
+     222,
+     1122,
+     1285,
+     1201
+    ],
+    "content": "<p>(GST ID No. : 002017808384)</p>"
+   },
+   {
+    "label": "Text",
+    "order": 5,
+    "bbox": [
+     0.056640625,
+     0.4559970293353138,
+     0.3248697916666667,
+     0.4838470107686595
+    ],
+    "bbox_px": [
+     87,
+     1228,
+     499,
+     1303
+    ],
+    "content": "<p>08/01/2018</p>"
+   },
+   {
+    "label": "Text",
+    "order": 6,
+    "bbox": [
+     0.59765625,
+     0.4559970293353138,
+     0.9166666666666666,
+     0.4838470107686595
+    ],
+    "bbox_px": [
+     918,
+     1228,
+     1408,
+     1303
+    ],
+    "content": "<p>Cashier: 123</p>"
+   },
+   {
+    "label": "Text",
+    "order": 7,
+    "bbox": [
+     0.056640625,
+     0.4909023393984404,
+     0.2734375,
+     0.5187523208317861
+    ],
+    "bbox_px": [
+     87,
+     1322,
+     420,
+     1397
+    ],
+    "content": "<p>11:07:06</p>"
+   },
+   {
+    "label": "Text",
+    "order": 8,
+    "bbox": [
+     0.5748697916666666,
+     0.4909023393984404,
+     0.919921875,
+     0.5187523208317861
+    ],
+    "bbox_px": [
+     883,
+     1322,
+     1413,
+     1397
+    ],
+    "content": "<p>No:0100080332</p>"
+   },
+   {
+    "label": "Table",
+    "order": 9,
+    "bbox": [
+     0.056640625,
+     0.5376903082064612,
+     0.9166666666666666,
+     0.6899368733754178
+    ],
+    "bbox_px": [
+     87,
+     1448,
+     1408,
+     1858
+    ],
+    "content": "<table><thead><tr><th>Item/Desc.</th><th>Qty</th><th>Price</th><th>Amt.</th></tr></thead><tbody><tr><td colspan=\"4\"><hr/></td></tr><tr><td colspan=\"4\">20X30 BEG 1KG91X30)</td></tr><tr><td>20X30 1KG</td><td>1</td><td>8.00</td><td>8.00</td></tr><tr><td>Total Qty :</td><td>1</td><td></td><td></td></tr><tr><td colspan=\"4\"><hr/></td></tr></tbody></table>"
+   },
+   {
+    "label": "Text",
+    "order": 10,
+    "bbox": [
+     0.056640625,
+     0.7137021908652061,
+     0.9166666666666666,
+     0.7419235053843297
+    ],
+    "bbox_px": [
+     87,
+     1922,
+     1408,
+     1998
+    ],
+    "content": "<p><b>TOTAL AMOUNT</b> 8.00</p>"
+   },
+   {
+    "label": "Text",
+    "order": 11,
+    "bbox": [
+     0.056640625,
+     0.7497215001856665,
+     0.9166666666666666,
+     0.7768288154474564
+    ],
+    "bbox_px": [
+     87,
+     2019,
+     1408,
+     2092
+    ],
+    "content": "<p><b>CASH</b> 10.00</p>"
+   },
+   {
+    "label": "Text",
+    "order": 12,
+    "bbox": [
+     0.056640625,
+     0.7916821388785741,
+     0.9166666666666666,
+     0.8206461195692536
+    ],
+    "bbox_px": [
+     87,
+     2132,
+     1408,
+     2210
+    ],
+    "content": "<p><b>CHANGE</b> 2.00</p>"
+   },
+   {
+    "label": "Text",
+    "order": 13,
+    "bbox": [
+     0.056640625,
+     0.8399554400297067,
+     0.9166666666666666,
+     0.8689194207203862
+    ],
+    "bbox_px": [
+     87,
+     2262,
+     1408,
+     2340
+    ],
+    "content": "<p><b>G 20% Included In Total</b> 0.45</p>"
+   },
+   {
+    "label": "Text",
+    "order": 14,
+    "bbox": [
+     0.08463541666666667,
+     0.8789454140363906,
+     0.8834635416666666,
+     0.973635350909766
+    ],
+    "bbox_px": [
+     130,
+     2367,
+     1357,
+     2622
+    ],
+    "content": "<p>Thank You ! Please Come Again !<br/>Goods Sold Only Exchangable<br/>Within 3 Days !</p>"
+   }
+  ],
+  "raw_model_output": "<div data-bbox=\"95 171 880 234\" data-label=\"Section-Header\"><p><b>SWC ENTERPRISE SDN BHD</b><br/>(1125830-V)</p></div><div data-bbox=\"100 250 880 343\" data-label=\"Text\"><p>No. 5-7, Jalan Mahagoni 7/1,<br/>Sekysen 4, Bandar Utama, 44300<br/>Batang Kali, Selangor.</p></div><div data-bbox=\"255 348 723 375\" data-label=\"Text\"><p>Tel : 03-6057 1377</p></div><div data-bbox=\"386 386 666 411\" data-label=\"Section-Header\"><p><b>TAX INVOICE</b></p></div><div data-bbox=\"145 417 837 446\" data-label=\"Text\"><p>(GST ID No. : 002017808384)</p></div><div data-bbox=\"57 456 325 484\" data-label=\"Text\"><p>08/01/2018</p></div><div data-bbox=\"598 456 917 484\" data-label=\"Text\"><p>Cashier: 123</p></div><div data-bbox=\"57 491 274 519\" data-label=\"Text\"><p>11:07:06</p></div><div data-bbox=\"575 491 920 519\" data-label=\"Text\"><p>No:0100080332</p></div><div data-bbox=\"57 538 917 690\" data-label=\"Table\"><table><thead><tr><th>Item/Desc.</th><th>Qty</th><th>Price</th><th>Amt.</th></tr></thead><tbody><tr><td colspan=\"4\"><hr/></td></tr><tr><td colspan=\"4\">20X30 BEG 1KG91X30)</td></tr><tr><td>20X30 1KG</td><td>1</td><td>8.00</td><td>8.00</td></tr><tr><td>Total Qty :</td><td>1</td><td></td><td></td></tr><tr><td colspan=\"4\"><hr/></td></tr></tbody></table></div><div data-bbox=\"57 714 917 742\" data-label=\"Text\"><p><b>TOTAL AMOUNT</b> 8.00</p></div><div data-bbox=\"57 750 917 777\" data-label=\"Text\"><p><b>CASH</b> 10.00</p></div><div data-bbox=\"57 792 917 821\" data-label=\"Text\"><p><b>CHANGE</b> 2.00</p></div><div data-bbox=\"57 840 917 869\" data-label=\"Text\"><p><b>G 20% Included In Total</b> 0.45</p></div><div data-bbox=\"85 879 884 974\" data-label=\"Text\"><p>Thank You ! Please Come Again !<br/>Goods Sold Only Exchangable<br/>Within 3 Days !</p></div>",
+  "generation": {
+   "finish_reason": null,
+   "finish_reason_note": "not exposed by chandra generate_vllm",
+   "completion_tokens": 864,
+   "max_tokens": 12384,
+   "max_model_len": 18000,
+   "visual_tokens_estimate": 4032,
+   "effective_cap_estimate": 12384,
+   "possible_truncation": false,
+   "error": false,
+   "client_retry_policy": "chandra generate_vllm: up to MAX_VLLM_RETRIES=6 retries on error or detected repetition; retry temperature min(0.2*(n+1), 0.8), top_p 0.95"
+  },
+  "preprocessing": {
+   "exif_transpose": true,
+   "chandra_load_image": "short side upsampled to 1536 px when either side < 1536",
+   "original_size": [
+    584,
+    1024
+   ],
+   "loaded_size": [
+    1536,
+    2693
+   ],
+   "client_resize": "chandra scale_to_fit (<=6,291,456 px, 28 px grid); bboxes are 0-1000 page-relative, mapped by chandra parse_layout to loaded-image pixels"
+  },
+  "render_options": {
+   "include_headers_footers": true,
+   "include_images": true
+  },
+  "tables": [
+   {
+    "html": "<table><thead><tr><th>Item/Desc.</th><th>Qty</th><th>Price</th><th>Amt.</th></tr></thead><tbody><tr><td colspan=\"4\"><hr/></td></tr><tr><td colspan=\"4\">20X30 BEG 1KG91X30)</td></tr><tr><td>20X30 1KG</td><td>1</td><td>8.00</td><td>8.00</td></tr><tr><td>Total Qty :</td><td>1</td><td></td><td></td></tr><tr><td colspan=\"4\"><hr/></td></tr></tbody></table>"
+   }
+  ],
+  "text_regions": [
+   {
+    "text": "SWC ENTERPRISE SDN BHD (1125830-V)",
+    "bbox": [
+     0.09440104166666667,
+     0.1708132194578537,
+     0.8795572916666666,
+     0.23393984404010398
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "No. 5-7, Jalan Mahagoni 7/1, Sekysen 4, Bandar Utama, 44300 Batang Kali, Selangor.",
+    "bbox": [
+     0.099609375,
+     0.2499071667285555,
+     0.8795572916666666,
+     0.34274043817304123
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Tel : 03-6057 1377",
+    "bbox": [
+     0.2545572916666667,
+     0.3479391013739324,
+     0.72265625,
+     0.3746750835499443
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "TAX INVOICE",
+    "bbox": [
+     0.3854166666666667,
+     0.3858150761232826,
+     0.6653645833333334,
+     0.41069439287040477
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "(GST ID No. : 002017808384)",
+    "bbox": [
+     0.14453125,
+     0.41663572224285184,
+     0.8365885416666666,
+     0.4459710360193093
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "08/01/2018",
+    "bbox": [
+     0.056640625,
+     0.4559970293353138,
+     0.3248697916666667,
+     0.4838470107686595
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Cashier: 123",
+    "bbox": [
+     0.59765625,
+     0.4559970293353138,
+     0.9166666666666666,
+     0.4838470107686595
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "11:07:06",
+    "bbox": [
+     0.056640625,
+     0.4909023393984404,
+     0.2734375,
+     0.5187523208317861
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "No:0100080332",
+    "bbox": [
+     0.5748697916666666,
+     0.4909023393984404,
+     0.919921875,
+     0.5187523208317861
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Item/Desc. Qty Price Amt. 20X30 BEG 1KG91X30) 20X30 1KG 1 8.00 8.00 Total Qty : 1",
+    "bbox": [
+     0.056640625,
+     0.5376903082064612,
+     0.9166666666666666,
+     0.6899368733754178
+    ],
+    "label": "Table"
+   },
+   {
+    "text": "TOTAL AMOUNT 8.00",
+    "bbox": [
+     0.056640625,
+     0.7137021908652061,
+     0.9166666666666666,
+     0.7419235053843297
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "CASH 10.00",
+    "bbox": [
+     0.056640625,
+     0.7497215001856665,
+     0.9166666666666666,
+     0.7768288154474564
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "CHANGE 2.00",
+    "bbox": [
+     0.056640625,
+     0.7916821388785741,
+     0.9166666666666666,
+     0.8206461195692536
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "G 20% Included In Total 0.45",
+    "bbox": [
+     0.056640625,
+     0.8399554400297067,
+     0.9166666666666666,
+     0.8689194207203862
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Thank You ! Please Come Again ! Goods Sold Only Exchangable Within 3 Days !",
+    "bbox": [
+     0.08463541666666667,
+     0.8789454140363906,
+     0.8834635416666666,
+     0.973635350909766
+    ],
+    "label": "Text"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy"
+ },
+ "metadata": {
+  "gpu_type": "A100-80GB",
+  "gpu_seconds": 6.336454995625,
+  "startup_gpu_seconds": 219.920664056,
+  "is_cold_start": true,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 916.0007593749324,
+  "warm_batch_wall_seconds": 608.29967958,
+  "item_execution_seconds": null,
+  "effective_compute_seconds_per_item": 6.336454995625,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "cf09d9012bf5497a852e3c7661354f86",
+  "batch_gpu_seconds": 608.29967958,
+  "batch_size": 96,
+  "batch_unique_documents": 93,
+  "batch_distinct_prompts": 2,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 6.336454995625,
+  "gpu_rate_usd_per_second": 0.000694
+ },
+ "raw_response": {
+  "prompt_label": "ocr_layout (chandra OCR_LAYOUT_PROMPT)"
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "engine": "chandra_ocr_2",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/hard/handwritten/iam_005.png",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "OCR this image to HTML, arranged as layout blocks.  Each layout block should be a div with the data-bbox attribute representing the bounding box of the block in x0 y0 x1 y1 format.  Bboxes are normalized 0-1000. The data-label attribute is the label for the block.\n\nUse the following labels:\n- Caption\n- Footnote\n- Equation-Block\n- List-Group\n- Page-Header\n- Page-Footer\n- Image\n- Section-Header\n- Table\n- Text\n- Complex-Block\n- Code-Block\n- Form\n- Table-Of-Contents\n- Figure\n- Chemical-Block\n- Diagram\n- Bibliography\n- Blank-Page\n\nOnly use these tags ['math', 'br', 'i', 'b', 'u', 'del', 'sup', 'sub', 'table', 'tr', 'td', 'p', 'th', 'div', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'ul', 'ol', 'li', 'input', 'a', 'span', 'img', 'hr', 'tbody', 'small', 'caption', 'strong', 'thead', 'big', 'code', 'chem'], and these attributes ['class', 'colspan', 'rowspan', 'display', 'checked', 'type', 'border', 'value', 'style', 'href', 'alt', 'align', 'data-bbox', 'data-label'].\n\nGuidelines:\n* Inline math: Surround math with <math>...</math> tags. Math expressions should be rendered in KaTeX-compatible LaTeX. Use display for block math.\n* Tables: Use colspan and rowspan attributes to match table structure.\n* Formatting: Maintain consistent formatting with the image, including spacing, indentation, subscripts/superscripts, and special characters.\n* Images: Include a description of any images in the alt attribute of an <img> tag. Do not fill out the src property. Describe in detail inside the div tag. Also convert charts to high fidelity data, and convert diagrams to mermaid.\n* Forms: Mark checkboxes and radio buttons properly.\n* Text: join lines together properly into paragraphs using <p>...</p> tags.  Use <br> tags for line breaks within paragraphs, but only when absolutely necessary to maintain meaning.\n* Chemistry: Use <chem>...</chem> tags for chemical formulas with reactive SMILES.\n* Lists: Preserve indents and proper list markers.\n* Use the simplest possible HTML structure that accurately represents the content of the block.\n* Make sure the text is accurate and easy for a human to read and interpret.  Reading order should be correct and natural.",
+ "sent": {
+  "source": "app built-in default prompt (ocr_layout (chandra OCR_LAYOUT_PROMPT))",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "datalab-to/chandra-ocr-2@af93b47dba1b chandra-ocr==0.2.0 InferenceManager(vllm) ocr_layout headers_footers=True, vllm==0.17.0 bf16 ctx=18000 max_tokens=12384 workers=24",
+ "latency_seconds": 1641.4948963329662,
+ "cost_per_page": 0.0038782705443273957,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "he has not, until now, been able to exhibit exactly  \nbeen able to explain the textual movements by  \ncase is that, in common with all his colleagues,  \ntext of the Gospel.\n\nsimple and coherent plan. To understand how  \nwording. It is not possible to establish any one  \nTHE Fourth Gospel was almost certainly  \nGospel represents the work of generations of  \nscholars who have compared the many manu-  \nwritten in Greek. A modern text of the  \nwhich is most likely to have been the original  \ntext with absolute precision,  \nscripts of John and worked out the version  \nparagraphs markings were omitted. C.H. Roberts is of  \nThe bar was the commonest marking, but others",
+ "structured_output": {
+  "html": "<p>he has not, until now, been able to exhibit exactly<br/>been able to explain the textual movements by<br/>case is that, in common with all his colleagues,<br/>text of the Gospel.</p><p>simple and coherent plan. To understand how<br/>wording. It is not possible to establish any one<br/>THE Fourth Gospel was almost certainly<br/>Gospel represents the work of generations of<br/>scholars who have compared the many manu-<br/>written in Greek. A modern text of the<br/>which is most likely to have been the original<br/>text with absolute precision,<br/>scripts of John and worked out the version<br/>paragraphs markings were omitted. C.H. Roberts is of<br/>The bar was the commonest marking, but others</p>",
+  "layout_blocks": [
+   {
+    "label": "Text",
+    "order": 0,
+    "bbox": [
+     0.0,
+     0.0,
+     0.9979757085020243,
+     0.2658653846153846
+    ],
+    "bbox_px": [
+     0,
+     0,
+     1972,
+     553
+    ],
+    "content": "<p>he has not, until now, been able to exhibit exactly<br/>been able to explain the textual movements by<br/>case is that, in common with all his colleagues,<br/>text of the Gospel.</p>"
+   },
+   {
+    "label": "Text",
+    "order": 1,
+    "bbox": [
+     0.0,
+     0.26490384615384616,
+     0.958502024291498,
+     0.9947115384615385
+    ],
+    "bbox_px": [
+     0,
+     551,
+     1894,
+     2069
+    ],
+    "content": "<p>simple and coherent plan. To understand how<br/>wording. It is not possible to establish any one<br/>THE Fourth Gospel was almost certainly<br/>Gospel represents the work of generations of<br/>scholars who have compared the many manu-<br/>written in Greek. A modern text of the<br/>which is most likely to have been the original<br/>text with absolute precision,<br/>scripts of John and worked out the version<br/>paragraphs markings were omitted. C.H. Roberts is of<br/>The bar was the commonest marking, but others</p>"
+   }
+  ],
+  "raw_model_output": "<div data-bbox=\"0 0 998 266\" data-label=\"Text\"><p>he has not, until now, been able to exhibit exactly<br/>been able to explain the textual movements by<br/>case is that, in common with all his colleagues,<br/>text of the Gospel.</p></div><div data-bbox=\"0 265 959 995\" data-label=\"Text\"><p>simple and coherent plan. To understand how<br/>wording. It is not possible to establish any one<br/>THE Fourth Gospel was almost certainly<br/>Gospel represents the work of generations of<br/>scholars who have compared the many manu-<br/>written in Greek. A modern text of the<br/>which is most likely to have been the original<br/>text with absolute precision,<br/>scripts of John and worked out the version<br/>paragraphs markings were omitted. C.H. Roberts is of<br/>The bar was the commonest marking, but others</p></div>",
+  "generation": {
+   "finish_reason": null,
+   "finish_reason_note": "not exposed by chandra generate_vllm",
+   "completion_tokens": 218,
+   "max_tokens": 12384,
+   "max_model_len": 18000,
+   "visual_tokens_estimate": 4030,
+   "effective_cap_estimate": 12384,
+   "possible_truncation": false,
+   "error": false,
+   "client_retry_policy": "chandra generate_vllm: up to MAX_VLLM_RETRIES=6 retries on error or detected repetition; retry temperature min(0.2*(n+1), 0.8), top_p 0.95"
+  },
+  "preprocessing": {
+   "exif_transpose": true,
+   "chandra_load_image": "short side upsampled to 1536 px when either side < 1536",
+   "original_size": [
+    1976,
+    2080
+   ],
+   "loaded_size": [
+    1976,
+    2080
+   ],
+   "client_resize": "chandra scale_to_fit (<=6,291,456 px, 28 px grid); bboxes are 0-1000 page-relative, mapped by chandra parse_layout to loaded-image pixels"
+  },
+  "render_options": {
+   "include_headers_footers": true,
+   "include_images": true
+  },
+  "text_regions": [
+   {
+    "text": "he has not, until now, been able to exhibit exactly been able to explain the textual movements by case is that, in common with all his colleagues, text of the Gospel.",
+    "bbox": [
+     0.0,
+     0.0,
+     0.9979757085020243,
+     0.2658653846153846
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "simple and coherent plan. To understand how wording. It is not possible to establish any one THE Fourth Gospel was almost certainly Gospel represents the work of generations of scholars who have compared the many manu- written in Greek. A modern text of the which is most likely to have been the original text with absolute precision, scripts of John and worked out the version paragraphs markings were omitted. C.H. Roberts is of The bar was the commonest marking, but others",
+    "bbox": [
+     0.0,
+     0.26490384615384616,
+     0.958502024291498,
+     0.9947115384615385
+    ],
+    "label": "Text"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy"
+ },
+ "metadata": {
+  "gpu_type": "A100-80GB",
+  "gpu_seconds": 5.588286086927083,
+  "startup_gpu_seconds": 305.99894271899996,
+  "is_cold_start": true,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 1641.4948963329662,
+  "warm_batch_wall_seconds": 536.475464345,
+  "item_execution_seconds": null,
+  "effective_compute_seconds_per_item": 5.588286086927083,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "7362ad524cbd4f45beeaff17087143d4",
+  "batch_gpu_seconds": 536.475464345,
+  "batch_size": 96,
+  "batch_unique_documents": 93,
+  "batch_distinct_prompts": 2,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 5.588286086927083,
+  "gpu_rate_usd_per_second": 0.000694
+ },
+ "raw_response": {
+  "prompt_label": "ocr_layout (chandra OCR_LAYOUT_PROMPT)"
+ }
+}

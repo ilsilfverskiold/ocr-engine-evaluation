@@ -1,0 +1,712 @@
+{
+ "engine": "chandra_ocr_2",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/medium/medical/medical_002.png",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "OCR this image to HTML, arranged as layout blocks.  Each layout block should be a div with the data-bbox attribute representing the bounding box of the block in x0 y0 x1 y1 format.  Bboxes are normalized 0-1000. The data-label attribute is the label for the block.\n\nUse the following labels:\n- Caption\n- Footnote\n- Equation-Block\n- List-Group\n- Page-Header\n- Page-Footer\n- Image\n- Section-Header\n- Table\n- Text\n- Complex-Block\n- Code-Block\n- Form\n- Table-Of-Contents\n- Figure\n- Chemical-Block\n- Diagram\n- Bibliography\n- Blank-Page\n\nOnly use these tags ['math', 'br', 'i', 'b', 'u', 'del', 'sup', 'sub', 'table', 'tr', 'td', 'p', 'th', 'div', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'ul', 'ol', 'li', 'input', 'a', 'span', 'img', 'hr', 'tbody', 'small', 'caption', 'strong', 'thead', 'big', 'code', 'chem'], and these attributes ['class', 'colspan', 'rowspan', 'display', 'checked', 'type', 'border', 'value', 'style', 'href', 'alt', 'align', 'data-bbox', 'data-label'].\n\nGuidelines:\n* Inline math: Surround math with <math>...</math> tags. Math expressions should be rendered in KaTeX-compatible LaTeX. Use display for block math.\n* Tables: Use colspan and rowspan attributes to match table structure.\n* Formatting: Maintain consistent formatting with the image, including spacing, indentation, subscripts/superscripts, and special characters.\n* Images: Include a description of any images in the alt attribute of an <img> tag. Do not fill out the src property. Describe in detail inside the div tag. Also convert charts to high fidelity data, and convert diagrams to mermaid.\n* Forms: Mark checkboxes and radio buttons properly.\n* Text: join lines together properly into paragraphs using <p>...</p> tags.  Use <br> tags for line breaks within paragraphs, but only when absolutely necessary to maintain meaning.\n* Chemistry: Use <chem>...</chem> tags for chemical formulas with reactive SMILES.\n* Lists: Preserve indents and proper list markers.\n* Use the simplest possible HTML structure that accurately represents the content of the block.\n* Make sure the text is accurate and easy for a human to read and interpret.  Reading order should be correct and natural.",
+ "sent": {
+  "source": "app built-in default prompt (ocr_layout (chandra OCR_LAYOUT_PROMPT))",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "datalab-to/chandra-ocr-2@af93b47dba1b chandra-ocr==0.2.0 InferenceManager(vllm) ocr_layout headers_footers=True, vllm==0.17.0 bf16 ctx=18000 max_tokens=12384 workers=96",
+ "latency_seconds": 916.0007593749324,
+ "cost_per_page": 0.0043974997669637495,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "Personal Health Record\n\nJessica\nFirst Name\n\nBrown\nLast Name\n\nMarital Status: Single, Married, Divorced, Separated, Widowed\n\nAddress: 6306 Upper Mountain Circle\n\nCity: Limestone, State: PA, Zip: 16234\n\nPhone: 796-895-8529, DOB: 10/25/1954\n\nSpouse Name, Spouse Phone\n\nIs the requested medication NEW or a CONTINUATION of THERAPY? If so, start date:\n\nHave you been hospitalized in the past year? Yes No\n\nReview of Symptoms\n\n- Allergies, Blurred Vision, Chest Pain, Coughing, Dental Problems, Double Vision, Excessive Bruising, Excessive Thirst, Fatigue, Headaches, Irregular Heart Rate, Muscle Pain, Shortness Of Breath, Tuberculosis Exposure, Black Outs, Calf Pain, Chills, Coughing Up Blood, Difficulty Emptying Bowel Or Bladder, Enlarged Glands, Excessive Stress, Eye Pain, Fever, Hearing Loss, Joint Swelling, Seizures, Stomach Trouble Or Ulcers, Weight Gain Or Loss Greater Than 10 Lbs\n\nPrevious Health History\n\nDr. Sarah Moore\nPrimary Care Physician\n\n03-20-1998\nLast Seen Date\n\nHave you received chiropractic care? Yes No\n\nHave you received acupuncture care? Yes No\n\nPRESCRIPTION DRUGS:\n\n- Antidepressants, Birth Control Pills, Diet Pills, Muscle Relaxers, Pain Pills, Anti Inflammatory, Blood Pressure Medication, Blood Sugar Medication, Insulin, Sleeping Pills\n\nOther: metformin, simvastatin\n\npepto-bismol\nOver-the-Counter Drugs\n\npoisoning\nAccidents or Injuries\n\nvitamin b9, msm, fish oil\nVitamins or Supplements",
+ "structured_output": {
+  "html": "<p>Personal Health Record</p><p>Jessica\nFirst Name</p><p>Brown\nLast Name</p><p>Marital Status: Single, Married, Divorced, Separated, Widowed</p><p>Address: 6306 Upper Mountain Circle</p><p>City: Limestone, State: PA, Zip: 16234</p><p>Phone: 796-895-8529, DOB: 10/25/1954</p><p>Spouse Name, Spouse Phone</p><p>Is the requested medication NEW or a CONTINUATION of THERAPY? If so, start date:</p><p>Have you been hospitalized in the past year? Yes No</p><p>Review of Symptoms</p><ul><li>Allergies, Blurred Vision, Chest Pain, Coughing, Dental Problems, Double Vision, Excessive Bruising, Excessive Thirst, Fatigue, Headaches, Irregular Heart Rate, Muscle Pain, Shortness Of Breath, Tuberculosis Exposure, Black Outs, Calf Pain, Chills, Coughing Up Blood, Difficulty Emptying Bowel Or Bladder, Enlarged Glands, Excessive Stress, Eye Pain, Fever, Hearing Loss, Joint Swelling, Seizures, Stomach Trouble Or Ulcers, Weight Gain Or Loss Greater Than 10 Lbs</li></ul><p>Previous Health History</p><p>Dr. Sarah Moore\nPrimary Care Physician</p><p>03-20-1998\nLast Seen Date</p><p>Have you received chiropractic care? Yes No</p><p>Have you received acupuncture care? Yes No</p><p>PRESCRIPTION DRUGS:</p><ul><li>Antidepressants, Birth Control Pills, Diet Pills, Muscle Relaxers, Pain Pills, Anti Inflammatory, Blood Pressure Medication, Blood Sugar Medication, Insulin, Sleeping Pills</li></ul><p>Other: metformin, simvastatin</p><p>pepto-bismol\nOver-the-Counter Drugs</p><p>poisoning\nAccidents or Injuries</p><p>vitamin b9, msm, fish oil\nVitamins or Supplements</p>",
+  "layout_blocks": [
+   {
+    "label": "Section-Header",
+    "order": 0,
+    "bbox": [
+     0.392578125,
+     0.012767315671879987,
+     0.6015625,
+     0.023938716884774978
+    ],
+    "bbox_px": [
+     603,
+     40,
+     924,
+     75
+    ],
+    "content": "<p>Personal Health Record</p>"
+   },
+   {
+    "label": "Text",
+    "order": 1,
+    "bbox": [
+     0.014973958333333334,
+     0.05075007979572295,
+     0.3274739583333333,
+     0.07596552824768592
+    ],
+    "bbox_px": [
+     23,
+     159,
+     503,
+     238
+    ],
+    "content": "<p>Jessica\nFirst Name</p>"
+   },
+   {
+    "label": "Text",
+    "order": 2,
+    "bbox": [
+     0.337890625,
+     0.05075007979572295,
+     0.9798177083333334,
+     0.07596552824768592
+    ],
+    "bbox_px": [
+     519,
+     159,
+     1505,
+     238
+    ],
+    "content": "<p>Brown\nLast Name</p>"
+   },
+   {
+    "label": "Text",
+    "order": 3,
+    "bbox": [
+     0.014973958333333334,
+     0.0947973188637089,
+     0.9798177083333334,
+     0.12097031599106288
+    ],
+    "bbox_px": [
+     23,
+     297,
+     1505,
+     379
+    ],
+    "content": "<p>Marital Status: Single, Married, Divorced, Separated, Widowed</p>"
+   },
+   {
+    "label": "Text",
+    "order": 4,
+    "bbox": [
+     0.014973958333333334,
+     0.13884455793169487,
+     0.9798177083333334,
+     0.16469837216725183
+    ],
+    "bbox_px": [
+     23,
+     435,
+     1505,
+     516
+    ],
+    "content": "<p>Address: 6306 Upper Mountain Circle</p>"
+   },
+   {
+    "label": "Text",
+    "order": 5,
+    "bbox": [
+     0.014973958333333334,
+     0.1828917969996808,
+     0.9798177083333334,
+     0.2087456112352378
+    ],
+    "bbox_px": [
+     23,
+     573,
+     1505,
+     654
+    ],
+    "content": "<p>City: Limestone, State: PA, Zip: 16234</p>"
+   },
+   {
+    "label": "Text",
+    "order": 6,
+    "bbox": [
+     0.014973958333333334,
+     0.22693903606766677,
+     0.9798177083333334,
+     0.25279285030322374
+    ],
+    "bbox_px": [
+     23,
+     711,
+     1505,
+     792
+    ],
+    "content": "<p>Phone: 796-895-8529, DOB: 10/25/1954</p>"
+   },
+   {
+    "label": "Text",
+    "order": 7,
+    "bbox": [
+     0.014973958333333334,
+     0.2808809447813597,
+     0.9798177083333334,
+     0.2939674433450367
+    ],
+    "bbox_px": [
+     23,
+     880,
+     1505,
+     921
+    ],
+    "content": "<p>Spouse Name, Spouse Phone</p>"
+   },
+   {
+    "label": "Text",
+    "order": 8,
+    "bbox": [
+     0.014973958333333334,
+     0.3048196616661347,
+     0.9798177083333334,
+     0.31982125758059365
+    ],
+    "bbox_px": [
+     23,
+     955,
+     1505,
+     1002
+    ],
+    "content": "<p>Is the requested medication NEW or a CONTINUATION of THERAPY? If so, start date:</p>"
+   },
+   {
+    "label": "Text",
+    "order": 9,
+    "bbox": [
+     0.014973958333333334,
+     0.32875837855090967,
+     0.51953125,
+     0.34375997446536866
+    ],
+    "bbox_px": [
+     23,
+     1030,
+     798,
+     1077
+    ],
+    "content": "<p>Have you been hospitalized in the past year? Yes No</p>"
+   },
+   {
+    "label": "Section-Header",
+    "order": 10,
+    "bbox": [
+     0.014973958333333334,
+     0.35588892435365466,
+     0.9798177083333334,
+     0.36769869135014366
+    ],
+    "bbox_px": [
+     23,
+     1115,
+     1505,
+     1152
+    ],
+    "content": "<p>Review of Symptoms</p>"
+   },
+   {
+    "label": "List-Group",
+    "order": 11,
+    "bbox": [
+     0.014973958333333334,
+     0.3817427385892116,
+     0.8899739583333334,
+     0.5898499840408554
+    ],
+    "bbox_px": [
+     23,
+     1196,
+     1367,
+     1848
+    ],
+    "content": "<ul><li>Allergies, Blurred Vision, Chest Pain, Coughing, Dental Problems, Double Vision, Excessive Bruising, Excessive Thirst, Fatigue, Headaches, Irregular Heart Rate, Muscle Pain, Shortness Of Breath, Tuberculosis Exposure, Black Outs, Calf Pain, Chills, Coughing Up Blood, Difficulty Emptying Bowel Or Bladder, Enlarged Glands, Excessive Stress, Eye Pain, Fever, Hearing Loss, Joint Swelling, Seizures, Stomach Trouble Or Ulcers, Weight Gain Or Loss Greater Than 10 Lbs</li></ul>"
+   },
+   {
+    "label": "Section-Header",
+    "order": 12,
+    "bbox": [
+     0.014973958333333334,
+     0.6029364826045324,
+     0.9798177083333334,
+     0.6147462496010214
+    ],
+    "bbox_px": [
+     23,
+     1889,
+     1505,
+     1926
+    ],
+    "content": "<p>Previous Health History</p>"
+   },
+   {
+    "label": "Text",
+    "order": 13,
+    "bbox": [
+     0.014973958333333334,
+     0.6437918927545484,
+     0.4895833333333333,
+     0.6699648898819023
+    ],
+    "bbox_px": [
+     23,
+     2017,
+     752,
+     2099
+    ],
+    "content": "<p>Dr. Sarah Moore\nPrimary Care Physician</p>"
+   },
+   {
+    "label": "Text",
+    "order": 14,
+    "bbox": [
+     0.5,
+     0.6437918927545484,
+     0.9798177083333334,
+     0.6699648898819023
+    ],
+    "bbox_px": [
+     768,
+     2017,
+     1505,
+     2099
+    ],
+    "content": "<p>03-20-1998\nLast Seen Date</p>"
+   },
+   {
+    "label": "Text",
+    "order": 15,
+    "bbox": [
+     0.014973958333333334,
+     0.6827322055537823,
+     0.4563802083333333,
+     0.6967762527928503
+    ],
+    "bbox_px": [
+     23,
+     2139,
+     701,
+     2183
+    ],
+    "content": "<p>Have you received chiropractic care? Yes No</p>"
+   },
+   {
+    "label": "Text",
+    "order": 16,
+    "bbox": [
+     0.014973958333333334,
+     0.7069901053303543,
+     0.458984375,
+     0.7207149696776253
+    ],
+    "bbox_px": [
+     23,
+     2215,
+     705,
+     2258
+    ],
+    "content": "<p>Have you received acupuncture care? Yes No</p>"
+   },
+   {
+    "label": "Section-Header",
+    "order": 17,
+    "bbox": [
+     0.014973958333333334,
+     0.7309288222151292,
+     0.251953125,
+     0.7436961378870093
+    ],
+    "bbox_px": [
+     23,
+     2290,
+     387,
+     2330
+    ],
+    "content": "<p>PRESCRIPTION DRUGS:</p>"
+   },
+   {
+    "label": "List-Group",
+    "order": 18,
+    "bbox": [
+     0.014973958333333334,
+     0.7497606128311523,
+     0.7623697916666666,
+     0.8247685924034471
+    ],
+    "bbox_px": [
+     23,
+     2349,
+     1171,
+     2584
+    ],
+    "content": "<ul><li>Antidepressants, Birth Control Pills, Diet Pills, Muscle Relaxers, Pain Pills, Anti Inflammatory, Blood Pressure Medication, Blood Sugar Medication, Insulin, Sleeping Pills</li></ul>"
+   },
+   {
+    "label": "Text",
+    "order": 19,
+    "bbox": [
+     0.014973958333333334,
+     0.8266836897542291,
+     0.2819010416666667,
+     0.8397701883179062
+    ],
+    "bbox_px": [
+     23,
+     2590,
+     433,
+     2631
+    ],
+    "content": "<p>Other: metformin, simvastatin</p>"
+   },
+   {
+    "label": "Text",
+    "order": 20,
+    "bbox": [
+     0.014973958333333334,
+     0.8678582827960422,
+     0.9798177083333334,
+     0.8937120970315992
+    ],
+    "bbox_px": [
+     23,
+     2719,
+     1505,
+     2800
+    ],
+    "content": "<p>pepto-bismol\nOver-the-Counter Drugs</p>"
+   },
+   {
+    "label": "Text",
+    "order": 21,
+    "bbox": [
+     0.014973958333333334,
+     0.9109479731886371,
+     0.9798177083333334,
+     0.9368017874241941
+    ],
+    "bbox_px": [
+     23,
+     2854,
+     1505,
+     2935
+    ],
+    "content": "<p>poisoning\nAccidents or Injuries</p>"
+   },
+   {
+    "label": "Text",
+    "order": 22,
+    "bbox": [
+     0.014973958333333334,
+     0.9537184806894351,
+     0.9798177083333334,
+     0.979891477816789
+    ],
+    "bbox_px": [
+     23,
+     2988,
+     1505,
+     3070
+    ],
+    "content": "<p>vitamin b9, msm, fish oil\nVitamins or Supplements</p>"
+   }
+  ],
+  "raw_model_output": "<div data-bbox=\"393 13 602 24\" data-label=\"Section-Header\"><p>Personal Health Record</p></div>\n<div data-bbox=\"15 51 328 76\" data-label=\"Text\"><p>Jessica\nFirst Name</p></div>\n<div data-bbox=\"338 51 980 76\" data-label=\"Text\"><p>Brown\nLast Name</p></div>\n<div data-bbox=\"15 95 980 121\" data-label=\"Text\"><p>Marital Status: Single, Married, Divorced, Separated, Widowed</p></div>\n<div data-bbox=\"15 139 980 165\" data-label=\"Text\"><p>Address: 6306 Upper Mountain Circle</p></div>\n<div data-bbox=\"15 183 980 209\" data-label=\"Text\"><p>City: Limestone, State: PA, Zip: 16234</p></div>\n<div data-bbox=\"15 227 980 253\" data-label=\"Text\"><p>Phone: 796-895-8529, DOB: 10/25/1954</p></div>\n<div data-bbox=\"15 281 980 294\" data-label=\"Text\"><p>Spouse Name, Spouse Phone</p></div>\n<div data-bbox=\"15 305 980 320\" data-label=\"Text\"><p>Is the requested medication NEW or a CONTINUATION of THERAPY? If so, start date:</p></div>\n<div data-bbox=\"15 329 520 344\" data-label=\"Text\"><p>Have you been hospitalized in the past year? Yes No</p></div>\n<div data-bbox=\"15 356 980 368\" data-label=\"Section-Header\"><p>Review of Symptoms</p></div>\n<div data-bbox=\"15 382 890 590\" data-label=\"List-Group\"><ul><li>Allergies, Blurred Vision, Chest Pain, Coughing, Dental Problems, Double Vision, Excessive Bruising, Excessive Thirst, Fatigue, Headaches, Irregular Heart Rate, Muscle Pain, Shortness Of Breath, Tuberculosis Exposure, Black Outs, Calf Pain, Chills, Coughing Up Blood, Difficulty Emptying Bowel Or Bladder, Enlarged Glands, Excessive Stress, Eye Pain, Fever, Hearing Loss, Joint Swelling, Seizures, Stomach Trouble Or Ulcers, Weight Gain Or Loss Greater Than 10 Lbs</li></ul></div>\n<div data-bbox=\"15 603 980 615\" data-label=\"Section-Header\"><p>Previous Health History</p></div>\n<div data-bbox=\"15 644 490 670\" data-label=\"Text\"><p>Dr. Sarah Moore\nPrimary Care Physician</p></div>\n<div data-bbox=\"500 644 980 670\" data-label=\"Text\"><p>03-20-1998\nLast Seen Date</p></div>\n<div data-bbox=\"15 683 457 697\" data-label=\"Text\"><p>Have you received chiropractic care? Yes No</p></div>\n<div data-bbox=\"15 707 459 721\" data-label=\"Text\"><p>Have you received acupuncture care? Yes No</p></div>\n<div data-bbox=\"15 731 252 744\" data-label=\"Section-Header\"><p>PRESCRIPTION DRUGS:</p></div>\n<div data-bbox=\"15 750 763 825\" data-label=\"List-Group\"><ul><li>Antidepressants, Birth Control Pills, Diet Pills, Muscle Relaxers, Pain Pills, Anti Inflammatory, Blood Pressure Medication, Blood Sugar Medication, Insulin, Sleeping Pills</li></ul></div>\n<div data-bbox=\"15 827 282 840\" data-label=\"Text\"><p>Other: metformin, simvastatin</p></div>\n<div data-bbox=\"15 868 980 894\" data-label=\"Text\"><p>pepto-bismol\nOver-the-Counter Drugs</p></div>\n<div data-bbox=\"15 911 980 937\" data-label=\"Text\"><p>poisoning\nAccidents or Injuries</p></div>\n<div data-bbox=\"15 954 980 980\" data-label=\"Text\"><p>vitamin b9, msm, fish oil\nVitamins or Supplements</p></div>",
+  "generation": {
+   "finish_reason": null,
+   "finish_reason_note": "not exposed by chandra generate_vllm",
+   "completion_tokens": 1153,
+   "max_tokens": 12384,
+   "max_model_len": 18000,
+   "visual_tokens_estimate": 4704,
+   "effective_cap_estimate": 12384,
+   "possible_truncation": false,
+   "error": false,
+   "client_retry_policy": "chandra generate_vllm: up to MAX_VLLM_RETRIES=6 retries on error or detected repetition; retry temperature min(0.2*(n+1), 0.8), top_p 0.95"
+  },
+  "preprocessing": {
+   "exif_transpose": true,
+   "chandra_load_image": "short side upsampled to 1536 px when either side < 1536",
+   "original_size": [
+    1500,
+    3060
+   ],
+   "loaded_size": [
+    1536,
+    3133
+   ],
+   "client_resize": "chandra scale_to_fit (<=6,291,456 px, 28 px grid); bboxes are 0-1000 page-relative, mapped by chandra parse_layout to loaded-image pixels"
+  },
+  "render_options": {
+   "include_headers_footers": true,
+   "include_images": true
+  },
+  "text_regions": [
+   {
+    "text": "Personal Health Record",
+    "bbox": [
+     0.392578125,
+     0.012767315671879987,
+     0.6015625,
+     0.023938716884774978
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "Jessica\nFirst Name",
+    "bbox": [
+     0.014973958333333334,
+     0.05075007979572295,
+     0.3274739583333333,
+     0.07596552824768592
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Brown\nLast Name",
+    "bbox": [
+     0.337890625,
+     0.05075007979572295,
+     0.9798177083333334,
+     0.07596552824768592
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Marital Status: Single, Married, Divorced, Separated, Widowed",
+    "bbox": [
+     0.014973958333333334,
+     0.0947973188637089,
+     0.9798177083333334,
+     0.12097031599106288
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Address: 6306 Upper Mountain Circle",
+    "bbox": [
+     0.014973958333333334,
+     0.13884455793169487,
+     0.9798177083333334,
+     0.16469837216725183
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "City: Limestone, State: PA, Zip: 16234",
+    "bbox": [
+     0.014973958333333334,
+     0.1828917969996808,
+     0.9798177083333334,
+     0.2087456112352378
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Phone: 796-895-8529, DOB: 10/25/1954",
+    "bbox": [
+     0.014973958333333334,
+     0.22693903606766677,
+     0.9798177083333334,
+     0.25279285030322374
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Spouse Name, Spouse Phone",
+    "bbox": [
+     0.014973958333333334,
+     0.2808809447813597,
+     0.9798177083333334,
+     0.2939674433450367
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Is the requested medication NEW or a CONTINUATION of THERAPY? If so, start date:",
+    "bbox": [
+     0.014973958333333334,
+     0.3048196616661347,
+     0.9798177083333334,
+     0.31982125758059365
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Have you been hospitalized in the past year? Yes No",
+    "bbox": [
+     0.014973958333333334,
+     0.32875837855090967,
+     0.51953125,
+     0.34375997446536866
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Review of Symptoms",
+    "bbox": [
+     0.014973958333333334,
+     0.35588892435365466,
+     0.9798177083333334,
+     0.36769869135014366
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "Allergies, Blurred Vision, Chest Pain, Coughing, Dental Problems, Double Vision, Excessive Bruising, Excessive Thirst, Fatigue, Headaches, Irregular Heart Rate, Muscle Pain, Shortness Of Breath, Tuberculosis Exposure, Black Outs, Calf Pain, Chills, Coughing Up Blood, Difficulty Emptying Bowel Or Bladder, Enlarged Glands, Excessive Stress, Eye Pain, Fever, Hearing Loss, Joint Swelling, Seizures, Stomach Trouble Or Ulcers, Weight Gain Or Loss Greater Than 10 Lbs",
+    "bbox": [
+     0.014973958333333334,
+     0.3817427385892116,
+     0.8899739583333334,
+     0.5898499840408554
+    ],
+    "label": "List-Group"
+   },
+   {
+    "text": "Previous Health History",
+    "bbox": [
+     0.014973958333333334,
+     0.6029364826045324,
+     0.9798177083333334,
+     0.6147462496010214
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "Dr. Sarah Moore\nPrimary Care Physician",
+    "bbox": [
+     0.014973958333333334,
+     0.6437918927545484,
+     0.4895833333333333,
+     0.6699648898819023
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "03-20-1998\nLast Seen Date",
+    "bbox": [
+     0.5,
+     0.6437918927545484,
+     0.9798177083333334,
+     0.6699648898819023
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Have you received chiropractic care? Yes No",
+    "bbox": [
+     0.014973958333333334,
+     0.6827322055537823,
+     0.4563802083333333,
+     0.6967762527928503
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Have you received acupuncture care? Yes No",
+    "bbox": [
+     0.014973958333333334,
+     0.7069901053303543,
+     0.458984375,
+     0.7207149696776253
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "PRESCRIPTION DRUGS:",
+    "bbox": [
+     0.014973958333333334,
+     0.7309288222151292,
+     0.251953125,
+     0.7436961378870093
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "Antidepressants, Birth Control Pills, Diet Pills, Muscle Relaxers, Pain Pills, Anti Inflammatory, Blood Pressure Medication, Blood Sugar Medication, Insulin, Sleeping Pills",
+    "bbox": [
+     0.014973958333333334,
+     0.7497606128311523,
+     0.7623697916666666,
+     0.8247685924034471
+    ],
+    "label": "List-Group"
+   },
+   {
+    "text": "Other: metformin, simvastatin",
+    "bbox": [
+     0.014973958333333334,
+     0.8266836897542291,
+     0.2819010416666667,
+     0.8397701883179062
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "pepto-bismol\nOver-the-Counter Drugs",
+    "bbox": [
+     0.014973958333333334,
+     0.8678582827960422,
+     0.9798177083333334,
+     0.8937120970315992
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "poisoning\nAccidents or Injuries",
+    "bbox": [
+     0.014973958333333334,
+     0.9109479731886371,
+     0.9798177083333334,
+     0.9368017874241941
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "vitamin b9, msm, fish oil\nVitamins or Supplements",
+    "bbox": [
+     0.014973958333333334,
+     0.9537184806894351,
+     0.9798177083333334,
+     0.979891477816789
+    ],
+    "label": "Text"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy"
+ },
+ "metadata": {
+  "gpu_type": "A100-80GB",
+  "gpu_seconds": 6.336454995625,
+  "startup_gpu_seconds": 219.920664056,
+  "is_cold_start": true,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 916.0007593749324,
+  "warm_batch_wall_seconds": 608.29967958,
+  "item_execution_seconds": null,
+  "effective_compute_seconds_per_item": 6.336454995625,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "cf09d9012bf5497a852e3c7661354f86",
+  "batch_gpu_seconds": 608.29967958,
+  "batch_size": 96,
+  "batch_unique_documents": 93,
+  "batch_distinct_prompts": 2,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 6.336454995625,
+  "gpu_rate_usd_per_second": 0.000694
+ },
+ "raw_response": {
+  "prompt_label": "ocr_layout (chandra OCR_LAYOUT_PROMPT)"
+ }
+}

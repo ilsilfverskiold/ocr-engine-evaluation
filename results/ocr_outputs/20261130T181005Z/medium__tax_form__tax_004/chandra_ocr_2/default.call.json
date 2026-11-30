@@ -1,0 +1,693 @@
+{
+ "engine": "chandra_ocr_2",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/medium/tax_form/tax_004.png",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "OCR this image to HTML, arranged as layout blocks.  Each layout block should be a div with the data-bbox attribute representing the bounding box of the block in x0 y0 x1 y1 format.  Bboxes are normalized 0-1000. The data-label attribute is the label for the block.\n\nUse the following labels:\n- Caption\n- Footnote\n- Equation-Block\n- List-Group\n- Page-Header\n- Page-Footer\n- Image\n- Section-Header\n- Table\n- Text\n- Complex-Block\n- Code-Block\n- Form\n- Table-Of-Contents\n- Figure\n- Chemical-Block\n- Diagram\n- Bibliography\n- Blank-Page\n\nOnly use these tags ['math', 'br', 'i', 'b', 'u', 'del', 'sup', 'sub', 'table', 'tr', 'td', 'p', 'th', 'div', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'ul', 'ol', 'li', 'input', 'a', 'span', 'img', 'hr', 'tbody', 'small', 'caption', 'strong', 'thead', 'big', 'code', 'chem'], and these attributes ['class', 'colspan', 'rowspan', 'display', 'checked', 'type', 'border', 'value', 'style', 'href', 'alt', 'align', 'data-bbox', 'data-label'].\n\nGuidelines:\n* Inline math: Surround math with <math>...</math> tags. Math expressions should be rendered in KaTeX-compatible LaTeX. Use display for block math.\n* Tables: Use colspan and rowspan attributes to match table structure.\n* Formatting: Maintain consistent formatting with the image, including spacing, indentation, subscripts/superscripts, and special characters.\n* Images: Include a description of any images in the alt attribute of an <img> tag. Do not fill out the src property. Describe in detail inside the div tag. Also convert charts to high fidelity data, and convert diagrams to mermaid.\n* Forms: Mark checkboxes and radio buttons properly.\n* Text: join lines together properly into paragraphs using <p>...</p> tags.  Use <br> tags for line breaks within paragraphs, but only when absolutely necessary to maintain meaning.\n* Chemistry: Use <chem>...</chem> tags for chemical formulas with reactive SMILES.\n* Lists: Preserve indents and proper list markers.\n* Use the simplest possible HTML structure that accurately represents the content of the block.\n* Make sure the text is accurate and easy for a human to read and interpret.  Reading order should be correct and natural.",
+ "sent": {
+  "source": "app built-in default prompt (ocr_layout (chandra OCR_LAYOUT_PROMPT))",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "datalab-to/chandra-ocr-2@af93b47dba1b chandra-ocr==0.2.0 InferenceManager(vllm) ocr_layout headers_footers=True, vllm==0.17.0 bf16 ctx=18000 max_tokens=12384 workers=96",
+ "latency_seconds": 916.0007593749324,
+ "cost_per_page": 0.0043974997669637495,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "Form **1040**\n\nDepartment of the Treasury—Internal Revenue Service  \n**U.S. Individual Income Tax Return**\n\n**2024**\n\nOMB No. 1545-0074\n\nIRS Use Only—Do not write or staple in this space.\n\nFor the year Jan. 1–Dec. 31, 2024, or other tax year beginning 1/01, 2024, ending 12/31, 2024 See separate instructions.\n\nYour first name and middle initial Alisa E Last name Will Your social security number 503-22-1665\n\nIf joint return, spouse's first name and middle initial Jammie B Last name Pfannerstill Spouse's social security number 744-07-9614\n\nHome address (number and street). If you have a P.O. box, see instructions. 2424 Oberbrunner Crescent Apt. no. Suite 979 Presidential Election Campaign\n\nCity, town, or post office. If you have a foreign address, also complete spaces below. Delano State VA ZIP code 22386 Check here if you, or your spouse if filing jointly, want \\$3 to go to this fund. Checking a box below will not change your tax or refund.\n\nForeign country name Foreign province/state/county Foreign postal code  You  Spouse\n\n**Filing Status**  Single  Head of household (HOH)  Married filing jointly (even if only one had income)  Qualifying surviving spouse (QSS)  Married filing separately (MFS) If you checked the MFS box, enter the name of your spouse. If you checked the HOH or QSS box, enter the child's name if the qualifying person is a child but not your dependent: If treating a nonresident alien or dual-status alien spouse as a U.S. resident for the entire tax year, check the box and enter their name (see instructions and attach statement if required):\n\n**Digital Assets** At any time during 2024, did you: (a) receive (as a reward, award, or payment for property or services); or (b) sell, exchange, or otherwise dispose of a digital asset (or a financial interest in a digital asset)? (See instructions.)  Yes  No\n\n**Standard Deduction** Someone can claim:  You as a dependent  Your spouse as a dependent  Spouse itemizes on a separate return or you were a dual-status alien\n\n**Age/Blindness** You:  Were born before January 2, 1960  Are blind Spouse:  Was born before January 2, 1960  Is blind\n\n**Dependents** (see instructions): (1) First name Last name (2) Social security number (3) Relationship to you (4) Check the box if qualifies for (see instructions): Child tax credit Credit for other dependents\n\n<table border=\"1\"><tr><td>Astrid</td><td>Will</td><td>324 15 7119</td><td>child</td><td><input checked=\"\" type=\"checkbox\"/></td><td><input checked=\"\" type=\"checkbox\"/></td></tr><tr><td></td><td></td><td></td><td></td><td><input type=\"checkbox\"/></td><td><input type=\"checkbox\"/></td></tr><tr><td></td><td></td><td></td><td></td><td><input type=\"checkbox\"/></td><td><input type=\"checkbox\"/></td></tr><tr><td></td><td></td><td></td><td></td><td><input type=\"checkbox\"/></td><td><input type=\"checkbox\"/></td></tr></table>\n\n**Income** Attach Form(s) W-2 here. Also attach Forms W-2G and 1099-R if tax was withheld. If you did not get a Form W-2, see instructions.\n\n<table border=\"1\"><tr><td>1a</td><td>Total amount from Form(s) W-2, box 1 (see instructions)</td><td>1a</td><td>116682</td></tr><tr><td>b</td><td>Household employee wages not reported on Form(s) W-2</td><td>1b</td><td>2882</td></tr><tr><td>c</td><td>Tip income not reported on line 1a (see instructions)</td><td>1c</td><td>7756</td></tr><tr><td>d</td><td>Medicaid waiver payments not reported on Form(s) W-2 (see instructions)</td><td>1d</td><td>1870</td></tr><tr><td>e</td><td>Taxable dependent care benefits from Form 2441, line 26</td><td>1e</td><td></td></tr><tr><td>f</td><td>Employer-provided adoption benefits from Form 8839, line 29</td><td>1f</td><td></td></tr><tr><td>g</td><td>Wages from Form 8919, line 6</td><td>1g</td><td></td></tr><tr><td>h</td><td>Other earned income (see instructions)</td><td>1h</td><td>1490</td></tr><tr><td>i</td><td>Nontaxable combat pay election (see instructions)</td><td>1i</td><td>8810</td></tr><tr><td>z</td><td>Add lines 1a through 1h</td><td>1z</td><td>139490</td></tr><tr><td>2a</td><td>Tax-exempt interest</td><td>2a</td><td>7953</td></tr><tr><td>3a</td><td>Qualified dividends</td><td>3a</td><td>2152</td></tr><tr><td>4a</td><td>IRA distributions</td><td>4a</td><td>9755</td></tr><tr><td>5a</td><td>Pensions and annuities</td><td>5a</td><td>7872</td></tr><tr><td>6a</td><td>Social security benefits</td><td>6a</td><td></td></tr><tr><td>c</td><td>If you elect to use the lump-sum election method, check here (see instructions)</td><td></td><td></td></tr><tr><td>7</td><td>Capital gain or (loss). Attach Schedule D if required. If not required, check here</td><td>7</td><td>4927</td></tr><tr><td>8</td><td>Additional income from Schedule 1, line 10</td><td>8</td><td>9415</td></tr><tr><td>9</td><td>Add lines 1z, 2b, 3b, 4b, 5b, 6b, 7, and 8. This is your total income</td><td>9</td><td>153832</td></tr><tr><td>10</td><td>Adjustments to income from Schedule 1, line 26</td><td>10</td><td></td></tr><tr><td>11</td><td>Subtract line 10 from line 9. This is your adjusted gross income</td><td>11</td><td>153832</td></tr><tr><td>12</td><td>Standard deduction or itemized deductions (from Schedule A)</td><td>12</td><td>322</td></tr><tr><td>13</td><td>Qualified business income deduction from Form 8995 or Form 8995-A</td><td>13</td><td></td></tr><tr><td>14</td><td>Add lines 12 and 13</td><td>14</td><td>322</td></tr><tr><td>15</td><td>Subtract line 14 from line 11. If zero or less, enter -0-. This is your taxable income</td><td>15</td><td>153510</td></tr></table>\n\nAttach Sch. B if required.\n\n**Standard Deduction for—**\n\n- • Single or Married filing separately, \\$14,600\n- • Married filing jointly or Qualifying surviving spouse, \\$29,200\n- • Head of household, \\$21,900\n- • If you checked any box under Standard Deduction, see instructions.\n\nFor Disclosure, Privacy Act, and Paperwork Reduction Act Notice, see separate instructions.\n\nCat. No. 11320B\n\nForm **1040** (2024)",
+ "structured_output": {
+  "html": "<p>Form <b>1040</b></p><p>Department of the Treasury—Internal Revenue Service<br/><b>U.S. Individual Income Tax Return</b></p><p><b>2024</b></p><p>OMB No. 1545-0074</p><p>IRS Use Only—Do not write or staple in this space.</p><p>For the year Jan. 1–Dec. 31, 2024, or other tax year beginning <u>1/01</u>, 2024, ending <u>12/31</u>, 2024 See separate instructions.</p><p>Your first name and middle initial <u>Alisa E</u> Last name <u>Will</u> Your social security number <u>503-22-1665</u></p><p>If joint return, spouse's first name and middle initial <u>Jammie B</u> Last name <u>Pfannerstill</u> Spouse's social security number <u>744-07-9614</u></p><p>Home address (number and street). If you have a P.O. box, see instructions. <u>2424 Oberbrunner Crescent</u> Apt. no. <u>Suite 979</u> Presidential Election Campaign</p><p>City, town, or post office. If you have a foreign address, also complete spaces below. <u>Delano</u> State <u>VA</u> ZIP code <u>22386</u> Check here if you, or your spouse if filing jointly, want $3 to go to this fund. Checking a box below will not change your tax or refund.</p><p>Foreign country name Foreign province/state/county Foreign postal code <input type=\"checkbox\"/> You <input type=\"checkbox\"/> Spouse</p><p><b>Filing Status</b> <input type=\"checkbox\"/> Single <input type=\"checkbox\"/> Head of household (HOH) <input type=\"checkbox\"/> Married filing jointly (even if only one had income) <input type=\"checkbox\"/> Qualifying surviving spouse (QSS) <input checked=\"\" type=\"checkbox\"/> Married filing separately (MFS) If you checked the MFS box, enter the name of your spouse. If you checked the HOH or QSS box, enter the child's name if the qualifying person is a child but not your dependent: If treating a nonresident alien or dual-status alien spouse as a U.S. resident for the entire tax year, check the box and enter their name (see instructions and attach statement if required):</p><p><b>Digital Assets</b> At any time during 2024, did you: (a) receive (as a reward, award, or payment for property or services); or (b) sell, exchange, or otherwise dispose of a digital asset (or a financial interest in a digital asset)? (See instructions.) <input checked=\"\" type=\"checkbox\"/> Yes <input type=\"checkbox\"/> No</p><p><b>Standard Deduction</b> Someone can claim: <input type=\"checkbox\"/> You as a dependent <input type=\"checkbox\"/> Your spouse as a dependent <input type=\"checkbox\"/> Spouse itemizes on a separate return or you were a dual-status alien</p><p><b>Age/Blindness</b> You: <input type=\"checkbox\"/> Were born before January 2, 1960 <input checked=\"\" type=\"checkbox\"/> Are blind Spouse: <input type=\"checkbox\"/> Was born before January 2, 1960 <input checked=\"\" type=\"checkbox\"/> Is blind</p><p><b>Dependents</b> (see instructions): (1) First name Last name (2) Social security number (3) Relationship to you (4) Check the box if qualifies for (see instructions): Child tax credit Credit for other dependents</p><table border=\"1\"><tr><td>Astrid</td><td>Will</td><td>324 15 7119</td><td>child</td><td><input checked=\"\" type=\"checkbox\"/></td><td><input checked=\"\" type=\"checkbox\"/></td></tr><tr><td></td><td></td><td></td><td></td><td><input type=\"checkbox\"/></td><td><input type=\"checkbox\"/></td></tr><tr><td></td><td></td><td></td><td></td><td><input type=\"checkbox\"/></td><td><input type=\"checkbox\"/></td></tr><tr><td></td><td></td><td></td><td></td><td><input type=\"checkbox\"/></td><td><input type=\"checkbox\"/></td></tr></table><p><b>Income</b> Attach Form(s) W-2 here. Also attach Forms W-2G and 1099-R if tax was withheld. If you did not get a Form W-2, see instructions.</p><table border=\"1\"><tr><td>1a</td><td>Total amount from Form(s) W-2, box 1 (see instructions)</td><td>1a</td><td>116682</td></tr><tr><td>b</td><td>Household employee wages not reported on Form(s) W-2</td><td>1b</td><td>2882</td></tr><tr><td>c</td><td>Tip income not reported on line 1a (see instructions)</td><td>1c</td><td>7756</td></tr><tr><td>d</td><td>Medicaid waiver payments not reported on Form(s) W-2 (see instructions)</td><td>1d</td><td>1870</td></tr><tr><td>e</td><td>Taxable dependent care benefits from Form 2441, line 26</td><td>1e</td><td></td></tr><tr><td>f</td><td>Employer-provided adoption benefits from Form 8839, line 29</td><td>1f</td><td></td></tr><tr><td>g</td><td>Wages from Form 8919, line 6</td><td>1g</td><td></td></tr><tr><td>h</td><td>Other earned income (see instructions)</td><td>1h</td><td>1490</td></tr><tr><td>i</td><td>Nontaxable combat pay election (see instructions)</td><td>1i</td><td>8810</td></tr><tr><td>z</td><td>Add lines 1a through 1h</td><td>1z</td><td>139490</td></tr><tr><td>2a</td><td>Tax-exempt interest</td><td>2a</td><td>7953</td></tr><tr><td>3a</td><td>Qualified dividends</td><td>3a</td><td>2152</td></tr><tr><td>4a</td><td>IRA distributions</td><td>4a</td><td>9755</td></tr><tr><td>5a</td><td>Pensions and annuities</td><td>5a</td><td>7872</td></tr><tr><td>6a</td><td>Social security benefits</td><td>6a</td><td></td></tr><tr><td>c</td><td>If you elect to use the lump-sum election method, check here (see instructions)</td><td></td><td></td></tr><tr><td>7</td><td>Capital gain or (loss). Attach Schedule D if required. If not required, check here</td><td>7</td><td>4927</td></tr><tr><td>8</td><td>Additional income from Schedule 1, line 10</td><td>8</td><td>9415</td></tr><tr><td>9</td><td>Add lines 1z, 2b, 3b, 4b, 5b, 6b, 7, and 8. This is your total income</td><td>9</td><td>153832</td></tr><tr><td>10</td><td>Adjustments to income from Schedule 1, line 26</td><td>10</td><td></td></tr><tr><td>11</td><td>Subtract line 10 from line 9. This is your adjusted gross income</td><td>11</td><td>153832</td></tr><tr><td>12</td><td>Standard deduction or itemized deductions (from Schedule A)</td><td>12</td><td>322</td></tr><tr><td>13</td><td>Qualified business income deduction from Form 8995 or Form 8995-A</td><td>13</td><td></td></tr><tr><td>14</td><td>Add lines 12 and 13</td><td>14</td><td>322</td></tr><tr><td>15</td><td>Subtract line 14 from line 11. If zero or less, enter -0-. This is your taxable income</td><td>15</td><td>153510</td></tr></table><p>Attach Sch. B if required.</p><p><b>Standard Deduction for—</b><ul><li>• Single or Married filing separately, $14,600</li><li>• Married filing jointly or Qualifying surviving spouse, $29,200</li><li>• Head of household, $21,900</li><li>• If you checked any box under Standard Deduction, see instructions.</li></ul></p><p>For Disclosure, Privacy Act, and Paperwork Reduction Act Notice, see separate instructions.</p><p>Cat. No. 11320B</p><p>Form <b>1040</b> (2024)</p>",
+  "layout_blocks": [
+   {
+    "label": "Page-Header",
+    "order": 0,
+    "bbox": [
+     0.04580606781677573,
+     0.051794638800545204,
+     0.13979773944080903,
+     0.07860063607451158
+    ],
+    "bbox_px": [
+     77,
+     114,
+     235,
+     173
+    ],
+    "content": "<p>Form <b>1040</b></p>"
+   },
+   {
+    "label": "Page-Header",
+    "order": 1,
+    "bbox": [
+     0.14693634741225461,
+     0.05497501135847342,
+     0.45746579417013683,
+     0.08268968650613358
+    ],
+    "bbox_px": [
+     247,
+     121,
+     769,
+     182
+    ],
+    "content": "<p>Department of the Treasury—Internal Revenue Service<br/><b>U.S. Individual Income Tax Return</b></p>"
+   },
+   {
+    "label": "Page-Header",
+    "order": 2,
+    "bbox": [
+     0.4818560380725758,
+     0.05679236710586097,
+     0.5716835217132659,
+     0.08087233075874603
+    ],
+    "bbox_px": [
+     810,
+     125,
+     961,
+     178
+    ],
+    "content": "<p><b>2024</b></p>"
+   },
+   {
+    "label": "Page-Header",
+    "order": 3,
+    "bbox": [
+     0.5764425936942297,
+     0.0708768741481145,
+     0.6924449732302201,
+     0.08268968650613358
+    ],
+    "bbox_px": [
+     969,
+     156,
+     1164,
+     182
+    ],
+    "content": "<p>OMB No. 1545-0074</p>"
+   },
+   {
+    "label": "Page-Header",
+    "order": 4,
+    "bbox": [
+     0.7019631171921475,
+     0.07269422989550205,
+     0.9464604402141582,
+     0.08359836437982734
+    ],
+    "bbox_px": [
+     1180,
+     160,
+     1591,
+     184
+    ],
+    "content": "<p>IRS Use Only—Do not write or staple in this space.</p>"
+   },
+   {
+    "label": "Text",
+    "order": 5,
+    "bbox": [
+     0.05175490779298037,
+     0.08677873693775556,
+     0.9464604402141582,
+     0.10268059972739664
+    ],
+    "bbox_px": [
+     87,
+     191,
+     1591,
+     226
+    ],
+    "content": "<p>For the year Jan. 1–Dec. 31, 2024, or other tax year beginning <u>1/01</u>, 2024, ending <u>12/31</u>, 2024 See separate instructions.</p>"
+   },
+   {
+    "label": "Text",
+    "order": 6,
+    "bbox": [
+     0.05175490779298037,
+     0.1076783280327124,
+     0.9464604402141582,
+     0.13266696955929122
+    ],
+    "bbox_px": [
+     87,
+     237,
+     1591,
+     292
+    ],
+    "content": "<p>Your first name and middle initial <u>Alisa E</u> Last name <u>Will</u> Your social security number <u>503-22-1665</u></p>"
+   },
+   {
+    "label": "Text",
+    "order": 7,
+    "bbox": [
+     0.05175490779298037,
+     0.13857337573830078,
+     0.9464604402141582,
+     0.1635620172648796
+    ],
+    "bbox_px": [
+     87,
+     305,
+     1591,
+     360
+    ],
+    "content": "<p>If joint return, spouse's first name and middle initial <u>Jammie B</u> Last name <u>Pfannerstill</u> Spouse's social security number <u>744-07-9614</u></p>"
+   },
+   {
+    "label": "Text",
+    "order": 8,
+    "bbox": [
+     0.05175490779298037,
+     0.16992276238073603,
+     0.9464604402141582,
+     0.19491140390731485
+    ],
+    "bbox_px": [
+     87,
+     374,
+     1591,
+     429
+    ],
+    "content": "<p>Home address (number and street). If you have a P.O. box, see instructions. <u>2424 Oberbrunner Crescent</u> Apt. no. <u>Suite 979</u> Presidential Election Campaign</p>"
+   },
+   {
+    "label": "Text",
+    "order": 9,
+    "bbox": [
+     0.05175490779298037,
+     0.2008178100863244,
+     0.9464604402141582,
+     0.22580645161290322
+    ],
+    "bbox_px": [
+     87,
+     442,
+     1591,
+     497
+    ],
+    "content": "<p>City, town, or post office. If you have a foreign address, also complete spaces below. <u>Delano</u> State <u>VA</u> ZIP code <u>22386</u> Check here if you, or your spouse if filing jointly, want $3 to go to this fund. Checking a box below will not change your tax or refund.</p>"
+   },
+   {
+    "label": "Text",
+    "order": 10,
+    "bbox": [
+     0.05175490779298037,
+     0.23171285779191278,
+     0.9464604402141582,
+     0.2598818718764198
+    ],
+    "bbox_px": [
+     87,
+     510,
+     1591,
+     572
+    ],
+    "content": "<p>Foreign country name Foreign province/state/county Foreign postal code <input type=\"checkbox\"/> You <input type=\"checkbox\"/> Spouse</p>"
+   },
+   {
+    "label": "Text",
+    "order": 11,
+    "bbox": [
+     0.04342653182629387,
+     0.2639709223080418,
+     0.9464604402141582,
+     0.37074057246706044
+    ],
+    "bbox_px": [
+     73,
+     581,
+     1591,
+     816
+    ],
+    "content": "<p><b>Filing Status</b> <input type=\"checkbox\"/> Single <input type=\"checkbox\"/> Head of household (HOH) <input type=\"checkbox\"/> Married filing jointly (even if only one had income) <input type=\"checkbox\"/> Qualifying surviving spouse (QSS) <input checked=\"\" type=\"checkbox\"/> Married filing separately (MFS) If you checked the MFS box, enter the name of your spouse. If you checked the HOH or QSS box, enter the child's name if the qualifying person is a child but not your dependent: If treating a nonresident alien or dual-status alien spouse as a U.S. resident for the entire tax year, check the box and enter their name (see instructions and attach statement if required):</p>"
+   },
+   {
+    "label": "Text",
+    "order": 12,
+    "bbox": [
+     0.04342653182629387,
+     0.3798273512039982,
+     0.9464604402141582,
+     0.40981372103589275
+    ],
+    "bbox_px": [
+     73,
+     836,
+     1591,
+     902
+    ],
+    "content": "<p><b>Digital Assets</b> At any time during 2024, did you: (a) receive (as a reward, award, or payment for property or services); or (b) sell, exchange, or otherwise dispose of a digital asset (or a financial interest in a digital asset)? (See instructions.) <input checked=\"\" type=\"checkbox\"/> Yes <input type=\"checkbox\"/> No</p>"
+   },
+   {
+    "label": "Text",
+    "order": 13,
+    "bbox": [
+     0.04342653182629387,
+     0.41072239890958656,
+     0.9464604402141582,
+     0.4407087687414811
+    ],
+    "bbox_px": [
+     73,
+     904,
+     1591,
+     970
+    ],
+    "content": "<p><b>Standard Deduction</b> Someone can claim: <input type=\"checkbox\"/> You as a dependent <input type=\"checkbox\"/> Your spouse as a dependent <input type=\"checkbox\"/> Spouse itemizes on a separate return or you were a dual-status alien</p>"
+   },
+   {
+    "label": "Text",
+    "order": 14,
+    "bbox": [
+     0.04342653182629387,
+     0.44797819173103137,
+     0.9464604402141582,
+     0.46388005452067244
+    ],
+    "bbox_px": [
+     73,
+     986,
+     1591,
+     1021
+    ],
+    "content": "<p><b>Age/Blindness</b> You: <input type=\"checkbox\"/> Were born before January 2, 1960 <input checked=\"\" type=\"checkbox\"/> Are blind Spouse: <input type=\"checkbox\"/> Was born before January 2, 1960 <input checked=\"\" type=\"checkbox\"/> Is blind</p>"
+   },
+   {
+    "label": "Table",
+    "order": 15,
+    "bbox": [
+     0.04342653182629387,
+     0.46569741026806,
+     0.9464604402141582,
+     0.5556565197637438
+    ],
+    "bbox_px": [
+     73,
+     1025,
+     1591,
+     1223
+    ],
+    "content": "<p><b>Dependents</b> (see instructions): (1) First name Last name (2) Social security number (3) Relationship to you (4) Check the box if qualifies for (see instructions): Child tax credit Credit for other dependents</p><table border=\"1\"><tr><td>Astrid</td><td>Will</td><td>324 15 7119</td><td>child</td><td><input checked=\"\" type=\"checkbox\"/></td><td><input checked=\"\" type=\"checkbox\"/></td></tr><tr><td></td><td></td><td></td><td></td><td><input type=\"checkbox\"/></td><td><input type=\"checkbox\"/></td></tr><tr><td></td><td></td><td></td><td></td><td><input type=\"checkbox\"/></td><td><input type=\"checkbox\"/></td></tr><tr><td></td><td></td><td></td><td></td><td><input type=\"checkbox\"/></td><td><input type=\"checkbox\"/></td></tr></table>"
+   },
+   {
+    "label": "Table",
+    "order": 16,
+    "bbox": [
+     0.04342653182629387,
+     0.5579282144479782,
+     0.9464604402141582,
+     0.9427532939572921
+    ],
+    "bbox_px": [
+     73,
+     1228,
+     1591,
+     2075
+    ],
+    "content": "<p><b>Income</b> Attach Form(s) W-2 here. Also attach Forms W-2G and 1099-R if tax was withheld. If you did not get a Form W-2, see instructions.</p><table border=\"1\"><tr><td>1a</td><td>Total amount from Form(s) W-2, box 1 (see instructions)</td><td>1a</td><td>116682</td></tr><tr><td>b</td><td>Household employee wages not reported on Form(s) W-2</td><td>1b</td><td>2882</td></tr><tr><td>c</td><td>Tip income not reported on line 1a (see instructions)</td><td>1c</td><td>7756</td></tr><tr><td>d</td><td>Medicaid waiver payments not reported on Form(s) W-2 (see instructions)</td><td>1d</td><td>1870</td></tr><tr><td>e</td><td>Taxable dependent care benefits from Form 2441, line 26</td><td>1e</td><td></td></tr><tr><td>f</td><td>Employer-provided adoption benefits from Form 8839, line 29</td><td>1f</td><td></td></tr><tr><td>g</td><td>Wages from Form 8919, line 6</td><td>1g</td><td></td></tr><tr><td>h</td><td>Other earned income (see instructions)</td><td>1h</td><td>1490</td></tr><tr><td>i</td><td>Nontaxable combat pay election (see instructions)</td><td>1i</td><td>8810</td></tr><tr><td>z</td><td>Add lines 1a through 1h</td><td>1z</td><td>139490</td></tr><tr><td>2a</td><td>Tax-exempt interest</td><td>2a</td><td>7953</td></tr><tr><td>3a</td><td>Qualified dividends</td><td>3a</td><td>2152</td></tr><tr><td>4a</td><td>IRA distributions</td><td>4a</td><td>9755</td></tr><tr><td>5a</td><td>Pensions and annuities</td><td>5a</td><td>7872</td></tr><tr><td>6a</td><td>Social security benefits</td><td>6a</td><td></td></tr><tr><td>c</td><td>If you elect to use the lump-sum election method, check here (see instructions)</td><td></td><td></td></tr><tr><td>7</td><td>Capital gain or (loss). Attach Schedule D if required. If not required, check here</td><td>7</td><td>4927</td></tr><tr><td>8</td><td>Additional income from Schedule 1, line 10</td><td>8</td><td>9415</td></tr><tr><td>9</td><td>Add lines 1z, 2b, 3b, 4b, 5b, 6b, 7, and 8. This is your total income</td><td>9</td><td>153832</td></tr><tr><td>10</td><td>Adjustments to income from Schedule 1, line 26</td><td>10</td><td></td></tr><tr><td>11</td><td>Subtract line 10 from line 9. This is your adjusted gross income</td><td>11</td><td>153832</td></tr><tr><td>12</td><td>Standard deduction or itemized deductions (from Schedule A)</td><td>12</td><td>322</td></tr><tr><td>13</td><td>Qualified business income deduction from Form 8995 or Form 8995-A</td><td>13</td><td></td></tr><tr><td>14</td><td>Add lines 12 and 13</td><td>14</td><td>322</td></tr><tr><td>15</td><td>Subtract line 14 from line 11. If zero or less, enter -0-. This is your taxable income</td><td>15</td><td>153510</td></tr></table>"
+   },
+   {
+    "label": "Text",
+    "order": 17,
+    "bbox": [
+     0.03271861986912552,
+     0.7105860972285325,
+     0.12492563950029745,
+     0.7378464334393458
+    ],
+    "bbox_px": [
+     55,
+     1564,
+     210,
+     1624
+    ],
+    "content": "<p>Attach Sch. B if required.</p>"
+   },
+   {
+    "label": "Text",
+    "order": 18,
+    "bbox": [
+     0.03271861986912552,
+     0.7546569741026806,
+     0.12492563950029745,
+     0.9377555656519764
+    ],
+    "bbox_px": [
+     55,
+     1661,
+     210,
+     2064
+    ],
+    "content": "<p><b>Standard Deduction for—</b><ul><li>• Single or Married filing separately, $14,600</li><li>• Married filing jointly or Qualifying surviving spouse, $29,200</li><li>• Head of household, $21,900</li><li>• If you checked any box under Standard Deduction, see instructions.</li></ul></p>"
+   },
+   {
+    "label": "Page-Footer",
+    "order": 19,
+    "bbox": [
+     0.03985722784057109,
+     0.9459336665152204,
+     0.5597858417608567,
+     0.9586551567469332
+    ],
+    "bbox_px": [
+     67,
+     2082,
+     941,
+     2110
+    ],
+    "content": "<p>For Disclosure, Privacy Act, and Paperwork Reduction Act Notice, see separate instructions.</p>"
+   },
+   {
+    "label": "Page-Footer",
+    "order": 20,
+    "bbox": [
+     0.6609161213563355,
+     0.9477510222626079,
+     0.7424152290303391,
+     0.9586551567469332
+    ],
+    "bbox_px": [
+     1111,
+     2086,
+     1248,
+     2110
+    ],
+    "content": "<p>Cat. No. 11320B</p>"
+   },
+   {
+    "label": "Page-Footer",
+    "order": 21,
+    "bbox": [
+     0.8524687685901249,
+     0.9477510222626079,
+     0.9565734681737061,
+     0.9586551567469332
+    ],
+    "bbox_px": [
+     1433,
+     2086,
+     1608,
+     2110
+    ],
+    "content": "<p>Form <b>1040</b> (2024)</p>"
+   }
+  ],
+  "raw_model_output": "<div data-bbox=\"46 52 140 79\" data-label=\"Page-Header\"><p>Form <b>1040</b></p></div>\n<div data-bbox=\"147 55 458 83\" data-label=\"Page-Header\"><p>Department of the Treasury—Internal Revenue Service<br/><b>U.S. Individual Income Tax Return</b></p></div>\n<div data-bbox=\"482 57 572 81\" data-label=\"Page-Header\"><p><b>2024</b></p></div>\n<div data-bbox=\"577 71 693 83\" data-label=\"Page-Header\"><p>OMB No. 1545-0074</p></div>\n<div data-bbox=\"702 73 947 84\" data-label=\"Page-Header\"><p>IRS Use Only—Do not write or staple in this space.</p></div>\n<div data-bbox=\"52 87 947 103\" data-label=\"Text\"><p>For the year Jan. 1–Dec. 31, 2024, or other tax year beginning <u>1/01</u>, 2024, ending <u>12/31</u>, 2024 See separate instructions.</p></div>\n<div data-bbox=\"52 108 947 133\" data-label=\"Text\"><p>Your first name and middle initial <u>Alisa E</u> Last name <u>Will</u> Your social security number <u>503-22-1665</u></p></div>\n<div data-bbox=\"52 139 947 164\" data-label=\"Text\"><p>If joint return, spouse's first name and middle initial <u>Jammie B</u> Last name <u>Pfannerstill</u> Spouse's social security number <u>744-07-9614</u></p></div>\n<div data-bbox=\"52 170 947 195\" data-label=\"Text\"><p>Home address (number and street). If you have a P.O. box, see instructions. <u>2424 Oberbrunner Crescent</u> Apt. no. <u>Suite 979</u> Presidential Election Campaign</p></div>\n<div data-bbox=\"52 201 947 226\" data-label=\"Text\"><p>City, town, or post office. If you have a foreign address, also complete spaces below. <u>Delano</u> State <u>VA</u> ZIP code <u>22386</u> Check here if you, or your spouse if filing jointly, want $3 to go to this fund. Checking a box below will not change your tax or refund.</p></div>\n<div data-bbox=\"52 232 947 260\" data-label=\"Text\"><p>Foreign country name Foreign province/state/county Foreign postal code <input type=\"checkbox\"/> You <input type=\"checkbox\"/> Spouse</p></div>\n<div data-bbox=\"44 264 947 371\" data-label=\"Text\"><p><b>Filing Status</b> <input type=\"checkbox\"/> Single <input type=\"checkbox\"/> Head of household (HOH) <input type=\"checkbox\"/> Married filing jointly (even if only one had income) <input type=\"checkbox\"/> Qualifying surviving spouse (QSS) <input checked=\"\" type=\"checkbox\"/> Married filing separately (MFS) If you checked the MFS box, enter the name of your spouse. If you checked the HOH or QSS box, enter the child's name if the qualifying person is a child but not your dependent: If treating a nonresident alien or dual-status alien spouse as a U.S. resident for the entire tax year, check the box and enter their name (see instructions and attach statement if required):</p></div>\n<div data-bbox=\"44 380 947 410\" data-label=\"Text\"><p><b>Digital Assets</b> At any time during 2024, did you: (a) receive (as a reward, award, or payment for property or services); or (b) sell, exchange, or otherwise dispose of a digital asset (or a financial interest in a digital asset)? (See instructions.) <input checked=\"\" type=\"checkbox\"/> Yes <input type=\"checkbox\"/> No</p></div>\n<div data-bbox=\"44 411 947 441\" data-label=\"Text\"><p><b>Standard Deduction</b> Someone can claim: <input type=\"checkbox\"/> You as a dependent <input type=\"checkbox\"/> Your spouse as a dependent <input type=\"checkbox\"/> Spouse itemizes on a separate return or you were a dual-status alien</p></div>\n<div data-bbox=\"44 448 947 464\" data-label=\"Text\"><p><b>Age/Blindness</b> You: <input type=\"checkbox\"/> Were born before January 2, 1960 <input checked=\"\" type=\"checkbox\"/> Are blind Spouse: <input type=\"checkbox\"/> Was born before January 2, 1960 <input checked=\"\" type=\"checkbox\"/> Is blind</p></div>\n<div data-bbox=\"44 466 947 556\" data-label=\"Table\"><p><b>Dependents</b> (see instructions): (1) First name Last name (2) Social security number (3) Relationship to you (4) Check the box if qualifies for (see instructions): Child tax credit Credit for other dependents</p><table border=\"1\"><tr><td>Astrid</td><td>Will</td><td>324 15 7119</td><td>child</td><td><input checked=\"\" type=\"checkbox\"/></td><td><input checked=\"\" type=\"checkbox\"/></td></tr><tr><td></td><td></td><td></td><td></td><td><input type=\"checkbox\"/></td><td><input type=\"checkbox\"/></td></tr><tr><td></td><td></td><td></td><td></td><td><input type=\"checkbox\"/></td><td><input type=\"checkbox\"/></td></tr><tr><td></td><td></td><td></td><td></td><td><input type=\"checkbox\"/></td><td><input type=\"checkbox\"/></td></tr></table></div>\n<div data-bbox=\"44 558 947 943\" data-label=\"Table\"><p><b>Income</b> Attach Form(s) W-2 here. Also attach Forms W-2G and 1099-R if tax was withheld. If you did not get a Form W-2, see instructions.</p><table border=\"1\"><tr><td>1a</td><td>Total amount from Form(s) W-2, box 1 (see instructions)</td><td>1a</td><td>116682</td></tr><tr><td>b</td><td>Household employee wages not reported on Form(s) W-2</td><td>1b</td><td>2882</td></tr><tr><td>c</td><td>Tip income not reported on line 1a (see instructions)</td><td>1c</td><td>7756</td></tr><tr><td>d</td><td>Medicaid waiver payments not reported on Form(s) W-2 (see instructions)</td><td>1d</td><td>1870</td></tr><tr><td>e</td><td>Taxable dependent care benefits from Form 2441, line 26</td><td>1e</td><td></td></tr><tr><td>f</td><td>Employer-provided adoption benefits from Form 8839, line 29</td><td>1f</td><td></td></tr><tr><td>g</td><td>Wages from Form 8919, line 6</td><td>1g</td><td></td></tr><tr><td>h</td><td>Other earned income (see instructions)</td><td>1h</td><td>1490</td></tr><tr><td>i</td><td>Nontaxable combat pay election (see instructions)</td><td>1i</td><td>8810</td></tr><tr><td>z</td><td>Add lines 1a through 1h</td><td>1z</td><td>139490</td></tr><tr><td>2a</td><td>Tax-exempt interest</td><td>2a</td><td>7953</td></tr><tr><td>3a</td><td>Qualified dividends</td><td>3a</td><td>2152</td></tr><tr><td>4a</td><td>IRA distributions</td><td>4a</td><td>9755</td></tr><tr><td>5a</td><td>Pensions and annuities</td><td>5a</td><td>7872</td></tr><tr><td>6a</td><td>Social security benefits</td><td>6a</td><td></td></tr><tr><td>c</td><td>If you elect to use the lump-sum election method, check here (see instructions)</td><td></td><td></td></tr><tr><td>7</td><td>Capital gain or (loss). Attach Schedule D if required. If not required, check here</td><td>7</td><td>4927</td></tr><tr><td>8</td><td>Additional income from Schedule 1, line 10</td><td>8</td><td>9415</td></tr><tr><td>9</td><td>Add lines 1z, 2b, 3b, 4b, 5b, 6b, 7, and 8. This is your total income</td><td>9</td><td>153832</td></tr><tr><td>10</td><td>Adjustments to income from Schedule 1, line 26</td><td>10</td><td></td></tr><tr><td>11</td><td>Subtract line 10 from line 9. This is your adjusted gross income</td><td>11</td><td>153832</td></tr><tr><td>12</td><td>Standard deduction or itemized deductions (from Schedule A)</td><td>12</td><td>322</td></tr><tr><td>13</td><td>Qualified business income deduction from Form 8995 or Form 8995-A</td><td>13</td><td></td></tr><tr><td>14</td><td>Add lines 12 and 13</td><td>14</td><td>322</td></tr><tr><td>15</td><td>Subtract line 14 from line 11. If zero or less, enter -0-. This is your taxable income</td><td>15</td><td>153510</td></tr></table></div>\n<div data-bbox=\"33 711 125 738\" data-label=\"Text\"><p>Attach Sch. B if required.</p></div>\n<div data-bbox=\"33 755 125 938\" data-label=\"Text\"><p><b>Standard Deduction for—</b><ul><li>• Single or Married filing separately, $14,600</li><li>• Married filing jointly or Qualifying surviving spouse, $29,200</li><li>• Head of household, $21,900</li><li>• If you checked any box under Standard Deduction, see instructions.</li></ul></p></div>\n<div data-bbox=\"40 946 560 959\" data-label=\"Page-Footer\"><p>For Disclosure, Privacy Act, and Paperwork Reduction Act Notice, see separate instructions.</p></div>\n<div data-bbox=\"661 948 743 959\" data-label=\"Page-Footer\"><p>Cat. No. 11320B</p></div>\n<div data-bbox=\"853 948 957 959\" data-label=\"Page-Footer\"><p>Form <b>1040</b> (2024)</p></div>",
+  "generation": {
+   "finish_reason": null,
+   "finish_reason_note": "not exposed by chandra generate_vllm",
+   "completion_tokens": 2968,
+   "max_tokens": 12384,
+   "max_model_len": 18000,
+   "visual_tokens_estimate": 3588,
+   "effective_cap_estimate": 12384,
+   "possible_truncation": false,
+   "error": false,
+   "client_retry_policy": "chandra generate_vllm: up to MAX_VLLM_RETRIES=6 retries on error or detected repetition; retry temperature min(0.2*(n+1), 0.8), top_p 0.95"
+  },
+  "preprocessing": {
+   "exif_transpose": true,
+   "chandra_load_image": "short side upsampled to 1536 px when either side < 1536",
+   "original_size": [
+    1681,
+    2201
+   ],
+   "loaded_size": [
+    1681,
+    2201
+   ],
+   "client_resize": "chandra scale_to_fit (<=6,291,456 px, 28 px grid); bboxes are 0-1000 page-relative, mapped by chandra parse_layout to loaded-image pixels"
+  },
+  "render_options": {
+   "include_headers_footers": true,
+   "include_images": true
+  },
+  "tables": [
+   {
+    "html": "<table border=\"1\"><tr><td>Astrid</td><td>Will</td><td>324 15 7119</td><td>child</td><td><input checked=\"\" type=\"checkbox\"/></td><td><input checked=\"\" type=\"checkbox\"/></td></tr><tr><td></td><td></td><td></td><td></td><td><input type=\"checkbox\"/></td><td><input type=\"checkbox\"/></td></tr><tr><td></td><td></td><td></td><td></td><td><input type=\"checkbox\"/></td><td><input type=\"checkbox\"/></td></tr><tr><td></td><td></td><td></td><td></td><td><input type=\"checkbox\"/></td><td><input type=\"checkbox\"/></td></tr></table>"
+   },
+   {
+    "html": "<table border=\"1\"><tr><td>1a</td><td>Total amount from Form(s) W-2, box 1 (see instructions)</td><td>1a</td><td>116682</td></tr><tr><td>b</td><td>Household employee wages not reported on Form(s) W-2</td><td>1b</td><td>2882</td></tr><tr><td>c</td><td>Tip income not reported on line 1a (see instructions)</td><td>1c</td><td>7756</td></tr><tr><td>d</td><td>Medicaid waiver payments not reported on Form(s) W-2 (see instructions)</td><td>1d</td><td>1870</td></tr><tr><td>e</td><td>Taxable dependent care benefits from Form 2441, line 26</td><td>1e</td><td></td></tr><tr><td>f</td><td>Employer-provided adoption benefits from Form 8839, line 29</td><td>1f</td><td></td></tr><tr><td>g</td><td>Wages from Form 8919, line 6</td><td>1g</td><td></td></tr><tr><td>h</td><td>Other earned income (see instructions)</td><td>1h</td><td>1490</td></tr><tr><td>i</td><td>Nontaxable combat pay election (see instructions)</td><td>1i</td><td>8810</td></tr><tr><td>z</td><td>Add lines 1a through 1h</td><td>1z</td><td>139490</td></tr><tr><td>2a</td><td>Tax-exempt interest</td><td>2a</td><td>7953</td></tr><tr><td>3a</td><td>Qualified dividends</td><td>3a</td><td>2152</td></tr><tr><td>4a</td><td>IRA distributions</td><td>4a</td><td>9755</td></tr><tr><td>5a</td><td>Pensions and annuities</td><td>5a</td><td>7872</td></tr><tr><td>6a</td><td>Social security benefits</td><td>6a</td><td></td></tr><tr><td>c</td><td>If you elect to use the lump-sum election method, check here (see instructions)</td><td></td><td></td></tr><tr><td>7</td><td>Capital gain or (loss). Attach Schedule D if required. If not required, check here</td><td>7</td><td>4927</td></tr><tr><td>8</td><td>Additional income from Schedule 1, line 10</td><td>8</td><td>9415</td></tr><tr><td>9</td><td>Add lines 1z, 2b, 3b, 4b, 5b, 6b, 7, and 8. This is your total income</td><td>9</td><td>153832</td></tr><tr><td>10</td><td>Adjustments to income from Schedule 1, line 26</td><td>10</td><td></td></tr><tr><td>11</td><td>Subtract line 10 from line 9. This is your adjusted gross income</td><td>11</td><td>153832</td></tr><tr><td>12</td><td>Standard deduction or itemized deductions (from Schedule A)</td><td>12</td><td>322</td></tr><tr><td>13</td><td>Qualified business income deduction from Form 8995 or Form 8995-A</td><td>13</td><td></td></tr><tr><td>14</td><td>Add lines 12 and 13</td><td>14</td><td>322</td></tr><tr><td>15</td><td>Subtract line 14 from line 11. If zero or less, enter -0-. This is your taxable income</td><td>15</td><td>153510</td></tr></table>"
+   }
+  ],
+  "text_regions": [
+   {
+    "text": "Form 1040",
+    "bbox": [
+     0.04580606781677573,
+     0.051794638800545204,
+     0.13979773944080903,
+     0.07860063607451158
+    ],
+    "label": "Page-Header"
+   },
+   {
+    "text": "Department of the Treasury—Internal Revenue Service U.S. Individual Income Tax Return",
+    "bbox": [
+     0.14693634741225461,
+     0.05497501135847342,
+     0.45746579417013683,
+     0.08268968650613358
+    ],
+    "label": "Page-Header"
+   },
+   {
+    "text": "2024",
+    "bbox": [
+     0.4818560380725758,
+     0.05679236710586097,
+     0.5716835217132659,
+     0.08087233075874603
+    ],
+    "label": "Page-Header"
+   },
+   {
+    "text": "OMB No. 1545-0074",
+    "bbox": [
+     0.5764425936942297,
+     0.0708768741481145,
+     0.6924449732302201,
+     0.08268968650613358
+    ],
+    "label": "Page-Header"
+   },
+   {
+    "text": "IRS Use Only—Do not write or staple in this space.",
+    "bbox": [
+     0.7019631171921475,
+     0.07269422989550205,
+     0.9464604402141582,
+     0.08359836437982734
+    ],
+    "label": "Page-Header"
+   },
+   {
+    "text": "For the year Jan. 1–Dec. 31, 2024, or other tax year beginning 1/01 , 2024, ending 12/31 , 2024 See separate instructions.",
+    "bbox": [
+     0.05175490779298037,
+     0.08677873693775556,
+     0.9464604402141582,
+     0.10268059972739664
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Your first name and middle initial Alisa E Last name Will Your social security number 503-22-1665",
+    "bbox": [
+     0.05175490779298037,
+     0.1076783280327124,
+     0.9464604402141582,
+     0.13266696955929122
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "If joint return, spouse's first name and middle initial Jammie B Last name Pfannerstill Spouse's social security number 744-07-9614",
+    "bbox": [
+     0.05175490779298037,
+     0.13857337573830078,
+     0.9464604402141582,
+     0.1635620172648796
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Home address (number and street). If you have a P.O. box, see instructions. 2424 Oberbrunner Crescent Apt. no. Suite 979 Presidential Election Campaign",
+    "bbox": [
+     0.05175490779298037,
+     0.16992276238073603,
+     0.9464604402141582,
+     0.19491140390731485
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "City, town, or post office. If you have a foreign address, also complete spaces below. Delano State VA ZIP code 22386 Check here if you, or your spouse if filing jointly, want $3 to go to this fund. Checking a box below will not change your tax or refund.",
+    "bbox": [
+     0.05175490779298037,
+     0.2008178100863244,
+     0.9464604402141582,
+     0.22580645161290322
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Foreign country name Foreign province/state/county Foreign postal code You Spouse",
+    "bbox": [
+     0.05175490779298037,
+     0.23171285779191278,
+     0.9464604402141582,
+     0.2598818718764198
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Filing Status Single Head of household (HOH) Married filing jointly (even if only one had income) Qualifying surviving spouse (QSS) Married filing separately (MFS) If you checked the MFS box, enter the name of your spouse. If you checked the HOH or QSS box, enter the child's name if the qualifying person is a child but not your dependent: If treating a nonresident alien or dual-status alien spouse as a U.S. resident for the entire tax year, check the box and enter their name (see instructions and attach statement if required):",
+    "bbox": [
+     0.04342653182629387,
+     0.2639709223080418,
+     0.9464604402141582,
+     0.37074057246706044
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Digital Assets At any time during 2024, did you: (a) receive (as a reward, award, or payment for property or services); or (b) sell, exchange, or otherwise dispose of a digital asset (or a financial interest in a digital asset)? (See instructions.) Yes No",
+    "bbox": [
+     0.04342653182629387,
+     0.3798273512039982,
+     0.9464604402141582,
+     0.40981372103589275
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Standard Deduction Someone can claim: You as a dependent Your spouse as a dependent Spouse itemizes on a separate return or you were a dual-status alien",
+    "bbox": [
+     0.04342653182629387,
+     0.41072239890958656,
+     0.9464604402141582,
+     0.4407087687414811
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Age/Blindness You: Were born before January 2, 1960 Are blind Spouse: Was born before January 2, 1960 Is blind",
+    "bbox": [
+     0.04342653182629387,
+     0.44797819173103137,
+     0.9464604402141582,
+     0.46388005452067244
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Dependents (see instructions): (1) First name Last name (2) Social security number (3) Relationship to you (4) Check the box if qualifies for (see instructions): Child tax credit Credit for other dependents Astrid Will 324 15 7119 child",
+    "bbox": [
+     0.04342653182629387,
+     0.46569741026806,
+     0.9464604402141582,
+     0.5556565197637438
+    ],
+    "label": "Table"
+   },
+   {
+    "text": "Income Attach Form(s) W-2 here. Also attach Forms W-2G and 1099-R if tax was withheld. If you did not get a Form W-2, see instructions. 1a Total amount from Form(s) W-2, box 1 (see instructions) 1a 116682 b Household employee wages not reported on Form(s) W-2 1b 2882 c Tip income not reported on line 1a (see instructions) 1c 7756 d Medicaid waiver payments not reported on Form(s) W-2 (see instructions) 1d 1870 e Taxable dependent care benefits from Form 2441, line 26 1e f Employer-provided adoption benefits from Form 8839, line 29 1f g Wages from Form 8919, line 6 1g h Other earned income (see instructions) 1h 1490 i Nontaxable combat pay election (see instructions) 1i 8810 z Add lines 1a through 1h 1z 139490 2a Tax-exempt interest 2a 7953 3a Qualified dividends 3a 2152 4a IRA distributions 4a 9755 5a Pensions and annuities 5a 7872 6a Social security benefits 6a c If you elect to use the lump-sum election method, check here (see instructions) 7 Capital gain or (loss). Attach Schedule D if required. If not required, check here 7 4927 8 Additional income from Schedule 1, line 10 8 9415 9 Add lines 1z, 2b, 3b, 4b, 5b, 6b, 7, and 8. This is your total income 9 153832 10 Adjustments to income from Schedule 1, line 26 10 11 Subtract line 10 from line 9. This is your adjusted gross income 11 153832 12 Standard deduction or itemized deductions (from Schedule A) 12 322 13 Qualified business income deduction from Form 8995 or Form 8995-A 13 14 Add lines 12 and 13 14 322 15 Subtract line 14 from line 11. If zero or less, enter -0-. This is your taxable income 15 153510",
+    "bbox": [
+     0.04342653182629387,
+     0.5579282144479782,
+     0.9464604402141582,
+     0.9427532939572921
+    ],
+    "label": "Table"
+   },
+   {
+    "text": "Attach Sch. B if required.",
+    "bbox": [
+     0.03271861986912552,
+     0.7105860972285325,
+     0.12492563950029745,
+     0.7378464334393458
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Standard Deduction for— • Single or Married filing separately, $14,600 • Married filing jointly or Qualifying surviving spouse, $29,200 • Head of household, $21,900 • If you checked any box under Standard Deduction, see instructions.",
+    "bbox": [
+     0.03271861986912552,
+     0.7546569741026806,
+     0.12492563950029745,
+     0.9377555656519764
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "For Disclosure, Privacy Act, and Paperwork Reduction Act Notice, see separate instructions.",
+    "bbox": [
+     0.03985722784057109,
+     0.9459336665152204,
+     0.5597858417608567,
+     0.9586551567469332
+    ],
+    "label": "Page-Footer"
+   },
+   {
+    "text": "Cat. No. 11320B",
+    "bbox": [
+     0.6609161213563355,
+     0.9477510222626079,
+     0.7424152290303391,
+     0.9586551567469332
+    ],
+    "label": "Page-Footer"
+   },
+   {
+    "text": "Form 1040 (2024)",
+    "bbox": [
+     0.8524687685901249,
+     0.9477510222626079,
+     0.9565734681737061,
+     0.9586551567469332
+    ],
+    "label": "Page-Footer"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy"
+ },
+ "metadata": {
+  "gpu_type": "A100-80GB",
+  "gpu_seconds": 6.336454995625,
+  "startup_gpu_seconds": 219.920664056,
+  "is_cold_start": true,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 916.0007593749324,
+  "warm_batch_wall_seconds": 608.29967958,
+  "item_execution_seconds": null,
+  "effective_compute_seconds_per_item": 6.336454995625,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "cf09d9012bf5497a852e3c7661354f86",
+  "batch_gpu_seconds": 608.29967958,
+  "batch_size": 96,
+  "batch_unique_documents": 93,
+  "batch_distinct_prompts": 2,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 6.336454995625,
+  "gpu_rate_usd_per_second": 0.000694
+ },
+ "raw_response": {
+  "prompt_label": "ocr_layout (chandra OCR_LAYOUT_PROMPT)"
+ }
+}

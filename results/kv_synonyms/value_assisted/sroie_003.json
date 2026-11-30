@@ -98,6 +98,62 @@
           ],
           "reason": "Key and value match the reference field exactly.",
           "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a384c4331a03cda6b12ad61c442b6cd3d10e09a47a8e6664c6349ede8f62ef64",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "TAX INVOICE",
+              "value": "(GST ID No. : 002017808384)"
+            }
+          ],
+          "reason": "Output value contains the complete expected GST ID No. with its label.",
+          "request_id": "96d7e490cdabb38e508715d541cc46b3a756aa98dce17a5dc9002a31dbf65029"
+        },
+        {
+          "engine": "deepseek_ocr",
+          "output": "6fcd69c18cb55044b7ada6c1aebe3ff331b06b7b3da093af2509a59a53cfc2b4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 9,
+              "key": "data.tax_invoice",
+              "value": "GST ID No. : 002017808384"
+            }
+          ],
+          "reason": "Output value contains the complete GST ID, although the key is broader.",
+          "request_id": "fc1a17a3436544a25bb14a6cc538ced298c98e9d88720cb65aca5e101ce52ed3"
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "fa10a6cd26af0d82d89a51d25d1d7def5ba46300d338d8771e1fab13100bae4a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "TAX INVOICE",
+              "value": "GST ID No.: 002017808384"
+            }
+          ],
+          "reason": "The output value contains the complete expected value and key.",
+          "request_id": "10d4d5c4caa59fa0c5131a048b13554337f20960323d13447b4d7befb5c61566"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "801736276b96289ef196c59d2220acff9e3e11859c8846292b9c4ae2cb91f98e",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 2,
+              "key": "data[0]",
+              "value": "GST ID No. : 002017808384"
+            }
+          ],
+          "reason": "Value correctly extracted from the output containing the reference key.",
+          "request_id": "4cc642408ee65f8eee9c7301cf78d09ea1336eab54c7c605e8b63ad4a22a922c"
         }
       ],
       "synonyms": [
@@ -299,6 +355,67 @@
           ],
           "reason": "Output ID 12 provides the correct quantity for Item 1.",
           "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a384c4331a03cda6b12ad61c442b6cd3d10e09a47a8e6664c6349ede8f62ef64",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 8,
+              "key": "20X30 BEG 1KG91X30)",
+              "value": "20X30 1KG"
+            },
+            {
+              "output_id": 10,
+              "key": "8.00",
+              "value": "Total Qty : 1"
+            }
+          ],
+          "reason": "Output ID 9 is already assigned to Item 1 - Price and Item 1 - Amt.",
+          "request_id": "96d7e490cdabb38e508715d541cc46b3a756aa98dce17a5dc9002a31dbf65029"
+        },
+        {
+          "engine": "deepseek_ocr",
+          "output": "6fcd69c18cb55044b7ada6c1aebe3ff331b06b7b3da093af2509a59a53cfc2b4",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "data.address",
+              "value": "No. 5-7, Jalan Mahagoni 7/1, Seksyen 4, Bandar Utama, 44300 Batang Kali, Selangor"
+            }
+          ],
+          "reason": "The value '1' is found within an address field, not a quantity field.",
+          "request_id": "fc1a17a3436544a25bb14a6cc538ced298c98e9d88720cb65aca5e101ce52ed3"
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "fa10a6cd26af0d82d89a51d25d1d7def5ba46300d338d8771e1fab13100bae4a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 8,
+              "key": "20X30 BEG 1KB91X30)",
+              "value": "1 8.00 8.00"
+            }
+          ],
+          "reason": "The output value contains the expected quantity for the first item.",
+          "request_id": "10d4d5c4caa59fa0c5131a048b13554337f20960323d13447b4d7befb5c61566"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "801736276b96289ef196c59d2220acff9e3e11859c8846292b9c4ae2cb91f98e",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 7,
+              "key": "data[5]",
+              "value": "Quantity: 1"
+            }
+          ],
+          "reason": "Quantity matches for Item 1. Output key is generic, but value is correct.",
+          "request_id": "4cc642408ee65f8eee9c7301cf78d09ea1336eab54c7c605e8b63ad4a22a922c"
         }
       ]
     },
@@ -448,6 +565,56 @@
           ],
           "reason": "Output ID 13 provides the correct price for Item 1.",
           "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a384c4331a03cda6b12ad61c442b6cd3d10e09a47a8e6664c6349ede8f62ef64",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 9,
+              "key": "1",
+              "value": "8.00"
+            }
+          ],
+          "reason": "Output ID 9 provides the complete expected price for Item 1.",
+          "request_id": "96d7e490cdabb38e508715d541cc46b3a756aa98dce17a5dc9002a31dbf65029"
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "fa10a6cd26af0d82d89a51d25d1d7def5ba46300d338d8771e1fab13100bae4a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 8,
+              "key": "20X30 BEG 1KB91X30)",
+              "value": "1 8.00 8.00"
+            }
+          ],
+          "reason": "The output value contains the expected price for the first item.",
+          "request_id": "10d4d5c4caa59fa0c5131a048b13554337f20960323d13447b4d7befb5c61566",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 8,
+              "key": "20X30 BEG 1KB91X30)",
+              "value": "1 8.00 8.00"
+            }
+          ]
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "801736276b96289ef196c59d2220acff9e3e11859c8846292b9c4ae2cb91f98e",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 8,
+              "key": "data[6]",
+              "value": "Price: 8.00"
+            }
+          ],
+          "reason": "Price matches for Item 1. Output key is generic, but value is correct.",
+          "request_id": "4cc642408ee65f8eee9c7301cf78d09ea1336eab54c7c605e8b63ad4a22a922c"
         }
       ]
     },
@@ -605,6 +772,64 @@
           ],
           "reason": "Output ID 14 provides the correct amount for Item 1.",
           "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a384c4331a03cda6b12ad61c442b6cd3d10e09a47a8e6664c6349ede8f62ef64",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 9,
+              "key": "1",
+              "value": "8.00"
+            }
+          ],
+          "reason": "Output ID 9 provides the complete expected amount for Item 1.",
+          "request_id": "96d7e490cdabb38e508715d541cc46b3a756aa98dce17a5dc9002a31dbf65029",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 9,
+              "key": "1",
+              "value": "8.00"
+            }
+          ]
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "fa10a6cd26af0d82d89a51d25d1d7def5ba46300d338d8771e1fab13100bae4a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 8,
+              "key": "20X30 BEG 1KB91X30)",
+              "value": "1 8.00 8.00"
+            }
+          ],
+          "reason": "The output value contains the expected amount for the first item.",
+          "request_id": "10d4d5c4caa59fa0c5131a048b13554337f20960323d13447b4d7befb5c61566",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 8,
+              "key": "20X30 BEG 1KB91X30)",
+              "value": "1 8.00 8.00"
+            }
+          ]
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "801736276b96289ef196c59d2220acff9e3e11859c8846292b9c4ae2cb91f98e",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 9,
+              "key": "data[7]",
+              "value": "Amt: 8.00"
+            }
+          ],
+          "reason": "Amount matches for Item 1. Output key is generic, but value is correct.",
+          "request_id": "4cc642408ee65f8eee9c7301cf78d09ea1336eab54c7c605e8b63ad4a22a922c"
         }
       ]
     },
@@ -748,6 +973,34 @@
           ],
           "reason": "Key and value match the reference field exactly.",
           "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "fa10a6cd26af0d82d89a51d25d1d7def5ba46300d338d8771e1fab13100bae4a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 13,
+              "key": "G 26% Included In Total",
+              "value": "0.45"
+            }
+          ],
+          "reason": "The output key and value match the reference key and expected value.",
+          "request_id": "10d4d5c4caa59fa0c5131a048b13554337f20960323d13447b4d7befb5c61566"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "801736276b96289ef196c59d2220acff9e3e11859c8846292b9c4ae2cb91f98e",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 14,
+              "key": "data[12]",
+              "value": "G 20% Included In Total: 0.45"
+            }
+          ],
+          "reason": "Included in total amount correctly extracted from the output containing the reference key.",
+          "request_id": "4cc642408ee65f8eee9c7301cf78d09ea1336eab54c7c605e8b63ad4a22a922c"
         }
       ],
       "synonyms": [
@@ -830,6 +1083,34 @@
           ],
           "reason": "Key and value match the reference field exactly.",
           "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a384c4331a03cda6b12ad61c442b6cd3d10e09a47a8e6664c6349ede8f62ef64",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 2,
+              "key": "No. 5-7, Jalan Mahagoni 7/1, Sekysen 4, Bandar Utama, 44300 Batang Kali, Selangor.",
+              "value": "Tel : 03-6057 1377"
+            }
+          ],
+          "reason": "Output value contains the complete expected Tel number with its label.",
+          "request_id": "96d7e490cdabb38e508715d541cc46b3a756aa98dce17a5dc9002a31dbf65029"
+        },
+        {
+          "engine": "deepseek_ocr",
+          "output": "6fcd69c18cb55044b7ada6c1aebe3ff331b06b7b3da093af2509a59a53cfc2b4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "data.phone",
+              "value": "03-6057 1377"
+            }
+          ],
+          "reason": "Output key 'data.phone' directly matches the reference field 'Tel' and value.",
+          "request_id": "fc1a17a3436544a25bb14a6cc538ced298c98e9d88720cb65aca5e101ce52ed3"
         }
       ],
       "synonyms": [
@@ -842,6 +1123,11 @@
           "key": "merchant_details.tel",
           "value": "03-6057 1377",
           "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
+        },
+        {
+          "key": "data.phone",
+          "value": "03-6057 1377",
+          "request_id": "fc1a17a3436544a25bb14a6cc538ced298c98e9d88720cb65aca5e101ce52ed3"
         }
       ]
     },
@@ -931,6 +1217,62 @@
           ],
           "reason": "Key and value match the reference field exactly.",
           "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a384c4331a03cda6b12ad61c442b6cd3d10e09a47a8e6664c6349ede8f62ef64",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "08/01/2018",
+              "value": "Cashier: 123"
+            }
+          ],
+          "reason": "Output value contains the complete expected Cashier ID with its label.",
+          "request_id": "96d7e490cdabb38e508715d541cc46b3a756aa98dce17a5dc9002a31dbf65029"
+        },
+        {
+          "engine": "deepseek_ocr",
+          "output": "6fcd69c18cb55044b7ada6c1aebe3ff331b06b7b3da093af2509a59a53cfc2b4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 11,
+              "key": "data.cashier",
+              "value": "123"
+            }
+          ],
+          "reason": "Output key 'data.cashier' directly matches the reference field 'Cashier' and value.",
+          "request_id": "fc1a17a3436544a25bb14a6cc538ced298c98e9d88720cb65aca5e101ce52ed3"
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "fa10a6cd26af0d82d89a51d25d1d7def5ba46300d338d8771e1fab13100bae4a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "08/01/2018",
+              "value": "Cashier: 123"
+            }
+          ],
+          "reason": "The output value contains the complete expected value and key.",
+          "request_id": "10d4d5c4caa59fa0c5131a048b13554337f20960323d13447b4d7befb5c61566"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "801736276b96289ef196c59d2220acff9e3e11859c8846292b9c4ae2cb91f98e",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "data[1]",
+              "value": "Cashier: 123"
+            }
+          ],
+          "reason": "Value correctly extracted from the output containing the reference key.",
+          "request_id": "4cc642408ee65f8eee9c7301cf78d09ea1336eab54c7c605e8b63ad4a22a922c"
         }
       ],
       "synonyms": [
@@ -943,6 +1285,11 @@
           "key": "invoice_details.cashier",
           "value": "123",
           "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
+        },
+        {
+          "key": "data.cashier",
+          "value": "123",
+          "request_id": "fc1a17a3436544a25bb14a6cc538ced298c98e9d88720cb65aca5e101ce52ed3"
         }
       ]
     },
@@ -1032,6 +1379,48 @@
           ],
           "reason": "Key and value match the reference field exactly.",
           "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a384c4331a03cda6b12ad61c442b6cd3d10e09a47a8e6664c6349ede8f62ef64",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "11:07:06",
+              "value": "No:0100080332"
+            }
+          ],
+          "reason": "Output value contains the complete expected No. with its label.",
+          "request_id": "96d7e490cdabb38e508715d541cc46b3a756aa98dce17a5dc9002a31dbf65029"
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "fa10a6cd26af0d82d89a51d25d1d7def5ba46300d338d8771e1fab13100bae4a",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "11:07:06",
+              "value": "No:0100080332"
+            }
+          ],
+          "reason": "The output value contains the complete expected value and key.",
+          "request_id": "10d4d5c4caa59fa0c5131a048b13554337f20960323d13447b4d7befb5c61566"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "801736276b96289ef196c59d2220acff9e3e11859c8846292b9c4ae2cb91f98e",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "data[2]",
+              "value": "No:0100080332"
+            }
+          ],
+          "reason": "Value correctly extracted from the output containing the reference key.",
+          "request_id": "4cc642408ee65f8eee9c7301cf78d09ea1336eab54c7c605e8b63ad4a22a922c"
         }
       ],
       "synonyms": [
@@ -1147,6 +1536,48 @@
           ],
           "reason": "Key and value match the reference field exactly.",
           "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "a384c4331a03cda6b12ad61c442b6cd3d10e09a47a8e6664c6349ede8f62ef64",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 10,
+              "key": "8.00",
+              "value": "Total Qty : 1"
+            }
+          ],
+          "reason": "Output value contains the complete expected Total Qty with its label.",
+          "request_id": "96d7e490cdabb38e508715d541cc46b3a756aa98dce17a5dc9002a31dbf65029"
+        },
+        {
+          "engine": "deepseek_ocr",
+          "output": "6fcd69c18cb55044b7ada6c1aebe3ff331b06b7b3da093af2509a59a53cfc2b4",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "data.address",
+              "value": "No. 5-7, Jalan Mahagoni 7/1, Seksyen 4, Bandar Utama, 44300 Batang Kali, Selangor"
+            }
+          ],
+          "reason": "The value '1' is found within an address field, not a quantity field.",
+          "request_id": "fc1a17a3436544a25bb14a6cc538ced298c98e9d88720cb65aca5e101ce52ed3"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "801736276b96289ef196c59d2220acff9e3e11859c8846292b9c4ae2cb91f98e",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 10,
+              "key": "data[8]",
+              "value": "Total Qty: 1"
+            }
+          ],
+          "reason": "Total quantity correctly extracted from the output containing the reference key.",
+          "request_id": "4cc642408ee65f8eee9c7301cf78d09ea1336eab54c7c605e8b63ad4a22a922c"
         }
       ],
       "synonyms": [
@@ -1220,6 +1651,20 @@
           ],
           "reason": "Key and value match the reference field exactly.",
           "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "801736276b96289ef196c59d2220acff9e3e11859c8846292b9c4ae2cb91f98e",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 11,
+              "key": "data[9]",
+              "value": "TOTAL AMOUNT: 8.00"
+            }
+          ],
+          "reason": "Total amount correctly extracted from the output containing the reference key.",
+          "request_id": "4cc642408ee65f8eee9c7301cf78d09ea1336eab54c7c605e8b63ad4a22a922c"
         }
       ],
       "synonyms": [
@@ -1288,6 +1733,20 @@
           ],
           "reason": "Key and value match the reference field exactly.",
           "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "801736276b96289ef196c59d2220acff9e3e11859c8846292b9c4ae2cb91f98e",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 12,
+              "key": "data[10]",
+              "value": "CASH: 10.00"
+            }
+          ],
+          "reason": "Cash amount correctly extracted from the output containing the reference key.",
+          "request_id": "4cc642408ee65f8eee9c7301cf78d09ea1336eab54c7c605e8b63ad4a22a922c"
         }
       ],
       "synonyms": [
@@ -1356,6 +1815,20 @@
           ],
           "reason": "Key and value match the reference field exactly.",
           "request_id": "c071ab2d92aa5cb9ec8fd5d0c0d36de089c9a92448db6c99396d1445b2881fd8"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "801736276b96289ef196c59d2220acff9e3e11859c8846292b9c4ae2cb91f98e",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 13,
+              "key": "data[11]",
+              "value": "CHANGE: 2.00"
+            }
+          ],
+          "reason": "Change amount correctly extracted from the output containing the reference key.",
+          "request_id": "4cc642408ee65f8eee9c7301cf78d09ea1336eab54c7c605e8b63ad4a22a922c"
         }
       ],
       "synonyms": [

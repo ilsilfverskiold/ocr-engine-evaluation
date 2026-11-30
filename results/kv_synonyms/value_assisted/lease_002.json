@@ -166,6 +166,42 @@
           ],
           "reason": "Key \"parties.lessor.address\" correctly extracts the lessor's street address.",
           "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
+        },
+        {
+          "engine": "ovisocr3",
+          "output": "f1e93508a5268a4acf2551b81777d451b9490dd6bf354054ce01bc39243aaf82",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "street address",
+              "value": "653 Woodside Road, 152 Letitia Landing, California"
+            }
+          ],
+          "reason": "The output contains the complete expected value, though it includes additional information.",
+          "request_id": "80c555c0e137a4887b47927a372f729e83341ac0bc50de4643e4561272e93770"
+        },
+        {
+          "engine": "deepseek_ocr_2",
+          "output": "0a8442e6d97938df0ab49b5fbb8cf1924c894076e23b1e4e590d8c40e96666a8",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "description",
+              "value": "This Lease Agreement made the 2025-05-11, by and between Jackie Gerold [name of lessor], of 653 Woodside Road [street address], State of California, hereinafter referred to as "
+            }
+          ],
+          "reason": "Output ID 5 contains the complete and correct lessor street address.",
+          "request_id": "c08705f406ec3a114db1e9fff6f4a7faf517d28db8be8efe300514e6e3a04501",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "description",
+              "value": "This Lease Agreement made the 2025-05-11, by and between Jackie Gerold [name of lessor], of 653 Woodside Road [street address], State of California, hereinafter referred to as "
+            }
+          ]
         }
       ]
     },
@@ -327,6 +363,89 @@
           ],
           "reason": "Key \"parties.lessor.state\" correctly extracts the lessor's state.",
           "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
+        },
+        {
+          "engine": "ovisocr3",
+          "output": "f1e93508a5268a4acf2551b81777d451b9490dd6bf354054ce01bc39243aaf82",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "street address",
+              "value": "653 Woodside Road, 152 Letitia Landing, California"
+            }
+          ],
+          "reason": "Output 3 contains 'California' but is a generic street address, not specifically Lessor's state.",
+          "request_id": "80c555c0e137a4887b47927a372f729e83341ac0bc50de4643e4561272e93770"
+        },
+        {
+          "engine": "deepseek_ocr",
+          "output": "16edbd7fc2b31b737f61e4bfe0b1c19750fed747b97518f709108a90ce3712e4",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "name",
+              "value": "California Commercial Lease Agreement"
+            }
+          ],
+          "reason": "The output ID 3 represents the document title, not the Lessor's state.",
+          "request_id": "356328c16c645ddf82015ebbba49e5d4215bf217eb7b3335e182608a30f7b86b"
+        },
+        {
+          "engine": "deepseek_ocr_2",
+          "output": "0a8442e6d97938df0ab49b5fbb8cf1924c894076e23b1e4e590d8c40e96666a8",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 2,
+              "key": "california.state",
+              "value": "California"
+            },
+            {
+              "output_id": 5,
+              "key": "description",
+              "value": "This Lease Agreement made the 2025-05-11, by and between Jackie Gerold [name of lessor], of 653 Woodside Road [street address], State of California, hereinafter referred to as "
+            }
+          ],
+          "reason": "Output ID 5 contains the complete and correct lessor state within its value.",
+          "request_id": "c08705f406ec3a114db1e9fff6f4a7faf517d28db8be8efe300514e6e3a04501",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "description",
+              "value": "This Lease Agreement made the 2025-05-11, by and between Jackie Gerold [name of lessor], of 653 Woodside Road [street address], State of California, hereinafter referred to as "
+            }
+          ]
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "46c7702fa022ae5691cde05f0f4dabaa6c371428c042a91d1ac87170c4fc1391",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "State of",
+              "value": "California"
+            }
+          ],
+          "reason": "Output ID 6 correctly provides the Lessor's state, matching the reference key.",
+          "request_id": "7d65ed8b514c087db2fb01abb7f911f0858b87bf9930b5e8272959f425e509fe"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "70b055e4761a446c0775fb5c30862edba0c0ba2b105f8bafa2950ca8c5f2f07b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "1. DESCRIPTION OF LEASED PREMISES",
+              "value": "The Lessor agrees to lease to the Lessee the following described 9388 square feet (SF) of Office Space located at 17803 Gorczany Throughway [street address], State of California."
+            }
+          ],
+          "reason": "Value refers to leased premises location, not Lessor's state.",
+          "request_id": "a5ab1fb64ffc2f6c8a929839bb593dcb59f86be0f78930081e91643d0fe1c6a9"
         }
       ]
     },
@@ -499,6 +618,81 @@
           ],
           "reason": "Key \"parties.lessee.state\" correctly extracts the lessee's state.",
           "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
+        },
+        {
+          "engine": "ovisocr3",
+          "output": "f1e93508a5268a4acf2551b81777d451b9490dd6bf354054ce01bc39243aaf82",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "street address",
+              "value": "653 Woodside Road, 152 Letitia Landing, California"
+            }
+          ],
+          "reason": "Output 3 contains 'California' but is a generic street address, not specifically Lessee's state.",
+          "request_id": "80c555c0e137a4887b47927a372f729e83341ac0bc50de4643e4561272e93770"
+        },
+        {
+          "engine": "deepseek_ocr",
+          "output": "16edbd7fc2b31b737f61e4bfe0b1c19750fed747b97518f709108a90ce3712e4",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "name",
+              "value": "California Commercial Lease Agreement"
+            }
+          ],
+          "reason": "The output ID 3 represents the document title, not the Lessee's state.",
+          "request_id": "356328c16c645ddf82015ebbba49e5d4215bf217eb7b3335e182608a30f7b86b"
+        },
+        {
+          "engine": "deepseek_ocr_2",
+          "output": "0a8442e6d97938df0ab49b5fbb8cf1924c894076e23b1e4e590d8c40e96666a8",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 2,
+              "key": "california.state",
+              "value": "California"
+            },
+            {
+              "output_id": 5,
+              "key": "description",
+              "value": "This Lease Agreement made the 2025-05-11, by and between Jackie Gerold [name of lessor], of 653 Woodside Road [street address], State of California, hereinafter referred to as "
+            }
+          ],
+          "reason": "Output ID 5 contains lessor state, not lessee state. No other valid candidate.",
+          "request_id": "c08705f406ec3a114db1e9fff6f4a7faf517d28db8be8efe300514e6e3a04501"
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "46c7702fa022ae5691cde05f0f4dabaa6c371428c042a91d1ac87170c4fc1391",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 10,
+              "key": "State of",
+              "value": "California"
+            }
+          ],
+          "reason": "Output ID 10 correctly provides the Lessee's state, matching the reference key.",
+          "request_id": "7d65ed8b514c087db2fb01abb7f911f0858b87bf9930b5e8272959f425e509fe"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "70b055e4761a446c0775fb5c30862edba0c0ba2b105f8bafa2950ca8c5f2f07b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "1. DESCRIPTION OF LEASED PREMISES",
+              "value": "The Lessor agrees to lease to the Lessee the following described 9388 square feet (SF) of Office Space located at 17803 Gorczany Throughway [street address], State of California."
+            }
+          ],
+          "reason": "Value refers to leased premises location, not Lessee's state.",
+          "request_id": "a5ab1fb64ffc2f6c8a929839bb593dcb59f86be0f78930081e91643d0fe1c6a9"
         }
       ]
     },
@@ -544,6 +738,34 @@
           ],
           "reason": "Key \"description_of_leased_premises.square_feet\" correctly extracts the square footage.",
           "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
+        },
+        {
+          "engine": "ovisocr3",
+          "output": "f1e93508a5268a4acf2551b81777d451b9490dd6bf354054ce01bc39243aaf82",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "square feet (SF) of Office Space located at",
+              "value": "9388 at 17803 Gorczany Throughway"
+            }
+          ],
+          "reason": "The output contains the complete expected value, though it includes additional information.",
+          "request_id": "80c555c0e137a4887b47927a372f729e83341ac0bc50de4643e4561272e93770"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "70b055e4761a446c0775fb5c30862edba0c0ba2b105f8bafa2950ca8c5f2f07b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "1. DESCRIPTION OF LEASED PREMISES",
+              "value": "The Lessor agrees to lease to the Lessee the following described 9388 square feet (SF) of Office Space located at 17803 Gorczany Throughway [street address], State of California."
+            }
+          ],
+          "reason": "Output 1 contains the correct square footage for the leased premises.",
+          "request_id": "a5ab1fb64ffc2f6c8a929839bb593dcb59f86be0f78930081e91643d0fe1c6a9"
         }
       ],
       "synonyms": [
@@ -608,6 +830,28 @@
           ],
           "reason": "Key \"description_of_leased_premises.type\" correctly extracts the premises type.",
           "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "70b055e4761a446c0775fb5c30862edba0c0ba2b105f8bafa2950ca8c5f2f07b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "1. DESCRIPTION OF LEASED PREMISES",
+              "value": "The Lessor agrees to lease to the Lessee the following described 9388 square feet (SF) of Office Space located at 17803 Gorczany Throughway [street address], State of California."
+            }
+          ],
+          "reason": "Output 1 contains the correct type of space: 'Office Space'.",
+          "request_id": "a5ab1fb64ffc2f6c8a929839bb593dcb59f86be0f78930081e91643d0fe1c6a9",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 1,
+              "key": "1. DESCRIPTION OF LEASED PREMISES",
+              "value": "The Lessor agrees to lease to the Lessee the following described 9388 square feet (SF) of Office Space located at 17803 Gorczany Throughway [street address], State of California."
+            }
+          ]
         }
       ]
     },
@@ -777,6 +1021,102 @@
           ],
           "reason": "Key \"description_of_leased_premises.state\" correctly extracts the premises state.",
           "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
+        },
+        {
+          "engine": "ovisocr3",
+          "output": "f1e93508a5268a4acf2551b81777d451b9490dd6bf354054ce01bc39243aaf82",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "street address",
+              "value": "653 Woodside Road, 152 Letitia Landing, California"
+            }
+          ],
+          "reason": "Output 3 contains 'California' but is a generic street address, not specifically premises state.",
+          "request_id": "80c555c0e137a4887b47927a372f729e83341ac0bc50de4643e4561272e93770"
+        },
+        {
+          "engine": "deepseek_ocr",
+          "output": "16edbd7fc2b31b737f61e4bfe0b1c19750fed747b97518f709108a90ce3712e4",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "name",
+              "value": "California Commercial Lease Agreement"
+            }
+          ],
+          "reason": "The output ID 3 represents the document title, not the premises' state.",
+          "request_id": "356328c16c645ddf82015ebbba49e5d4215bf217eb7b3335e182608a30f7b86b"
+        },
+        {
+          "engine": "deepseek_ocr_2",
+          "output": "0a8442e6d97938df0ab49b5fbb8cf1924c894076e23b1e4e590d8c40e96666a8",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 2,
+              "key": "california.state",
+              "value": "California"
+            },
+            {
+              "output_id": 5,
+              "key": "description",
+              "value": "This Lease Agreement made the 2025-05-11, by and between Jackie Gerold [name of lessor], of 653 Woodside Road [street address], State of California, hereinafter referred to as "
+            }
+          ],
+          "reason": "Output ID 5 contains lessor state, not leased premises state. No other valid candidate.",
+          "request_id": "c08705f406ec3a114db1e9fff6f4a7faf517d28db8be8efe300514e6e3a04501"
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "46c7702fa022ae5691cde05f0f4dabaa6c371428c042a91d1ac87170c4fc1391",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "State of",
+              "value": "California"
+            },
+            {
+              "output_id": 10,
+              "key": "State of",
+              "value": "California"
+            }
+          ],
+          "reason": "Output ID 16 provides the state for the leased premises, matching the reference.",
+          "request_id": "7d65ed8b514c087db2fb01abb7f911f0858b87bf9930b5e8272959f425e509fe",
+          "rejected_because": "selected output is not a value candidate",
+          "gemini_picked": [
+            {
+              "output_id": 16,
+              "key": "State of California.",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "70b055e4761a446c0775fb5c30862edba0c0ba2b105f8bafa2950ca8c5f2f07b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "1. DESCRIPTION OF LEASED PREMISES",
+              "value": "The Lessor agrees to lease to the Lessee the following described 9388 square feet (SF) of Office Space located at 17803 Gorczany Throughway [street address], State of California."
+            }
+          ],
+          "reason": "Output 1 contains the correct state for the leased premises.",
+          "request_id": "a5ab1fb64ffc2f6c8a929839bb593dcb59f86be0f78930081e91643d0fe1c6a9",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 1,
+              "key": "1. DESCRIPTION OF LEASED PREMISES",
+              "value": "The Lessor agrees to lease to the Lessee the following described 9388 square feet (SF) of Office Space located at 17803 Gorczany Throughway [street address], State of California."
+            }
+          ]
         }
       ]
     },
@@ -841,6 +1181,20 @@
           ],
           "reason": "Key \"term_of_lease.duration.years\" correctly extracts the lease term in years.",
           "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "70b055e4761a446c0775fb5c30862edba0c0ba2b105f8bafa2950ca8c5f2f07b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 2,
+              "key": "2. TERM OF LEASE",
+              "value": "The term of this Lease shall be for a period of 2 year(s) 10 month(s) commencing on the 11 day of May 2025 day of May 2025, and expiring at Midnight on the 11 day of March 2028 day of March 2028."
+            }
+          ],
+          "reason": "Output 2 correctly states the lease term in years.",
+          "request_id": "a5ab1fb64ffc2f6c8a929839bb593dcb59f86be0f78930081e91643d0fe1c6a9"
         }
       ]
     },
@@ -922,6 +1276,28 @@
           ],
           "reason": "Key \"term_of_lease.duration.months\" correctly extracts the lease term in months.",
           "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "70b055e4761a446c0775fb5c30862edba0c0ba2b105f8bafa2950ca8c5f2f07b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 2,
+              "key": "2. TERM OF LEASE",
+              "value": "The term of this Lease shall be for a period of 2 year(s) 10 month(s) commencing on the 11 day of May 2025 day of May 2025, and expiring at Midnight on the 11 day of March 2028 day of March 2028."
+            }
+          ],
+          "reason": "Output 2 correctly states the lease term in months.",
+          "request_id": "a5ab1fb64ffc2f6c8a929839bb593dcb59f86be0f78930081e91643d0fe1c6a9",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 2,
+              "key": "2. TERM OF LEASE",
+              "value": "The term of this Lease shall be for a period of 2 year(s) 10 month(s) commencing on the 11 day of May 2025 day of May 2025, and expiring at Midnight on the 11 day of March 2028 day of March 2028."
+            }
+          ]
         }
       ]
     },
@@ -986,6 +1362,28 @@
           ],
           "reason": "The exact day '11' for commencement is not isolated in candidates.",
           "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "70b055e4761a446c0775fb5c30862edba0c0ba2b105f8bafa2950ca8c5f2f07b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 2,
+              "key": "2. TERM OF LEASE",
+              "value": "The term of this Lease shall be for a period of 2 year(s) 10 month(s) commencing on the 11 day of May 2025 day of May 2025, and expiring at Midnight on the 11 day of March 2028 day of March 2028."
+            }
+          ],
+          "reason": "Output 2 correctly identifies the commencing day as '11'.",
+          "request_id": "a5ab1fb64ffc2f6c8a929839bb593dcb59f86be0f78930081e91643d0fe1c6a9",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 2,
+              "key": "2. TERM OF LEASE",
+              "value": "The term of this Lease shall be for a period of 2 year(s) 10 month(s) commencing on the 11 day of May 2025 day of May 2025, and expiring at Midnight on the 11 day of March 2028 day of March 2028."
+            }
+          ]
         }
       ]
     },
@@ -1081,6 +1479,28 @@
           ],
           "reason": "Value and key correctly identify the first day of commencement.",
           "request_id": "207df83247f1d143cab58f2e30b7ba953d09d06593092c5847d6e4f9005c6023"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "70b055e4761a446c0775fb5c30862edba0c0ba2b105f8bafa2950ca8c5f2f07b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 2,
+              "key": "2. TERM OF LEASE",
+              "value": "The term of this Lease shall be for a period of 2 year(s) 10 month(s) commencing on the 11 day of May 2025 day of May 2025, and expiring at Midnight on the 11 day of March 2028 day of March 2028."
+            }
+          ],
+          "reason": "Output 2 correctly identifies the commencing month and year as 'May 2025'.",
+          "request_id": "a5ab1fb64ffc2f6c8a929839bb593dcb59f86be0f78930081e91643d0fe1c6a9",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 2,
+              "key": "2. TERM OF LEASE",
+              "value": "The term of this Lease shall be for a period of 2 year(s) 10 month(s) commencing on the 11 day of May 2025 day of May 2025, and expiring at Midnight on the 11 day of March 2028 day of March 2028."
+            }
+          ]
         }
       ]
     },
@@ -1156,6 +1576,20 @@
           ],
           "reason": "Value and key correctly identify the second day of commencement.",
           "request_id": "207df83247f1d143cab58f2e30b7ba953d09d06593092c5847d6e4f9005c6023"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "70b055e4761a446c0775fb5c30862edba0c0ba2b105f8bafa2950ca8c5f2f07b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 2,
+              "key": "2. TERM OF LEASE",
+              "value": "The term of this Lease shall be for a period of 2 year(s) 10 month(s) commencing on the 11 day of May 2025 day of May 2025, and expiring at Midnight on the 11 day of March 2028 day of March 2028."
+            }
+          ],
+          "reason": "The document specifies only one commencing day, not a 'second day'.",
+          "request_id": "a5ab1fb64ffc2f6c8a929839bb593dcb59f86be0f78930081e91643d0fe1c6a9"
         }
       ]
     },
@@ -1242,6 +1676,28 @@
           ],
           "reason": "The exact day '11' for expiration is not isolated in candidates.",
           "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "70b055e4761a446c0775fb5c30862edba0c0ba2b105f8bafa2950ca8c5f2f07b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 2,
+              "key": "2. TERM OF LEASE",
+              "value": "The term of this Lease shall be for a period of 2 year(s) 10 month(s) commencing on the 11 day of May 2025 day of May 2025, and expiring at Midnight on the 11 day of March 2028 day of March 2028."
+            }
+          ],
+          "reason": "Output 2 correctly identifies the expiring day as '11'.",
+          "request_id": "a5ab1fb64ffc2f6c8a929839bb593dcb59f86be0f78930081e91643d0fe1c6a9",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 2,
+              "key": "2. TERM OF LEASE",
+              "value": "The term of this Lease shall be for a period of 2 year(s) 10 month(s) commencing on the 11 day of May 2025 day of May 2025, and expiring at Midnight on the 11 day of March 2028 day of March 2028."
+            }
+          ]
         }
       ]
     },
@@ -1314,6 +1770,28 @@
           ],
           "reason": "Value and key correctly identify the first day of expiration.",
           "request_id": "207df83247f1d143cab58f2e30b7ba953d09d06593092c5847d6e4f9005c6023"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "70b055e4761a446c0775fb5c30862edba0c0ba2b105f8bafa2950ca8c5f2f07b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 2,
+              "key": "2. TERM OF LEASE",
+              "value": "The term of this Lease shall be for a period of 2 year(s) 10 month(s) commencing on the 11 day of May 2025 day of May 2025, and expiring at Midnight on the 11 day of March 2028 day of March 2028."
+            }
+          ],
+          "reason": "Output 2 correctly identifies the expiring month and year as 'March 2028'.",
+          "request_id": "a5ab1fb64ffc2f6c8a929839bb593dcb59f86be0f78930081e91643d0fe1c6a9",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 2,
+              "key": "2. TERM OF LEASE",
+              "value": "The term of this Lease shall be for a period of 2 year(s) 10 month(s) commencing on the 11 day of May 2025 day of May 2025, and expiring at Midnight on the 11 day of March 2028 day of March 2028."
+            }
+          ]
         }
       ]
     },
@@ -1403,6 +1881,20 @@
           ],
           "reason": "Value and key correctly identify the second day of expiration.",
           "request_id": "207df83247f1d143cab58f2e30b7ba953d09d06593092c5847d6e4f9005c6023"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "70b055e4761a446c0775fb5c30862edba0c0ba2b105f8bafa2950ca8c5f2f07b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 2,
+              "key": "2. TERM OF LEASE",
+              "value": "The term of this Lease shall be for a period of 2 year(s) 10 month(s) commencing on the 11 day of May 2025 day of May 2025, and expiring at Midnight on the 11 day of March 2028 day of March 2028."
+            }
+          ],
+          "reason": "The document specifies only one expiring day, not a 'second day'.",
+          "request_id": "a5ab1fb64ffc2f6c8a929839bb593dcb59f86be0f78930081e91643d0fe1c6a9"
         }
       ]
     },
@@ -1467,6 +1959,20 @@
           ],
           "reason": "Key \"base_rent.monthly_payment_amount\" correctly extracts the monthly payment.",
           "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "70b055e4761a446c0775fb5c30862edba0c0ba2b105f8bafa2950ca8c5f2f07b",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "3. BASE RENT",
+              "value": "The net monthly payment shall be 3400 dollars ($3400) per month. A security deposit of 2089 dollars ($2089) is required. payable monthly with the first payment due upon the is required. payable monthly with the first payment due upon the commencement of the Lease and each monthly installment payable thereafter on the 1st day of each month"
+            }
+          ],
+          "reason": "Output 3 contains the correct net monthly payment amount.",
+          "request_id": "a5ab1fb64ffc2f6c8a929839bb593dcb59f86be0f78930081e91643d0fe1c6a9"
         }
       ],
       "synonyms": [
@@ -1536,6 +2042,28 @@
           ],
           "reason": "The expected value includes a currency symbol not present in the candidate.",
           "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "70b055e4761a446c0775fb5c30862edba0c0ba2b105f8bafa2950ca8c5f2f07b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "3. BASE RENT",
+              "value": "The net monthly payment shall be 3400 dollars ($3400) per month. A security deposit of 2089 dollars ($2089) is required. payable monthly with the first payment due upon the is required. payable monthly with the first payment due upon the commencement of the Lease and each monthly installment payable thereafter on the 1st day of each month"
+            }
+          ],
+          "reason": "Output 3 contains the correct net monthly payment amount with currency.",
+          "request_id": "a5ab1fb64ffc2f6c8a929839bb593dcb59f86be0f78930081e91643d0fe1c6a9",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 3,
+              "key": "3. BASE RENT",
+              "value": "The net monthly payment shall be 3400 dollars ($3400) per month. A security deposit of 2089 dollars ($2089) is required. payable monthly with the first payment due upon the is required. payable monthly with the first payment due upon the commencement of the Lease and each monthly installment payable thereafter on the 1st day of each month"
+            }
+          ]
         }
       ]
     },
@@ -1600,6 +2128,28 @@
           ],
           "reason": "Key \"base_rent.security_deposit_amount\" correctly extracts the security deposit.",
           "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "70b055e4761a446c0775fb5c30862edba0c0ba2b105f8bafa2950ca8c5f2f07b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "3. BASE RENT",
+              "value": "The net monthly payment shall be 3400 dollars ($3400) per month. A security deposit of 2089 dollars ($2089) is required. payable monthly with the first payment due upon the is required. payable monthly with the first payment due upon the commencement of the Lease and each monthly installment payable thereafter on the 1st day of each month"
+            }
+          ],
+          "reason": "Output 3 contains the correct security deposit amount.",
+          "request_id": "a5ab1fb64ffc2f6c8a929839bb593dcb59f86be0f78930081e91643d0fe1c6a9",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 3,
+              "key": "3. BASE RENT",
+              "value": "The net monthly payment shall be 3400 dollars ($3400) per month. A security deposit of 2089 dollars ($2089) is required. payable monthly with the first payment due upon the is required. payable monthly with the first payment due upon the commencement of the Lease and each monthly installment payable thereafter on the 1st day of each month"
+            }
+          ]
         }
       ],
       "synonyms": [
@@ -1683,6 +2233,28 @@
           ],
           "reason": "The expected value includes a currency symbol not present in the candidate.",
           "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "70b055e4761a446c0775fb5c30862edba0c0ba2b105f8bafa2950ca8c5f2f07b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "3. BASE RENT",
+              "value": "The net monthly payment shall be 3400 dollars ($3400) per month. A security deposit of 2089 dollars ($2089) is required. payable monthly with the first payment due upon the is required. payable monthly with the first payment due upon the commencement of the Lease and each monthly installment payable thereafter on the 1st day of each month"
+            }
+          ],
+          "reason": "Output 3 contains the correct security deposit amount with currency.",
+          "request_id": "a5ab1fb64ffc2f6c8a929839bb593dcb59f86be0f78930081e91643d0fe1c6a9",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 3,
+              "key": "3. BASE RENT",
+              "value": "The net monthly payment shall be 3400 dollars ($3400) per month. A security deposit of 2089 dollars ($2089) is required. payable monthly with the first payment due upon the is required. payable monthly with the first payment due upon the commencement of the Lease and each monthly installment payable thereafter on the 1st day of each month"
+            }
+          ]
         }
       ]
     },
@@ -2012,6 +2584,34 @@
           ],
           "reason": "Key \"options_to_renew.lessee_right_to_renew.total_renewal_periods\" is an empty field.",
           "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
+        },
+        {
+          "engine": "deepseek_ocr_2",
+          "output": "0a8442e6d97938df0ab49b5fbb8cf1924c894076e23b1e4e590d8c40e96666a8",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 7,
+              "key": ", agree as follows:",
+              "value": ", "
+            }
+          ],
+          "reason": "Output ID 7 is an empty placeholder, not a null value for renewal periods.",
+          "request_id": "c08705f406ec3a114db1e9fff6f4a7faf517d28db8be8efe300514e6e3a04501"
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "46c7702fa022ae5691cde05f0f4dabaa6c371428c042a91d1ac87170c4fc1391",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 34,
+              "key": "renewal period(s) with each term being",
+              "value": ""
+            }
+          ],
+          "reason": "The reference expects null, and output ID 34 is an empty field for renewal periods.",
+          "request_id": "7d65ed8b514c087db2fb01abb7f911f0858b87bf9930b5e8272959f425e509fe"
         }
       ]
     },
@@ -2256,6 +2856,34 @@
           ],
           "reason": "Key \"options_to_renew.lessee_right_to_renew.term_years\" is an empty field.",
           "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
+        },
+        {
+          "engine": "deepseek_ocr_2",
+          "output": "0a8442e6d97938df0ab49b5fbb8cf1924c894076e23b1e4e590d8c40e96666a8",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 7,
+              "key": ", agree as follows:",
+              "value": ", "
+            }
+          ],
+          "reason": "Output ID 7 is an empty placeholder, not a null value for renewal term years.",
+          "request_id": "c08705f406ec3a114db1e9fff6f4a7faf517d28db8be8efe300514e6e3a04501"
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "46c7702fa022ae5691cde05f0f4dabaa6c371428c042a91d1ac87170c4fc1391",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 35,
+              "key": "year(s)",
+              "value": ""
+            }
+          ],
+          "reason": "The reference expects null, and output ID 35 is an empty field for renewal years.",
+          "request_id": "7d65ed8b514c087db2fb01abb7f911f0858b87bf9930b5e8272959f425e509fe"
         }
       ]
     },
@@ -2500,6 +3128,34 @@
           ],
           "reason": "Key \"options_to_renew.lessee_right_to_renew.term_months\" is an empty field.",
           "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
+        },
+        {
+          "engine": "deepseek_ocr_2",
+          "output": "0a8442e6d97938df0ab49b5fbb8cf1924c894076e23b1e4e590d8c40e96666a8",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 7,
+              "key": ", agree as follows:",
+              "value": ", "
+            }
+          ],
+          "reason": "Output ID 7 is an empty placeholder, not a null value for renewal term months.",
+          "request_id": "c08705f406ec3a114db1e9fff6f4a7faf517d28db8be8efe300514e6e3a04501"
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "46c7702fa022ae5691cde05f0f4dabaa6c371428c042a91d1ac87170c4fc1391",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 36,
+              "key": "month(s)",
+              "value": ""
+            }
+          ],
+          "reason": "The reference expects null, and output ID 36 is an empty field for renewal months.",
+          "request_id": "7d65ed8b514c087db2fb01abb7f911f0858b87bf9930b5e8272959f425e509fe"
         }
       ]
     },
@@ -2591,6 +3247,55 @@
           ],
           "reason": "The candidate value is only a fragment of the full expected text.",
           "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "46c7702fa022ae5691cde05f0f4dabaa6c371428c042a91d1ac87170c4fc1391",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "11",
+              "value": "day of"
+            },
+            {
+              "output_id": 25,
+              "key": "11",
+              "value": "day of"
+            }
+          ],
+          "reason": "Output ID 30 contains the complete required payment details for the base rent.",
+          "request_id": "7d65ed8b514c087db2fb01abb7f911f0858b87bf9930b5e8272959f425e509fe",
+          "rejected_because": "selected output is not a value candidate",
+          "gemini_picked": [
+            {
+              "output_id": 30,
+              "key": "dollars ($2089) is required. payable monthly with the first payment due upon the commencement of the Lease and each monthly installment payable thereafter on the 1st day of each month",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "70b055e4761a446c0775fb5c30862edba0c0ba2b105f8bafa2950ca8c5f2f07b",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "3. BASE RENT",
+              "value": "The net monthly payment shall be 3400 dollars ($3400) per month. A security deposit of 2089 dollars ($2089) is required. payable monthly with the first payment due upon the is required. payable monthly with the first payment due upon the commencement of the Lease and each monthly installment payable thereafter on the 1st day of each month"
+            }
+          ],
+          "reason": "Output 3 contains the complete and correct payment terms for the security deposit.",
+          "request_id": "a5ab1fb64ffc2f6c8a929839bb593dcb59f86be0f78930081e91643d0fe1c6a9",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 3,
+              "key": "3. BASE RENT",
+              "value": "The net monthly payment shall be 3400 dollars ($3400) per month. A security deposit of 2089 dollars ($2089) is required. payable monthly with the first payment due upon the is required. payable monthly with the first payment due upon the commencement of the Lease and each monthly installment payable thereafter on the 1st day of each month"
+            }
+          ]
         }
       ]
     },
@@ -2699,6 +3404,20 @@
           ],
           "reason": "Key \"agreement_date\" correctly extracts the lease agreement date.",
           "request_id": "b5bdd0c592ba428e08e0acea65991e21430db255e2917b74faa93d457d135f99"
+        },
+        {
+          "engine": "deepseek_ocr_2",
+          "output": "0a8442e6d97938df0ab49b5fbb8cf1924c894076e23b1e4e590d8c40e96666a8",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "description",
+              "value": "This Lease Agreement made the 2025-05-11, by and between Jackie Gerold [name of lessor], of 653 Woodside Road [street address], State of California, hereinafter referred to as "
+            }
+          ],
+          "reason": "Output ID 5 contains the complete and correct date within its value.",
+          "request_id": "c08705f406ec3a114db1e9fff6f4a7faf517d28db8be8efe300514e6e3a04501"
         }
       ],
       "synonyms": [

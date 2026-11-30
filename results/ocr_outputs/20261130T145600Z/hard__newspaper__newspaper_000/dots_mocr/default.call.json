@@ -1,0 +1,550 @@
+{
+ "engine": "dots_mocr",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/hard/newspaper/newspaper_000.png",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "Please output the layout information from the PDF image, including each layout element's bbox, its category, and the corresponding text content within the bbox.\n\n1. Bbox format: [x1, y1, x2, y2]\n\n2. Layout Categories: The possible categories are ['Caption', 'Footnote', 'Formula', 'List-item', 'Page-footer', 'Page-header', 'Picture', 'Section-header', 'Table', 'Text', 'Title'].\n\n3. Text Extraction & Formatting Rules:\n    - Picture: For the 'Picture' category, the text field should be omitted.\n    - Formula: Format its text as LaTeX.\n    - Table: Format its text as HTML.\n    - All Others (Text, Title, etc.): Format their text as Markdown.\n\n4. Constraints:\n    - The output text must be the original text from the image, with no translation.\n    - All layout elements must be sorted according to human reading order.\n\n5. Final Output: The entire output must be a single JSON object.\n",
+ "sent": {
+  "source": "app built-in default prompt",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "dots-studio/dots.mocr@e539fbb52280 vllm==0.21.0 bf16 smart_resize[3136,11289600] T=0.1 top_p=1.0 max_new_tokens=24000",
+ "latency_seconds": 1440.5933244999032,
+ "cost_per_page": 0.0029034192555750004,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "NEW YORK WORLD-TELEGRAM & SUN\nNew York, New York\n\nDecember 6, 1954\n\nDr. Hockett Joins\nTobacco Group\n\nDr. Robert C. Hockett has been named an associate scientific director of the Tobacco Industry Research Committee. It was announced today by Dr. Clarence Cook Little, scientific director.\n\n![](picture_4)\n\nDr. R. G. Hockett\n\nDr. Hockett will aid Dr. Little and the Scientific Advisory Board in developing the tobacco industry's program of research into tobacco use and health, it was said. The committee recently made initial grants of $82,000 to six institutions for basic research projects and is reviewing applications for additional grants. Dr. Hockett spent nine years prior to 1952 as scientific director of the Sugar Research Foundation.\n\nNEW YORK TIMES\nNew York, New York\n\nDecember 6, 1954\n\nTobacco Research Aide Named\n\nWASHINGTON, Dec. 5 (UP)— Dr. Robert C. Hockett was appointed today associate scientific director of the Tobacco Industry Research Committee. Dr. Hockett, a native of Fayette, Mo., will assist the committee in research in tobacco use and health. Dr. Hockett until recently was a consultant to Arthur D. Little, Inc., and to pharmaceutical, food and beverage companies. He is a former associate professor of chemistry at the Massachusetts Institute of Technology.\n\nWALL STREET JOURNAL\nNew York, New York\n\nDecember 7, 1954\n\nTobacco Industry to Back Study\n\nNEW YORK—The tobacco industry's research committee expects to spend about $60,000 in the first year on a new project it's launching to study human lung ailments.\n\nThe committee plans to give a research grant to a group of pathologists to conduct examinations of the bronchial system and the lungs. The data collected will be gathered at a central location for tabulating, comparing and analyzing. The group met here to discuss and plan the program, and will adopt specific plans at a later meeting.\n\nCOR TI 14671",
+ "structured_output": {
+  "layout_parse": "json",
+  "preprocessing": {
+   "sent": "fitz 200-DPI re-render of the EXIF-transposed RGB page, PNG",
+   "original_size": [
+    754,
+    1000
+   ],
+   "model_input_size": [
+    1568,
+    2072
+   ],
+   "server_resize": "smart_resize factor=28 min_pixels=3136 max_pixels=11289600",
+   "expected_visual_tokens": 4144,
+   "fitz_preprocess": true,
+   "bbox_mapping": "model px / model_input_size -> 0-1 of the page as sent",
+   "fitz": {
+    "original_size": [
+     754,
+     1000
+    ],
+    "rendered_size": [
+     1571,
+     2084
+    ],
+    "zoom_vs_original_pixels": 2.0833
+   }
+  },
+  "layout_blocks": [
+   {
+    "label": "Text",
+    "bbox": [
+     0.17920918367346939,
+     0.25,
+     0.45471938775510207,
+     0.27557915057915056
+    ],
+    "bbox_model_px": [
+     281,
+     518,
+     713,
+     571
+    ],
+    "order": 0,
+    "content": "NEW YORK WORLD-TELEGRAM & SUN\nNew York, New York"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.24489795918367346,
+     0.2765444015444015,
+     0.39732142857142855,
+     0.28957528957528955
+    ],
+    "bbox_model_px": [
+     384,
+     573,
+     623,
+     600
+    ],
+    "order": 1,
+    "content": "December 6, 1954"
+   },
+   {
+    "label": "Title",
+    "bbox": [
+     0.22193877551020408,
+     0.30067567567567566,
+     0.41262755102040816,
+     0.34555984555984554
+    ],
+    "bbox_model_px": [
+     348,
+     623,
+     647,
+     716
+    ],
+    "order": 2,
+    "content": "Dr. Hockett Joins\nTobacco Group"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.22193877551020408,
+     0.35135135135135137,
+     0.42793367346938777,
+     0.4638030888030888
+    ],
+    "bbox_model_px": [
+     348,
+     728,
+     671,
+     961
+    ],
+    "order": 3,
+    "content": "Dr. Robert C. Hockett has been named an associate scientific director of the Tobacco Industry Research Committee. It was announced today by Dr. Clarence Cook Little, scientific director."
+   },
+   {
+    "label": "Picture",
+    "bbox": [
+     0.32908163265306123,
+     0.38803088803088803,
+     0.42028061224489793,
+     0.48986486486486486
+    ],
+    "bbox_model_px": [
+     516,
+     804,
+     659,
+     1015
+    ],
+    "order": 4,
+    "content": ""
+   },
+   {
+    "label": "Caption",
+    "bbox": [
+     0.33163265306122447,
+     0.4937258687258687,
+     0.41836734693877553,
+     0.5019305019305019
+    ],
+    "bbox_model_px": [
+     520,
+     1023,
+     656,
+     1040
+    ],
+    "order": 5,
+    "content": "Dr. R. G. Hockett"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.22385204081632654,
+     0.46476833976833976,
+     0.430484693877551,
+     0.6496138996138996
+    ],
+    "bbox_model_px": [
+     351,
+     963,
+     675,
+     1346
+    ],
+    "order": 6,
+    "content": "Dr. Hockett will aid Dr. Little and the Scientific Advisory Board in developing the tobacco industry's program of research into tobacco use and health, it was said. The committee recently made initial grants of $82,000 to six institutions for basic research projects and is reviewing applications for additional grants. Dr. Hockett spent nine years prior to 1952 as scientific director of the Sugar Research Foundation."
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.5758928571428571,
+     0.25241312741312744,
+     0.7436224489795918,
+     0.2775096525096525
+    ],
+    "bbox_model_px": [
+     903,
+     523,
+     1166,
+     575
+    ],
+    "order": 7,
+    "content": "NEW YORK TIMES\nNew York, New York"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.5848214285714286,
+     0.27895752895752896,
+     0.7353316326530612,
+     0.2915057915057915
+    ],
+    "bbox_model_px": [
+     917,
+     578,
+     1153,
+     604
+    ],
+    "order": 8,
+    "content": "December 6, 1954"
+   },
+   {
+    "label": "Section-header",
+    "bbox": [
+     0.5567602040816326,
+     0.3064671814671815,
+     0.7582908163265306,
+     0.3156370656370656
+    ],
+    "bbox_model_px": [
+     873,
+     635,
+     1189,
+     654
+    ],
+    "order": 9,
+    "content": "Tobacco Research Aide Named"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.5554846938775511,
+     0.31756756756756754,
+     0.7602040816326531,
+     0.4498069498069498
+    ],
+    "bbox_model_px": [
+     871,
+     658,
+     1192,
+     932
+    ],
+    "order": 10,
+    "content": "WASHINGTON, Dec. 5 (UP)— Dr. Robert C. Hockett was appointed today associate scientific director of the Tobacco Industry Research Committee. Dr. Hockett, a native of Fayette, Mo., will assist the committee in research in tobacco use and health. Dr. Hockett until recently was a consultant to Arthur D. Little, Inc., and to pharmaceutical, food and beverage companies. He is a former associate professor of chemistry at the Massachusetts Institute of Technology."
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.45471938775510207,
+     0.6254826254826255,
+     0.6345663265306123,
+     0.6505791505791506
+    ],
+    "bbox_model_px": [
+     713,
+     1296,
+     995,
+     1348
+    ],
+    "order": 11,
+    "content": "WALL STREET JOURNAL\nNew York, New York"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.4725765306122449,
+     0.652027027027027,
+     0.6218112244897959,
+     0.6640926640926641
+    ],
+    "bbox_model_px": [
+     741,
+     1351,
+     975,
+     1376
+    ],
+    "order": 12,
+    "content": "December 7, 1954"
+   },
+   {
+    "label": "Section-header",
+    "bbox": [
+     0.40433673469387754,
+     0.6727799227799228,
+     0.6670918367346939,
+     0.6862934362934363
+    ],
+    "bbox_model_px": [
+     634,
+     1394,
+     1046,
+     1422
+    ],
+    "order": 13,
+    "content": "Tobacco Industry to Back Study"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.40433673469387754,
+     0.6867760617760618,
+     0.6919642857142857,
+     0.7277992277992278
+    ],
+    "bbox_model_px": [
+     634,
+     1423,
+     1085,
+     1508
+    ],
+    "order": 14,
+    "content": "NEW YORK—The tobacco industry's research committee expects to spend about $60,000 in the first year on a new project it's launching to study human lung ailments."
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.40561224489795916,
+     0.7287644787644788,
+     0.6932397959183674,
+     0.8112934362934363
+    ],
+    "bbox_model_px": [
+     636,
+     1510,
+     1087,
+     1681
+    ],
+    "order": 15,
+    "content": "The committee plans to give a research grant to a group of pathologists to conduct examinations of the bronchial system and the lungs. The data collected will be gathered at a central location for tabulating, comparing and analyzing. The group met here to discuss and plan the program, and will adopt specific plans at a later meeting."
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.7346938775510204,
+     0.9174710424710425,
+     0.875,
+     0.9290540540540541
+    ],
+    "bbox_model_px": [
+     1152,
+     1901,
+     1372,
+     1925
+    ],
+    "order": 16,
+    "content": "COR TI 14671"
+   }
+  ],
+  "text_regions": [
+   {
+    "text": "NEW YORK WORLD-TELEGRAM & SUN\nNew York, New York",
+    "bbox": [
+     0.17920918367346939,
+     0.25,
+     0.45471938775510207,
+     0.27557915057915056
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "December 6, 1954",
+    "bbox": [
+     0.24489795918367346,
+     0.2765444015444015,
+     0.39732142857142855,
+     0.28957528957528955
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Dr. Hockett Joins\nTobacco Group",
+    "bbox": [
+     0.22193877551020408,
+     0.30067567567567566,
+     0.41262755102040816,
+     0.34555984555984554
+    ],
+    "label": "Title"
+   },
+   {
+    "text": "Dr. Robert C. Hockett has been named an associate scientific director of the Tobacco Industry Research Committee. It was announced today by Dr. Clarence Cook Little, scientific director.",
+    "bbox": [
+     0.22193877551020408,
+     0.35135135135135137,
+     0.42793367346938777,
+     0.4638030888030888
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Dr. R. G. Hockett",
+    "bbox": [
+     0.33163265306122447,
+     0.4937258687258687,
+     0.41836734693877553,
+     0.5019305019305019
+    ],
+    "label": "Caption"
+   },
+   {
+    "text": "Dr. Hockett will aid Dr. Little and the Scientific Advisory Board in developing the tobacco industry's program of research into tobacco use and health, it was said. The committee recently made initial grants of $82,000 to six institutions for basic research projects and is reviewing applications for additional grants. Dr. Hockett spent nine years prior to 1952 as scientific director of the Sugar Research Foundation.",
+    "bbox": [
+     0.22385204081632654,
+     0.46476833976833976,
+     0.430484693877551,
+     0.6496138996138996
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "NEW YORK TIMES\nNew York, New York",
+    "bbox": [
+     0.5758928571428571,
+     0.25241312741312744,
+     0.7436224489795918,
+     0.2775096525096525
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "December 6, 1954",
+    "bbox": [
+     0.5848214285714286,
+     0.27895752895752896,
+     0.7353316326530612,
+     0.2915057915057915
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Tobacco Research Aide Named",
+    "bbox": [
+     0.5567602040816326,
+     0.3064671814671815,
+     0.7582908163265306,
+     0.3156370656370656
+    ],
+    "label": "Section-header"
+   },
+   {
+    "text": "WASHINGTON, Dec. 5 (UP)— Dr. Robert C. Hockett was appointed today associate scientific director of the Tobacco Industry Research Committee. Dr. Hockett, a native of Fayette, Mo., will assist the committee in research in tobacco use and health. Dr. Hockett until recently was a consultant to Arthur D. Little, Inc., and to pharmaceutical, food and beverage companies. He is a former associate professor of chemistry at the Massachusetts Institute of Technology.",
+    "bbox": [
+     0.5554846938775511,
+     0.31756756756756754,
+     0.7602040816326531,
+     0.4498069498069498
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "WALL STREET JOURNAL\nNew York, New York",
+    "bbox": [
+     0.45471938775510207,
+     0.6254826254826255,
+     0.6345663265306123,
+     0.6505791505791506
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "December 7, 1954",
+    "bbox": [
+     0.4725765306122449,
+     0.652027027027027,
+     0.6218112244897959,
+     0.6640926640926641
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Tobacco Industry to Back Study",
+    "bbox": [
+     0.40433673469387754,
+     0.6727799227799228,
+     0.6670918367346939,
+     0.6862934362934363
+    ],
+    "label": "Section-header"
+   },
+   {
+    "text": "NEW YORK—The tobacco industry's research committee expects to spend about $60,000 in the first year on a new project it's launching to study human lung ailments.",
+    "bbox": [
+     0.40433673469387754,
+     0.6867760617760618,
+     0.6919642857142857,
+     0.7277992277992278
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "The committee plans to give a research grant to a group of pathologists to conduct examinations of the bronchial system and the lungs. The data collected will be gathered at a central location for tabulating, comparing and analyzing. The group met here to discuss and plan the program, and will adopt specific plans at a later meeting.",
+    "bbox": [
+     0.40561224489795916,
+     0.7287644787644788,
+     0.6932397959183674,
+     0.8112934362934363
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "COR TI 14671",
+    "bbox": [
+     0.7346938775510204,
+     0.9174710424710425,
+     0.875,
+     0.9290540540540541
+    ],
+    "label": "Text"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy",
+  "geometry_source": "prompt_layout_all_en cell bboxes (layout blocks)",
+  "raw_model_output": "[{\"bbox\": [281, 518, 713, 571], \"category\": \"Text\", \"text\": \"NEW YORK WORLD-TELEGRAM & SUN\\nNew York, New York\"}, {\"bbox\": [384, 573, 623, 600], \"category\": \"Text\", \"text\": \"December 6, 1954\"}, {\"bbox\": [348, 623, 647, 716], \"category\": \"Title\", \"text\": \"Dr. Hockett Joins\\nTobacco Group\"}, {\"bbox\": [348, 728, 671, 961], \"category\": \"Text\", \"text\": \"Dr. Robert C. Hockett has been named an associate scientific director of the Tobacco Industry Research Committee. It was announced today by Dr. Clarence Cook Little, scientific director.\"}, {\"bbox\": [516, 804, 659, 1015], \"category\": \"Picture\"}, {\"bbox\": [520, 1023, 656, 1040], \"category\": \"Caption\", \"text\": \"Dr. R. G. Hockett\"}, {\"bbox\": [351, 963, 675, 1346], \"category\": \"Text\", \"text\": \"Dr. Hockett will aid Dr. Little and the Scientific Advisory Board in developing the tobacco industry's program of research into tobacco use and health, it was said. The committee recently made initial grants of $82,000 to six institutions for basic research projects and is reviewing applications for additional grants. Dr. Hockett spent nine years prior to 1952 as scientific director of the Sugar Research Foundation.\"}, {\"bbox\": [903, 523, 1166, 575], \"category\": \"Text\", \"text\": \"NEW YORK TIMES\\nNew York, New York\"}, {\"bbox\": [917, 578, 1153, 604], \"category\": \"Text\", \"text\": \"December 6, 1954\"}, {\"bbox\": [873, 635, 1189, 654], \"category\": \"Section-header\", \"text\": \"Tobacco Research Aide Named\"}, {\"bbox\": [871, 658, 1192, 932], \"category\": \"Text\", \"text\": \"WASHINGTON, Dec. 5 (UP)— Dr. Robert C. Hockett was appointed today associate scientific director of the Tobacco Industry Research Committee. Dr. Hockett, a native of Fayette, Mo., will assist the committee in research in tobacco use and health. Dr. Hockett until recently was a consultant to Arthur D. Little, Inc., and to pharmaceutical, food and beverage companies. He is a former associate professor of chemistry at the Massachusetts Institute of Technology.\"}, {\"bbox\": [713, 1296, 995, 1348], \"category\": \"Text\", \"text\": \"WALL STREET JOURNAL\\nNew York, New York\"}, {\"bbox\": [741, 1351, 975, 1376], \"category\": \"Text\", \"text\": \"December 7, 1954\"}, {\"bbox\": [634, 1394, 1046, 1422], \"category\": \"Section-header\", \"text\": \"Tobacco Industry to Back Study\"}, {\"bbox\": [634, 1423, 1085, 1508], \"category\": \"Text\", \"text\": \"NEW YORK—The tobacco industry's research committee expects to spend about $60,000 in the first year on a new project it's launching to study human lung ailments.\"}, {\"bbox\": [636, 1510, 1087, 1681], \"category\": \"Text\", \"text\": \"The committee plans to give a research grant to a group of pathologists to conduct examinations of the bronchial system and the lungs. The data collected will be gathered at a central location for tabulating, comparing and analyzing. The group met here to discuss and plan the program, and will adopt specific plans at a later meeting.\"}, {\"bbox\": [1152, 1901, 1372, 1925], \"category\": \"Text\", \"text\": \"COR TI 14671\"}]",
+  "task": "prompt_layout_all_en",
+  "generation": {
+   "finish_reason": "stop",
+   "prompt_tokens": 4360,
+   "completion_tokens": 1031,
+   "max_tokens_requested": 24000,
+   "max_model_len": 40960,
+   "temperature": 0.1,
+   "top_p": 1.0,
+   "seed": 0
+  }
+ },
+ "metadata": {
+  "gpu_type": "A10",
+  "gpu_seconds": 9.488298220833334,
+  "startup_gpu_seconds": 102.16750221400001,
+  "is_cold_start": true,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 1440.5933244999032,
+  "warm_batch_wall_seconds": 910.8766292,
+  "item_execution_seconds": 113.13655042799996,
+  "effective_compute_seconds_per_item": 9.488298220833334,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "127a04b13e25486a8449691a48d7a4ae",
+  "batch_gpu_seconds": 910.8766292,
+  "batch_size": 96,
+  "batch_unique_documents": 93,
+  "batch_distinct_prompts": 2,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 9.488298220833334,
+  "gpu_rate_usd_per_second": 0.000306
+ },
+ "raw_response": {
+  "gpu_seconds": 113.13655042799996,
+  "gpu_type": "A10"
+ }
+}

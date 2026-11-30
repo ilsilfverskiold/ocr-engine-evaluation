@@ -1,0 +1,663 @@
+{
+ "engine": "chandra_ocr_2",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/hard/form/funsd_002.png",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "OCR this image to HTML, arranged as layout blocks.  Each layout block should be a div with the data-bbox attribute representing the bounding box of the block in x0 y0 x1 y1 format.  Bboxes are normalized 0-1000. The data-label attribute is the label for the block.\n\nUse the following labels:\n- Caption\n- Footnote\n- Equation-Block\n- List-Group\n- Page-Header\n- Page-Footer\n- Image\n- Section-Header\n- Table\n- Text\n- Complex-Block\n- Code-Block\n- Form\n- Table-Of-Contents\n- Figure\n- Chemical-Block\n- Diagram\n- Bibliography\n- Blank-Page\n\nOnly use these tags ['math', 'br', 'i', 'b', 'u', 'del', 'sup', 'sub', 'table', 'tr', 'td', 'p', 'th', 'div', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'ul', 'ol', 'li', 'input', 'a', 'span', 'img', 'hr', 'tbody', 'small', 'caption', 'strong', 'thead', 'big', 'code', 'chem'], and these attributes ['class', 'colspan', 'rowspan', 'display', 'checked', 'type', 'border', 'value', 'style', 'href', 'alt', 'align', 'data-bbox', 'data-label'].\n\nGuidelines:\n* Inline math: Surround math with <math>...</math> tags. Math expressions should be rendered in KaTeX-compatible LaTeX. Use display for block math.\n* Tables: Use colspan and rowspan attributes to match table structure.\n* Formatting: Maintain consistent formatting with the image, including spacing, indentation, subscripts/superscripts, and special characters.\n* Images: Include a description of any images in the alt attribute of an <img> tag. Do not fill out the src property. Describe in detail inside the div tag. Also convert charts to high fidelity data, and convert diagrams to mermaid.\n* Forms: Mark checkboxes and radio buttons properly.\n* Text: join lines together properly into paragraphs using <p>...</p> tags.  Use <br> tags for line breaks within paragraphs, but only when absolutely necessary to maintain meaning.\n* Chemistry: Use <chem>...</chem> tags for chemical formulas with reactive SMILES.\n* Lists: Preserve indents and proper list markers.\n* Use the simplest possible HTML structure that accurately represents the content of the block.\n* Make sure the text is accurate and easy for a human to read and interpret.  Reading order should be correct and natural.",
+ "sent": {
+  "source": "app built-in default prompt (ocr_layout (chandra OCR_LAYOUT_PROMPT))",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "datalab-to/chandra-ocr-2@af93b47dba1b chandra-ocr==0.2.0 InferenceManager(vllm) ocr_layout headers_footers=True, vllm==0.17.0 bf16 ctx=18000 max_tokens=12384 workers=96",
+ "latency_seconds": 916.0007593749324,
+ "cost_per_page": 0.0043974997669637495,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "TO: K. A. Sparrow\n\nSUBMISSION DATE\n\nFROM: D. J. Landro\n\nMAY 12\n\nAUG 4\n\nJUN 23 X\n\nSEP 15\n\nSUBJECT: OLD GOLD MENTHOL LIGHTS & ULTRA LIGHTS 100'S - PROGRESS REPORT\n\nGEOGRAPHY\n\nREGION:\n\n(ONLY IF PARTIAL REGION CONTINUE WITH DIVISION(S) SCOPE)\n\nDIVISION:\n\nDIVISION NAME: Milw. South DIVISION NAME: \\_\\_\\_\\_\\_ # REP 7\n\nDIVISION NAME: Milw. North DIVISION NAME: \\_\\_\\_\\_\\_ # REP 7\n\nDIVISION NAME: \\_\\_\\_\\_\\_ DIVISION NAME: \\_\\_\\_\\_\\_ # REPS \\_\\_\\_\\_\\_\n\nDISTRIBUTION\n\nDIRECT ACCOUNTS AND CHAINS HEADQUARTERED WITHIN THE REGION  \n(15 + STORES) STOCKING NO OLD GOLD MENTHOL LIGHTS OR ULTRA LIGHTS 100'S\n\n<table border=\"1\"><thead><tr><th>NAME OF ACCOUNT</th><th>IND/LOR VOLUME</th><th>NO. OF STORES</th><th>NAME OF ACCOUNT</th><th>IND/LOR VOLUME</th><th>NO. OF STORES</th></tr></thead><tbody><tr><td>Walgreen Drug</td><td>144/14</td><td>93</td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>\n\n82252956\n\nOLDGOLD.XLS\n\nPage1 of 3 Pages",
+ "structured_output": {
+  "html": "<p>TO: K. A. Sparrow</p><p>SUBMISSION DATE</p><p>FROM: D. J. Landro</p><p>MAY 12</p><p>AUG 4</p><p>JUN 23 X</p><p>SEP 15</p><p>SUBJECT: OLD GOLD MENTHOL LIGHTS &amp; ULTRA LIGHTS 100'S - PROGRESS REPORT</p><p>GEOGRAPHY</p><p>REGION:</p><p>(ONLY IF PARTIAL REGION CONTINUE WITH DIVISION(S) SCOPE)</p><p>DIVISION:</p><p>DIVISION NAME: <u>Milw. South</u> DIVISION NAME: _____ # REP <u>7</u></p><p>DIVISION NAME: <u>Milw. North</u> DIVISION NAME: _____ # REP <u>7</u></p><p>DIVISION NAME: _____ DIVISION NAME: _____ # REPS _____</p><p>DISTRIBUTION</p><p>DIRECT ACCOUNTS AND CHAINS HEADQUARTERED WITHIN THE REGION<br/>(15 + STORES) STOCKING NO OLD GOLD MENTHOL LIGHTS OR ULTRA LIGHTS 100'S</p><table border=\"1\"><thead><tr><th>NAME OF ACCOUNT</th><th>IND/LOR VOLUME</th><th>NO. OF STORES</th><th>NAME OF ACCOUNT</th><th>IND/LOR VOLUME</th><th>NO. OF STORES</th></tr></thead><tbody><tr><td>Walgreen Drug</td><td>144/14</td><td>93</td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table><p>82252956</p><p>OLDGOLD.XLS</p><p>Page1 of 3 Pages</p>",
+  "layout_blocks": [
+   {
+    "label": "Text",
+    "order": 0,
+    "bbox": [
+     0.045572916666666664,
+     0.10898379970544919,
+     0.35546875,
+     0.124693176239568
+    ],
+    "bbox_px": [
+     70,
+     222,
+     546,
+     254
+    ],
+    "content": "<p>TO: K. A. Sparrow</p>"
+   },
+   {
+    "label": "Text",
+    "order": 1,
+    "bbox": [
+     0.6979166666666666,
+     0.10996563573883161,
+     0.853515625,
+     0.124693176239568
+    ],
+    "bbox_px": [
+     1072,
+     224,
+     1311,
+     254
+    ],
+    "content": "<p>SUBMISSION DATE</p>"
+   },
+   {
+    "label": "Text",
+    "order": 2,
+    "bbox": [
+     0.045572916666666664,
+     0.14285714285714285,
+     0.3424479166666667,
+     0.15758468335787923
+    ],
+    "bbox_px": [
+     70,
+     291,
+     526,
+     321
+    ],
+    "content": "<p>FROM: D. J. Landro</p>"
+   },
+   {
+    "label": "Text",
+    "order": 3,
+    "bbox": [
+     0.5677083333333334,
+     0.14285714285714285,
+     0.630859375,
+     0.15758468335787923
+    ],
+    "bbox_px": [
+     872,
+     291,
+     969,
+     321
+    ],
+    "content": "<p>MAY 12</p>"
+   },
+   {
+    "label": "Text",
+    "order": 4,
+    "bbox": [
+     0.7265625,
+     0.14285714285714285,
+     0.7838541666666666,
+     0.15758468335787923
+    ],
+    "bbox_px": [
+     1116,
+     291,
+     1204,
+     321
+    ],
+    "content": "<p>AUG 4</p>"
+   },
+   {
+    "label": "Text",
+    "order": 5,
+    "bbox": [
+     0.5709635416666666,
+     0.17574864997545409,
+     0.64453125,
+     0.19096710849288168
+    ],
+    "bbox_px": [
+     877,
+     358,
+     990,
+     389
+    ],
+    "content": "<p>JUN 23 X</p>"
+   },
+   {
+    "label": "Text",
+    "order": 6,
+    "bbox": [
+     0.72265625,
+     0.17574864997545409,
+     0.7838541666666666,
+     0.19096710849288168
+    ],
+    "bbox_px": [
+     1110,
+     358,
+     1204,
+     389
+    ],
+    "content": "<p>SEP 15</p>"
+   },
+   {
+    "label": "Text",
+    "order": 7,
+    "bbox": [
+     0.045572916666666664,
+     0.20962199312714777,
+     0.8326822916666666,
+     0.22582228767795778
+    ],
+    "bbox_px": [
+     70,
+     427,
+     1279,
+     460
+    ],
+    "content": "<p>SUBJECT: OLD GOLD MENTHOL LIGHTS &amp; ULTRA LIGHTS 100'S - PROGRESS REPORT</p>"
+   },
+   {
+    "label": "Section-Header",
+    "order": 8,
+    "bbox": [
+     0.20963541666666666,
+     0.2606774668630339,
+     0.31640625,
+     0.27393225331369664
+    ],
+    "bbox_px": [
+     322,
+     531,
+     486,
+     558
+    ],
+    "content": "<p>GEOGRAPHY</p>"
+   },
+   {
+    "label": "Text",
+    "order": 9,
+    "bbox": [
+     0.045572916666666664,
+     0.2935689739813451,
+     0.11979166666666667,
+     0.3078055964653903
+    ],
+    "bbox_px": [
+     70,
+     598,
+     184,
+     627
+    ],
+    "content": "<p>REGION:</p>"
+   },
+   {
+    "label": "Text",
+    "order": 10,
+    "bbox": [
+     0.045572916666666664,
+     0.3269513991163476,
+     0.546875,
+     0.3426607756504664
+    ],
+    "bbox_px": [
+     70,
+     666,
+     840,
+     698
+    ],
+    "content": "<p>(ONLY IF PARTIAL REGION CONTINUE WITH DIVISION(S) SCOPE)</p>"
+   },
+   {
+    "label": "Text",
+    "order": 11,
+    "bbox": [
+     0.045572916666666664,
+     0.36180657830142365,
+     0.126953125,
+     0.3755522827687776
+    ],
+    "bbox_px": [
+     70,
+     737,
+     195,
+     765
+    ],
+    "content": "<p>DIVISION:</p>"
+   },
+   {
+    "label": "Text",
+    "order": 12,
+    "bbox": [
+     0.06770833333333333,
+     0.39371624938635247,
+     0.7838541666666666,
+     0.4108983799705449
+    ],
+    "bbox_px": [
+     104,
+     802,
+     1204,
+     837
+    ],
+    "content": "<p>DIVISION NAME: <u>Milw. South</u> DIVISION NAME: _____ # REP <u>7</u></p>"
+   },
+   {
+    "label": "Text",
+    "order": 13,
+    "bbox": [
+     0.06770833333333333,
+     0.4266077565046637,
+     0.7838541666666666,
+     0.44378988708885614
+    ],
+    "bbox_px": [
+     104,
+     869,
+     1204,
+     904
+    ],
+    "content": "<p>DIVISION NAME: <u>Milw. North</u> DIVISION NAME: _____ # REP <u>7</u></p>"
+   },
+   {
+    "label": "Text",
+    "order": 14,
+    "bbox": [
+     0.06770833333333333,
+     0.46195385370643105,
+     0.7838541666666666,
+     0.47766323024054985
+    ],
+    "bbox_px": [
+     104,
+     941,
+     1204,
+     973
+    ],
+    "content": "<p>DIVISION NAME: _____ DIVISION NAME: _____ # REPS _____</p>"
+   },
+   {
+    "label": "Section-Header",
+    "order": 15,
+    "bbox": [
+     0.20377604166666666,
+     0.5139911634756995,
+     0.3216145833333333,
+     0.5267550319096711
+    ],
+    "bbox_px": [
+     313,
+     1047,
+     494,
+     1073
+    ],
+    "content": "<p>DISTRIBUTION</p>"
+   },
+   {
+    "label": "Text",
+    "order": 16,
+    "bbox": [
+     0.045572916666666664,
+     0.5459008345606283,
+     0.8209635416666666,
+     0.5797741777123221
+    ],
+    "bbox_px": [
+     70,
+     1112,
+     1261,
+     1181
+    ],
+    "content": "<p>DIRECT ACCOUNTS AND CHAINS HEADQUARTERED WITHIN THE REGION<br/>(15 + STORES) STOCKING NO OLD GOLD MENTHOL LIGHTS OR ULTRA LIGHTS 100'S</p>"
+   },
+   {
+    "label": "Table",
+    "order": 17,
+    "bbox": [
+     0.041666666666666664,
+     0.6107020127638685,
+     0.9147135416666666,
+     0.8095238095238095
+    ],
+    "bbox_px": [
+     64,
+     1244,
+     1405,
+     1649
+    ],
+    "content": "<table border=\"1\"><thead><tr><th>NAME OF ACCOUNT</th><th>IND/LOR VOLUME</th><th>NO. OF STORES</th><th>NAME OF ACCOUNT</th><th>IND/LOR VOLUME</th><th>NO. OF STORES</th></tr></thead><tbody><tr><td>Walgreen Drug</td><td>144/14</td><td>93</td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>"
+   },
+   {
+    "label": "Text",
+    "order": 18,
+    "bbox": [
+     0.9147135416666666,
+     0.7879234167893961,
+     0.9446614583333334,
+     0.8905252822778595
+    ],
+    "bbox_px": [
+     1405,
+     1605,
+     1451,
+     1814
+    ],
+    "content": "<p>82252956</p>"
+   },
+   {
+    "label": "Page-Footer",
+    "order": 19,
+    "bbox": [
+     0.095703125,
+     0.9165439371624938,
+     0.189453125,
+     0.9278350515463918
+    ],
+    "bbox_px": [
+     147,
+     1867,
+     291,
+     1890
+    ],
+    "content": "<p>OLDGOLD.XLS</p>"
+   },
+   {
+    "label": "Page-Footer",
+    "order": 20,
+    "bbox": [
+     0.7259114583333334,
+     0.9126165930289641,
+     0.888671875,
+     0.9297987236131566
+    ],
+    "bbox_px": [
+     1115,
+     1859,
+     1365,
+     1894
+    ],
+    "content": "<p>Page1 of 3 Pages</p>"
+   }
+  ],
+  "raw_model_output": "<div data-bbox=\"46 109 356 125\" data-label=\"Text\"><p>TO: K. A. Sparrow</p></div><div data-bbox=\"698 110 854 125\" data-label=\"Text\"><p>SUBMISSION DATE</p></div><div data-bbox=\"46 143 343 158\" data-label=\"Text\"><p>FROM: D. J. Landro</p></div><div data-bbox=\"568 143 631 158\" data-label=\"Text\"><p>MAY 12</p></div><div data-bbox=\"727 143 784 158\" data-label=\"Text\"><p>AUG 4</p></div><div data-bbox=\"571 176 645 191\" data-label=\"Text\"><p>JUN 23 X</p></div><div data-bbox=\"723 176 784 191\" data-label=\"Text\"><p>SEP 15</p></div><div data-bbox=\"46 210 833 226\" data-label=\"Text\"><p>SUBJECT: OLD GOLD MENTHOL LIGHTS &amp; ULTRA LIGHTS 100'S - PROGRESS REPORT</p></div><div data-bbox=\"210 261 317 274\" data-label=\"Section-Header\"><p>GEOGRAPHY</p></div><div data-bbox=\"46 294 120 308\" data-label=\"Text\"><p>REGION:</p></div><div data-bbox=\"46 327 547 343\" data-label=\"Text\"><p>(ONLY IF PARTIAL REGION CONTINUE WITH DIVISION(S) SCOPE)</p></div><div data-bbox=\"46 362 127 376\" data-label=\"Text\"><p>DIVISION:</p></div><div data-bbox=\"68 394 784 411\" data-label=\"Text\"><p>DIVISION NAME: <u>Milw. South</u> DIVISION NAME: _____ # REP <u>7</u></p></div><div data-bbox=\"68 427 784 444\" data-label=\"Text\"><p>DIVISION NAME: <u>Milw. North</u> DIVISION NAME: _____ # REP <u>7</u></p></div><div data-bbox=\"68 462 784 478\" data-label=\"Text\"><p>DIVISION NAME: _____ DIVISION NAME: _____ # REPS _____</p></div><div data-bbox=\"204 514 322 527\" data-label=\"Section-Header\"><p>DISTRIBUTION</p></div><div data-bbox=\"46 546 821 580\" data-label=\"Text\"><p>DIRECT ACCOUNTS AND CHAINS HEADQUARTERED WITHIN THE REGION<br/>(15 + STORES) STOCKING NO OLD GOLD MENTHOL LIGHTS OR ULTRA LIGHTS 100'S</p></div><div data-bbox=\"42 611 915 810\" data-label=\"Table\"><table border=\"1\"><thead><tr><th>NAME OF ACCOUNT</th><th>IND/LOR VOLUME</th><th>NO. OF STORES</th><th>NAME OF ACCOUNT</th><th>IND/LOR VOLUME</th><th>NO. OF STORES</th></tr></thead><tbody><tr><td>Walgreen Drug</td><td>144/14</td><td>93</td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div><div data-bbox=\"915 788 945 891\" data-label=\"Text\"><p>82252956</p></div><div data-bbox=\"96 917 190 928\" data-label=\"Page-Footer\"><p>OLDGOLD.XLS</p></div><div data-bbox=\"726 913 889 930\" data-label=\"Page-Footer\"><p>Page1 of 3 Pages</p></div>",
+  "generation": {
+   "finish_reason": null,
+   "finish_reason_note": "not exposed by chandra generate_vllm",
+   "completion_tokens": 1214,
+   "max_tokens": 12384,
+   "max_model_len": 18000,
+   "visual_tokens_estimate": 3072,
+   "effective_cap_estimate": 12384,
+   "possible_truncation": false,
+   "error": false,
+   "client_retry_policy": "chandra generate_vllm: up to MAX_VLLM_RETRIES=6 retries on error or detected repetition; retry temperature min(0.2*(n+1), 0.8), top_p 0.95"
+  },
+  "preprocessing": {
+   "exif_transpose": true,
+   "chandra_load_image": "short side upsampled to 1536 px when either side < 1536",
+   "original_size": [
+    754,
+    1000
+   ],
+   "loaded_size": [
+    1536,
+    2037
+   ],
+   "client_resize": "chandra scale_to_fit (<=6,291,456 px, 28 px grid); bboxes are 0-1000 page-relative, mapped by chandra parse_layout to loaded-image pixels"
+  },
+  "render_options": {
+   "include_headers_footers": true,
+   "include_images": true
+  },
+  "tables": [
+   {
+    "html": "<table border=\"1\"><thead><tr><th>NAME OF ACCOUNT</th><th>IND/LOR VOLUME</th><th>NO. OF STORES</th><th>NAME OF ACCOUNT</th><th>IND/LOR VOLUME</th><th>NO. OF STORES</th></tr></thead><tbody><tr><td>Walgreen Drug</td><td>144/14</td><td>93</td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>"
+   }
+  ],
+  "text_regions": [
+   {
+    "text": "TO: K. A. Sparrow",
+    "bbox": [
+     0.045572916666666664,
+     0.10898379970544919,
+     0.35546875,
+     0.124693176239568
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "SUBMISSION DATE",
+    "bbox": [
+     0.6979166666666666,
+     0.10996563573883161,
+     0.853515625,
+     0.124693176239568
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "FROM: D. J. Landro",
+    "bbox": [
+     0.045572916666666664,
+     0.14285714285714285,
+     0.3424479166666667,
+     0.15758468335787923
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "MAY 12",
+    "bbox": [
+     0.5677083333333334,
+     0.14285714285714285,
+     0.630859375,
+     0.15758468335787923
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "AUG 4",
+    "bbox": [
+     0.7265625,
+     0.14285714285714285,
+     0.7838541666666666,
+     0.15758468335787923
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "JUN 23 X",
+    "bbox": [
+     0.5709635416666666,
+     0.17574864997545409,
+     0.64453125,
+     0.19096710849288168
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "SEP 15",
+    "bbox": [
+     0.72265625,
+     0.17574864997545409,
+     0.7838541666666666,
+     0.19096710849288168
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "SUBJECT: OLD GOLD MENTHOL LIGHTS & ULTRA LIGHTS 100'S - PROGRESS REPORT",
+    "bbox": [
+     0.045572916666666664,
+     0.20962199312714777,
+     0.8326822916666666,
+     0.22582228767795778
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "GEOGRAPHY",
+    "bbox": [
+     0.20963541666666666,
+     0.2606774668630339,
+     0.31640625,
+     0.27393225331369664
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "REGION:",
+    "bbox": [
+     0.045572916666666664,
+     0.2935689739813451,
+     0.11979166666666667,
+     0.3078055964653903
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "(ONLY IF PARTIAL REGION CONTINUE WITH DIVISION(S) SCOPE)",
+    "bbox": [
+     0.045572916666666664,
+     0.3269513991163476,
+     0.546875,
+     0.3426607756504664
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "DIVISION:",
+    "bbox": [
+     0.045572916666666664,
+     0.36180657830142365,
+     0.126953125,
+     0.3755522827687776
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "DIVISION NAME: Milw. South DIVISION NAME: _____ # REP 7",
+    "bbox": [
+     0.06770833333333333,
+     0.39371624938635247,
+     0.7838541666666666,
+     0.4108983799705449
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "DIVISION NAME: Milw. North DIVISION NAME: _____ # REP 7",
+    "bbox": [
+     0.06770833333333333,
+     0.4266077565046637,
+     0.7838541666666666,
+     0.44378988708885614
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "DIVISION NAME: _____ DIVISION NAME: _____ # REPS _____",
+    "bbox": [
+     0.06770833333333333,
+     0.46195385370643105,
+     0.7838541666666666,
+     0.47766323024054985
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "DISTRIBUTION",
+    "bbox": [
+     0.20377604166666666,
+     0.5139911634756995,
+     0.3216145833333333,
+     0.5267550319096711
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "DIRECT ACCOUNTS AND CHAINS HEADQUARTERED WITHIN THE REGION (15 + STORES) STOCKING NO OLD GOLD MENTHOL LIGHTS OR ULTRA LIGHTS 100'S",
+    "bbox": [
+     0.045572916666666664,
+     0.5459008345606283,
+     0.8209635416666666,
+     0.5797741777123221
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "NAME OF ACCOUNT IND/LOR VOLUME NO. OF STORES NAME OF ACCOUNT IND/LOR VOLUME NO. OF STORES Walgreen Drug 144/14 93",
+    "bbox": [
+     0.041666666666666664,
+     0.6107020127638685,
+     0.9147135416666666,
+     0.8095238095238095
+    ],
+    "label": "Table"
+   },
+   {
+    "text": "82252956",
+    "bbox": [
+     0.9147135416666666,
+     0.7879234167893961,
+     0.9446614583333334,
+     0.8905252822778595
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "OLDGOLD.XLS",
+    "bbox": [
+     0.095703125,
+     0.9165439371624938,
+     0.189453125,
+     0.9278350515463918
+    ],
+    "label": "Page-Footer"
+   },
+   {
+    "text": "Page1 of 3 Pages",
+    "bbox": [
+     0.7259114583333334,
+     0.9126165930289641,
+     0.888671875,
+     0.9297987236131566
+    ],
+    "label": "Page-Footer"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy"
+ },
+ "metadata": {
+  "gpu_type": "A100-80GB",
+  "gpu_seconds": 6.336454995625,
+  "startup_gpu_seconds": 219.920664056,
+  "is_cold_start": true,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 916.0007593749324,
+  "warm_batch_wall_seconds": 608.29967958,
+  "item_execution_seconds": null,
+  "effective_compute_seconds_per_item": 6.336454995625,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "cf09d9012bf5497a852e3c7661354f86",
+  "batch_gpu_seconds": 608.29967958,
+  "batch_size": 96,
+  "batch_unique_documents": 93,
+  "batch_distinct_prompts": 2,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 6.336454995625,
+  "gpu_rate_usd_per_second": 0.000694
+ },
+ "raw_response": {
+  "prompt_label": "ocr_layout (chandra OCR_LAYOUT_PROMPT)"
+ }
+}

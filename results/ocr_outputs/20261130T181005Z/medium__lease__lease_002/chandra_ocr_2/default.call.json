@@ -1,0 +1,415 @@
+{
+ "engine": "chandra_ocr_2",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/medium/lease/lease_002.png",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "OCR this image to HTML, arranged as layout blocks.  Each layout block should be a div with the data-bbox attribute representing the bounding box of the block in x0 y0 x1 y1 format.  Bboxes are normalized 0-1000. The data-label attribute is the label for the block.\n\nUse the following labels:\n- Caption\n- Footnote\n- Equation-Block\n- List-Group\n- Page-Header\n- Page-Footer\n- Image\n- Section-Header\n- Table\n- Text\n- Complex-Block\n- Code-Block\n- Form\n- Table-Of-Contents\n- Figure\n- Chemical-Block\n- Diagram\n- Bibliography\n- Blank-Page\n\nOnly use these tags ['math', 'br', 'i', 'b', 'u', 'del', 'sup', 'sub', 'table', 'tr', 'td', 'p', 'th', 'div', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'ul', 'ol', 'li', 'input', 'a', 'span', 'img', 'hr', 'tbody', 'small', 'caption', 'strong', 'thead', 'big', 'code', 'chem'], and these attributes ['class', 'colspan', 'rowspan', 'display', 'checked', 'type', 'border', 'value', 'style', 'href', 'alt', 'align', 'data-bbox', 'data-label'].\n\nGuidelines:\n* Inline math: Surround math with <math>...</math> tags. Math expressions should be rendered in KaTeX-compatible LaTeX. Use display for block math.\n* Tables: Use colspan and rowspan attributes to match table structure.\n* Formatting: Maintain consistent formatting with the image, including spacing, indentation, subscripts/superscripts, and special characters.\n* Images: Include a description of any images in the alt attribute of an <img> tag. Do not fill out the src property. Describe in detail inside the div tag. Also convert charts to high fidelity data, and convert diagrams to mermaid.\n* Forms: Mark checkboxes and radio buttons properly.\n* Text: join lines together properly into paragraphs using <p>...</p> tags.  Use <br> tags for line breaks within paragraphs, but only when absolutely necessary to maintain meaning.\n* Chemistry: Use <chem>...</chem> tags for chemical formulas with reactive SMILES.\n* Lists: Preserve indents and proper list markers.\n* Use the simplest possible HTML structure that accurately represents the content of the block.\n* Make sure the text is accurate and easy for a human to read and interpret.  Reading order should be correct and natural.",
+ "sent": {
+  "source": "app built-in default prompt (ocr_layout (chandra OCR_LAYOUT_PROMPT))",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "datalab-to/chandra-ocr-2@af93b47dba1b chandra-ocr==0.2.0 InferenceManager(vllm) ocr_layout headers_footers=True, vllm==0.17.0 bf16 ctx=18000 max_tokens=12384 workers=96",
+ "latency_seconds": 916.0007593749324,
+ "cost_per_page": 0.0043974997669637495,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "## CALIFORNIA COMMERCIAL LEASE AGREEMENT\n\nThis Lease Agreement made the 2025-05-11, by and between Jackie Gerhold [name of lessor], of 653 Woodside Road [street address], State of California, hereinafter referred to as \"Lessor\", and Lemke Inc [name of lessee], of 152 Letitia Landing [street address], State of California, hereinafter referred to as \"Lessee\", collectively referred to herein as the \"Parties\", agree as follows:\n\n### 1. DESCRIPTION OF LEASED PREMISES:\n\nThe Lessor agrees to lease to the Lessee the following described 9388 square feet (SF) of Office Space located at 17803 Gorchany Throughway [street address], State of California.\n\n### 2. TERM OF LEASE:\n\nThe term of this Lease shall be for a period of 2 year(s) 10 month(s) commencing on the 11 day of May 2025 day of May 2025, and expiring at Midnight on the 11 day of March 2028 day of March 2028. (\"Initial Term\")\n\n### 3. BASE RENT:\n\nThe net monthly payment shall be 34.00 dollars (\\$3400) per month. A security deposit of 2089 dollars (\\$2089) is required. payable monthly with the first payment due upon the is required. payable monthly with the first payment due upon the commencement of the Lease and each monthly installment payable thereafter on the 1st day of each month\n\n### 4. Options to Renew (Check one):\n\n- Lessee may not renew the Lease.\n- The Lessee may have the right to renew the Lease with a total of \\_\\_\\_\\_ renewal period(s) with each term being \\_\\_\\_\\_ year(s) \\_\\_\\_\\_ month(s) which may be exercised by giving written notice to Lessor no less than 60 days prior to the expiration of the Lease or renewal period.\n\nPrepared using zipForm® software\n\nPage 5 of 8",
+ "structured_output": {
+  "html": "<h2>CALIFORNIA COMMERCIAL LEASE AGREEMENT</h2><p>This Lease Agreement made the <u>2025-05-11</u>, by and between <u>Jackie Gerhold</u> [name of lessor], of <u>653 Woodside Road</u> [street address], State of <u>California</u>, hereinafter referred to as \"Lessor\", and <u>Lemke Inc</u> [name of lessee], of <u>152 Letitia Landing</u> [street address], State of <u>California</u>, hereinafter referred to as \"Lessee\", collectively referred to herein as the \"Parties\", agree as follows:</p><h3>1. DESCRIPTION OF LEASED PREMISES:</h3><p>The Lessor agrees to lease to the Lessee the following described <u>9388</u> square feet (SF) of <u>Office Space</u> located at <u>17803 Gorchany Throughway</u> [street address], State of California.</p><h3>2. TERM OF LEASE:</h3><p>The term of this Lease shall be for a period of <u>2</u> year(s) <u>10</u> month(s) commencing on the <u>11</u> day of <u>May 2025</u> day of <u>May 2025</u>, and expiring at Midnight on the <u>11</u> day of <u>March 2028</u> day of <u>March 2028</u>. (\"Initial Term\")</p><h3>3. BASE RENT:</h3><p>The net monthly payment shall be <u>34.00</u> dollars ($3400) per month. A security deposit of <u>2089</u> dollars ($2089) is required. payable monthly with the first payment due upon the is required. payable monthly with the first payment due upon the commencement of the Lease and each monthly installment payable thereafter on the 1st day of each month</p><h3>4. Options to Renew (Check one):</h3><ul style=\"list-style-type: none;\"><li><input checked=\"\" type=\"checkbox\"/> Lessee may not renew the Lease.</li><li><input checked=\"\" type=\"checkbox\"/> The Lessee may have the right to renew the Lease with a total of ____ renewal period(s) with each term being ____ year(s) ____ month(s) which may be exercised by giving written notice to Lessor no less than 60 days prior to the expiration of the Lease or renewal period.</li></ul><p>Prepared using zipForm® software</p><p>Page 5 of 8</p>",
+  "layout_blocks": [
+   {
+    "label": "Section-Header",
+    "order": 0,
+    "bbox": [
+     0.2795918367346939,
+     0.11059907834101383,
+     0.7158163265306122,
+     0.12857142857142856
+    ],
+    "bbox_px": [
+     548,
+     240,
+     1403,
+     279
+    ],
+    "content": "<h2>CALIFORNIA COMMERCIAL LEASE AGREEMENT</h2>"
+   },
+   {
+    "label": "Text",
+    "order": 1,
+    "bbox": [
+     0.07857142857142857,
+     0.16774193548387098,
+     0.9229591836734694,
+     0.27880184331797236
+    ],
+    "bbox_px": [
+     154,
+     364,
+     1809,
+     605
+    ],
+    "content": "<p>This Lease Agreement made the <u>2025-05-11</u>, by and between <u>Jackie Gerhold</u> [name of lessor], of <u>653 Woodside Road</u> [street address], State of <u>California</u>, hereinafter referred to as \"Lessor\", and <u>Lemke Inc</u> [name of lessee], of <u>152 Letitia Landing</u> [street address], State of <u>California</u>, hereinafter referred to as \"Lessee\", collectively referred to herein as the \"Parties\", agree as follows:</p>"
+   },
+   {
+    "label": "Section-Header",
+    "order": 2,
+    "bbox": [
+     0.07959183673469387,
+     0.30368663594470047,
+     0.4035714285714286,
+     0.31981566820276497
+    ],
+    "bbox_px": [
+     156,
+     659,
+     791,
+     694
+    ],
+    "content": "<h3>1. DESCRIPTION OF LEASED PREMISES:</h3>"
+   },
+   {
+    "label": "Text",
+    "order": 3,
+    "bbox": [
+     0.07857142857142857,
+     0.3345622119815668,
+     0.914795918367347,
+     0.3986175115207373
+    ],
+    "bbox_px": [
+     154,
+     726,
+     1793,
+     865
+    ],
+    "content": "<p>The Lessor agrees to lease to the Lessee the following described <u>9388</u> square feet (SF) of <u>Office Space</u> located at <u>17803 Gorchany Throughway</u> [street address], State of California.</p>"
+   },
+   {
+    "label": "Section-Header",
+    "order": 4,
+    "bbox": [
+     0.07959183673469387,
+     0.423963133640553,
+     0.23979591836734693,
+     0.4396313364055299
+    ],
+    "bbox_px": [
+     156,
+     920,
+     470,
+     954
+    ],
+    "content": "<h3>2. TERM OF LEASE:</h3>"
+   },
+   {
+    "label": "Text",
+    "order": 5,
+    "bbox": [
+     0.07959183673469387,
+     0.4576036866359447,
+     0.8586734693877551,
+     0.5529953917050692
+    ],
+    "bbox_px": [
+     156,
+     993,
+     1683,
+     1200
+    ],
+    "content": "<p>The term of this Lease shall be for a period of <u>2</u> year(s) <u>10</u> month(s) commencing on the <u>11</u> day of <u>May 2025</u> day of <u>May 2025</u>, and expiring at Midnight on the <u>11</u> day of <u>March 2028</u> day of <u>March 2028</u>. (\"Initial Term\")</p>"
+   },
+   {
+    "label": "Section-Header",
+    "order": 6,
+    "bbox": [
+     0.07959183673469387,
+     0.5769585253456221,
+     0.2,
+     0.5935483870967742
+    ],
+    "bbox_px": [
+     156,
+     1252,
+     392,
+     1288
+    ],
+    "content": "<h3>3. BASE RENT:</h3>"
+   },
+   {
+    "label": "Text",
+    "order": 7,
+    "bbox": [
+     0.07959183673469387,
+     0.6087557603686636,
+     0.925,
+     0.6728110599078341
+    ],
+    "bbox_px": [
+     156,
+     1321,
+     1813,
+     1460
+    ],
+    "content": "<p>The net monthly payment shall be <u>34.00</u> dollars ($3400) per month. A security deposit of <u>2089</u> dollars ($2089) is required. payable monthly with the first payment due upon the is required. payable monthly with the first payment due upon the commencement of the Lease and each monthly installment payable thereafter on the 1st day of each month</p>"
+   },
+   {
+    "label": "Section-Header",
+    "order": 8,
+    "bbox": [
+     0.07959183673469387,
+     0.6986175115207374,
+     0.34285714285714286,
+     0.716589861751152
+    ],
+    "bbox_px": [
+     156,
+     1516,
+     672,
+     1555
+    ],
+    "content": "<h3>4. Options to Renew (Check one):</h3>"
+   },
+   {
+    "label": "List-Group",
+    "order": 9,
+    "bbox": [
+     0.07959183673469387,
+     0.7285714285714285,
+     0.9188775510204081,
+     0.8138248847926267
+    ],
+    "bbox_px": [
+     156,
+     1581,
+     1801,
+     1766
+    ],
+    "content": "<ul style=\"list-style-type: none;\"><li><input checked=\"\" type=\"checkbox\"/> Lessee may not renew the Lease.</li><li><input checked=\"\" type=\"checkbox\"/> The Lessee may have the right to renew the Lease with a total of ____ renewal period(s) with each term being ____ year(s) ____ month(s) which may be exercised by giving written notice to Lessor no less than 60 days prior to the expiration of the Lease or renewal period.</li></ul>"
+   },
+   {
+    "label": "Page-Footer",
+    "order": 10,
+    "bbox": [
+     0.07959183673469387,
+     0.8746543778801843,
+     0.2729591836734694,
+     0.8875576036866359
+    ],
+    "bbox_px": [
+     156,
+     1898,
+     535,
+     1926
+    ],
+    "content": "<p>Prepared using zipForm® software</p>"
+   },
+   {
+    "label": "Page-Footer",
+    "order": 11,
+    "bbox": [
+     0.8336734693877551,
+     0.9368663594470046,
+     0.9086734693877551,
+     0.9516129032258065
+    ],
+    "bbox_px": [
+     1634,
+     2033,
+     1781,
+     2065
+    ],
+    "content": "<p>Page 5 of 8</p>"
+   }
+  ],
+  "raw_model_output": "<div data-bbox=\"280 111 716 129\" data-label=\"Section-Header\"><h2>CALIFORNIA COMMERCIAL LEASE AGREEMENT</h2></div><div data-bbox=\"79 168 923 279\" data-label=\"Text\"><p>This Lease Agreement made the <u>2025-05-11</u>, by and between <u>Jackie Gerhold</u> [name of lessor], of <u>653 Woodside Road</u> [street address], State of <u>California</u>, hereinafter referred to as \"Lessor\", and <u>Lemke Inc</u> [name of lessee], of <u>152 Letitia Landing</u> [street address], State of <u>California</u>, hereinafter referred to as \"Lessee\", collectively referred to herein as the \"Parties\", agree as follows:</p></div><div data-bbox=\"80 304 404 320\" data-label=\"Section-Header\"><h3>1. DESCRIPTION OF LEASED PREMISES:</h3></div><div data-bbox=\"79 335 915 399\" data-label=\"Text\"><p>The Lessor agrees to lease to the Lessee the following described <u>9388</u> square feet (SF) of <u>Office Space</u> located at <u>17803 Gorchany Throughway</u> [street address], State of California.</p></div><div data-bbox=\"80 424 240 440\" data-label=\"Section-Header\"><h3>2. TERM OF LEASE:</h3></div><div data-bbox=\"80 458 859 553\" data-label=\"Text\"><p>The term of this Lease shall be for a period of <u>2</u> year(s) <u>10</u> month(s) commencing on the <u>11</u> day of <u>May 2025</u> day of <u>May 2025</u>, and expiring at Midnight on the <u>11</u> day of <u>March 2028</u> day of <u>March 2028</u>. (\"Initial Term\")</p></div><div data-bbox=\"80 577 200 594\" data-label=\"Section-Header\"><h3>3. BASE RENT:</h3></div><div data-bbox=\"80 609 925 673\" data-label=\"Text\"><p>The net monthly payment shall be <u>34.00</u> dollars ($3400) per month. A security deposit of <u>2089</u> dollars ($2089) is required. payable monthly with the first payment due upon the is required. payable monthly with the first payment due upon the commencement of the Lease and each monthly installment payable thereafter on the 1st day of each month</p></div><div data-bbox=\"80 699 343 717\" data-label=\"Section-Header\"><h3>4. Options to Renew (Check one):</h3></div><div data-bbox=\"80 729 919 814\" data-label=\"List-Group\"><ul style=\"list-style-type: none;\"><li><input checked=\"\" type=\"checkbox\"/> Lessee may not renew the Lease.</li><li><input checked=\"\" type=\"checkbox\"/> The Lessee may have the right to renew the Lease with a total of ____ renewal period(s) with each term being ____ year(s) ____ month(s) which may be exercised by giving written notice to Lessor no less than 60 days prior to the expiration of the Lease or renewal period.</li></ul></div><div data-bbox=\"80 875 273 888\" data-label=\"Page-Footer\"><p>Prepared using zipForm® software</p></div><div data-bbox=\"834 937 909 952\" data-label=\"Page-Footer\"><p>Page 5 of 8</p></div>",
+  "generation": {
+   "finish_reason": null,
+   "finish_reason_note": "not exposed by chandra generate_vllm",
+   "completion_tokens": 973,
+   "max_tokens": 12384,
+   "max_model_len": 18000,
+   "visual_tokens_estimate": 4148,
+   "effective_cap_estimate": 12384,
+   "possible_truncation": false,
+   "error": false,
+   "client_retry_policy": "chandra generate_vllm: up to MAX_VLLM_RETRIES=6 retries on error or detected repetition; retry temperature min(0.2*(n+1), 0.8), top_p 0.95"
+  },
+  "preprocessing": {
+   "exif_transpose": true,
+   "chandra_load_image": "short side upsampled to 1536 px when either side < 1536",
+   "original_size": [
+    1960,
+    2170
+   ],
+   "loaded_size": [
+    1960,
+    2170
+   ],
+   "client_resize": "chandra scale_to_fit (<=6,291,456 px, 28 px grid); bboxes are 0-1000 page-relative, mapped by chandra parse_layout to loaded-image pixels"
+  },
+  "render_options": {
+   "include_headers_footers": true,
+   "include_images": true
+  },
+  "text_regions": [
+   {
+    "text": "CALIFORNIA COMMERCIAL LEASE AGREEMENT",
+    "bbox": [
+     0.2795918367346939,
+     0.11059907834101383,
+     0.7158163265306122,
+     0.12857142857142856
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "This Lease Agreement made the 2025-05-11 , by and between Jackie Gerhold [name of lessor], of 653 Woodside Road [street address], State of California , hereinafter referred to as \"Lessor\", and Lemke Inc [name of lessee], of 152 Letitia Landing [street address], State of California , hereinafter referred to as \"Lessee\", collectively referred to herein as the \"Parties\", agree as follows:",
+    "bbox": [
+     0.07857142857142857,
+     0.16774193548387098,
+     0.9229591836734694,
+     0.27880184331797236
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "1. DESCRIPTION OF LEASED PREMISES:",
+    "bbox": [
+     0.07959183673469387,
+     0.30368663594470047,
+     0.4035714285714286,
+     0.31981566820276497
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "The Lessor agrees to lease to the Lessee the following described 9388 square feet (SF) of Office Space located at 17803 Gorchany Throughway [street address], State of California.",
+    "bbox": [
+     0.07857142857142857,
+     0.3345622119815668,
+     0.914795918367347,
+     0.3986175115207373
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "2. TERM OF LEASE:",
+    "bbox": [
+     0.07959183673469387,
+     0.423963133640553,
+     0.23979591836734693,
+     0.4396313364055299
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "The term of this Lease shall be for a period of 2 year(s) 10 month(s) commencing on the 11 day of May 2025 day of May 2025 , and expiring at Midnight on the 11 day of March 2028 day of March 2028 . (\"Initial Term\")",
+    "bbox": [
+     0.07959183673469387,
+     0.4576036866359447,
+     0.8586734693877551,
+     0.5529953917050692
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "3. BASE RENT:",
+    "bbox": [
+     0.07959183673469387,
+     0.5769585253456221,
+     0.2,
+     0.5935483870967742
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "The net monthly payment shall be 34.00 dollars ($3400) per month. A security deposit of 2089 dollars ($2089) is required. payable monthly with the first payment due upon the is required. payable monthly with the first payment due upon the commencement of the Lease and each monthly installment payable thereafter on the 1st day of each month",
+    "bbox": [
+     0.07959183673469387,
+     0.6087557603686636,
+     0.925,
+     0.6728110599078341
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "4. Options to Renew (Check one):",
+    "bbox": [
+     0.07959183673469387,
+     0.6986175115207374,
+     0.34285714285714286,
+     0.716589861751152
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "Lessee may not renew the Lease. The Lessee may have the right to renew the Lease with a total of ____ renewal period(s) with each term being ____ year(s) ____ month(s) which may be exercised by giving written notice to Lessor no less than 60 days prior to the expiration of the Lease or renewal period.",
+    "bbox": [
+     0.07959183673469387,
+     0.7285714285714285,
+     0.9188775510204081,
+     0.8138248847926267
+    ],
+    "label": "List-Group"
+   },
+   {
+    "text": "Prepared using zipForm® software",
+    "bbox": [
+     0.07959183673469387,
+     0.8746543778801843,
+     0.2729591836734694,
+     0.8875576036866359
+    ],
+    "label": "Page-Footer"
+   },
+   {
+    "text": "Page 5 of 8",
+    "bbox": [
+     0.8336734693877551,
+     0.9368663594470046,
+     0.9086734693877551,
+     0.9516129032258065
+    ],
+    "label": "Page-Footer"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy"
+ },
+ "metadata": {
+  "gpu_type": "A100-80GB",
+  "gpu_seconds": 6.336454995625,
+  "startup_gpu_seconds": 219.920664056,
+  "is_cold_start": true,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 916.0007593749324,
+  "warm_batch_wall_seconds": 608.29967958,
+  "item_execution_seconds": null,
+  "effective_compute_seconds_per_item": 6.336454995625,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "cf09d9012bf5497a852e3c7661354f86",
+  "batch_gpu_seconds": 608.29967958,
+  "batch_size": 96,
+  "batch_unique_documents": 93,
+  "batch_distinct_prompts": 2,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 6.336454995625,
+  "gpu_rate_usd_per_second": 0.000694
+ },
+ "raw_response": {
+  "prompt_label": "ocr_layout (chandra OCR_LAYOUT_PROMPT)"
+ }
+}

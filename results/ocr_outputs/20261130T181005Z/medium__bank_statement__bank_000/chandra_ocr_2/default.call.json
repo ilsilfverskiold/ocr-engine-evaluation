@@ -1,0 +1,538 @@
+{
+ "engine": "chandra_ocr_2",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/medium/bank_statement/bank_000.png",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "OCR this image to HTML, arranged as layout blocks.  Each layout block should be a div with the data-bbox attribute representing the bounding box of the block in x0 y0 x1 y1 format.  Bboxes are normalized 0-1000. The data-label attribute is the label for the block.\n\nUse the following labels:\n- Caption\n- Footnote\n- Equation-Block\n- List-Group\n- Page-Header\n- Page-Footer\n- Image\n- Section-Header\n- Table\n- Text\n- Complex-Block\n- Code-Block\n- Form\n- Table-Of-Contents\n- Figure\n- Chemical-Block\n- Diagram\n- Bibliography\n- Blank-Page\n\nOnly use these tags ['math', 'br', 'i', 'b', 'u', 'del', 'sup', 'sub', 'table', 'tr', 'td', 'p', 'th', 'div', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'ul', 'ol', 'li', 'input', 'a', 'span', 'img', 'hr', 'tbody', 'small', 'caption', 'strong', 'thead', 'big', 'code', 'chem'], and these attributes ['class', 'colspan', 'rowspan', 'display', 'checked', 'type', 'border', 'value', 'style', 'href', 'alt', 'align', 'data-bbox', 'data-label'].\n\nGuidelines:\n* Inline math: Surround math with <math>...</math> tags. Math expressions should be rendered in KaTeX-compatible LaTeX. Use display for block math.\n* Tables: Use colspan and rowspan attributes to match table structure.\n* Formatting: Maintain consistent formatting with the image, including spacing, indentation, subscripts/superscripts, and special characters.\n* Images: Include a description of any images in the alt attribute of an <img> tag. Do not fill out the src property. Describe in detail inside the div tag. Also convert charts to high fidelity data, and convert diagrams to mermaid.\n* Forms: Mark checkboxes and radio buttons properly.\n* Text: join lines together properly into paragraphs using <p>...</p> tags.  Use <br> tags for line breaks within paragraphs, but only when absolutely necessary to maintain meaning.\n* Chemistry: Use <chem>...</chem> tags for chemical formulas with reactive SMILES.\n* Lists: Preserve indents and proper list markers.\n* Use the simplest possible HTML structure that accurately represents the content of the block.\n* Make sure the text is accurate and easy for a human to read and interpret.  Reading order should be correct and natural.",
+ "sent": {
+  "source": "app built-in default prompt (ocr_layout (chandra OCR_LAYOUT_PROMPT))",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "datalab-to/chandra-ocr-2@af93b47dba1b chandra-ocr==0.2.0 InferenceManager(vllm) ocr_layout headers_footers=True, vllm==0.17.0 bf16 ctx=18000 max_tokens=12384 workers=96",
+ "latency_seconds": 916.0007593749324,
+ "cost_per_page": 0.0043974997669637495,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "**Account Overview**\n\n<table border=\"1\">\n<thead>\n<tr>\n<th></th>\n<th>Beginning of Period Value</th>\n<th>Current Period</th>\n<th>YTD Period</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Account Transfers Out</td>\n<td></td>\n<td>$637,990.00</td>\n<td>$776,199.00</td>\n</tr>\n<tr>\n<td>Dividends</td>\n<td></td>\n<td>$0.00</td>\n<td>-$73,579.95</td>\n</tr>\n<tr>\n<td>Aggregate Portfolio Movement</td>\n<td></td>\n<td>$0.00</td>\n<td>$14,691.25</td>\n</tr>\n<tr>\n<td>Additional Deposits</td>\n<td></td>\n<td>-$25,497.13</td>\n<td>-$217,594.40</td>\n</tr>\n<tr>\n<td>Performance Fees</td>\n<td></td>\n<td>$70,374.61</td>\n<td>$89,254.60</td>\n</tr>\n<tr>\n<td>Capital Appreciation</td>\n<td></td>\n<td>-$9,514.72</td>\n<td>-$50,150.55</td>\n</tr>\n<tr>\n<td>Other</td>\n<td></td>\n<td>$34,310.90</td>\n<td>$123,685.00</td>\n</tr>\n<tr>\n<td><b>ENDING ACCOUNT VALUE</b></td>\n<td></td>\n<td><b>$706,538.11</b></td>\n<td><b>$634,902.90</b></td>\n</tr>\n</tbody>\n</table>\n\n<sup>1</sup> Net Change in Portfolio is the difference between the ending account value and beginning account value after activity.\n\n<table border=\"1\">\n<thead>\n<tr>\n<th>ETF</th>\n<th>Traded As</th>\n<th>EOD Price</th>\n<th>YTD Price Change</th>\n<th>Avg. Daily Volume</th>\n<th>One Day Change</th>\n<th>Classification</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Technology Select Sector SPDR Fund</td>\n<td>XLK</td>\n<td>234.47</td>\n<td>0.2265</td>\n<td>4015302</td>\n<td>-0.0127</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard Information Technology ETF</td>\n<td>VGT</td>\n<td>627.57</td>\n<td>0.305</td>\n<td>453405</td>\n<td>-0.0125</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>SPDR S&amp;P 500 ETF Trust</td>\n<td>SPY</td>\n<td>588.22</td>\n<td>0.2534</td>\n<td>46003064</td>\n<td>-0.0114</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard Growth ETF</td>\n<td>VUG</td>\n<td>414.19</td>\n<td>0.339</td>\n<td>1145739</td>\n<td>-0.0126</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Invesco QQQ Trust Series I</td>\n<td>QQQ</td>\n<td>515.61</td>\n<td>0.2665</td>\n<td>29009270</td>\n<td>-0.0133</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>iShares Core S&amp;P 500 ETF</td>\n<td>IVV</td>\n<td>590.98</td>\n<td>0.2542</td>\n<td>5875330</td>\n<td>-0.011</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard Total International Stock ETF</td>\n<td>VXUS</td>\n<td>59</td>\n<td>0.052</td>\n<td>3544059</td>\n<td>-0.0067</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard FTSE Emerging Markets ETF</td>\n<td>VWO</td>\n<td>44.11</td>\n<td>0.1076</td>\n<td>8214263</td>\n<td>-0.0088</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>iShares Core MSCI Emerging Markets ETF</td>\n<td>IEMG</td>\n<td>52.31</td>\n<td>0.0667</td>\n<td>9449047</td>\n<td>-0.0082</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>iShares Core S&amp;P Mid-Cap ETF</td>\n<td>IJH</td>\n<td>62.17</td>\n<td>0.1366</td>\n<td>7659450</td>\n<td>-0.007</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard Total Stock Market ETF</td>\n<td>VTI</td>\n<td>290.82</td>\n<td>0.2424</td>\n<td>3046583</td>\n<td>-0.0111</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>iShares Core MSCI EAFE ETF</td>\n<td>IEFA</td>\n<td>70.32</td>\n<td>0.0332</td>\n<td>8199248</td>\n<td>-0.0066</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard Value ETF</td>\n<td>VTV</td>\n<td>168.94</td>\n<td>0.1571</td>\n<td>1827734</td>\n<td>-0.0101</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard S&amp;P 500 ETF</td>\n<td>VOO</td>\n<td>540.99</td>\n<td>0.2548</td>\n<td>5594505</td>\n<td>-0.0111</td>\n<td>Equity</td>\n</tr>\n</tbody>\n</table>\n\n**Account statement as of Apr 2020 - Nov 2020**\n\n**Your Representative**\n\n**Your Financial Consultant: Dr. Gregory Frami**  \n ID: jUefATevv  \n 212 Beier Walks North Richland Hills Kentucky, 18382-7941\n\n**Contact Information**  \n Business: 663 999-5583\n\n**Your Account Information**\n\n**DIVIDEND REINVESTMENT PREFERENCES**\n\nAutomatically apply dividends toward new share acquisitions:  \n Allow partial share ownership for investments:\n\n**Daily Balances**\n\n<table border=\"1\">\n<thead>\n<tr>\n<th>Date</th>\n<th>Amount</th>\n<th>Date</th>\n<th>Amount</th>\n<th>Date</th>\n<th>Amount</th>\n<th>Date</th>\n<th>Amount</th>\n<th>YES</th>\n<th>NO</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>2023-12-30</td>\n<td>$707,126.00</td>\n<td>2023-12-22</td>\n<td>$706,373.00</td>\n<td>2023-12-14</td>\n<td>$707,309.00</td>\n<td>2023-12-06</td>\n<td>$708,831.00</td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2023-12-29</td>\n<td>$707,431.00</td>\n<td>2023-12-21</td>\n<td>$706,832.00</td>\n<td>2023-12-13</td>\n<td>$707,955.00</td>\n<td>2023-12-05</td>\n<td>$709,301.00</td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2023-12-28</td>\n<td>$701,554.00</td>\n<td>2023-12-20</td>\n<td>$706,666.00</td>\n<td>2023-12-12</td>\n<td>$708,475.00</td>\n<td>2023-12-02</td>\n<td>$709,798.00</td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2023-12-27</td>\n<td>$706,159.00</td>\n<td>2023-12-19</td>\n<td>$707,119.00</td>\n<td>2023-12-09</td>\n<td>$709,146.00</td>\n<td>2023-12-01</td>\n<td>$709,311.00</td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2023-12-26</td>\n<td>$705,795.00</td>\n<td>2023-12-16</td>\n<td>$706,759.00</td>\n<td>2023-12-08</td>\n<td>$709,423.00</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2023-12-23</td>\n<td>$706,412.00</td>\n<td>2023-12-15</td>\n<td>$706,899.00</td>\n<td>2023-12-07</td>\n<td>$709,066.00</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n</tbody>\n</table>\n\nGet your statements online\n\n![Download on the App Store logo](e3454abf913d5971f76c7d166e43a000_15_img.webp)\n![GET IT ON Google Play logo](e3454abf913d5971f76c7d166e43a000_16_img.webp)",
+ "structured_output": {
+  "html": "\n<p><b>Account Overview</b></p>\n\n<table border=\"1\">\n<thead>\n<tr>\n<th></th>\n<th>Beginning of Period Value</th>\n<th>Current Period</th>\n<th>YTD Period</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Account Transfers Out</td>\n<td></td>\n<td>$637,990.00</td>\n<td>$776,199.00</td>\n</tr>\n<tr>\n<td>Dividends</td>\n<td></td>\n<td>$0.00</td>\n<td>-$73,579.95</td>\n</tr>\n<tr>\n<td>Aggregate Portfolio Movement</td>\n<td></td>\n<td>$0.00</td>\n<td>$14,691.25</td>\n</tr>\n<tr>\n<td>Additional Deposits</td>\n<td></td>\n<td>-$25,497.13</td>\n<td>-$217,594.40</td>\n</tr>\n<tr>\n<td>Performance Fees</td>\n<td></td>\n<td>$70,374.61</td>\n<td>$89,254.60</td>\n</tr>\n<tr>\n<td>Capital Appreciation</td>\n<td></td>\n<td>-$9,514.72</td>\n<td>-$50,150.55</td>\n</tr>\n<tr>\n<td>Other</td>\n<td></td>\n<td>$34,310.90</td>\n<td>$123,685.00</td>\n</tr>\n<tr>\n<td><b>ENDING ACCOUNT VALUE</b></td>\n<td></td>\n<td><b>$706,538.11</b></td>\n<td><b>$634,902.90</b></td>\n</tr>\n</tbody>\n</table>\n\n<p><small><sup>1</sup> Net Change in Portfolio is the difference between the ending account value and beginning account value after activity.</small></p>\n\n<table border=\"1\">\n<thead>\n<tr>\n<th>ETF</th>\n<th>Traded As</th>\n<th>EOD Price</th>\n<th>YTD Price Change</th>\n<th>Avg. Daily Volume</th>\n<th>One Day Change</th>\n<th>Classification</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Technology Select Sector SPDR Fund</td>\n<td>XLK</td>\n<td>234.47</td>\n<td>0.2265</td>\n<td>4015302</td>\n<td>-0.0127</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard Information Technology ETF</td>\n<td>VGT</td>\n<td>627.57</td>\n<td>0.305</td>\n<td>453405</td>\n<td>-0.0125</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>SPDR S&amp;P 500 ETF Trust</td>\n<td>SPY</td>\n<td>588.22</td>\n<td>0.2534</td>\n<td>46003064</td>\n<td>-0.0114</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard Growth ETF</td>\n<td>VUG</td>\n<td>414.19</td>\n<td>0.339</td>\n<td>1145739</td>\n<td>-0.0126</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Invesco QQQ Trust Series I</td>\n<td>QQQ</td>\n<td>515.61</td>\n<td>0.2665</td>\n<td>29009270</td>\n<td>-0.0133</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>iShares Core S&amp;P 500 ETF</td>\n<td>IVV</td>\n<td>590.98</td>\n<td>0.2542</td>\n<td>5875330</td>\n<td>-0.011</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard Total International Stock ETF</td>\n<td>VXUS</td>\n<td>59</td>\n<td>0.052</td>\n<td>3544059</td>\n<td>-0.0067</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard FTSE Emerging Markets ETF</td>\n<td>VWO</td>\n<td>44.11</td>\n<td>0.1076</td>\n<td>8214263</td>\n<td>-0.0088</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>iShares Core MSCI Emerging Markets ETF</td>\n<td>IEMG</td>\n<td>52.31</td>\n<td>0.0667</td>\n<td>9449047</td>\n<td>-0.0082</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>iShares Core S&amp;P Mid-Cap ETF</td>\n<td>IJH</td>\n<td>62.17</td>\n<td>0.1366</td>\n<td>7659450</td>\n<td>-0.007</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard Total Stock Market ETF</td>\n<td>VTI</td>\n<td>290.82</td>\n<td>0.2424</td>\n<td>3046583</td>\n<td>-0.0111</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>iShares Core MSCI EAFE ETF</td>\n<td>IEFA</td>\n<td>70.32</td>\n<td>0.0332</td>\n<td>8199248</td>\n<td>-0.0066</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard Value ETF</td>\n<td>VTV</td>\n<td>168.94</td>\n<td>0.1571</td>\n<td>1827734</td>\n<td>-0.0101</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard S&amp;P 500 ETF</td>\n<td>VOO</td>\n<td>540.99</td>\n<td>0.2548</td>\n<td>5594505</td>\n<td>-0.0111</td>\n<td>Equity</td>\n</tr>\n</tbody>\n</table>\n\n<p><b>Account statement as of Apr 2020 - Nov 2020</b></p>\n\n<p><b>Your Representative</b></p>\n\n<p><b>Your Financial Consultant: Dr. Gregory Frami</b><br/>\n    ID: jUefATevv<br/>\n    212 Beier Walks North Richland Hills Kentucky, 18382-7941</p>\n\n<p><b>Contact Information</b><br/>\n    Business: 663 999-5583</p>\n\n<p><b>Your Account Information</b></p>\n\n<p><b>DIVIDEND REINVESTMENT PREFERENCES</b></p>\n\n<p>Automatically apply dividends toward new share acquisitions:<br/>\n    Allow partial share ownership for investments:</p>\n\n<p><b>Daily Balances</b></p>\n\n<table border=\"1\">\n<thead>\n<tr>\n<th>Date</th>\n<th>Amount</th>\n<th>Date</th>\n<th>Amount</th>\n<th>Date</th>\n<th>Amount</th>\n<th>Date</th>\n<th>Amount</th>\n<th>YES</th>\n<th>NO</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>2023-12-30</td>\n<td>$707,126.00</td>\n<td>2023-12-22</td>\n<td>$706,373.00</td>\n<td>2023-12-14</td>\n<td>$707,309.00</td>\n<td>2023-12-06</td>\n<td>$708,831.00</td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2023-12-29</td>\n<td>$707,431.00</td>\n<td>2023-12-21</td>\n<td>$706,832.00</td>\n<td>2023-12-13</td>\n<td>$707,955.00</td>\n<td>2023-12-05</td>\n<td>$709,301.00</td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2023-12-28</td>\n<td>$701,554.00</td>\n<td>2023-12-20</td>\n<td>$706,666.00</td>\n<td>2023-12-12</td>\n<td>$708,475.00</td>\n<td>2023-12-02</td>\n<td>$709,798.00</td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2023-12-27</td>\n<td>$706,159.00</td>\n<td>2023-12-19</td>\n<td>$707,119.00</td>\n<td>2023-12-09</td>\n<td>$709,146.00</td>\n<td>2023-12-01</td>\n<td>$709,311.00</td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2023-12-26</td>\n<td>$705,795.00</td>\n<td>2023-12-16</td>\n<td>$706,759.00</td>\n<td>2023-12-08</td>\n<td>$709,423.00</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2023-12-23</td>\n<td>$706,412.00</td>\n<td>2023-12-15</td>\n<td>$706,899.00</td>\n<td>2023-12-07</td>\n<td>$709,066.00</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n</tbody>\n</table>\n\n<p>Get your statements online</p>\n\n<img alt=\"Download on the App Store logo\" src=\"e3454abf913d5971f76c7d166e43a000_15_img.webp\"/>\n\n<img alt=\"GET IT ON Google Play logo\" src=\"e3454abf913d5971f76c7d166e43a000_16_img.webp\"/>\n",
+  "layout_blocks": [
+   {
+    "label": "Section-Header",
+    "order": 0,
+    "bbox": [
+     0.22292250233426705,
+     0.13392857142857142,
+     0.3127917833800187,
+     0.1479341736694678
+    ],
+    "bbox_px": [
+     955,
+     765,
+     1340,
+     845
+    ],
+    "content": "\n<p><b>Account Overview</b></p>\n"
+   },
+   {
+    "label": "Table",
+    "order": 1,
+    "bbox": [
+     0.21988795518207283,
+     0.15896358543417366,
+     0.8099906629318394,
+     0.27293417366946776
+    ],
+    "bbox_px": [
+     942,
+     908,
+     3470,
+     1559
+    ],
+    "content": "\n<table border=\"1\">\n<thead>\n<tr>\n<th></th>\n<th>Beginning of Period Value</th>\n<th>Current Period</th>\n<th>YTD Period</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Account Transfers Out</td>\n<td></td>\n<td>$637,990.00</td>\n<td>$776,199.00</td>\n</tr>\n<tr>\n<td>Dividends</td>\n<td></td>\n<td>$0.00</td>\n<td>-$73,579.95</td>\n</tr>\n<tr>\n<td>Aggregate Portfolio Movement</td>\n<td></td>\n<td>$0.00</td>\n<td>$14,691.25</td>\n</tr>\n<tr>\n<td>Additional Deposits</td>\n<td></td>\n<td>-$25,497.13</td>\n<td>-$217,594.40</td>\n</tr>\n<tr>\n<td>Performance Fees</td>\n<td></td>\n<td>$70,374.61</td>\n<td>$89,254.60</td>\n</tr>\n<tr>\n<td>Capital Appreciation</td>\n<td></td>\n<td>-$9,514.72</td>\n<td>-$50,150.55</td>\n</tr>\n<tr>\n<td>Other</td>\n<td></td>\n<td>$34,310.90</td>\n<td>$123,685.00</td>\n</tr>\n<tr>\n<td><b>ENDING ACCOUNT VALUE</b></td>\n<td></td>\n<td><b>$706,538.11</b></td>\n<td><b>$634,902.90</b></td>\n</tr>\n</tbody>\n</table>\n"
+   },
+   {
+    "label": "Text",
+    "order": 2,
+    "bbox": [
+     0.21988795518207283,
+     0.24789915966386555,
+     0.5518207282913166,
+     0.27293417366946776
+    ],
+    "bbox_px": [
+     942,
+     1416,
+     2364,
+     1559
+    ],
+    "content": "\n<p><small><sup>1</sup> Net Change in Portfolio is the difference between the ending account value and beginning account value after activity.</small></p>\n"
+   },
+   {
+    "label": "Table",
+    "order": 3,
+    "bbox": [
+     0.21685340802987862,
+     0.26295518207282914,
+     0.7969187675070029,
+     0.5288865546218487
+    ],
+    "bbox_px": [
+     929,
+     1502,
+     3414,
+     3021
+    ],
+    "content": "\n<table border=\"1\">\n<thead>\n<tr>\n<th>ETF</th>\n<th>Traded As</th>\n<th>EOD Price</th>\n<th>YTD Price Change</th>\n<th>Avg. Daily Volume</th>\n<th>One Day Change</th>\n<th>Classification</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Technology Select Sector SPDR Fund</td>\n<td>XLK</td>\n<td>234.47</td>\n<td>0.2265</td>\n<td>4015302</td>\n<td>-0.0127</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard Information Technology ETF</td>\n<td>VGT</td>\n<td>627.57</td>\n<td>0.305</td>\n<td>453405</td>\n<td>-0.0125</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>SPDR S&amp;P 500 ETF Trust</td>\n<td>SPY</td>\n<td>588.22</td>\n<td>0.2534</td>\n<td>46003064</td>\n<td>-0.0114</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard Growth ETF</td>\n<td>VUG</td>\n<td>414.19</td>\n<td>0.339</td>\n<td>1145739</td>\n<td>-0.0126</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Invesco QQQ Trust Series I</td>\n<td>QQQ</td>\n<td>515.61</td>\n<td>0.2665</td>\n<td>29009270</td>\n<td>-0.0133</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>iShares Core S&amp;P 500 ETF</td>\n<td>IVV</td>\n<td>590.98</td>\n<td>0.2542</td>\n<td>5875330</td>\n<td>-0.011</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard Total International Stock ETF</td>\n<td>VXUS</td>\n<td>59</td>\n<td>0.052</td>\n<td>3544059</td>\n<td>-0.0067</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard FTSE Emerging Markets ETF</td>\n<td>VWO</td>\n<td>44.11</td>\n<td>0.1076</td>\n<td>8214263</td>\n<td>-0.0088</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>iShares Core MSCI Emerging Markets ETF</td>\n<td>IEMG</td>\n<td>52.31</td>\n<td>0.0667</td>\n<td>9449047</td>\n<td>-0.0082</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>iShares Core S&amp;P Mid-Cap ETF</td>\n<td>IJH</td>\n<td>62.17</td>\n<td>0.1366</td>\n<td>7659450</td>\n<td>-0.007</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard Total Stock Market ETF</td>\n<td>VTI</td>\n<td>290.82</td>\n<td>0.2424</td>\n<td>3046583</td>\n<td>-0.0111</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>iShares Core MSCI EAFE ETF</td>\n<td>IEFA</td>\n<td>70.32</td>\n<td>0.0332</td>\n<td>8199248</td>\n<td>-0.0066</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard Value ETF</td>\n<td>VTV</td>\n<td>168.94</td>\n<td>0.1571</td>\n<td>1827734</td>\n<td>-0.0101</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard S&amp;P 500 ETF</td>\n<td>VOO</td>\n<td>540.99</td>\n<td>0.2548</td>\n<td>5594505</td>\n<td>-0.0111</td>\n<td>Equity</td>\n</tr>\n</tbody>\n</table>\n"
+   },
+   {
+    "label": "Text",
+    "order": 4,
+    "bbox": [
+     0.5557889822595705,
+     0.5288865546218487,
+     0.7609710550887021,
+     0.5509453781512605
+    ],
+    "bbox_px": [
+     2381,
+     3021,
+     3260,
+     3147
+    ],
+    "content": "\n<p><b>Account statement as of Apr 2020 - Nov 2020</b></p>\n"
+   },
+   {
+    "label": "Section-Header",
+    "order": 5,
+    "bbox": [
+     0.2049486461251167,
+     0.5339635854341737,
+     0.29598506069094305,
+     0.5479691876750701
+    ],
+    "bbox_px": [
+     878,
+     3050,
+     1268,
+     3130
+    ],
+    "content": "\n<p><b>Your Representative</b></p>\n"
+   },
+   {
+    "label": "Text",
+    "order": 6,
+    "bbox": [
+     0.19281045751633988,
+     0.5519957983193278,
+     0.4169000933706816,
+     0.59593837535014
+    ],
+    "bbox_px": [
+     826,
+     3153,
+     1786,
+     3404
+    ],
+    "content": "\n<p><b>Your Financial Consultant: Dr. Gregory Frami</b><br/>\n    ID: jUefATevv<br/>\n    212 Beier Walks North Richland Hills Kentucky, 18382-7941</p>\n"
+   },
+   {
+    "label": "Text",
+    "order": 7,
+    "bbox": [
+     0.6718020541549953,
+     0.583858543417367,
+     0.7728758169934641,
+     0.6078431372549019
+    ],
+    "bbox_px": [
+     2878,
+     3335,
+     3311,
+     3472
+    ],
+    "content": "\n<p><b>Contact Information</b><br/>\n    Business: 663 999-5583</p>\n"
+   },
+   {
+    "label": "Section-Header",
+    "order": 8,
+    "bbox": [
+     0.18790849673202614,
+     0.6008403361344538,
+     0.3069561157796452,
+     0.6169467787114846
+    ],
+    "bbox_px": [
+     805,
+     3432,
+     1315,
+     3524
+    ],
+    "content": "\n<p><b>Your Account Information</b></p>\n"
+   },
+   {
+    "label": "Section-Header",
+    "order": 9,
+    "bbox": [
+     0.18090569561157796,
+     0.6158963585434174,
+     0.376984126984127,
+     0.6388305322128851
+    ],
+    "bbox_px": [
+     775,
+     3518,
+     1615,
+     3649
+    ],
+    "content": "\n<p><b>DIVIDEND REINVESTMENT PREFERENCES</b></p>\n"
+   },
+   {
+    "label": "Text",
+    "order": 10,
+    "bbox": [
+     0.17483660130718953,
+     0.6288515406162465,
+     0.41083099906629317,
+     0.6629901960784313
+    ],
+    "bbox_px": [
+     749,
+     3592,
+     1760,
+     3787
+    ],
+    "content": "\n<p>Automatically apply dividends toward new share acquisitions:<br/>\n    Allow partial share ownership for investments:</p>\n"
+   },
+   {
+    "label": "Section-Header",
+    "order": 11,
+    "bbox": [
+     0.17180205415499533,
+     0.6659663865546218,
+     0.24089635854341737,
+     0.6799719887955182
+    ],
+    "bbox_px": [
+     736,
+     3804,
+     1032,
+     3884
+    ],
+    "content": "\n<p><b>Daily Balances</b></p>\n"
+   },
+   {
+    "label": "Table",
+    "order": 12,
+    "bbox": [
+     0.14985994397759103,
+     0.6848739495798319,
+     0.7698412698412699,
+     0.7949929971988795
+    ],
+    "bbox_px": [
+     642,
+     3912,
+     3298,
+     4541
+    ],
+    "content": "\n<table border=\"1\">\n<thead>\n<tr>\n<th>Date</th>\n<th>Amount</th>\n<th>Date</th>\n<th>Amount</th>\n<th>Date</th>\n<th>Amount</th>\n<th>Date</th>\n<th>Amount</th>\n<th>YES</th>\n<th>NO</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>2023-12-30</td>\n<td>$707,126.00</td>\n<td>2023-12-22</td>\n<td>$706,373.00</td>\n<td>2023-12-14</td>\n<td>$707,309.00</td>\n<td>2023-12-06</td>\n<td>$708,831.00</td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2023-12-29</td>\n<td>$707,431.00</td>\n<td>2023-12-21</td>\n<td>$706,832.00</td>\n<td>2023-12-13</td>\n<td>$707,955.00</td>\n<td>2023-12-05</td>\n<td>$709,301.00</td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2023-12-28</td>\n<td>$701,554.00</td>\n<td>2023-12-20</td>\n<td>$706,666.00</td>\n<td>2023-12-12</td>\n<td>$708,475.00</td>\n<td>2023-12-02</td>\n<td>$709,798.00</td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2023-12-27</td>\n<td>$706,159.00</td>\n<td>2023-12-19</td>\n<td>$707,119.00</td>\n<td>2023-12-09</td>\n<td>$709,146.00</td>\n<td>2023-12-01</td>\n<td>$709,311.00</td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2023-12-26</td>\n<td>$705,795.00</td>\n<td>2023-12-16</td>\n<td>$706,759.00</td>\n<td>2023-12-08</td>\n<td>$709,423.00</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2023-12-23</td>\n<td>$706,412.00</td>\n<td>2023-12-15</td>\n<td>$706,899.00</td>\n<td>2023-12-07</td>\n<td>$709,066.00</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n</tbody>\n</table>\n"
+   },
+   {
+    "label": "Text",
+    "order": 13,
+    "bbox": [
+     0.3828197945845005,
+     0.7979691876750701,
+     0.5137721755368814,
+     0.8189775910364145
+    ],
+    "bbox_px": [
+     1640,
+     4558,
+     2201,
+     4678
+    ],
+    "content": "\n<p>Get your statements online</p>\n"
+   },
+   {
+    "label": "Image",
+    "order": 14,
+    "bbox": [
+     0.3587768440709617,
+     0.8209033613445378,
+     0.4339402427637722,
+     0.8448879551820728
+    ],
+    "bbox_px": [
+     1537,
+     4689,
+     1859,
+     4826
+    ],
+    "content": "\n<img alt=\"Download on the App Store logo\"/>\n"
+   },
+   {
+    "label": "Image",
+    "order": 15,
+    "bbox": [
+     0.44281045751633985,
+     0.8279061624649859,
+     0.526844070961718,
+     0.851890756302521
+    ],
+    "bbox_px": [
+     1897,
+     4729,
+     2257,
+     4866
+    ],
+    "content": "\n<img alt=\"GET IT ON Google Play logo\"/>\n"
+   }
+  ],
+  "raw_model_output": "<div data-bbox=\"223 134 313 148\" data-label=\"Section-Header\">\n<p><b>Account Overview</b></p>\n</div>\n<div data-bbox=\"220 159 810 273\" data-label=\"Table\">\n<table border=\"1\">\n<thead>\n<tr>\n<th></th>\n<th>Beginning of Period Value</th>\n<th>Current Period</th>\n<th>YTD Period</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Account Transfers Out</td>\n<td></td>\n<td>$637,990.00</td>\n<td>$776,199.00</td>\n</tr>\n<tr>\n<td>Dividends</td>\n<td></td>\n<td>$0.00</td>\n<td>-$73,579.95</td>\n</tr>\n<tr>\n<td>Aggregate Portfolio Movement</td>\n<td></td>\n<td>$0.00</td>\n<td>$14,691.25</td>\n</tr>\n<tr>\n<td>Additional Deposits</td>\n<td></td>\n<td>-$25,497.13</td>\n<td>-$217,594.40</td>\n</tr>\n<tr>\n<td>Performance Fees</td>\n<td></td>\n<td>$70,374.61</td>\n<td>$89,254.60</td>\n</tr>\n<tr>\n<td>Capital Appreciation</td>\n<td></td>\n<td>-$9,514.72</td>\n<td>-$50,150.55</td>\n</tr>\n<tr>\n<td>Other</td>\n<td></td>\n<td>$34,310.90</td>\n<td>$123,685.00</td>\n</tr>\n<tr>\n<td><b>ENDING ACCOUNT VALUE</b></td>\n<td></td>\n<td><b>$706,538.11</b></td>\n<td><b>$634,902.90</b></td>\n</tr>\n</tbody>\n</table>\n</div>\n<div data-bbox=\"220 248 552 273\" data-label=\"Text\">\n<p><small><sup>1</sup> Net Change in Portfolio is the difference between the ending account value and beginning account value after activity.</small></p>\n</div>\n<div data-bbox=\"217 263 797 529\" data-label=\"Table\">\n<table border=\"1\">\n<thead>\n<tr>\n<th>ETF</th>\n<th>Traded As</th>\n<th>EOD Price</th>\n<th>YTD Price Change</th>\n<th>Avg. Daily Volume</th>\n<th>One Day Change</th>\n<th>Classification</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Technology Select Sector SPDR Fund</td>\n<td>XLK</td>\n<td>234.47</td>\n<td>0.2265</td>\n<td>4015302</td>\n<td>-0.0127</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard Information Technology ETF</td>\n<td>VGT</td>\n<td>627.57</td>\n<td>0.305</td>\n<td>453405</td>\n<td>-0.0125</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>SPDR S&amp;P 500 ETF Trust</td>\n<td>SPY</td>\n<td>588.22</td>\n<td>0.2534</td>\n<td>46003064</td>\n<td>-0.0114</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard Growth ETF</td>\n<td>VUG</td>\n<td>414.19</td>\n<td>0.339</td>\n<td>1145739</td>\n<td>-0.0126</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Invesco QQQ Trust Series I</td>\n<td>QQQ</td>\n<td>515.61</td>\n<td>0.2665</td>\n<td>29009270</td>\n<td>-0.0133</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>iShares Core S&amp;P 500 ETF</td>\n<td>IVV</td>\n<td>590.98</td>\n<td>0.2542</td>\n<td>5875330</td>\n<td>-0.011</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard Total International Stock ETF</td>\n<td>VXUS</td>\n<td>59</td>\n<td>0.052</td>\n<td>3544059</td>\n<td>-0.0067</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard FTSE Emerging Markets ETF</td>\n<td>VWO</td>\n<td>44.11</td>\n<td>0.1076</td>\n<td>8214263</td>\n<td>-0.0088</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>iShares Core MSCI Emerging Markets ETF</td>\n<td>IEMG</td>\n<td>52.31</td>\n<td>0.0667</td>\n<td>9449047</td>\n<td>-0.0082</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>iShares Core S&amp;P Mid-Cap ETF</td>\n<td>IJH</td>\n<td>62.17</td>\n<td>0.1366</td>\n<td>7659450</td>\n<td>-0.007</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard Total Stock Market ETF</td>\n<td>VTI</td>\n<td>290.82</td>\n<td>0.2424</td>\n<td>3046583</td>\n<td>-0.0111</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>iShares Core MSCI EAFE ETF</td>\n<td>IEFA</td>\n<td>70.32</td>\n<td>0.0332</td>\n<td>8199248</td>\n<td>-0.0066</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard Value ETF</td>\n<td>VTV</td>\n<td>168.94</td>\n<td>0.1571</td>\n<td>1827734</td>\n<td>-0.0101</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard S&amp;P 500 ETF</td>\n<td>VOO</td>\n<td>540.99</td>\n<td>0.2548</td>\n<td>5594505</td>\n<td>-0.0111</td>\n<td>Equity</td>\n</tr>\n</tbody>\n</table>\n</div>\n<div data-bbox=\"556 529 761 551\" data-label=\"Text\">\n<p><b>Account statement as of Apr 2020 - Nov 2020</b></p>\n</div>\n<div data-bbox=\"205 534 296 548\" data-label=\"Section-Header\">\n<p><b>Your Representative</b></p>\n</div>\n<div data-bbox=\"193 552 417 596\" data-label=\"Text\">\n<p><b>Your Financial Consultant: Dr. Gregory Frami</b><br/>\n    ID: jUefATevv<br/>\n    212 Beier Walks North Richland Hills Kentucky, 18382-7941</p>\n</div>\n<div data-bbox=\"672 584 773 608\" data-label=\"Text\">\n<p><b>Contact Information</b><br/>\n    Business: 663 999-5583</p>\n</div>\n<div data-bbox=\"188 601 307 617\" data-label=\"Section-Header\">\n<p><b>Your Account Information</b></p>\n</div>\n<div data-bbox=\"181 616 377 639\" data-label=\"Section-Header\">\n<p><b>DIVIDEND REINVESTMENT PREFERENCES</b></p>\n</div>\n<div data-bbox=\"175 629 411 663\" data-label=\"Text\">\n<p>Automatically apply dividends toward new share acquisitions:<br/>\n    Allow partial share ownership for investments:</p>\n</div>\n<div data-bbox=\"172 666 241 680\" data-label=\"Section-Header\">\n<p><b>Daily Balances</b></p>\n</div>\n<div data-bbox=\"150 685 770 795\" data-label=\"Table\">\n<table border=\"1\">\n<thead>\n<tr>\n<th>Date</th>\n<th>Amount</th>\n<th>Date</th>\n<th>Amount</th>\n<th>Date</th>\n<th>Amount</th>\n<th>Date</th>\n<th>Amount</th>\n<th>YES</th>\n<th>NO</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>2023-12-30</td>\n<td>$707,126.00</td>\n<td>2023-12-22</td>\n<td>$706,373.00</td>\n<td>2023-12-14</td>\n<td>$707,309.00</td>\n<td>2023-12-06</td>\n<td>$708,831.00</td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2023-12-29</td>\n<td>$707,431.00</td>\n<td>2023-12-21</td>\n<td>$706,832.00</td>\n<td>2023-12-13</td>\n<td>$707,955.00</td>\n<td>2023-12-05</td>\n<td>$709,301.00</td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2023-12-28</td>\n<td>$701,554.00</td>\n<td>2023-12-20</td>\n<td>$706,666.00</td>\n<td>2023-12-12</td>\n<td>$708,475.00</td>\n<td>2023-12-02</td>\n<td>$709,798.00</td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2023-12-27</td>\n<td>$706,159.00</td>\n<td>2023-12-19</td>\n<td>$707,119.00</td>\n<td>2023-12-09</td>\n<td>$709,146.00</td>\n<td>2023-12-01</td>\n<td>$709,311.00</td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2023-12-26</td>\n<td>$705,795.00</td>\n<td>2023-12-16</td>\n<td>$706,759.00</td>\n<td>2023-12-08</td>\n<td>$709,423.00</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2023-12-23</td>\n<td>$706,412.00</td>\n<td>2023-12-15</td>\n<td>$706,899.00</td>\n<td>2023-12-07</td>\n<td>$709,066.00</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n</tbody>\n</table>\n</div>\n<div data-bbox=\"383 798 514 819\" data-label=\"Text\">\n<p>Get your statements online</p>\n</div>\n<div data-bbox=\"359 821 434 845\" data-label=\"Image\">\n<img alt=\"Download on the App Store logo\"/>\n</div>\n<div data-bbox=\"443 828 527 852\" data-label=\"Image\">\n<img alt=\"GET IT ON Google Play logo\"/>\n</div>",
+  "generation": {
+   "finish_reason": null,
+   "finish_reason_note": "not exposed by chandra generate_vllm",
+   "completion_tokens": 3449,
+   "max_tokens": 12384,
+   "max_model_len": 18000,
+   "visual_tokens_estimate": 6030,
+   "effective_cap_estimate": 11970,
+   "possible_truncation": false,
+   "error": false,
+   "client_retry_policy": "chandra generate_vllm: up to MAX_VLLM_RETRIES=6 retries on error or detected repetition; retry temperature min(0.2*(n+1), 0.8), top_p 0.95"
+  },
+  "preprocessing": {
+   "exif_transpose": true,
+   "chandra_load_image": "short side upsampled to 1536 px when either side < 1536",
+   "original_size": [
+    4284,
+    5712
+   ],
+   "loaded_size": [
+    4284,
+    5712
+   ],
+   "client_resize": "chandra scale_to_fit (<=6,291,456 px, 28 px grid); bboxes are 0-1000 page-relative, mapped by chandra parse_layout to loaded-image pixels"
+  },
+  "render_options": {
+   "include_headers_footers": true,
+   "include_images": true
+  },
+  "tables": [
+   {
+    "html": "<table border=\"1\">\n<thead>\n<tr>\n<th></th>\n<th>Beginning of Period Value</th>\n<th>Current Period</th>\n<th>YTD Period</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Account Transfers Out</td>\n<td></td>\n<td>$637,990.00</td>\n<td>$776,199.00</td>\n</tr>\n<tr>\n<td>Dividends</td>\n<td></td>\n<td>$0.00</td>\n<td>-$73,579.95</td>\n</tr>\n<tr>\n<td>Aggregate Portfolio Movement</td>\n<td></td>\n<td>$0.00</td>\n<td>$14,691.25</td>\n</tr>\n<tr>\n<td>Additional Deposits</td>\n<td></td>\n<td>-$25,497.13</td>\n<td>-$217,594.40</td>\n</tr>\n<tr>\n<td>Performance Fees</td>\n<td></td>\n<td>$70,374.61</td>\n<td>$89,254.60</td>\n</tr>\n<tr>\n<td>Capital Appreciation</td>\n<td></td>\n<td>-$9,514.72</td>\n<td>-$50,150.55</td>\n</tr>\n<tr>\n<td>Other</td>\n<td></td>\n<td>$34,310.90</td>\n<td>$123,685.00</td>\n</tr>\n<tr>\n<td><b>ENDING ACCOUNT VALUE</b></td>\n<td></td>\n<td><b>$706,538.11</b></td>\n<td><b>$634,902.90</b></td>\n</tr>\n</tbody>\n</table>"
+   },
+   {
+    "html": "<table border=\"1\">\n<thead>\n<tr>\n<th>ETF</th>\n<th>Traded As</th>\n<th>EOD Price</th>\n<th>YTD Price Change</th>\n<th>Avg. Daily Volume</th>\n<th>One Day Change</th>\n<th>Classification</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Technology Select Sector SPDR Fund</td>\n<td>XLK</td>\n<td>234.47</td>\n<td>0.2265</td>\n<td>4015302</td>\n<td>-0.0127</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard Information Technology ETF</td>\n<td>VGT</td>\n<td>627.57</td>\n<td>0.305</td>\n<td>453405</td>\n<td>-0.0125</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>SPDR S&amp;P 500 ETF Trust</td>\n<td>SPY</td>\n<td>588.22</td>\n<td>0.2534</td>\n<td>46003064</td>\n<td>-0.0114</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard Growth ETF</td>\n<td>VUG</td>\n<td>414.19</td>\n<td>0.339</td>\n<td>1145739</td>\n<td>-0.0126</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Invesco QQQ Trust Series I</td>\n<td>QQQ</td>\n<td>515.61</td>\n<td>0.2665</td>\n<td>29009270</td>\n<td>-0.0133</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>iShares Core S&amp;P 500 ETF</td>\n<td>IVV</td>\n<td>590.98</td>\n<td>0.2542</td>\n<td>5875330</td>\n<td>-0.011</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard Total International Stock ETF</td>\n<td>VXUS</td>\n<td>59</td>\n<td>0.052</td>\n<td>3544059</td>\n<td>-0.0067</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard FTSE Emerging Markets ETF</td>\n<td>VWO</td>\n<td>44.11</td>\n<td>0.1076</td>\n<td>8214263</td>\n<td>-0.0088</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>iShares Core MSCI Emerging Markets ETF</td>\n<td>IEMG</td>\n<td>52.31</td>\n<td>0.0667</td>\n<td>9449047</td>\n<td>-0.0082</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>iShares Core S&amp;P Mid-Cap ETF</td>\n<td>IJH</td>\n<td>62.17</td>\n<td>0.1366</td>\n<td>7659450</td>\n<td>-0.007</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard Total Stock Market ETF</td>\n<td>VTI</td>\n<td>290.82</td>\n<td>0.2424</td>\n<td>3046583</td>\n<td>-0.0111</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>iShares Core MSCI EAFE ETF</td>\n<td>IEFA</td>\n<td>70.32</td>\n<td>0.0332</td>\n<td>8199248</td>\n<td>-0.0066</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard Value ETF</td>\n<td>VTV</td>\n<td>168.94</td>\n<td>0.1571</td>\n<td>1827734</td>\n<td>-0.0101</td>\n<td>Equity</td>\n</tr>\n<tr>\n<td>Vanguard S&amp;P 500 ETF</td>\n<td>VOO</td>\n<td>540.99</td>\n<td>0.2548</td>\n<td>5594505</td>\n<td>-0.0111</td>\n<td>Equity</td>\n</tr>\n</tbody>\n</table>"
+   },
+   {
+    "html": "<table border=\"1\">\n<thead>\n<tr>\n<th>Date</th>\n<th>Amount</th>\n<th>Date</th>\n<th>Amount</th>\n<th>Date</th>\n<th>Amount</th>\n<th>Date</th>\n<th>Amount</th>\n<th>YES</th>\n<th>NO</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>2023-12-30</td>\n<td>$707,126.00</td>\n<td>2023-12-22</td>\n<td>$706,373.00</td>\n<td>2023-12-14</td>\n<td>$707,309.00</td>\n<td>2023-12-06</td>\n<td>$708,831.00</td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2023-12-29</td>\n<td>$707,431.00</td>\n<td>2023-12-21</td>\n<td>$706,832.00</td>\n<td>2023-12-13</td>\n<td>$707,955.00</td>\n<td>2023-12-05</td>\n<td>$709,301.00</td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2023-12-28</td>\n<td>$701,554.00</td>\n<td>2023-12-20</td>\n<td>$706,666.00</td>\n<td>2023-12-12</td>\n<td>$708,475.00</td>\n<td>2023-12-02</td>\n<td>$709,798.00</td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2023-12-27</td>\n<td>$706,159.00</td>\n<td>2023-12-19</td>\n<td>$707,119.00</td>\n<td>2023-12-09</td>\n<td>$709,146.00</td>\n<td>2023-12-01</td>\n<td>$709,311.00</td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2023-12-26</td>\n<td>$705,795.00</td>\n<td>2023-12-16</td>\n<td>$706,759.00</td>\n<td>2023-12-08</td>\n<td>$709,423.00</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2023-12-23</td>\n<td>$706,412.00</td>\n<td>2023-12-15</td>\n<td>$706,899.00</td>\n<td>2023-12-07</td>\n<td>$709,066.00</td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n</tbody>\n</table>"
+   }
+  ],
+  "text_regions": [
+   {
+    "text": "Account Overview",
+    "bbox": [
+     0.22292250233426705,
+     0.13392857142857142,
+     0.3127917833800187,
+     0.1479341736694678
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "Beginning of Period Value Current Period YTD Period Account Transfers Out $637,990.00 $776,199.00 Dividends $0.00 -$73,579.95 Aggregate Portfolio Movement $0.00 $14,691.25 Additional Deposits -$25,497.13 -$217,594.40 Performance Fees $70,374.61 $89,254.60 Capital Appreciation -$9,514.72 -$50,150.55 Other $34,310.90 $123,685.00 ENDING ACCOUNT VALUE $706,538.11 $634,902.90",
+    "bbox": [
+     0.21988795518207283,
+     0.15896358543417366,
+     0.8099906629318394,
+     0.27293417366946776
+    ],
+    "label": "Table"
+   },
+   {
+    "text": "1 Net Change in Portfolio is the difference between the ending account value and beginning account value after activity.",
+    "bbox": [
+     0.21988795518207283,
+     0.24789915966386555,
+     0.5518207282913166,
+     0.27293417366946776
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "ETF Traded As EOD Price YTD Price Change Avg. Daily Volume One Day Change Classification Technology Select Sector SPDR Fund XLK 234.47 0.2265 4015302 -0.0127 Equity Vanguard Information Technology ETF VGT 627.57 0.305 453405 -0.0125 Equity SPDR S&P 500 ETF Trust SPY 588.22 0.2534 46003064 -0.0114 Equity Vanguard Growth ETF VUG 414.19 0.339 1145739 -0.0126 Equity Invesco QQQ Trust Series I QQQ 515.61 0.2665 29009270 -0.0133 Equity iShares Core S&P 500 ETF IVV 590.98 0.2542 5875330 -0.011 Equity Vanguard Total International Stock ETF VXUS 59 0.052 3544059 -0.0067 Equity Vanguard FTSE Emerging Markets ETF VWO 44.11 0.1076 8214263 -0.0088 Equity iShares Core MSCI Emerging Markets ETF IEMG 52.31 0.0667 9449047 -0.0082 Equity iShares Core S&P Mid-Cap ETF IJH 62.17 0.1366 7659450 -0.007 Equity Vanguard Total Stock Market ETF VTI 290.82 0.2424 3046583 -0.0111 Equity iShares Core MSCI EAFE ETF IEFA 70.32 0.0332 8199248 -0.0066 Equity Vanguard Value ETF VTV 168.94 0.1571 1827734 -0.0101 Equity Vanguard S&P 500 ETF VOO 540.99 0.2548 5594505 -0.0111 Equity",
+    "bbox": [
+     0.21685340802987862,
+     0.26295518207282914,
+     0.7969187675070029,
+     0.5288865546218487
+    ],
+    "label": "Table"
+   },
+   {
+    "text": "Account statement as of Apr 2020 - Nov 2020",
+    "bbox": [
+     0.5557889822595705,
+     0.5288865546218487,
+     0.7609710550887021,
+     0.5509453781512605
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Your Representative",
+    "bbox": [
+     0.2049486461251167,
+     0.5339635854341737,
+     0.29598506069094305,
+     0.5479691876750701
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "Your Financial Consultant: Dr. Gregory Frami ID: jUefATevv 212 Beier Walks North Richland Hills Kentucky, 18382-7941",
+    "bbox": [
+     0.19281045751633988,
+     0.5519957983193278,
+     0.4169000933706816,
+     0.59593837535014
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Contact Information Business: 663 999-5583",
+    "bbox": [
+     0.6718020541549953,
+     0.583858543417367,
+     0.7728758169934641,
+     0.6078431372549019
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Your Account Information",
+    "bbox": [
+     0.18790849673202614,
+     0.6008403361344538,
+     0.3069561157796452,
+     0.6169467787114846
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "DIVIDEND REINVESTMENT PREFERENCES",
+    "bbox": [
+     0.18090569561157796,
+     0.6158963585434174,
+     0.376984126984127,
+     0.6388305322128851
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "Automatically apply dividends toward new share acquisitions: Allow partial share ownership for investments:",
+    "bbox": [
+     0.17483660130718953,
+     0.6288515406162465,
+     0.41083099906629317,
+     0.6629901960784313
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Daily Balances",
+    "bbox": [
+     0.17180205415499533,
+     0.6659663865546218,
+     0.24089635854341737,
+     0.6799719887955182
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "Date Amount Date Amount Date Amount Date Amount YES NO 2023-12-30 $707,126.00 2023-12-22 $706,373.00 2023-12-14 $707,309.00 2023-12-06 $708,831.00 2023-12-29 $707,431.00 2023-12-21 $706,832.00 2023-12-13 $707,955.00 2023-12-05 $709,301.00 2023-12-28 $701,554.00 2023-12-20 $706,666.00 2023-12-12 $708,475.00 2023-12-02 $709,798.00 2023-12-27 $706,159.00 2023-12-19 $707,119.00 2023-12-09 $709,146.00 2023-12-01 $709,311.00 2023-12-26 $705,795.00 2023-12-16 $706,759.00 2023-12-08 $709,423.00 2023-12-23 $706,412.00 2023-12-15 $706,899.00 2023-12-07 $709,066.00",
+    "bbox": [
+     0.14985994397759103,
+     0.6848739495798319,
+     0.7698412698412699,
+     0.7949929971988795
+    ],
+    "label": "Table"
+   },
+   {
+    "text": "Get your statements online",
+    "bbox": [
+     0.3828197945845005,
+     0.7979691876750701,
+     0.5137721755368814,
+     0.8189775910364145
+    ],
+    "label": "Text"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy",
+  "image_blocks": [
+   {
+    "label": "Image",
+    "bbox": [
+     0.3587768440709617,
+     0.8209033613445378,
+     0.4339402427637722,
+     0.8448879551820728
+    ],
+    "content": "\n<img alt=\"Download on the App Store logo\"/>\n",
+    "text": ""
+   },
+   {
+    "label": "Image",
+    "bbox": [
+     0.44281045751633985,
+     0.8279061624649859,
+     0.526844070961718,
+     0.851890756302521
+    ],
+    "content": "\n<img alt=\"GET IT ON Google Play logo\"/>\n",
+    "text": ""
+   }
+  ]
+ },
+ "metadata": {
+  "gpu_type": "A100-80GB",
+  "gpu_seconds": 6.336454995625,
+  "startup_gpu_seconds": 219.920664056,
+  "is_cold_start": true,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 916.0007593749324,
+  "warm_batch_wall_seconds": 608.29967958,
+  "item_execution_seconds": null,
+  "effective_compute_seconds_per_item": 6.336454995625,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "cf09d9012bf5497a852e3c7661354f86",
+  "batch_gpu_seconds": 608.29967958,
+  "batch_size": 96,
+  "batch_unique_documents": 93,
+  "batch_distinct_prompts": 2,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 6.336454995625,
+  "gpu_rate_usd_per_second": 0.000694
+ },
+ "raw_response": {
+  "prompt_label": "ocr_layout (chandra OCR_LAYOUT_PROMPT)"
+ }
+}

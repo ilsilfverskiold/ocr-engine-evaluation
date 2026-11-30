@@ -1,0 +1,676 @@
+{
+ "engine": "deepseek_ocr_2",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/medium/photo_receipt/photo_003.png",
+ "pass_name": "schema",
+ "legs_fed": [
+  "schema"
+ ],
+ "prompt_sent": "Extract the values from this document as JSON conforming exactly to this schema. Use null for fields not present on the page. Output only JSON.\n\nSchema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"Merchant\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Branch\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Address\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Tel\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Document type\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 1 — Description\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 1 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 2 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 3 — Description\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 3 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 4 — Description\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 4 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 5 — Description\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 5 — Quantity\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 5 — @\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 5 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 6 — Description\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 6 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 7 — Description\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 7 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 8 — Description\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 8 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 9 — Description\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 9 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"TOTAL\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Card\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"CHANGE\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"*Non Vat — NET\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"*Non Vat — VAT\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"*Non Vat — TOTAL\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VAT — NET\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VAT — VAT\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VAT — TOTAL\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VAT TOTALS — NET\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VAT TOTALS — VAT\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VAT TOTALS — TOTAL\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VAT NO.\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Cashier\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Transaction details\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Footer\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Customer Care — Email\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Customer Care — Telephone\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    }\n  },\n  \"required\": [\n    \"Merchant\",\n    \"Branch\",\n    \"Address\",\n    \"Tel\",\n    \"Document type\",\n    \"Item 1 — Description\",\n    \"Item 1 — Amount\",\n    \"Item 2 — Amount\",\n    \"Item 3 — Description\",\n    \"Item 3 — Amount\",\n    \"Item 4 — Description\",\n    \"Item 4 — Amount\",\n    \"Item 5 — Description\",\n    \"Item 5 — Quantity\",\n    \"Item 5 — @\",\n    \"Item 5 — Amount\",\n    \"Item 6 — Description\",\n    \"Item 6 — Amount\",\n    \"Item 7 — Description\",\n    \"Item 7 — Amount\",\n    \"Item 8 — Description\",\n    \"Item 8 — Amount\",\n    \"Item 9 — Description\",\n    \"Item 9 — Amount\",\n    \"TOTAL\",\n    \"Card\",\n    \"CHANGE\",\n    \"*Non Vat — NET\",\n    \"*Non Vat — VAT\",\n    \"*Non Vat — TOTAL\",\n    \"VAT — NET\",\n    \"VAT — VAT\",\n    \"VAT — TOTAL\",\n    \"VAT TOTALS — NET\",\n    \"VAT TOTALS — VAT\",\n    \"VAT TOTALS — TOTAL\",\n    \"VAT NO.\",\n    \"Cashier\",\n    \"Transaction details\",\n    \"Footer\",\n    \"Customer Care — Email\",\n    \"Customer Care — Telephone\"\n  ],\n  \"additionalProperties\": false\n}",
+ "sent": {
+  "source": "task prompt",
+  "constraint": "JSON schema passed to the app as response_format",
+  "schema_separately": true
+ },
+ "response_format": "json",
+ "json_schema_sent": true,
+ "json_schema": {
+  "type": "object",
+  "properties": {
+   "Merchant": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Branch": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Address": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Tel": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Document type": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Item 1 — Description": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Item 1 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Item 2 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Item 3 — Description": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Item 3 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Item 4 — Description": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Item 4 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Item 5 — Description": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Item 5 — Quantity": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Item 5 — @": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Item 5 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Item 6 — Description": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Item 6 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Item 7 — Description": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Item 7 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Item 8 — Description": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Item 8 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Item 9 — Description": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Item 9 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "TOTAL": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Card": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "CHANGE": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "*Non Vat — NET": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "*Non Vat — VAT": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "*Non Vat — TOTAL": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VAT — NET": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VAT — VAT": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VAT — TOTAL": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VAT TOTALS — NET": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VAT TOTALS — VAT": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VAT TOTALS — TOTAL": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VAT NO.": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Cashier": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Transaction details": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Footer": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Customer Care — Email": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Customer Care — Telephone": {
+    "type": [
+     "string",
+     "null"
+    ]
+   }
+  },
+  "required": [
+   "Merchant",
+   "Branch",
+   "Address",
+   "Tel",
+   "Document type",
+   "Item 1 — Description",
+   "Item 1 — Amount",
+   "Item 2 — Amount",
+   "Item 3 — Description",
+   "Item 3 — Amount",
+   "Item 4 — Description",
+   "Item 4 — Amount",
+   "Item 5 — Description",
+   "Item 5 — Quantity",
+   "Item 5 — @",
+   "Item 5 — Amount",
+   "Item 6 — Description",
+   "Item 6 — Amount",
+   "Item 7 — Description",
+   "Item 7 — Amount",
+   "Item 8 — Description",
+   "Item 8 — Amount",
+   "Item 9 — Description",
+   "Item 9 — Amount",
+   "TOTAL",
+   "Card",
+   "CHANGE",
+   "*Non Vat — NET",
+   "*Non Vat — VAT",
+   "*Non Vat — TOTAL",
+   "VAT — NET",
+   "VAT — VAT",
+   "VAT — TOTAL",
+   "VAT TOTALS — NET",
+   "VAT TOTALS — VAT",
+   "VAT TOTALS — TOTAL",
+   "VAT NO.",
+   "Cashier",
+   "Transaction details",
+   "Footer",
+   "Customer Care — Email",
+   "Customer Care — Telephone"
+  ],
+  "additionalProperties": false
+ },
+ "model_version": "deepseek-ai/DeepSeek-OCR-2@aaa02f381194 vllm==0.21.0 base1024+<=6x768crops bf16 ngram40/90 max_new_tokens<=7029",
+ "latency_seconds": 336.755680916016,
+ "cost_per_page": 0.0009886317419765627,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "{\"Merchant\":null,\"Branch\":null,\"Address\":null,\"Tel\":null,\"Document type\":null,\"Item 1 — Description\":null,\"Item 1 — Amount\":null,\"Item 2 — Amount\":null,\"Item 3 — Description\":null,\"Item 3 — Amount\":null,\"Item 4 — Description\":null,\"Item 4 — Amount\":null,\"Item 5 — Description\":null,\"Item 5 — Quantity\":null,\"Item 5 — @\":null,\"Item 5 — Amount\":null,\"Item 6 — Description\":null,\"Item 6 — Amount\":null,\"Item 7 — Description\":null,\"Item 7 — Amount\":null,\"Item 8 — Description\":null,\"Item 8 — Amount\":null,\"Item 9 — Description\":null,\"Item 9 — Amount\":null,\"TOTAL\":null,\"Card\":null,\"CHANGE\":null,\"*Non Vat — NET\":null,\"*Non Vat — VAT\":null,\"*Non Vat — TOTAL\":null,\"VAT — NET\":null,\"VAT — VAT\":null,\"VAT — TOTAL\":null,\"VAT TOTALS — NET\":null,\"VAT TOTALS — VAT\":null,\"VAT TOTALS — TOTAL\":null,\"VAT NO.\":null,\"Cashier\":null,\"Transaction details\":null,\"Footer\":null,\"Customer Care — Email\":null\n  ,\"Customer Care — Telephone\":null\n}",
+ "structured_output": {
+  "generation": {
+   "finish_reason": "stop",
+   "eos_emitted": true,
+   "prompt_tokens": 1960,
+   "completion_tokens": 307,
+   "max_tokens_requested": 5624,
+   "max_model_len": 8192,
+   "temperature": 0.0,
+   "ngram": null
+  },
+  "image_size": [
+   1080,
+   1920
+  ],
+  "rendered_prompt": "<image>\nExtract the values from this document as JSON conforming exactly to this schema. Use null for fields not present on the page. Output only JSON.\n\nSchema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"Merchant\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Branch\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Address\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Tel\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Document type\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 1 — Description\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 1 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 2 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 3 — Description\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 3 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 4 — Description\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 4 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 5 — Description\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 5 — Quantity\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 5 — @\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 5 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 6 — Description\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 6 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 7 — Description\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 7 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 8 — Description\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 8 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 9 — Description\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Item 9 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"TOTAL\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Card\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"CHANGE\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"*Non Vat — NET\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"*Non Vat — VAT\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"*Non Vat — TOTAL\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VAT — NET\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VAT — VAT\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VAT — TOTAL\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VAT TOTALS — NET\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VAT TOTALS — VAT\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VAT TOTALS — TOTAL\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VAT NO.\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Cashier\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Transaction details\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Footer\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Customer Care — Email\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Customer Care — Telephone\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    }\n  },\n  \"required\": [\n    \"Merchant\",\n    \"Branch\",\n    \"Address\",\n    \"Tel\",\n    \"Document type\",\n    \"Item 1 — Description\",\n    \"Item 1 — Amount\",\n    \"Item 2 — Amount\",\n    \"Item 3 — Description\",\n    \"Item 3 — Amount\",\n    \"Item 4 — Description\",\n    \"Item 4 — Amount\",\n    \"Item 5 — Description\",\n    \"Item 5 — Quantity\",\n    \"Item 5 — @\",\n    \"Item 5 — Amount\",\n    \"Item 6 — Description\",\n    \"Item 6 — Amount\",\n    \"Item 7 — Description\",\n    \"Item 7 — Amount\",\n    \"Item 8 — Description\",\n    \"Item 8 — Amount\",\n    \"Item 9 — Description\",\n    \"Item 9 — Amount\",\n    \"TOTAL\",\n    \"Card\",\n    \"CHANGE\",\n    \"*Non Vat — NET\",\n    \"*Non Vat — VAT\",\n    \"*Non Vat — TOTAL\",\n    \"VAT — NET\",\n    \"VAT — VAT\",\n    \"VAT — TOTAL\",\n    \"VAT TOTALS — NET\",\n    \"VAT TOTALS — VAT\",\n    \"VAT TOTALS — TOTAL\",\n    \"VAT NO.\",\n    \"Cashier\",\n    \"Transaction details\",\n    \"Footer\",\n    \"Customer Care — Email\",\n    \"Customer Care — Telephone\"\n  ],\n  \"additionalProperties\": false\n}",
+  "response_format_sent": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "extraction",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "Merchant": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Branch": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Address": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Tel": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Document type": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Item 1 — Description": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Item 1 — Amount": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Item 2 — Amount": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Item 3 — Description": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Item 3 — Amount": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Item 4 — Description": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Item 4 — Amount": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Item 5 — Description": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Item 5 — Quantity": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Item 5 — @": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Item 5 — Amount": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Item 6 — Description": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Item 6 — Amount": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Item 7 — Description": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Item 7 — Amount": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Item 8 — Description": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Item 8 — Amount": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Item 9 — Description": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Item 9 — Amount": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "TOTAL": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Card": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "CHANGE": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "*Non Vat — NET": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "*Non Vat — VAT": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "*Non Vat — TOTAL": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "VAT — NET": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "VAT — VAT": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "VAT — TOTAL": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "VAT TOTALS — NET": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "VAT TOTALS — VAT": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "VAT TOTALS — TOTAL": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "VAT NO.": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Cashier": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Transaction details": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Footer": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Customer Care — Email": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Customer Care — Telephone": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "Merchant",
+      "Branch",
+      "Address",
+      "Tel",
+      "Document type",
+      "Item 1 — Description",
+      "Item 1 — Amount",
+      "Item 2 — Amount",
+      "Item 3 — Description",
+      "Item 3 — Amount",
+      "Item 4 — Description",
+      "Item 4 — Amount",
+      "Item 5 — Description",
+      "Item 5 — Quantity",
+      "Item 5 — @",
+      "Item 5 — Amount",
+      "Item 6 — Description",
+      "Item 6 — Amount",
+      "Item 7 — Description",
+      "Item 7 — Amount",
+      "Item 8 — Description",
+      "Item 8 — Amount",
+      "Item 9 — Description",
+      "Item 9 — Amount",
+      "TOTAL",
+      "Card",
+      "CHANGE",
+      "*Non Vat — NET",
+      "*Non Vat — VAT",
+      "*Non Vat — TOTAL",
+      "VAT — NET",
+      "VAT — VAT",
+      "VAT — TOTAL",
+      "VAT TOTALS — NET",
+      "VAT TOTALS — VAT",
+      "VAT TOTALS — TOTAL",
+      "VAT NO.",
+      "Cashier",
+      "Transaction details",
+      "Footer",
+      "Customer Care — Email",
+      "Customer Care — Telephone"
+     ],
+     "additionalProperties": false
+    }
+   }
+  }
+ },
+ "metadata": {
+  "gpu_type": "A10",
+  "gpu_seconds": 3.2308226861979175,
+  "startup_gpu_seconds": 0.0,
+  "is_cold_start": false,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 336.755680916016,
+  "warm_batch_wall_seconds": 310.15897787500006,
+  "item_execution_seconds": 8.359157111000059,
+  "effective_compute_seconds_per_item": 3.2308226861979175,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "926d34bc1b6749f0a78b6990a5cb4aee",
+  "batch_gpu_seconds": 310.15897787500006,
+  "batch_size": 96,
+  "batch_unique_documents": 65,
+  "batch_distinct_prompts": 39,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 3.2308226861979175,
+  "gpu_rate_usd_per_second": 0.000306
+ },
+ "raw_response": {
+  "gpu_seconds": 8.359157111000059,
+  "gpu_type": "A10"
+ }
+}

@@ -1,0 +1,639 @@
+{
+ "engine": "chandra_ocr_2",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/easy/receipt/sroie_001.jpg",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "OCR this image to HTML, arranged as layout blocks.  Each layout block should be a div with the data-bbox attribute representing the bounding box of the block in x0 y0 x1 y1 format.  Bboxes are normalized 0-1000. The data-label attribute is the label for the block.\n\nUse the following labels:\n- Caption\n- Footnote\n- Equation-Block\n- List-Group\n- Page-Header\n- Page-Footer\n- Image\n- Section-Header\n- Table\n- Text\n- Complex-Block\n- Code-Block\n- Form\n- Table-Of-Contents\n- Figure\n- Chemical-Block\n- Diagram\n- Bibliography\n- Blank-Page\n\nOnly use these tags ['math', 'br', 'i', 'b', 'u', 'del', 'sup', 'sub', 'table', 'tr', 'td', 'p', 'th', 'div', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'ul', 'ol', 'li', 'input', 'a', 'span', 'img', 'hr', 'tbody', 'small', 'caption', 'strong', 'thead', 'big', 'code', 'chem'], and these attributes ['class', 'colspan', 'rowspan', 'display', 'checked', 'type', 'border', 'value', 'style', 'href', 'alt', 'align', 'data-bbox', 'data-label'].\n\nGuidelines:\n* Inline math: Surround math with <math>...</math> tags. Math expressions should be rendered in KaTeX-compatible LaTeX. Use display for block math.\n* Tables: Use colspan and rowspan attributes to match table structure.\n* Formatting: Maintain consistent formatting with the image, including spacing, indentation, subscripts/superscripts, and special characters.\n* Images: Include a description of any images in the alt attribute of an <img> tag. Do not fill out the src property. Describe in detail inside the div tag. Also convert charts to high fidelity data, and convert diagrams to mermaid.\n* Forms: Mark checkboxes and radio buttons properly.\n* Text: join lines together properly into paragraphs using <p>...</p> tags.  Use <br> tags for line breaks within paragraphs, but only when absolutely necessary to maintain meaning.\n* Chemistry: Use <chem>...</chem> tags for chemical formulas with reactive SMILES.\n* Lists: Preserve indents and proper list markers.\n* Use the simplest possible HTML structure that accurately represents the content of the block.\n* Make sure the text is accurate and easy for a human to read and interpret.  Reading order should be correct and natural.",
+ "sent": {
+  "source": "app built-in default prompt (ocr_layout (chandra OCR_LAYOUT_PROMPT))",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "datalab-to/chandra-ocr-2@af93b47dba1b chandra-ocr==0.2.0 InferenceManager(vllm) ocr_layout headers_footers=True, vllm==0.17.0 bf16 ctx=18000 max_tokens=12384 workers=96",
+ "latency_seconds": 916.0007593749324,
+ "cost_per_page": 0.0043974997669637495,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "A03038\n\n**PERNIAGAAN ZHENG HUI**\n\nJM0325955-V\n\nNO.59 JALAN PERMAS 9/5\n\nBANDAR BARU PERMAS JAYA\n\n81750 JOHOR BAHRU\n\nTEL : 07-386 7524 FAX : 07-386 3793\n\nGST NO : 000800589824\n\n**SIMPLIFIED TAX INVOICE**\n\nGOGIANT ENGINEERING (M) SDN BHD\n\nReceipt #: CS00082258\n\nSalesperson:\n\nDate: 09/02/2018\n\nCashier: USER\n\nTime: 08:32:00\n\n<table border=\"1\">\n<thead>\n<tr>\n<th>Item</th>\n<th>Qty</th>\n<th>(RM)<br/>RSP</th>\n<th>(RM)<br/>Amount</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>6783</td>\n<td>1809 5</td>\n<td>3.50</td>\n<td>17.50</td>\n</tr>\n<tr>\n<td colspan=\"4\">SR: CERAMIC CAP</td>\n</tr>\n<tr>\n<td>2954</td>\n<td>1809 30</td>\n<td>3.80</td>\n<td>114.00</td>\n</tr>\n<tr>\n<td colspan=\"4\">SR: S/STEEL 1/2\" STREET ELBOW</td>\n</tr>\n<tr>\n<td>1760</td>\n<td>GA 1</td>\n<td>55.00</td>\n<td>55.00</td>\n</tr>\n<tr>\n<td colspan=\"4\">SR: 2.4MM STARWELD RED HEAD TUNGSTEN ROD</td>\n</tr>\n<tr>\n<td>3496</td>\n<td>GA 3</td>\n<td>33.00</td>\n<td>99.00</td>\n</tr>\n<tr>\n<td colspan=\"4\">SR: ESICUT 4\" CUTTING DISC (1BOX)-50PCS</td>\n</tr>\n<tr>\n<td>2460</td>\n<td>GA 2</td>\n<td>43.00</td>\n<td>86.00</td>\n</tr>\n<tr>\n<td colspan=\"4\">SR: WELDRO PICKLING GEL 1KG</td>\n</tr>\n<tr>\n<td>9428</td>\n<td>GB 4</td>\n<td>10.00</td>\n<td>40.00</td>\n</tr>\n<tr>\n<td colspan=\"4\">SR: 13.5\" WELDING GLOVE - GREEN (GS)</td>\n</tr>\n<tr>\n<td colspan=\"2\">TOT QTY: 45</td>\n<td></td>\n<td>411.50</td>\n</tr>\n</tbody>\n</table>\n\n(Excluded GST) Sub Total (RM) : 411.50  \n Discount (RM) : 0.00  \n Total GST (RM) : 24.69  \n**Rounding (RM) : 0.01**  \n**Total (RM) : 436.20**  \n**CASH : 436.20**  \n**Change (RM) : 0.00**\n\n**GST SUMMARY**\n\n<table border=\"1\">\n<thead>\n<tr>\n<th>Tax Code</th>\n<th>%</th>\n<th>Amount</th>\n<th>GST</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>SR</td>\n<td>6</td>\n<td>411.50</td>\n<td>24.69</td>\n</tr>\n<tr>\n<td colspan=\"2\">Total :</td>\n<td>411.50</td>\n<td>24.69</td>\n</tr>\n</tbody>\n</table>\n\nGOODS SOLD ARE NOT RETURNABLE,  \nTHANK YOU.",
+ "structured_output": {
+  "html": "<p>A03038</p><p><b>PERNIAGAAN ZHENG HUI</b></p><p>JM0325955-V</p><p>NO.59 JALAN PERMAS 9/5</p><p>BANDAR BARU PERMAS JAYA</p><p>81750 JOHOR BAHRU</p><p>TEL : 07-386 7524 FAX : 07-386 3793</p><p>GST NO : 000800589824</p><p><b>SIMPLIFIED TAX INVOICE</b></p><p>GOGIANT ENGINEERING (M) SDN BHD</p><p>Receipt #: CS00082258</p><p>Salesperson:</p><p>Date: 09/02/2018</p><p>Cashier: USER</p><p>Time: 08:32:00</p>\n<table border=\"1\">\n<thead>\n<tr>\n<th>Item</th>\n<th>Qty</th>\n<th>(RM)<br/>RSP</th>\n<th>(RM)<br/>Amount</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>6783</td>\n<td>1809 5</td>\n<td>3.50</td>\n<td>17.50</td>\n</tr>\n<tr>\n<td colspan=\"4\">SR: CERAMIC CAP</td>\n</tr>\n<tr>\n<td>2954</td>\n<td>1809 30</td>\n<td>3.80</td>\n<td>114.00</td>\n</tr>\n<tr>\n<td colspan=\"4\">SR: S/STEEL 1/2\" STREET ELBOW</td>\n</tr>\n<tr>\n<td>1760</td>\n<td>GA 1</td>\n<td>55.00</td>\n<td>55.00</td>\n</tr>\n<tr>\n<td colspan=\"4\">SR: 2.4MM STARWELD RED HEAD TUNGSTEN ROD</td>\n</tr>\n<tr>\n<td>3496</td>\n<td>GA 3</td>\n<td>33.00</td>\n<td>99.00</td>\n</tr>\n<tr>\n<td colspan=\"4\">SR: ESICUT 4\" CUTTING DISC (1BOX)-50PCS</td>\n</tr>\n<tr>\n<td>2460</td>\n<td>GA 2</td>\n<td>43.00</td>\n<td>86.00</td>\n</tr>\n<tr>\n<td colspan=\"4\">SR: WELDRO PICKLING GEL 1KG</td>\n</tr>\n<tr>\n<td>9428</td>\n<td>GB 4</td>\n<td>10.00</td>\n<td>40.00</td>\n</tr>\n<tr>\n<td colspan=\"4\">SR: 13.5\" WELDING GLOVE - GREEN (GS)</td>\n</tr>\n<tr>\n<td colspan=\"2\">TOT QTY: 45</td>\n<td></td>\n<td>411.50</td>\n</tr>\n</tbody>\n</table>\n\n<p>(Excluded GST) Sub Total (RM) : 411.50<br/>\n  Discount (RM) : 0.00<br/>\n  Total GST (RM) : 24.69<br/>\n<b>Rounding (RM) : 0.01</b><br/>\n<b>Total (RM) : 436.20</b><br/>\n<b>CASH : 436.20</b><br/>\n<b>Change (RM) : 0.00</b></p>\n<p><b>GST SUMMARY</b></p>\n<table border=\"1\">\n<thead>\n<tr>\n<th>Tax Code</th>\n<th>%</th>\n<th>Amount</th>\n<th>GST</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>SR</td>\n<td>6</td>\n<td>411.50</td>\n<td>24.69</td>\n</tr>\n<tr>\n<td colspan=\"2\">Total :</td>\n<td>411.50</td>\n<td>24.69</td>\n</tr>\n</tbody>\n</table>\n<p>GOODS SOLD ARE NOT RETURNABLE,<br/>THANK YOU.</p>",
+  "layout_blocks": [
+   {
+    "label": "Text",
+    "order": 0,
+    "bbox": [
+     0.5716145833333334,
+     0.1358195211786372,
+     0.6536458333333334,
+     0.15791896869244937
+    ],
+    "bbox_px": [
+     878,
+     295,
+     1004,
+     343
+    ],
+    "content": "<p>A03038</p>"
+   },
+   {
+    "label": "Section-Header",
+    "order": 1,
+    "bbox": [
+     0.388671875,
+     0.17357274401473297,
+     0.6197916666666666,
+     0.1887661141804788
+    ],
+    "bbox_px": [
+     597,
+     377,
+     952,
+     410
+    ],
+    "content": "<p><b>PERNIAGAAN ZHENG HUI</b></p>"
+   },
+   {
+    "label": "Text",
+    "order": 2,
+    "bbox": [
+     0.4576822916666667,
+     0.18968692449355432,
+     0.5494791666666666,
+     0.20257826887661143
+    ],
+    "bbox_px": [
+     703,
+     412,
+     844,
+     440
+    ],
+    "content": "<p>JM0325955-V</p>"
+   },
+   {
+    "label": "Text",
+    "order": 3,
+    "bbox": [
+     0.4147135416666667,
+     0.20257826887661143,
+     0.5904947916666666,
+     0.21593001841620627
+    ],
+    "bbox_px": [
+     637,
+     440,
+     907,
+     469
+    ],
+    "content": "<p>NO.59 JALAN PERMAS 9/5</p>"
+   },
+   {
+    "label": "Text",
+    "order": 4,
+    "bbox": [
+     0.4016927083333333,
+     0.21593001841620627,
+     0.603515625,
+     0.22882136279926335
+    ],
+    "bbox_px": [
+     617,
+     469,
+     927,
+     497
+    ],
+    "content": "<p>BANDAR BARU PERMAS JAYA</p>"
+   },
+   {
+    "label": "Text",
+    "order": 5,
+    "bbox": [
+     0.4283854166666667,
+     0.22882136279926335,
+     0.5768229166666666,
+     0.24171270718232044
+    ],
+    "bbox_px": [
+     658,
+     497,
+     886,
+     525
+    ],
+    "content": "<p>81750 JOHOR BAHRU</p>"
+   },
+   {
+    "label": "Text",
+    "order": 6,
+    "bbox": [
+     0.388671875,
+     0.24171270718232044,
+     0.6399739583333334,
+     0.2546040515653775
+    ],
+    "bbox_px": [
+     597,
+     525,
+     983,
+     553
+    ],
+    "content": "<p>TEL : 07-386 7524 FAX : 07-386 3793</p>"
+   },
+   {
+    "label": "Text",
+    "order": 7,
+    "bbox": [
+     0.43359375,
+     0.2569060773480663,
+     0.59375,
+     0.26979742173112337
+    ],
+    "bbox_px": [
+     666,
+     558,
+     912,
+     586
+    ],
+    "content": "<p>GST NO : 000800589824</p>"
+   },
+   {
+    "label": "Section-Header",
+    "order": 8,
+    "bbox": [
+     0.419921875,
+     0.27578268876611417,
+     0.6067708333333334,
+     0.2895948434622468
+    ],
+    "bbox_px": [
+     645,
+     599,
+     932,
+     629
+    ],
+    "content": "<p><b>SIMPLIFIED TAX INVOICE</b></p>"
+   },
+   {
+    "label": "Text",
+    "order": 9,
+    "bbox": [
+     0.3313802083333333,
+     0.2937384898710866,
+     0.5885416666666666,
+     0.30755064456721914
+    ],
+    "bbox_px": [
+     509,
+     638,
+     904,
+     668
+    ],
+    "content": "<p>GOGIANT ENGINEERING (M) SDN BHD</p>"
+   },
+   {
+    "label": "Text",
+    "order": 10,
+    "bbox": [
+     0.3313802083333333,
+     0.31169429097605894,
+     0.4889322916666667,
+     0.3268876611418048
+    ],
+    "bbox_px": [
+     509,
+     677,
+     751,
+     710
+    ],
+    "content": "<p>Receipt #: CS00082258</p>"
+   },
+   {
+    "label": "Text",
+    "order": 11,
+    "bbox": [
+     0.3313802083333333,
+     0.3259668508287293,
+     0.4166666666666667,
+     0.3406998158379374
+    ],
+    "bbox_px": [
+     509,
+     708,
+     640,
+     740
+    ],
+    "content": "<p>Salesperson:</p>"
+   },
+   {
+    "label": "Text",
+    "order": 12,
+    "bbox": [
+     0.5559895833333334,
+     0.3296500920810313,
+     0.6666666666666666,
+     0.34392265193370164
+    ],
+    "bbox_px": [
+     854,
+     716,
+     1024,
+     747
+    ],
+    "content": "<p>Date: 09/02/2018</p>"
+   },
+   {
+    "label": "Text",
+    "order": 13,
+    "bbox": [
+     0.3313802083333333,
+     0.3406998158379374,
+     0.43359375,
+     0.35359116022099446
+    ],
+    "bbox_px": [
+     509,
+     740,
+     666,
+     768
+    ],
+    "content": "<p>Cashier: USER</p>"
+   },
+   {
+    "label": "Text",
+    "order": 14,
+    "bbox": [
+     0.5559895833333334,
+     0.34392265193370164,
+     0.6497395833333334,
+     0.35681399631675875
+    ],
+    "bbox_px": [
+     854,
+     747,
+     998,
+     775
+    ],
+    "content": "<p>Time: 08:32:00</p>"
+   },
+   {
+    "label": "Table",
+    "order": 15,
+    "bbox": [
+     0.3268229166666667,
+     0.36279926335174956,
+     0.6725260416666666,
+     0.5768876611418048
+    ],
+    "bbox_px": [
+     502,
+     788,
+     1033,
+     1253
+    ],
+    "content": "\n<table border=\"1\">\n<thead>\n<tr>\n<th>Item</th>\n<th>Qty</th>\n<th>(RM)<br/>RSP</th>\n<th>(RM)<br/>Amount</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>6783</td>\n<td>1809 5</td>\n<td>3.50</td>\n<td>17.50</td>\n</tr>\n<tr>\n<td colspan=\"4\">SR: CERAMIC CAP</td>\n</tr>\n<tr>\n<td>2954</td>\n<td>1809 30</td>\n<td>3.80</td>\n<td>114.00</td>\n</tr>\n<tr>\n<td colspan=\"4\">SR: S/STEEL 1/2\" STREET ELBOW</td>\n</tr>\n<tr>\n<td>1760</td>\n<td>GA 1</td>\n<td>55.00</td>\n<td>55.00</td>\n</tr>\n<tr>\n<td colspan=\"4\">SR: 2.4MM STARWELD RED HEAD TUNGSTEN ROD</td>\n</tr>\n<tr>\n<td>3496</td>\n<td>GA 3</td>\n<td>33.00</td>\n<td>99.00</td>\n</tr>\n<tr>\n<td colspan=\"4\">SR: ESICUT 4\" CUTTING DISC (1BOX)-50PCS</td>\n</tr>\n<tr>\n<td>2460</td>\n<td>GA 2</td>\n<td>43.00</td>\n<td>86.00</td>\n</tr>\n<tr>\n<td colspan=\"4\">SR: WELDRO PICKLING GEL 1KG</td>\n</tr>\n<tr>\n<td>9428</td>\n<td>GB 4</td>\n<td>10.00</td>\n<td>40.00</td>\n</tr>\n<tr>\n<td colspan=\"4\">SR: 13.5\" WELDING GLOVE - GREEN (GS)</td>\n</tr>\n<tr>\n<td colspan=\"2\">TOT QTY: 45</td>\n<td></td>\n<td>411.50</td>\n</tr>\n</tbody>\n</table>\n"
+   },
+   {
+    "label": "Text",
+    "order": 16,
+    "bbox": [
+     0.3756510416666667,
+     0.585635359116022,
+     0.6666666666666666,
+     0.7067219152854513
+    ],
+    "bbox_px": [
+     577,
+     1272,
+     1024,
+     1535
+    ],
+    "content": "\n<p>(Excluded GST) Sub Total (RM) : 411.50<br/>\n  Discount (RM) : 0.00<br/>\n  Total GST (RM) : 24.69<br/>\n<b>Rounding (RM) : 0.01</b><br/>\n<b>Total (RM) : 436.20</b><br/>\n<b>CASH : 436.20</b><br/>\n<b>Change (RM) : 0.00</b></p>\n"
+   },
+   {
+    "label": "Section-Header",
+    "order": 17,
+    "bbox": [
+     0.3248697916666667,
+     0.7269797421731123,
+     0.466796875,
+     0.7417127071823204
+    ],
+    "bbox_px": [
+     499,
+     1579,
+     717,
+     1611
+    ],
+    "content": "<p><b>GST SUMMARY</b></p>"
+   },
+   {
+    "label": "Table",
+    "order": 18,
+    "bbox": [
+     0.3196614583333333,
+     0.75,
+     0.6634114583333334,
+     0.7955801104972375
+    ],
+    "bbox_px": [
+     491,
+     1629,
+     1019,
+     1728
+    ],
+    "content": "\n<table border=\"1\">\n<thead>\n<tr>\n<th>Tax Code</th>\n<th>%</th>\n<th>Amount</th>\n<th>GST</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>SR</td>\n<td>6</td>\n<td>411.50</td>\n<td>24.69</td>\n</tr>\n<tr>\n<td colspan=\"2\">Total :</td>\n<td>411.50</td>\n<td>24.69</td>\n</tr>\n</tbody>\n</table>\n"
+   },
+   {
+    "label": "Text",
+    "order": 19,
+    "bbox": [
+     0.3619791666666667,
+     0.8089318600368324,
+     0.6217447916666666,
+     0.8365561694290976
+    ],
+    "bbox_px": [
+     556,
+     1757,
+     955,
+     1817
+    ],
+    "content": "<p>GOODS SOLD ARE NOT RETURNABLE,<br/>THANK YOU.</p>"
+   }
+  ],
+  "raw_model_output": "<div data-bbox=\"572 136 654 158\" data-label=\"Text\"><p>A03038</p></div>\n<div data-bbox=\"389 174 620 189\" data-label=\"Section-Header\"><p><b>PERNIAGAAN ZHENG HUI</b></p></div>\n<div data-bbox=\"458 190 550 203\" data-label=\"Text\"><p>JM0325955-V</p></div>\n<div data-bbox=\"415 203 591 216\" data-label=\"Text\"><p>NO.59 JALAN PERMAS 9/5</p></div>\n<div data-bbox=\"402 216 604 229\" data-label=\"Text\"><p>BANDAR BARU PERMAS JAYA</p></div>\n<div data-bbox=\"429 229 577 242\" data-label=\"Text\"><p>81750 JOHOR BAHRU</p></div>\n<div data-bbox=\"389 242 640 255\" data-label=\"Text\"><p>TEL : 07-386 7524 FAX : 07-386 3793</p></div>\n<div data-bbox=\"434 257 594 270\" data-label=\"Text\"><p>GST NO : 000800589824</p></div>\n<div data-bbox=\"420 276 607 290\" data-label=\"Section-Header\"><p><b>SIMPLIFIED TAX INVOICE</b></p></div>\n<div data-bbox=\"332 294 589 308\" data-label=\"Text\"><p>GOGIANT ENGINEERING (M) SDN BHD</p></div>\n<div data-bbox=\"332 312 489 327\" data-label=\"Text\"><p>Receipt #: CS00082258</p></div>\n<div data-bbox=\"332 326 417 341\" data-label=\"Text\"><p>Salesperson:</p></div>\n<div data-bbox=\"556 330 667 344\" data-label=\"Text\"><p>Date: 09/02/2018</p></div>\n<div data-bbox=\"332 341 434 354\" data-label=\"Text\"><p>Cashier: USER</p></div>\n<div data-bbox=\"556 344 650 357\" data-label=\"Text\"><p>Time: 08:32:00</p></div>\n<div data-bbox=\"327 363 673 577\" data-label=\"Table\">\n<table border=\"1\">\n<thead>\n<tr>\n<th>Item</th>\n<th>Qty</th>\n<th>(RM)<br/>RSP</th>\n<th>(RM)<br/>Amount</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>6783</td>\n<td>1809 5</td>\n<td>3.50</td>\n<td>17.50</td>\n</tr>\n<tr>\n<td colspan=\"4\">SR: CERAMIC CAP</td>\n</tr>\n<tr>\n<td>2954</td>\n<td>1809 30</td>\n<td>3.80</td>\n<td>114.00</td>\n</tr>\n<tr>\n<td colspan=\"4\">SR: S/STEEL 1/2\" STREET ELBOW</td>\n</tr>\n<tr>\n<td>1760</td>\n<td>GA 1</td>\n<td>55.00</td>\n<td>55.00</td>\n</tr>\n<tr>\n<td colspan=\"4\">SR: 2.4MM STARWELD RED HEAD TUNGSTEN ROD</td>\n</tr>\n<tr>\n<td>3496</td>\n<td>GA 3</td>\n<td>33.00</td>\n<td>99.00</td>\n</tr>\n<tr>\n<td colspan=\"4\">SR: ESICUT 4\" CUTTING DISC (1BOX)-50PCS</td>\n</tr>\n<tr>\n<td>2460</td>\n<td>GA 2</td>\n<td>43.00</td>\n<td>86.00</td>\n</tr>\n<tr>\n<td colspan=\"4\">SR: WELDRO PICKLING GEL 1KG</td>\n</tr>\n<tr>\n<td>9428</td>\n<td>GB 4</td>\n<td>10.00</td>\n<td>40.00</td>\n</tr>\n<tr>\n<td colspan=\"4\">SR: 13.5\" WELDING GLOVE - GREEN (GS)</td>\n</tr>\n<tr>\n<td colspan=\"2\">TOT QTY: 45</td>\n<td></td>\n<td>411.50</td>\n</tr>\n</tbody>\n</table>\n</div>\n<div data-bbox=\"376 586 667 707\" data-label=\"Text\">\n<p>(Excluded GST) Sub Total (RM) : 411.50<br/>\n  Discount (RM) : 0.00<br/>\n  Total GST (RM) : 24.69<br/>\n<b>Rounding (RM) : 0.01</b><br/>\n<b>Total (RM) : 436.20</b><br/>\n<b>CASH : 436.20</b><br/>\n<b>Change (RM) : 0.00</b></p>\n</div>\n<div data-bbox=\"325 727 467 742\" data-label=\"Section-Header\"><p><b>GST SUMMARY</b></p></div>\n<div data-bbox=\"320 750 664 796\" data-label=\"Table\">\n<table border=\"1\">\n<thead>\n<tr>\n<th>Tax Code</th>\n<th>%</th>\n<th>Amount</th>\n<th>GST</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>SR</td>\n<td>6</td>\n<td>411.50</td>\n<td>24.69</td>\n</tr>\n<tr>\n<td colspan=\"2\">Total :</td>\n<td>411.50</td>\n<td>24.69</td>\n</tr>\n</tbody>\n</table>\n</div>\n<div data-bbox=\"362 809 622 837\" data-label=\"Text\"><p>GOODS SOLD ARE NOT RETURNABLE,<br/>THANK YOU.</p></div>",
+  "generation": {
+   "finish_reason": null,
+   "finish_reason_note": "not exposed by chandra generate_vllm",
+   "completion_tokens": 1712,
+   "max_tokens": 12384,
+   "max_model_len": 18000,
+   "visual_tokens_estimate": 3264,
+   "effective_cap_estimate": 12384,
+   "possible_truncation": false,
+   "error": false,
+   "client_retry_policy": "chandra generate_vllm: up to MAX_VLLM_RETRIES=6 retries on error or detected repetition; retry temperature min(0.2*(n+1), 0.8), top_p 0.95"
+  },
+  "preprocessing": {
+   "exif_transpose": true,
+   "chandra_load_image": "short side upsampled to 1536 px when either side < 1536",
+   "original_size": [
+    992,
+    1403
+   ],
+   "loaded_size": [
+    1536,
+    2172
+   ],
+   "client_resize": "chandra scale_to_fit (<=6,291,456 px, 28 px grid); bboxes are 0-1000 page-relative, mapped by chandra parse_layout to loaded-image pixels"
+  },
+  "render_options": {
+   "include_headers_footers": true,
+   "include_images": true
+  },
+  "tables": [
+   {
+    "html": "<table border=\"1\">\n<thead>\n<tr>\n<th>Item</th>\n<th>Qty</th>\n<th>(RM)<br/>RSP</th>\n<th>(RM)<br/>Amount</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>6783</td>\n<td>1809 5</td>\n<td>3.50</td>\n<td>17.50</td>\n</tr>\n<tr>\n<td colspan=\"4\">SR: CERAMIC CAP</td>\n</tr>\n<tr>\n<td>2954</td>\n<td>1809 30</td>\n<td>3.80</td>\n<td>114.00</td>\n</tr>\n<tr>\n<td colspan=\"4\">SR: S/STEEL 1/2\" STREET ELBOW</td>\n</tr>\n<tr>\n<td>1760</td>\n<td>GA 1</td>\n<td>55.00</td>\n<td>55.00</td>\n</tr>\n<tr>\n<td colspan=\"4\">SR: 2.4MM STARWELD RED HEAD TUNGSTEN ROD</td>\n</tr>\n<tr>\n<td>3496</td>\n<td>GA 3</td>\n<td>33.00</td>\n<td>99.00</td>\n</tr>\n<tr>\n<td colspan=\"4\">SR: ESICUT 4\" CUTTING DISC (1BOX)-50PCS</td>\n</tr>\n<tr>\n<td>2460</td>\n<td>GA 2</td>\n<td>43.00</td>\n<td>86.00</td>\n</tr>\n<tr>\n<td colspan=\"4\">SR: WELDRO PICKLING GEL 1KG</td>\n</tr>\n<tr>\n<td>9428</td>\n<td>GB 4</td>\n<td>10.00</td>\n<td>40.00</td>\n</tr>\n<tr>\n<td colspan=\"4\">SR: 13.5\" WELDING GLOVE - GREEN (GS)</td>\n</tr>\n<tr>\n<td colspan=\"2\">TOT QTY: 45</td>\n<td></td>\n<td>411.50</td>\n</tr>\n</tbody>\n</table>"
+   },
+   {
+    "html": "<table border=\"1\">\n<thead>\n<tr>\n<th>Tax Code</th>\n<th>%</th>\n<th>Amount</th>\n<th>GST</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>SR</td>\n<td>6</td>\n<td>411.50</td>\n<td>24.69</td>\n</tr>\n<tr>\n<td colspan=\"2\">Total :</td>\n<td>411.50</td>\n<td>24.69</td>\n</tr>\n</tbody>\n</table>"
+   }
+  ],
+  "text_regions": [
+   {
+    "text": "A03038",
+    "bbox": [
+     0.5716145833333334,
+     0.1358195211786372,
+     0.6536458333333334,
+     0.15791896869244937
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "PERNIAGAAN ZHENG HUI",
+    "bbox": [
+     0.388671875,
+     0.17357274401473297,
+     0.6197916666666666,
+     0.1887661141804788
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "JM0325955-V",
+    "bbox": [
+     0.4576822916666667,
+     0.18968692449355432,
+     0.5494791666666666,
+     0.20257826887661143
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "NO.59 JALAN PERMAS 9/5",
+    "bbox": [
+     0.4147135416666667,
+     0.20257826887661143,
+     0.5904947916666666,
+     0.21593001841620627
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "BANDAR BARU PERMAS JAYA",
+    "bbox": [
+     0.4016927083333333,
+     0.21593001841620627,
+     0.603515625,
+     0.22882136279926335
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "81750 JOHOR BAHRU",
+    "bbox": [
+     0.4283854166666667,
+     0.22882136279926335,
+     0.5768229166666666,
+     0.24171270718232044
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "TEL : 07-386 7524 FAX : 07-386 3793",
+    "bbox": [
+     0.388671875,
+     0.24171270718232044,
+     0.6399739583333334,
+     0.2546040515653775
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "GST NO : 000800589824",
+    "bbox": [
+     0.43359375,
+     0.2569060773480663,
+     0.59375,
+     0.26979742173112337
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "SIMPLIFIED TAX INVOICE",
+    "bbox": [
+     0.419921875,
+     0.27578268876611417,
+     0.6067708333333334,
+     0.2895948434622468
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "GOGIANT ENGINEERING (M) SDN BHD",
+    "bbox": [
+     0.3313802083333333,
+     0.2937384898710866,
+     0.5885416666666666,
+     0.30755064456721914
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Receipt #: CS00082258",
+    "bbox": [
+     0.3313802083333333,
+     0.31169429097605894,
+     0.4889322916666667,
+     0.3268876611418048
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Salesperson:",
+    "bbox": [
+     0.3313802083333333,
+     0.3259668508287293,
+     0.4166666666666667,
+     0.3406998158379374
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Date: 09/02/2018",
+    "bbox": [
+     0.5559895833333334,
+     0.3296500920810313,
+     0.6666666666666666,
+     0.34392265193370164
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Cashier: USER",
+    "bbox": [
+     0.3313802083333333,
+     0.3406998158379374,
+     0.43359375,
+     0.35359116022099446
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Time: 08:32:00",
+    "bbox": [
+     0.5559895833333334,
+     0.34392265193370164,
+     0.6497395833333334,
+     0.35681399631675875
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Item Qty (RM) RSP (RM) Amount 6783 1809 5 3.50 17.50 SR: CERAMIC CAP 2954 1809 30 3.80 114.00 SR: S/STEEL 1/2\" STREET ELBOW 1760 GA 1 55.00 55.00 SR: 2.4MM STARWELD RED HEAD TUNGSTEN ROD 3496 GA 3 33.00 99.00 SR: ESICUT 4\" CUTTING DISC (1BOX)-50PCS 2460 GA 2 43.00 86.00 SR: WELDRO PICKLING GEL 1KG 9428 GB 4 10.00 40.00 SR: 13.5\" WELDING GLOVE - GREEN (GS) TOT QTY: 45 411.50",
+    "bbox": [
+     0.3268229166666667,
+     0.36279926335174956,
+     0.6725260416666666,
+     0.5768876611418048
+    ],
+    "label": "Table"
+   },
+   {
+    "text": "(Excluded GST) Sub Total (RM) : 411.50 Discount (RM) : 0.00 Total GST (RM) : 24.69 Rounding (RM) : 0.01 Total (RM) : 436.20 CASH : 436.20 Change (RM) : 0.00",
+    "bbox": [
+     0.3756510416666667,
+     0.585635359116022,
+     0.6666666666666666,
+     0.7067219152854513
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "GST SUMMARY",
+    "bbox": [
+     0.3248697916666667,
+     0.7269797421731123,
+     0.466796875,
+     0.7417127071823204
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "Tax Code % Amount GST SR 6 411.50 24.69 Total : 411.50 24.69",
+    "bbox": [
+     0.3196614583333333,
+     0.75,
+     0.6634114583333334,
+     0.7955801104972375
+    ],
+    "label": "Table"
+   },
+   {
+    "text": "GOODS SOLD ARE NOT RETURNABLE, THANK YOU.",
+    "bbox": [
+     0.3619791666666667,
+     0.8089318600368324,
+     0.6217447916666666,
+     0.8365561694290976
+    ],
+    "label": "Text"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy"
+ },
+ "metadata": {
+  "gpu_type": "A100-80GB",
+  "gpu_seconds": 6.336454995625,
+  "startup_gpu_seconds": 219.920664056,
+  "is_cold_start": true,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 916.0007593749324,
+  "warm_batch_wall_seconds": 608.29967958,
+  "item_execution_seconds": null,
+  "effective_compute_seconds_per_item": 6.336454995625,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "cf09d9012bf5497a852e3c7661354f86",
+  "batch_gpu_seconds": 608.29967958,
+  "batch_size": 96,
+  "batch_unique_documents": 93,
+  "batch_distinct_prompts": 2,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 6.336454995625,
+  "gpu_rate_usd_per_second": 0.000694
+ },
+ "raw_response": {
+  "prompt_label": "ocr_layout (chandra OCR_LAYOUT_PROMPT)"
+ }
+}

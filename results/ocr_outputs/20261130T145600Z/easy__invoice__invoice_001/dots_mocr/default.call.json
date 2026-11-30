@@ -1,0 +1,474 @@
+{
+ "engine": "dots_mocr",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/easy/invoice/invoice_001.png",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "Please output the layout information from the PDF image, including each layout element's bbox, its category, and the corresponding text content within the bbox.\n\n1. Bbox format: [x1, y1, x2, y2]\n\n2. Layout Categories: The possible categories are ['Caption', 'Footnote', 'Formula', 'List-item', 'Page-footer', 'Page-header', 'Picture', 'Section-header', 'Table', 'Text', 'Title'].\n\n3. Text Extraction & Formatting Rules:\n    - Picture: For the 'Picture' category, the text field should be omitted.\n    - Formula: Format its text as LaTeX.\n    - Table: Format its text as HTML.\n    - All Others (Text, Title, etc.): Format their text as Markdown.\n\n4. Constraints:\n    - The output text must be the original text from the image, with no translation.\n    - All layout elements must be sorted according to human reading order.\n\n5. Final Output: The entire output must be a single JSON object.\n",
+ "sent": {
+  "source": "app built-in default prompt",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "dots-studio/dots.mocr@e539fbb52280 vllm==0.21.0 bf16 smart_resize[3136,11289600] T=0.1 top_p=1.0 max_new_tokens=24000",
+ "latency_seconds": 1440.5933244999032,
+ "cost_per_page": 0.0029034192555750004,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "Invoice no: 62517865\n\nDate of issue:\n\n06/02/2015\n\nSeller:\n\nTrujillo-Hunt\n430 Mark Ferry Suite 495\nMaxside, DC 65686\n\nTax Id: 992-71-8540\nIBAN: GB73HCPH34959888432899\n\nClient:\n\nLee and Sons\n8552 Karen Islands\nEast Roger, ID 40416\n\nTax Id: 929-86-0601\n\nITEMS\n\n<table><thead><tr><td>No.</td><td>Description</td><td>Qty</td><td>UM</td><td>Net price</td><td>Net worth</td><td>VAT [%]</td><td>Gross worth</td></tr></thead><tbody><tr><td>1.</td><td>Care &amp; Repair of Furniture</td><td>2,00</td><td>each</td><td>4,25</td><td>8,50</td><td>10%</td><td>9,35</td></tr></tbody></table>\n\nSUMMARY\n\n<table><thead><tr><td></td><td>VAT [%]</td><td>Net worth</td><td>VAT</td><td>Gross worth</td></tr></thead><tbody><tr><td></td><td>10%</td><td>8,50</td><td>0,85</td><td>9,35</td></tr><tr><td>Total</td><td></td><td>$ 8,50</td><td>$ 0,85</td><td>$ 9,35</td></tr></tbody></table>",
+ "structured_output": {
+  "layout_parse": "json",
+  "preprocessing": {
+   "sent": "fitz 200-DPI re-render of the EXIF-transposed RGB page, PNG",
+   "original_size": [
+    2481,
+    3508
+   ],
+   "model_input_size": [
+    1848,
+    2632
+   ],
+   "server_resize": "smart_resize factor=28 min_pixels=3136 max_pixels=11289600",
+   "expected_visual_tokens": 6204,
+   "fitz_preprocess": true,
+   "bbox_mapping": "model px / model_input_size -> 0-1 of the page as sent",
+   "fitz": {
+    "original_size": [
+     2481,
+     3508
+    ],
+    "rendered_size": [
+     1861,
+     2631
+    ],
+    "zoom_vs_original_pixels": 0.75
+   }
+  },
+  "layout_blocks": [
+   {
+    "label": "Page-header",
+    "bbox": [
+     0.07846320346320346,
+     0.02925531914893617,
+     0.3235930735930736,
+     0.04559270516717325
+    ],
+    "bbox_model_px": [
+     145,
+     77,
+     598,
+     120
+    ],
+    "order": 0,
+    "content": "Invoice no: 62517865"
+   },
+   {
+    "label": "Page-header",
+    "bbox": [
+     0.07846320346320346,
+     0.05889057750759878,
+     0.2077922077922078,
+     0.0737082066869301
+    ],
+    "bbox_model_px": [
+     145,
+     155,
+     384,
+     194
+    ],
+    "order": 1,
+    "content": "Date of issue:"
+   },
+   {
+    "label": "Page-header",
+    "bbox": [
+     0.4832251082251082,
+     0.05889057750759878,
+     0.5903679653679653,
+     0.0737082066869301
+    ],
+    "bbox_model_px": [
+     893,
+     155,
+     1091,
+     194
+    ],
+    "order": 2,
+    "content": "06/02/2015"
+   },
+   {
+    "label": "Section-header",
+    "bbox": [
+     0.07846320346320346,
+     0.18806990881458965,
+     0.15367965367965367,
+     0.2032674772036474
+    ],
+    "bbox_model_px": [
+     145,
+     495,
+     284,
+     535
+    ],
+    "order": 3,
+    "content": "Seller:"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.08279220779220779,
+     0.21504559270516718,
+     0.2981601731601732,
+     0.2594984802431611
+    ],
+    "bbox_model_px": [
+     153,
+     566,
+     551,
+     683
+    ],
+    "order": 4,
+    "content": "Trujillo-Hunt\n430 Mark Ferry Suite 495\nMaxside, DC 65686"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.08279220779220779,
+     0.2762158054711246,
+     0.37932900432900435,
+     0.3047112462006079
+    ],
+    "bbox_model_px": [
+     153,
+     727,
+     701,
+     802
+    ],
+    "order": 5,
+    "content": "Tax Id: 992-71-8540\nIBAN: GB73HCPH34959888432899"
+   },
+   {
+    "label": "Section-header",
+    "bbox": [
+     0.49783549783549785,
+     0.18806990881458965,
+     0.573051948051948,
+     0.2032674772036474
+    ],
+    "bbox_model_px": [
+     920,
+     495,
+     1059,
+     535
+    ],
+    "order": 6,
+    "content": "Client:"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.5016233766233766,
+     0.21504559270516718,
+     0.6823593073593074,
+     0.260258358662614
+    ],
+    "bbox_model_px": [
+     927,
+     566,
+     1261,
+     685
+    ],
+    "order": 7,
+    "content": "Lee and Sons\n8552 Karen Islands\nEast Roger, ID 40416"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.5016233766233766,
+     0.2762158054711246,
+     0.6737012987012987,
+     0.28951367781155013
+    ],
+    "bbox_model_px": [
+     927,
+     727,
+     1245,
+     762
+    ],
+    "order": 8,
+    "content": "Tax Id: 929-86-0601"
+   },
+   {
+    "label": "Section-header",
+    "bbox": [
+     0.07846320346320346,
+     0.32370820668693007,
+     0.14935064935064934,
+     0.3385258358662614
+    ],
+    "bbox_model_px": [
+     145,
+     852,
+     276,
+     891
+    ],
+    "order": 9,
+    "content": "ITEMS"
+   },
+   {
+    "label": "Table",
+    "bbox": [
+     0.07846320346320346,
+     0.3518237082066869,
+     0.9177489177489178,
+     0.41641337386018235
+    ],
+    "bbox_model_px": [
+     145,
+     926,
+     1696,
+     1096
+    ],
+    "order": 10,
+    "content": "<table><thead><tr><td>No.</td><td>Description</td><td>Qty</td><td>UM</td><td>Net price</td><td>Net worth</td><td>VAT [%]</td><td>Gross worth</td></tr></thead><tbody><tr><td>1.</td><td>Care &amp; Repair of Furniture</td><td>2,00</td><td>each</td><td>4,25</td><td>8,50</td><td>10%</td><td>9,35</td></tr></tbody></table>"
+   },
+   {
+    "label": "Section-header",
+    "bbox": [
+     0.07846320346320346,
+     0.43655015197568386,
+     0.1975108225108225,
+     0.4513677811550152
+    ],
+    "bbox_model_px": [
+     145,
+     1149,
+     365,
+     1188
+    ],
+    "order": 11,
+    "content": "SUMMARY"
+   },
+   {
+    "label": "Table",
+    "bbox": [
+     0.07846320346320346,
+     0.46504559270516715,
+     0.9177489177489178,
+     0.5425531914893617
+    ],
+    "bbox_model_px": [
+     145,
+     1224,
+     1696,
+     1428
+    ],
+    "order": 12,
+    "content": "<table><thead><tr><td></td><td>VAT [%]</td><td>Net worth</td><td>VAT</td><td>Gross worth</td></tr></thead><tbody><tr><td></td><td>10%</td><td>8,50</td><td>0,85</td><td>9,35</td></tr><tr><td>Total</td><td></td><td>$ 8,50</td><td>$ 0,85</td><td>$ 9,35</td></tr></tbody></table>"
+   }
+  ],
+  "tables": [
+   {
+    "html": "<table><thead><tr><td>No.</td><td>Description</td><td>Qty</td><td>UM</td><td>Net price</td><td>Net worth</td><td>VAT [%]</td><td>Gross worth</td></tr></thead><tbody><tr><td>1.</td><td>Care &amp; Repair of Furniture</td><td>2,00</td><td>each</td><td>4,25</td><td>8,50</td><td>10%</td><td>9,35</td></tr></tbody></table>",
+    "bbox": [
+     0.07846320346320346,
+     0.3518237082066869,
+     0.9177489177489178,
+     0.41641337386018235
+    ],
+    "order": 10
+   },
+   {
+    "html": "<table><thead><tr><td></td><td>VAT [%]</td><td>Net worth</td><td>VAT</td><td>Gross worth</td></tr></thead><tbody><tr><td></td><td>10%</td><td>8,50</td><td>0,85</td><td>9,35</td></tr><tr><td>Total</td><td></td><td>$ 8,50</td><td>$ 0,85</td><td>$ 9,35</td></tr></tbody></table>",
+    "bbox": [
+     0.07846320346320346,
+     0.46504559270516715,
+     0.9177489177489178,
+     0.5425531914893617
+    ],
+    "order": 12
+   }
+  ],
+  "text_regions": [
+   {
+    "text": "Invoice no: 62517865",
+    "bbox": [
+     0.07846320346320346,
+     0.02925531914893617,
+     0.3235930735930736,
+     0.04559270516717325
+    ],
+    "label": "Page-header"
+   },
+   {
+    "text": "Date of issue:",
+    "bbox": [
+     0.07846320346320346,
+     0.05889057750759878,
+     0.2077922077922078,
+     0.0737082066869301
+    ],
+    "label": "Page-header"
+   },
+   {
+    "text": "06/02/2015",
+    "bbox": [
+     0.4832251082251082,
+     0.05889057750759878,
+     0.5903679653679653,
+     0.0737082066869301
+    ],
+    "label": "Page-header"
+   },
+   {
+    "text": "Seller:",
+    "bbox": [
+     0.07846320346320346,
+     0.18806990881458965,
+     0.15367965367965367,
+     0.2032674772036474
+    ],
+    "label": "Section-header"
+   },
+   {
+    "text": "Trujillo-Hunt\n430 Mark Ferry Suite 495\nMaxside, DC 65686",
+    "bbox": [
+     0.08279220779220779,
+     0.21504559270516718,
+     0.2981601731601732,
+     0.2594984802431611
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Tax Id: 992-71-8540\nIBAN: GB73HCPH34959888432899",
+    "bbox": [
+     0.08279220779220779,
+     0.2762158054711246,
+     0.37932900432900435,
+     0.3047112462006079
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Client:",
+    "bbox": [
+     0.49783549783549785,
+     0.18806990881458965,
+     0.573051948051948,
+     0.2032674772036474
+    ],
+    "label": "Section-header"
+   },
+   {
+    "text": "Lee and Sons\n8552 Karen Islands\nEast Roger, ID 40416",
+    "bbox": [
+     0.5016233766233766,
+     0.21504559270516718,
+     0.6823593073593074,
+     0.260258358662614
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Tax Id: 929-86-0601",
+    "bbox": [
+     0.5016233766233766,
+     0.2762158054711246,
+     0.6737012987012987,
+     0.28951367781155013
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "ITEMS",
+    "bbox": [
+     0.07846320346320346,
+     0.32370820668693007,
+     0.14935064935064934,
+     0.3385258358662614
+    ],
+    "label": "Section-header"
+   },
+   {
+    "text": "No. Description Qty UM Net price Net worth VAT [%] Gross worth 1. Care & Repair of Furniture 2,00 each 4,25 8,50 10% 9,35",
+    "bbox": [
+     0.07846320346320346,
+     0.3518237082066869,
+     0.9177489177489178,
+     0.41641337386018235
+    ],
+    "label": "Table"
+   },
+   {
+    "text": "SUMMARY",
+    "bbox": [
+     0.07846320346320346,
+     0.43655015197568386,
+     0.1975108225108225,
+     0.4513677811550152
+    ],
+    "label": "Section-header"
+   },
+   {
+    "text": "VAT [%] Net worth VAT Gross worth 10% 8,50 0,85 9,35\nTotal $ 8,50 $ 0,85 $ 9,35",
+    "bbox": [
+     0.07846320346320346,
+     0.46504559270516715,
+     0.9177489177489178,
+     0.5425531914893617
+    ],
+    "label": "Table"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy",
+  "geometry_source": "prompt_layout_all_en cell bboxes (layout blocks)",
+  "raw_model_output": "[{\"bbox\": [145, 77, 598, 120], \"category\": \"Page-header\", \"text\": \"Invoice no: 62517865\"}, {\"bbox\": [145, 155, 384, 194], \"category\": \"Page-header\", \"text\": \"Date of issue:\"}, {\"bbox\": [893, 155, 1091, 194], \"category\": \"Page-header\", \"text\": \"06/02/2015\"}, {\"bbox\": [145, 495, 284, 535], \"category\": \"Section-header\", \"text\": \"Seller:\"}, {\"bbox\": [153, 566, 551, 683], \"category\": \"Text\", \"text\": \"Trujillo-Hunt\\n430 Mark Ferry Suite 495\\nMaxside, DC 65686\"}, {\"bbox\": [153, 727, 701, 802], \"category\": \"Text\", \"text\": \"Tax Id: 992-71-8540\\nIBAN: GB73HCPH34959888432899\"}, {\"bbox\": [920, 495, 1059, 535], \"category\": \"Section-header\", \"text\": \"Client:\"}, {\"bbox\": [927, 566, 1261, 685], \"category\": \"Text\", \"text\": \"Lee and Sons\\n8552 Karen Islands\\nEast Roger, ID 40416\"}, {\"bbox\": [927, 727, 1245, 762], \"category\": \"Text\", \"text\": \"Tax Id: 929-86-0601\"}, {\"bbox\": [145, 852, 276, 891], \"category\": \"Section-header\", \"text\": \"ITEMS\"}, {\"bbox\": [145, 926, 1696, 1096], \"category\": \"Table\", \"text\": \"<table><thead><tr><td>No.</td><td>Description</td><td>Qty</td><td>UM</td><td>Net price</td><td>Net worth</td><td>VAT [%]</td><td>Gross worth</td></tr></thead><tbody><tr><td>1.</td><td>Care &amp; Repair of Furniture</td><td>2,00</td><td>each</td><td>4,25</td><td>8,50</td><td>10%</td><td>9,35</td></tr></tbody></table>\"}, {\"bbox\": [145, 1149, 365, 1188], \"category\": \"Section-header\", \"text\": \"SUMMARY\"}, {\"bbox\": [145, 1224, 1696, 1428], \"category\": \"Table\", \"text\": \"<table><thead><tr><td></td><td>VAT [%]</td><td>Net worth</td><td>VAT</td><td>Gross worth</td></tr></thead><tbody><tr><td></td><td>10%</td><td>8,50</td><td>0,85</td><td>9,35</td></tr><tr><td>Total</td><td></td><td>$ 8,50</td><td>$ 0,85</td><td>$ 9,35</td></tr></tbody></table>\"}]",
+  "task": "prompt_layout_all_en",
+  "generation": {
+   "finish_reason": "stop",
+   "prompt_tokens": 6420,
+   "completion_tokens": 867,
+   "max_tokens_requested": 24000,
+   "max_model_len": 40960,
+   "temperature": 0.1,
+   "top_p": 1.0,
+   "seed": 0
+  }
+ },
+ "metadata": {
+  "gpu_type": "A10",
+  "gpu_seconds": 9.488298220833334,
+  "startup_gpu_seconds": 102.16750221400001,
+  "is_cold_start": true,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 1440.5933244999032,
+  "warm_batch_wall_seconds": 910.8766292,
+  "item_execution_seconds": 171.52631205200004,
+  "effective_compute_seconds_per_item": 9.488298220833334,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "127a04b13e25486a8449691a48d7a4ae",
+  "batch_gpu_seconds": 910.8766292,
+  "batch_size": 96,
+  "batch_unique_documents": 93,
+  "batch_distinct_prompts": 2,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 9.488298220833334,
+  "gpu_rate_usd_per_second": 0.000306
+ },
+ "raw_response": {
+  "gpu_seconds": 171.52631205200004,
+  "gpu_type": "A10"
+ }
+}

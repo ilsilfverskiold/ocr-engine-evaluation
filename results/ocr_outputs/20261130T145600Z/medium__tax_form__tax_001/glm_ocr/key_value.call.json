@@ -1,0 +1,91 @@
+{
+ "engine": "glm_ocr",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/medium/tax_form/tax_001.png",
+ "pass_name": "key_value",
+ "legs_fed": [
+  "key_value"
+ ],
+ "prompt_sent": "Extract every printed label and its value from this document as a flat JSON object of label -> value. Use the label exactly as printed. Use null where a printed field is blank. Output only JSON.",
+ "sent": {
+  "source": "task prompt",
+  "constraint": "JSON mode passed to the app (json_object)",
+  "schema_separately": false
+ },
+ "response_format": "json",
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "zai-org/GLM-OCR@ca5d8b3e287e52589e37c28385d9655ee4372f9d via vllm-server",
+ "latency_seconds": 213.91147604200523,
+ "cost_per_page": 0.0005941280739493125,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "{\n    \"Filing Status\": \"Single\",\n    \"Check only one box\": \"Yes\",\n    \"Digital Assets\": \"Yes\",\n    \"Standard Deduction\": \"Spouse itemizes on a separate return or you were a dual-status alien\",\n    \"Age/Blindness\": \"You: Were born before January 2, 1960 Are blind Spouse: Was born before January 2, 1960 Is blind\",\n    \"Dependents\": [\n        {\n            \"First Name\": \"Alana\",\n            \"Last Name\": \"Harris\",\n            \"Social Security Number\": \"956 80 8005\",\n            \"Relationship to You\": \"parent\",\n            \"Child Tax Credit\": \"No\",\n            \"Credit for Other Dependents\": \"No\"\n        },\n        {\n            \"First Name\": \"Filomena\",\n            \"Last Name\": \"Harris\",\n            \"Social Security Number\": \"645 83 9823\",\n            \"Relationship to You\": \"child\",\n            \"Child Tax Credit\": \"Yes\",\n            \"Credit for Other Dependents\": \"No\"\n        },\n        {\n            \"First Name\": \"Sheldon\",\n            \"Last Name\": \"Harris\",\n            \"Social Security Number\": \"956 78 8354\",\n            \"Relationship to You\": \"parent\",\n            \"Child Tax Credit\": \"Yes\",\n            \"Credit for Other Dependents\": \"No\"\n        }\n    ],\n    \"Income\": [\n        {\n            \"Total amount from Form(s) W-2, box 1 (see instructions)\": \"61291\",\n            \"Household employee wages not reported on Form(s) W-2\": \"8919\",\n            \"Tip income not reported on line 1a (see instructions)\": \"9684\",\n            \"Medicaid waiver payments not reported on Form(s) W-2 (see instructions)\": \"1d\",\n            \"Taxable dependent care benefits from Form 2441, line 26\": \"3392\",\n            \"Employer-provided adoption benefits from Form 8839, line 29\": \"6249\",\n            \"Wages from Form 8919, line 6\": \"807\",\n            \"Other earned income (see instructions)\": \"1h\",\n            \"Nontaxable combat pay election (see instructions)\": \"1i\"\n        },\n        {\n            \"Add lines 1a through 1h\": \"90342\",\n            \"Tax-exempt interest\": \"6946\",\n            \"Qualified dividends\": \"650\",\n            \"IRA distributions\": \"4a\",\n            \"Pensions and annuities\": \"5a\",\n            \"Social security benefits\": \"6a\",\n            \"Taxable interest\": \"4223\",\n            \"Ordinary dividends\": \"3b\",\n            \"Taxable amount\": \"4b\",\n            \"Taxable amount\": \"4678\",\n            \"Taxable amount\": \"5371\",\n            \"Taxable income\": \"1118\",\n            \"Capital gain or (loss). Attach Schedule D if required. If not required, check here\": \"7118\",\n            \"Additional income from Schedule 1, line 10\": \"7200\",\n            \"Add lines 1z, 2b, 3b, 4b, 5b, 6b, 7, and 8. This is your total income\": \"112932\",\n            \"Adjustments to income from Schedule 1, line 26\": \"10\",\n            \"Subtract line 10 from line 9. This is your adjusted gross income\": \"112932\",\n            \"Qualified business income deduction from Form 8995 or Form 8995-A\": \"6394\",\n            \"Add lines 12 and 13\": \"6394\",\n            \"Subtract line 14 from line 11. If zero or less, enter -0-. This is your taxable income\": \"106538\"\n        }\n    ]\n}",
+ "structured_output": {
+  "api_response": {
+   "id": "chatcmpl-93d23edc3709c981",
+   "object": "chat.completion",
+   "created": 1796059316,
+   "prompt_routed_experts": null,
+   "model": "glm-ocr",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "{\n    \"Filing Status\": \"Single\",\n    \"Check only one box\": \"Yes\",\n    \"Digital Assets\": \"Yes\",\n    \"Standard Deduction\": \"Spouse itemizes on a separate return or you were a dual-status alien\",\n    \"Age/Blindness\": \"You: Were born before January 2, 1960 Are blind Spouse: Was born before January 2, 1960 Is blind\",\n    \"Dependents\": [\n        {\n            \"First Name\": \"Alana\",\n            \"Last Name\": \"Harris\",\n            \"Social Security Number\": \"956 80 8005\",\n            \"Relationship to You\": \"parent\",\n            \"Child Tax Credit\": \"No\",\n            \"Credit for Other Dependents\": \"No\"\n        },\n        {\n            \"First Name\": \"Filomena\",\n            \"Last Name\": \"Harris\",\n            \"Social Security Number\": \"645 83 9823\",\n            \"Relationship to You\": \"child\",\n            \"Child Tax Credit\": \"Yes\",\n            \"Credit for Other Dependents\": \"No\"\n        },\n        {\n            \"First Name\": \"Sheldon\",\n            \"Last Name\": \"Harris\",\n            \"Social Security Number\": \"956 78 8354\",\n            \"Relationship to You\": \"parent\",\n            \"Child Tax Credit\": \"Yes\",\n            \"Credit for Other Dependents\": \"No\"\n        }\n    ],\n    \"Income\": [\n        {\n            \"Total amount from Form(s) W-2, box 1 (see instructions)\": \"61291\",\n            \"Household employee wages not reported on Form(s) W-2\": \"8919\",\n            \"Tip income not reported on line 1a (see instructions)\": \"9684\",\n            \"Medicaid waiver payments not reported on Form(s) W-2 (see instructions)\": \"1d\",\n            \"Taxable dependent care benefits from Form 2441, line 26\": \"3392\",\n            \"Employer-provided adoption benefits from Form 8839, line 29\": \"6249\",\n            \"Wages from Form 8919, line 6\": \"807\",\n            \"Other earned income (see instructions)\": \"1h\",\n            \"Nontaxable combat pay election (see instructions)\": \"1i\"\n        },\n        {\n            \"Add lines 1a through 1h\": \"90342\",\n            \"Tax-exempt interest\": \"6946\",\n            \"Qualified dividends\": \"650\",\n            \"IRA distributions\": \"4a\",\n            \"Pensions and annuities\": \"5a\",\n            \"Social security benefits\": \"6a\",\n            \"Taxable interest\": \"4223\",\n            \"Ordinary dividends\": \"3b\",\n            \"Taxable amount\": \"4b\",\n            \"Taxable amount\": \"4678\",\n            \"Taxable amount\": \"5371\",\n            \"Taxable income\": \"1118\",\n            \"Capital gain or (loss). Attach Schedule D if required. If not required, check here\": \"7118\",\n            \"Additional income from Schedule 1, line 10\": \"7200\",\n            \"Add lines 1z, 2b, 3b, 4b, 5b, 6b, 7, and 8. This is your total income\": \"112932\",\n            \"Adjustments to income from Schedule 1, line 26\": \"10\",\n            \"Subtract line 10 from line 9. This is your adjusted gross income\": \"112932\",\n            \"Qualified business income deduction from Form 8995 or Form 8995-A\": \"6394\",\n            \"Add lines 12 and 13\": \"6394\",\n            \"Subtract line 14 from line 11. If zero or less, enter -0-. This is your taxable income\": \"106538\"\n        }\n    ]\n}",
+      "refusal": null,
+      "annotations": null,
+      "audio": null,
+      "function_call": null,
+      "tool_calls": [],
+      "reasoning": null
+     },
+     "logprobs": null,
+     "finish_reason": "stop",
+     "stop_reason": null,
+     "token_ids": null,
+     "routed_experts": null
+    }
+   ],
+   "service_tier": null,
+   "system_fingerprint": "vllm-0.21.0-b73342f2",
+   "usage": {
+    "prompt_tokens": 4789,
+    "total_tokens": 5723,
+    "completion_tokens": 934,
+    "prompt_tokens_details": null
+   },
+   "prompt_logprobs": null,
+   "prompt_token_ids": null,
+   "prompt_text": null,
+   "kv_transfer_params": null
+  }
+ },
+ "metadata": {
+  "gpu_type": "A10",
+  "gpu_seconds": 1.9415950129062498,
+  "startup_gpu_seconds": 0.0,
+  "is_cold_start": false,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 213.91147604200523,
+  "warm_batch_wall_seconds": 186.39312123899998,
+  "item_execution_seconds": 12.091642617000048,
+  "effective_compute_seconds_per_item": 1.9415950129062498,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "30dbc155ac7349569d2117af2cefa887",
+  "batch_gpu_seconds": 186.39312123899998,
+  "batch_size": 96,
+  "batch_unique_documents": 62,
+  "batch_distinct_prompts": 2,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 1.9415950129062498,
+  "gpu_rate_usd_per_second": 0.000306
+ },
+ "raw_response": {
+  "gpu_seconds": 12.091642617000048,
+  "gpu_type": "A10"
+ }
+}

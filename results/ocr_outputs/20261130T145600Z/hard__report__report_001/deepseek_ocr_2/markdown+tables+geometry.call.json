@@ -1,0 +1,149 @@
+{
+ "engine": "deepseek_ocr_2",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/hard/report/report_001.png",
+ "pass_name": "markdown+tables+geometry",
+ "legs_fed": [
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "<|grounding|>Convert the document to markdown.",
+ "sent": {
+  "source": "task prompt",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "deepseek-ai/DeepSeek-OCR-2@aaa02f381194 vllm==0.21.0 base1024+<=6x768crops bf16 ngram40/90 max_new_tokens<=7029",
+ "latency_seconds": 165.40382683300413,
+ "cost_per_page": 0.00046094603864550005,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "PREPARED BY\nLOUIS LABO MEDIA DEPT.,\nSPECIAL AQUITIES\n\n<table><tr><td></td><td>HEADY 5/7/14/14</td><td>HEADY 5/7/14/14</td><td>HEADY 5/7/14/14</td><td>HEADY 5/7/14/14</td><td>HEAD</td></tr></table>",
+ "structured_output": {
+  "generation": {
+   "finish_reason": "stop",
+   "eos_emitted": true,
+   "prompt_tokens": 1131,
+   "completion_tokens": 119,
+   "max_tokens_requested": 7029,
+   "max_model_len": 8192,
+   "temperature": 0.0,
+   "ngram": {
+    "ngram_size": 40,
+    "window_size": 90,
+    "whitelist_token_ids": [
+     128821,
+     128822
+    ]
+   }
+  },
+  "image_size": [
+   772,
+   1000
+  ],
+  "rendered_prompt": "<image>\n<|grounding|>Convert the document to markdown.",
+  "layout_blocks": [
+   {
+    "label": "figure_title",
+    "order": 0,
+    "content": "PREPARED BY\nLOUIS LABO MEDIA DEPT.,\nSPECIAL AQUITIES",
+    "bbox": [
+     0.05005005005005005,
+     0.7707707707707707,
+     0.1001001001001001,
+     0.8968968968968969
+    ],
+    "boxes": [
+     [
+      0.05005005005005005,
+      0.7707707707707707,
+      0.1001001001001001,
+      0.8968968968968969
+     ]
+    ],
+    "raw_det": "[[50, 770, 100, 896]]"
+   },
+   {
+    "label": "table",
+    "order": 1,
+    "content": "<table><tr><td></td><td>HEADY 5/7/14/14</td><td>HEADY 5/7/14/14</td><td>HEADY 5/7/14/14</td><td>HEADY 5/7/14/14</td><td>HEAD</td></tr></table>",
+    "bbox": [
+     0.15015015015015015,
+     0.1021021021021021,
+     0.9209209209209209,
+     0.9009009009009009
+    ],
+    "boxes": [
+     [
+      0.15015015015015015,
+      0.1021021021021021,
+      0.9209209209209209,
+      0.9009009009009009
+     ]
+    ],
+    "raw_det": "[[150, 102, 920, 900]]"
+   }
+  ],
+  "text_regions": [
+   {
+    "text": "PREPARED BY\nLOUIS LABO MEDIA DEPT.,\nSPECIAL AQUITIES",
+    "bbox": [
+     0.05005005005005005,
+     0.7707707707707707,
+     0.1001001001001001,
+     0.8968968968968969
+    ],
+    "label": "figure_title"
+   },
+   {
+    "text": "HEADY 5/7/14/14 HEADY 5/7/14/14 HEADY 5/7/14/14 HEADY 5/7/14/14 HEAD",
+    "bbox": [
+     0.15015015015015015,
+     0.1021021021021021,
+     0.9209209209209209,
+     0.9009009009009009
+    ],
+    "label": "table"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy",
+  "geometry_source": "grounding <|det|> boxes, 0-999 of the original page, /999; region-level layout blocks, not words or lines",
+  "raw_model_output": "<|ref|>figure_title<|/ref|><|det|>[[50, 770, 100, 896]]<|/det|>\nPREPARED BY\nLOUIS LABO MEDIA DEPT.,\nSPECIAL AQUITIES\n\n<|ref|>table<|/ref|><|det|>[[150, 102, 920, 900]]<|/det|>\n<table><tr><td></td><td>HEADY 5/7/14/14</td><td>HEADY 5/7/14/14</td><td>HEADY 5/7/14/14</td><td>HEADY 5/7/14/14</td><td>HEAD</td></tr></table>",
+  "tables": [
+   {
+    "html": "<table><tr><td></td><td>HEADY 5/7/14/14</td><td>HEADY 5/7/14/14</td><td>HEADY 5/7/14/14</td><td>HEADY 5/7/14/14</td><td>HEAD</td></tr></table>"
+   }
+  ]
+ },
+ "metadata": {
+  "gpu_type": "A10",
+  "gpu_seconds": 1.5063596034166669,
+  "startup_gpu_seconds": 0.0,
+  "is_cold_start": false,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 165.40382683300413,
+  "warm_batch_wall_seconds": 144.61052192800003,
+  "item_execution_seconds": 3.1373533629999883,
+  "effective_compute_seconds_per_item": 1.5063596034166669,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "171fd6a2592b4faea5f4bc81f1d0cd61",
+  "batch_gpu_seconds": 144.61052192800003,
+  "batch_size": 96,
+  "batch_unique_documents": 92,
+  "batch_distinct_prompts": 2,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 1.5063596034166669,
+  "gpu_rate_usd_per_second": 0.000306
+ },
+ "raw_response": {
+  "gpu_seconds": 3.1373533629999883,
+  "gpu_type": "A10"
+ }
+}

@@ -1,0 +1,495 @@
+{
+ "engine": "opendoc",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/medium/photo_receipt/photo_003.png",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": null,
+ "sent": {
+  "source": "none from us: fixed pipeline; any internal prompts are set by the library",
+  "constraint": "none (native output)",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "topdu/unirec_0_1b_onnx@e8f55f72013d + topdu/PP_DoclayoutV2_onnx@4de0e57bf2a3 openocr-python==0.1.5 task=doc layout=on (onnxruntime==1.24.1, FP32, CPU)",
+ "latency_seconds": 302.21085516596213,
+ "cost_per_page": 0.0025927320022769897,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "FOOD\nLOVER'S\nIMARKEDI\nShowgate Centre\nCurie Ave, Hospital Park, Bloemfontein\nTel:0718498137\nTAX INVOICE\n\n**",
+ "structured_output": {
+  "markdown": "## FOOD\nLOVER'S\nIMARKEDI\n\nShowgate Centre\n\nCurie Ave, Hospital Park, Bloemfontein\n\nTel:0718498137\n\nTAX INVOICE\n\n**\n\n",
+  "native_json": {
+   "input_path": "/tmp/tmpuc9sw7b4/0003.png",
+   "width": 1080,
+   "height": 1920,
+   "recognition_results": [
+    {
+     "label": "doc_title_01",
+     "bbox": [
+      314.9591064453125,
+      125.64957427978516,
+      724.5870361328125,
+      386.8621826171875
+     ],
+     "score": 0.7691407799720764,
+     "text": "FOOD\nLOVER'S\nIMARKEDI",
+     "text_unirec": "FOOD\nLOVER'S\nIMARKEDI",
+     "is_image": false,
+     "is_merged_continuation": false
+    },
+    {
+     "label": "text_02",
+     "bbox": [
+      244.99293518066406,
+      407.5302734375,
+      725.4459228515625,
+      456.3814697265625
+     ],
+     "score": 0.8180615901947021,
+     "text": "Showgate Centre",
+     "text_unirec": "Showgate Centre",
+     "is_image": false,
+     "is_merged_continuation": false
+    },
+    {
+     "label": "text_03",
+     "bbox": [
+      195.6017608642578,
+      441.1448669433594,
+      805.15234375,
+      494.1817626953125
+     ],
+     "score": 0.9014043807983398,
+     "text": "Curie Ave, Hospital Park, Bloemfontein",
+     "text_unirec": "Curie Ave, Hospital Park, Bloemfontein",
+     "is_image": false,
+     "is_merged_continuation": false
+    },
+    {
+     "label": "text_04",
+     "bbox": [
+      362.25115966796875,
+      482.9132080078125,
+      640.5809326171875,
+      523.0363159179688
+     ],
+     "score": 0.8159538507461548,
+     "text": "Tel:0718498137",
+     "text_unirec": "Tel:0718498137",
+     "is_image": false,
+     "is_merged_continuation": false
+    },
+    {
+     "label": "text_05",
+     "bbox": [
+      314.81719970703125,
+      514.6094970703125,
+      668.3080444335938,
+      559.1272583007812
+     ],
+     "score": 0.800163984298706,
+     "text": "TAX INVOICE",
+     "text_unirec": "TAX INVOICE",
+     "is_image": false,
+     "is_merged_continuation": false
+    },
+    {
+     "label": "table_06",
+     "bbox": [
+      166.4530487060547,
+      547.18310546875,
+      879.86474609375,
+      1547.9755859375
+     ],
+     "score": 0.7672905325889587,
+     "text": "\n\n\n",
+     "text_unirec": "\n\n\n",
+     "is_image": false,
+     "is_merged_continuation": false
+    },
+    {
+     "label": "text_07",
+     "bbox": [
+      165.0614013671875,
+      1517.54541015625,
+      884.1442260742188,
+      1564.6158447265625
+     ],
+     "score": 0.6519256234169006,
+     "text": "**",
+     "text_unirec": "**",
+     "is_image": false,
+     "is_merged_continuation": false
+    }
+   ],
+   "timing": {
+    "total": 61.181645154953
+   }
+  },
+  "preprocessing": {
+   "exif_transpose": true,
+   "mode": "RGB",
+   "resize": null,
+   "coordinate_space": "original image after EXIF transpose",
+   "internal": "layout input exactly 800x800 (resize patched per upstream PR #192); crops fit to 960x1408 (boxes returned in original pixels)"
+  },
+  "pipeline_config": {
+   "task": "doc",
+   "use_layout_detection": true,
+   "layout_threshold": 0.5,
+   "markdown_ignore_labels": [],
+   "use_chart_recognition": true,
+   "merge_layout_blocks": true,
+   "max_parallel_blocks": 4,
+   "max_length": 2048,
+   "providers": {
+    "cuda_preload": null,
+    "layout": [
+     "CPUExecutionProvider"
+    ],
+    "unirec_encoder": [
+     "CPUExecutionProvider"
+    ],
+    "unirec_decoder": [
+     "CPUExecutionProvider"
+    ]
+   },
+   "assets": {
+    "unirec": {
+     "repo": "topdu/unirec_0_1b_onnx",
+     "revision": "e8f55f72013d544cbd6c27c576946ac63da247ed",
+     "files": {
+      "unirec_encoder.onnx": "eb6b5d38f16c4f1abc39bab47e8d4ec83103b3246f642bde599edf6634289392",
+      "unirec_decoder.onnx": "334326c877856d7595614424f1e15d6b1aab6ba24c26c769f09ab38901d5021c",
+      "unirec_tokenizer_mapping.json": "769c66284765415c022ec213ea7b5e5266824aef5c5ea61d72b9ef087da525cc"
+     }
+    },
+    "layout": {
+     "repo": "topdu/PP_DoclayoutV2_onnx",
+     "revision": "4de0e57bf2a3f7e818f1ad0cbf2961c33818a07b",
+     "files": {
+      "PP-DoclayoutV2.onnx": "2009fcb35e64085ab9f6f2b27aca550edc29a040a24f7d6a0f05b74a2f804860"
+     }
+    }
+   },
+   "runtime": {
+    "os_cpu_count": 20,
+    "cpu_affinity": 20
+   }
+  },
+  "generation": {
+   "max_length_per_region": 2048,
+   "regions": [
+    {
+     "index": 0,
+     "label": "doc_title_01",
+     "max_length": 2048,
+     "raw_recognition": "FOOD\nLOVER'S\nIMARKEDI",
+     "token_count_including_bos": 16,
+     "eos_emitted": true,
+     "finish_reason": "stop"
+    },
+    {
+     "index": 1,
+     "label": "text_02",
+     "max_length": 2048,
+     "raw_recognition": "Showgate Centre",
+     "token_count_including_bos": 8,
+     "eos_emitted": true,
+     "finish_reason": "stop"
+    },
+    {
+     "index": 2,
+     "label": "text_03",
+     "max_length": 2048,
+     "raw_recognition": "Curie Ave, Hospital Park, Bloemfontein",
+     "token_count_including_bos": 19,
+     "eos_emitted": true,
+     "finish_reason": "stop"
+    },
+    {
+     "index": 3,
+     "label": "text_04",
+     "max_length": 2048,
+     "raw_recognition": "Tel:0718498137",
+     "token_count_including_bos": 14,
+     "eos_emitted": true,
+     "finish_reason": "stop"
+    },
+    {
+     "index": 4,
+     "label": "text_05",
+     "max_length": 2048,
+     "raw_recognition": "TAX INVOICE",
+     "token_count_including_bos": 7,
+     "eos_emitted": true,
+     "finish_reason": "stop"
+    },
+    {
+     "index": 5,
+     "label": "table_06",
+     "max_length": 2048,
+     "raw_recognition": "<table>\n<tr>\n<td>CELERY SITICKS CUT 300G</td>\n<td>14.99*</td>\n</tr>\n<tr>\n<td>COMESSA 7/11LLA WHT WRAPS 85</td>\n<td>46.99</td>\n</tr>\n<tr>\n<td>F/L RECYCLED C/BAG 24L</td>\n<td>1.50</td>\n</tr>\n<tr>\n<td>LOAF BANANA</td>\n<td>14.99</td>\n</tr>\n<tr>\n<td>PINEAPPLE QUEEN</td>\n<td></td>\n</tr>\n<tr>\n<td>2 @ 21.99</td>\n<td>43.98</td>\n</tr>\n<tr>\n<td>COMBO PROMO</td>\n<td>-3.98*</td>\n</tr>\n<tr>\n<td>SUPER M FL/MILK C/SODA 300ML</td>\n<td>17.99</td>\n</tr>\n<tr>\n<td>SUPER M FL/MILK S/BERRY 300ML</td>\n<td>15.99</td>\n</tr>\n<tr>\n<td>TOMATOES LONG LIFE 2KG</td>\n<td>59.99*</td>\n</tr>\n<tr>\n<td>TOTAL</td>\n<td>213.44</td>\n</tr>\n<tr>\n<td>Card</td>\n<td>213.44</td>\n</tr>\n<tr>\n<td>CHANGE</td>\n<td>0.00</td>\n</tr>\n<tr>\n<td>Description NET VAT TOTAL</td>\n</tr>\n<tr>\n<td>*Non Vat 114.98 0.00 114.98</td>\n</tr>\n<tr>\n<td>VAT 85.60 12.86 98.46</td>\n</tr>\n<tr>\n<td>VAT TOTALS 200.58 12.86 213.44</td>\n</tr>\n<tr>\n<td>VAT NO. 4110287044</td>\n</tr>\n<tr>\n<td>Cashier: Felicia</td>\n<td></td>\n</tr>\n<tr>\n<td>C1011 #5174 11:51 3/04/2024 591045 R008</td>\n</tr>\n<tr>\n<td>*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************",
+     "token_count_including_bos": 2048,
+     "eos_emitted": false,
+     "finish_reason": "length"
+    },
+    {
+     "index": 6,
+     "label": "text_07",
+     "max_length": 2048,
+     "raw_recognition": "*******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************",
+     "token_count_including_bos": 2048,
+     "eos_emitted": false,
+     "finish_reason": "length"
+    }
+   ]
+  },
+  "layout_blocks": [
+   {
+    "label": "doc_title",
+    "raw_label": "doc_title_01",
+    "bbox": [
+     0.29162880226417826,
+     0.06544248660405477,
+     0.6709139223451968,
+     0.2014907201131185
+    ],
+    "bbox_px": [
+     314.9591064453125,
+     125.64957427978516,
+     724.5870361328125,
+     386.8621826171875
+    ],
+    "order": 0,
+    "score": 0.7691407799720764,
+    "content": "FOOD\nLOVER'S\nIMARKEDI",
+    "is_image": false,
+    "is_merged_continuation": false
+   },
+   {
+    "label": "text",
+    "raw_label": "text_02",
+    "bbox": [
+     0.22684531035246672,
+     0.21225535074869792,
+     0.6717091878255208,
+     0.2376986821492513
+    ],
+    "bbox_px": [
+     244.99293518066406,
+     407.5302734375,
+     725.4459228515625,
+     456.3814697265625
+    ],
+    "order": 1,
+    "score": 0.8180615901947021,
+    "content": "Showgate Centre",
+    "is_image": false,
+    "is_merged_continuation": false
+   },
+   {
+    "label": "text",
+    "raw_label": "text_03",
+    "bbox": [
+     0.18111274154097945,
+     0.22976295153299967,
+     0.7455114293981482,
+     0.25738633473714195
+    ],
+    "bbox_px": [
+     195.6017608642578,
+     441.1448669433594,
+     805.15234375,
+     494.1817626953125
+    ],
+    "order": 2,
+    "score": 0.9014043807983398,
+    "content": "Curie Ave, Hospital Park, Bloemfontein",
+    "is_image": false,
+    "is_merged_continuation": false
+   },
+   {
+    "label": "text",
+    "raw_label": "text_04",
+    "bbox": [
+     0.3354177404333044,
+     0.25151729583740234,
+     0.5931304931640625,
+     0.27241474787394204
+    ],
+    "bbox_px": [
+     362.25115966796875,
+     482.9132080078125,
+     640.5809326171875,
+     523.0363159179688
+    ],
+    "order": 3,
+    "score": 0.8159538507461548,
+    "content": "Tel:0718498137",
+    "is_image": false,
+    "is_merged_continuation": false
+   },
+   {
+    "label": "text",
+    "raw_label": "text_05",
+    "bbox": [
+     0.29149740713614003,
+     0.2680257797241211,
+     0.6188037448459202,
+     0.29121211369832356
+    ],
+    "bbox_px": [
+     314.81719970703125,
+     514.6094970703125,
+     668.3080444335938,
+     559.1272583007812
+    ],
+    "order": 4,
+    "score": 0.800163984298706,
+    "content": "TAX INVOICE",
+    "is_image": false,
+    "is_merged_continuation": false
+   },
+   {
+    "label": "table",
+    "raw_label": "table_06",
+    "bbox": [
+     0.15412319324634693,
+     0.284991200764974,
+     0.8146895797164352,
+     0.8062372843424479
+    ],
+    "bbox_px": [
+     166.4530487060547,
+     547.18310546875,
+     879.86474609375,
+     1547.9755859375
+    ],
+    "order": 5,
+    "score": 0.7672905325889587,
+    "content": "\n\n\n",
+    "is_image": false,
+    "is_merged_continuation": false
+   },
+   {
+    "label": "text",
+    "raw_label": "text_07",
+    "bbox": [
+     0.15283463089554397,
+     0.7903882344563802,
+     0.8186520611798321,
+     0.8149040857950847
+    ],
+    "bbox_px": [
+     165.0614013671875,
+     1517.54541015625,
+     884.1442260742188,
+     1564.6158447265625
+    ],
+    "order": 6,
+    "score": 0.6519256234169006,
+    "content": "**",
+    "is_image": false,
+    "is_merged_continuation": false
+   }
+  ],
+  "text_regions": [
+   {
+    "text": "FOOD\nLOVER'S\nIMARKEDI",
+    "bbox": [
+     0.29162880226417826,
+     0.06544248660405477,
+     0.6709139223451968,
+     0.2014907201131185
+    ],
+    "label": "doc_title"
+   },
+   {
+    "text": "Showgate Centre",
+    "bbox": [
+     0.22684531035246672,
+     0.21225535074869792,
+     0.6717091878255208,
+     0.2376986821492513
+    ],
+    "label": "text"
+   },
+   {
+    "text": "Curie Ave, Hospital Park, Bloemfontein",
+    "bbox": [
+     0.18111274154097945,
+     0.22976295153299967,
+     0.7455114293981482,
+     0.25738633473714195
+    ],
+    "label": "text"
+   },
+   {
+    "text": "Tel:0718498137",
+    "bbox": [
+     0.3354177404333044,
+     0.25151729583740234,
+     0.5931304931640625,
+     0.27241474787394204
+    ],
+    "label": "text"
+   },
+   {
+    "text": "TAX INVOICE",
+    "bbox": [
+     0.29149740713614003,
+     0.2680257797241211,
+     0.6188037448459202,
+     0.29121211369832356
+    ],
+    "label": "text"
+   },
+   {
+    "text": "**",
+    "bbox": [
+     0.15283463089554397,
+     0.7903882344563802,
+     0.8186520611798321,
+     0.8149040857950847
+    ],
+    "label": "text"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy"
+ },
+ "metadata": {
+  "gpu_type": "CPU",
+  "gpu_seconds": 36.954561035875,
+  "startup_gpu_seconds": 0.0,
+  "is_cold_start": false,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 302.21085516596213,
+  "warm_batch_wall_seconds": 295.636488287,
+  "item_execution_seconds": null,
+  "effective_compute_seconds_per_item": 36.954561035875,
+  "cost_scope": "cpu_memory_requested_floor",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "7cdc31d12227424188d190b72ae41e16",
+  "batch_gpu_seconds": 295.636488287,
+  "batch_size": 8,
+  "batch_unique_documents": 8,
+  "batch_distinct_prompts": 1,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 36.954561035875,
+  "gpu_rate_usd_per_second": 7.015999999999999e-05
+ },
+ "raw_response": {
+  "gpu_type": "CPU"
+ }
+}

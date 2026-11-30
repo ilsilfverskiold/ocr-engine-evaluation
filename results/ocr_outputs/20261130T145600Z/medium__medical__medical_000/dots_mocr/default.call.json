@@ -1,0 +1,1414 @@
+{
+ "engine": "dots_mocr",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/medium/medical/medical_000.png",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "Please output the layout information from the PDF image, including each layout element's bbox, its category, and the corresponding text content within the bbox.\n\n1. Bbox format: [x1, y1, x2, y2]\n\n2. Layout Categories: The possible categories are ['Caption', 'Footnote', 'Formula', 'List-item', 'Page-footer', 'Page-header', 'Picture', 'Section-header', 'Table', 'Text', 'Title'].\n\n3. Text Extraction & Formatting Rules:\n    - Picture: For the 'Picture' category, the text field should be omitted.\n    - Formula: Format its text as LaTeX.\n    - Table: Format its text as HTML.\n    - All Others (Text, Title, etc.): Format their text as Markdown.\n\n4. Constraints:\n    - The output text must be the original text from the image, with no translation.\n    - All layout elements must be sorted according to human reading order.\n\n5. Final Output: The entire output must be a single JSON object.\n",
+ "sent": {
+  "source": "app built-in default prompt",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "dots-studio/dots.mocr@e539fbb52280 vllm==0.21.0 bf16 smart_resize[3136,11289600] T=0.1 top_p=1.0 max_new_tokens=24000",
+ "latency_seconds": 1440.5933244999032,
+ "cost_per_page": 0.0029034192555750004,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "Patient Information Form\n\nFirst Name: Jessica\n\nLast Name: Smith\n\nMarital Status: Single ☐ Married ☐ Divorced ☐ Separated ☑ Widowed ☐\n\nAddress: 9665A Otter Dr\n\nCity: Waldport\n\nState: Oregon\n\nZip: 97394\n\nPhone: 2719832850\n\nDOB: November 2, 1997\n\nSpouse Name:\n\nSpouse Phone:\n\nIs the requested medication NEW ☐ or a CONTINUATION ☑ of THERAPY? If so, start date: ________\n\nHave you been hospitalized in the past year? Yes ☐ No ☑\n\nPrevious Health History\n\nPrimary Care Physician: Dr. Emily Brown\n\nLast Seen Date: 03/29/1959\n\nHave you received chiropractic care? Yes ☐ No ☑\n\nHave you received acupuncture care? Yes ☐ No ☑\n\nPrescription Drugs:\n\nAntidepressants ☐\n\nBirth Control Pills ☐\n\nDiet Pills ☑\n\nMuscle Relaxers ☐\n\nPain Pills ☐\n\nOther:\n\nAnti Inflammatory ☑\n\nBlood Pressure Medication ☐\n\nBlood Sugar Medication ☑\n\nInsulin ☑\n\nSleeping Pills ☐\n\nOver-The-Counter Drugs: monistat, motrin\n\nAccidents Or Injuries: dog bite\n\nVitamins Or Supplements: vitamin b3\n\nFinancial Responsibility\n\nResponsible Party: Other\n\nType Of Insurance: Automobile\n\nInsurance Company: Priority Health\n\nInsurance Address: 5339 Sequoia Square\n\nInsurance Phone: 705 188-7583\n\nGroup #: LN59C\n\nMember ID: 1QOSXUU56G\n\nPatient Signature:\n\n![](picture_43)\n\nSocial Security #: 811476374\n\nDate: 10/30/1957\n\nGuardian Signature:\n\nGuardian Social Security #:\n\nDate:",
+ "structured_output": {
+  "layout_parse": "json",
+  "preprocessing": {
+   "sent": "fitz 200-DPI re-render of the EXIF-transposed RGB page, PNG",
+   "original_size": [
+    5712,
+    4284
+   ],
+   "model_input_size": [
+    3864,
+    2884
+   ],
+   "server_resize": "smart_resize factor=28 min_pixels=3136 max_pixels=11289600",
+   "expected_visual_tokens": 14214,
+   "fitz_preprocess": true,
+   "bbox_mapping": "model px / model_input_size -> 0-1 of the page as sent",
+   "fitz": {
+    "original_size": [
+     5712,
+     4284
+    ],
+    "rendered_size": [
+     3880,
+     2910
+    ],
+    "zoom_vs_original_pixels": 0.6792
+   }
+  },
+  "layout_blocks": [
+   {
+    "label": "Section-header",
+    "bbox": [
+     0.422360248447205,
+     0.06484049930651872,
+     0.5411490683229814,
+     0.0811373092926491
+    ],
+    "bbox_model_px": [
+     1632,
+     187,
+     2091,
+     234
+    ],
+    "order": 0,
+    "content": "Patient Information Form"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.06806418219461698,
+     0.09882108183079057,
+     0.1488095238095238,
+     0.11477115117891817
+    ],
+    "bbox_model_px": [
+     263,
+     285,
+     575,
+     331
+    ],
+    "order": 1,
+    "content": "First Name: Jessica"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.34601449275362317,
+     0.09500693481276005,
+     0.422360248447205,
+     0.11130374479889044
+    ],
+    "bbox_model_px": [
+     1337,
+     274,
+     1632,
+     321
+    ],
+    "order": 2,
+    "content": "Last Name: Smith"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.06599378881987578,
+     0.12309292649098474,
+     0.37577639751552794,
+     0.13904299583911234
+    ],
+    "bbox_model_px": [
+     255,
+     355,
+     1452,
+     401
+    ],
+    "order": 3,
+    "content": "Marital Status: Single ☐ Married ☐ Divorced ☐ Separated ☑ Widowed ☐"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.06599378881987578,
+     0.14944521497919555,
+     0.16977225672877846,
+     0.16435506241331485
+    ],
+    "bbox_model_px": [
+     255,
+     431,
+     656,
+     474
+    ],
+    "order": 4,
+    "content": "Address: 9665A Otter Dr"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.06392339544513458,
+     0.17510402219140084,
+     0.1275879917184265,
+     0.19105409153952843
+    ],
+    "bbox_model_px": [
+     247,
+     505,
+     493,
+     551
+    ],
+    "order": 5,
+    "content": "City: Waldport"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.3454968944099379,
+     0.17128987517337033,
+     0.40424430641821946,
+     0.1875866851595007
+    ],
+    "bbox_model_px": [
+     1335,
+     494,
+     1562,
+     541
+    ],
+    "order": 6,
+    "content": "State: Oregon"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.6270703933747412,
+     0.16816920943134536,
+     0.6759834368530021,
+     0.18446601941747573
+    ],
+    "bbox_model_px": [
+     2423,
+     485,
+     2612,
+     532
+    ],
+    "order": 7,
+    "content": "Zip: 97394"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.06314699792960662,
+     0.20041608876560332,
+     0.14751552795031056,
+     0.2153259361997226
+    ],
+    "bbox_model_px": [
+     244,
+     578,
+     570,
+     621
+    ],
+    "order": 8,
+    "content": "Phone: 2719832850"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.3454968944099379,
+     0.1966019417475728,
+     0.4492753623188406,
+     0.21185852981969486
+    ],
+    "bbox_model_px": [
+     1335,
+     567,
+     1736,
+     611
+    ],
+    "order": 9,
+    "content": "DOB: November 2, 1997"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.061853002070393376,
+     0.22711511789181693,
+     0.1213768115942029,
+     0.2420249653259362
+    ],
+    "bbox_model_px": [
+     239,
+     655,
+     469,
+     698
+    ],
+    "order": 10,
+    "content": "Spouse Name:"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.3454968944099379,
+     0.22330097087378642,
+     0.40476190476190477,
+     0.2382108183079057
+    ],
+    "bbox_model_px": [
+     1335,
+     644,
+     1564,
+     687
+    ],
+    "order": 11,
+    "content": "Spouse Phone:"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.056677018633540376,
+     0.2555478502080444,
+     0.5157867494824017,
+     0.27427184466019416
+    ],
+    "bbox_model_px": [
+     219,
+     737,
+     1993,
+     791
+    ],
+    "order": 12,
+    "content": "Is the requested medication NEW ☐ or a CONTINUATION ☑ of THERAPY? If so, start date: ________"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.05615942028985507,
+     0.28502080443828015,
+     0.29787784679089024,
+     0.3030513176144244
+    ],
+    "bbox_model_px": [
+     217,
+     822,
+     1151,
+     874
+    ],
+    "order": 13,
+    "content": "Have you been hospitalized in the past year? Yes ☐ No ☑"
+   },
+   {
+    "label": "Section-header",
+    "bbox": [
+     0.055641821946169776,
+     0.3193481276005548,
+     0.16097308488612835,
+     0.33460471567267686
+    ],
+    "bbox_model_px": [
+     215,
+     921,
+     622,
+     965
+    ],
+    "order": 14,
+    "content": "Previous Health History"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.05719461697722567,
+     0.35471567267683773,
+     0.2324016563146998,
+     0.37170596393897365
+    ],
+    "bbox_model_px": [
+     221,
+     1023,
+     898,
+     1072
+    ],
+    "order": 15,
+    "content": "Primary Care Physician: Dr. Emily Brown"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.48731884057971014,
+     0.3509015256588072,
+     0.6037784679089027,
+     0.3658113730929265
+    ],
+    "bbox_model_px": [
+     1883,
+     1012,
+     2333,
+     1055
+    ],
+    "order": 16,
+    "content": "Last Seen Date: 03/29/1959"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.05253623188405797,
+     0.3866158113730929,
+     0.265527950310559,
+     0.40464632454923716
+    ],
+    "bbox_model_px": [
+     203,
+     1115,
+     1026,
+     1167
+    ],
+    "order": 17,
+    "content": "Have you received chiropractic care? Yes ☐ No ☑"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.05150103519668737,
+     0.41678224687933424,
+     0.2660455486542443,
+     0.4344660194174757
+    ],
+    "bbox_model_px": [
+     199,
+     1202,
+     1028,
+     1253
+    ],
+    "order": 18,
+    "content": "Have you received acupuncture care? Yes ☐ No ☑"
+   },
+   {
+    "label": "Section-header",
+    "bbox": [
+     0.05253623188405797,
+     0.4511095700416089,
+     0.1332815734989648,
+     0.4667128987517337
+    ],
+    "bbox_model_px": [
+     203,
+     1301,
+     515,
+     1346
+    ],
+    "order": 19,
+    "content": "Prescription Drugs:"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.05150103519668737,
+     0.47295423023578365,
+     0.1327639751552795,
+     0.4895977808599168
+    ],
+    "bbox_model_px": [
+     199,
+     1364,
+     513,
+     1412
+    ],
+    "order": 20,
+    "content": "Antidepressants ☐"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.05046583850931677,
+     0.49271844660194175,
+     0.14130434782608695,
+     0.5083217753120666
+    ],
+    "bbox_model_px": [
+     195,
+     1421,
+     546,
+     1466
+    ],
+    "order": 21,
+    "content": "Birth Control Pills ☐"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.04994824016563147,
+     0.5128294036061026,
+     0.10429606625258799,
+     0.5277392510402219
+    ],
+    "bbox_model_px": [
+     193,
+     1479,
+     403,
+     1522
+    ],
+    "order": 22,
+    "content": "Diet Pills ☑"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.04839544513457557,
+     0.532246879334258,
+     0.1332815734989648,
+     0.5478502080443828
+    ],
+    "bbox_model_px": [
+     187,
+     1535,
+     515,
+     1580
+    ],
+    "order": 23,
+    "content": "Muscle Relaxers ☐"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.04787784679089027,
+     0.5523578363384188,
+     0.10326086956521739,
+     0.5672676837725381
+    ],
+    "bbox_model_px": [
+     185,
+     1593,
+     399,
+     1636
+    ],
+    "order": 24,
+    "content": "Pain Pills ☐"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.04839544513457557,
+     0.5724687933425797,
+     0.07479296066252587,
+     0.587378640776699
+    ],
+    "bbox_model_px": [
+     187,
+     1651,
+     289,
+     1694
+    ],
+    "order": 25,
+    "content": "Other:"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.4849896480331263,
+     0.4684466019417476,
+     0.5758281573498965,
+     0.48474341192787795
+    ],
+    "bbox_model_px": [
+     1874,
+     1351,
+     2225,
+     1398
+    ],
+    "order": 26,
+    "content": "Anti Inflammatory ☑"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.4849896480331263,
+     0.4878640776699029,
+     0.6112836438923396,
+     0.5034674063800277
+    ],
+    "bbox_model_px": [
+     1874,
+     1407,
+     2362,
+     1452
+    ],
+    "order": 27,
+    "content": "Blood Pressure Medication ☐"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.4849896480331263,
+     0.5079750346740638,
+     0.599120082815735,
+     0.5235783633841886
+    ],
+    "bbox_model_px": [
+     1874,
+     1465,
+     2315,
+     1510
+    ],
+    "order": 28,
+    "content": "Blood Sugar Medication ☑"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.4849896480331263,
+     0.5277392510402219,
+     0.5287267080745341,
+     0.5426490984743412
+    ],
+    "bbox_model_px": [
+     1874,
+     1522,
+     2043,
+     1565
+    ],
+    "order": 29,
+    "content": "Insulin ☑"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.4849896480331263,
+     0.5471567267683772,
+     0.5574534161490683,
+     0.5634535367545076
+    ],
+    "bbox_model_px": [
+     1874,
+     1578,
+     2154,
+     1625
+    ],
+    "order": 30,
+    "content": "Sleeping Pills ☐"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.04580745341614907,
+     0.6085298196948682,
+     0.229296066252588,
+     0.6248266296809986
+    ],
+    "bbox_model_px": [
+     177,
+     1755,
+     886,
+     1802
+    ],
+    "order": 31,
+    "content": "Over-The-Counter Drugs: monistat, motrin"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.04528985507246377,
+     0.636615811373093,
+     0.17831262939958592,
+     0.6529126213592233
+    ],
+    "bbox_model_px": [
+     175,
+     1836,
+     689,
+     1883
+    ],
+    "order": 32,
+    "content": "Accidents Or Injuries: dog bite"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.04425465838509317,
+     0.6647018030513177,
+     0.20678053830227744,
+     0.680998613037448
+    ],
+    "bbox_model_px": [
+     171,
+     1917,
+     799,
+     1964
+    ],
+    "order": 33,
+    "content": "Vitamins Or Supplements: vitamin b3"
+   },
+   {
+    "label": "Section-header",
+    "bbox": [
+     0.03907867494824017,
+     0.7042302357836339,
+     0.1482919254658385,
+     0.7205270457697642
+    ],
+    "bbox_model_px": [
+     151,
+     2031,
+     573,
+     2078
+    ],
+    "order": 34,
+    "content": "Financial Responsibility"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.040631469979296064,
+     0.7444521497919556,
+     0.1513975155279503,
+     0.760748959778086
+    ],
+    "bbox_model_px": [
+     157,
+     2147,
+     585,
+     2194
+    ],
+    "order": 35,
+    "content": "Responsible Party: Other"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.3392857142857143,
+     0.7413314840499307,
+     0.47903726708074534,
+     0.7597087378640777
+    ],
+    "bbox_model_px": [
+     1311,
+     2138,
+     1851,
+     2191
+    ],
+    "order": 36,
+    "content": "Type Of Insurance: Automobile"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.6394927536231884,
+     0.7368238557558946,
+     0.7960662525879917,
+     0.7552011095700416
+    ],
+    "bbox_model_px": [
+     2471,
+     2125,
+     3076,
+     2178
+    ],
+    "order": 37,
+    "content": "Insurance Company: Priority Health"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.040631469979296064,
+     0.7735783633841886,
+     0.21713250517598343,
+     0.789875173370319
+    ],
+    "bbox_model_px": [
+     157,
+     2231,
+     839,
+     2278
+    ],
+    "order": 38,
+    "content": "Insurance Address: 5339 Sequoia Square"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.03907867494824017,
+     0.8016643550624133,
+     0.17831262939958592,
+     0.8179611650485437
+    ],
+    "bbox_model_px": [
+     151,
+     2312,
+     689,
+     2359
+    ],
+    "order": 39,
+    "content": "Insurance Phone: 705 188-7583"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.3382505175983437,
+     0.7999306518723994,
+     0.4158902691511387,
+     0.8172676837725381
+    ],
+    "bbox_model_px": [
+     1307,
+     2307,
+     1607,
+     2357
+    ],
+    "order": 40,
+    "content": "Group #: LN59C"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.640527950310559,
+     0.7954230235783634,
+     0.7681159420289855,
+     0.8124133148404993
+    ],
+    "bbox_model_px": [
+     2475,
+     2294,
+     2968,
+     2343
+    ],
+    "order": 41,
+    "content": "Member ID: 1QOSXUU56G"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.03804347826086957,
+     0.8311373092926491,
+     0.11413043478260869,
+     0.8484743411927878
+    ],
+    "bbox_model_px": [
+     147,
+     2397,
+     441,
+     2447
+    ],
+    "order": 42,
+    "content": "Patient Signature:"
+   },
+   {
+    "label": "Picture",
+    "bbox": [
+     0.24353002070393376,
+     0.8016643550624133,
+     0.2994306418219462,
+     0.8626907073509015
+    ],
+    "bbox_model_px": [
+     941,
+     2312,
+     1157,
+     2488
+    ],
+    "order": 43,
+    "content": ""
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.3382505175983437,
+     0.8294036061026352,
+     0.4692028985507246,
+     0.8463938973647711
+    ],
+    "bbox_model_px": [
+     1307,
+     2392,
+     1813,
+     2441
+    ],
+    "order": 44,
+    "content": "Social Security #: 811476374"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.640527950310559,
+     0.8248959778085991,
+     0.718167701863354,
+     0.841886269070735
+    ],
+    "bbox_model_px": [
+     2475,
+     2379,
+     2775,
+     2428
+    ],
+    "order": 45,
+    "content": "Date: 10/30/1957"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.03804347826086957,
+     0.8609570041608876,
+     0.12318840579710146,
+     0.8779472954230236
+    ],
+    "bbox_model_px": [
+     147,
+     2483,
+     476,
+     2532
+    ],
+    "order": 46,
+    "content": "Guardian Signature:"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.3382505175983437,
+     0.8581830790568654,
+     0.45729813664596275,
+     0.8751733703190014
+    ],
+    "bbox_model_px": [
+     1307,
+     2475,
+     1767,
+     2524
+    ],
+    "order": 47,
+    "content": "Guardian Social Security #:"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.6415631469979296,
+     0.855755894590846,
+     0.6645962732919255,
+     0.8706657420249653
+    ],
+    "bbox_model_px": [
+     2479,
+     2468,
+     2568,
+     2511
+    ],
+    "order": 48,
+    "content": "Date:"
+   }
+  ],
+  "text_regions": [
+   {
+    "text": "Patient Information Form",
+    "bbox": [
+     0.422360248447205,
+     0.06484049930651872,
+     0.5411490683229814,
+     0.0811373092926491
+    ],
+    "label": "Section-header"
+   },
+   {
+    "text": "First Name: Jessica",
+    "bbox": [
+     0.06806418219461698,
+     0.09882108183079057,
+     0.1488095238095238,
+     0.11477115117891817
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Last Name: Smith",
+    "bbox": [
+     0.34601449275362317,
+     0.09500693481276005,
+     0.422360248447205,
+     0.11130374479889044
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Marital Status: Single ☐ Married ☐ Divorced ☐ Separated ☑ Widowed ☐",
+    "bbox": [
+     0.06599378881987578,
+     0.12309292649098474,
+     0.37577639751552794,
+     0.13904299583911234
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Address: 9665A Otter Dr",
+    "bbox": [
+     0.06599378881987578,
+     0.14944521497919555,
+     0.16977225672877846,
+     0.16435506241331485
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "City: Waldport",
+    "bbox": [
+     0.06392339544513458,
+     0.17510402219140084,
+     0.1275879917184265,
+     0.19105409153952843
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "State: Oregon",
+    "bbox": [
+     0.3454968944099379,
+     0.17128987517337033,
+     0.40424430641821946,
+     0.1875866851595007
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Zip: 97394",
+    "bbox": [
+     0.6270703933747412,
+     0.16816920943134536,
+     0.6759834368530021,
+     0.18446601941747573
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Phone: 2719832850",
+    "bbox": [
+     0.06314699792960662,
+     0.20041608876560332,
+     0.14751552795031056,
+     0.2153259361997226
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "DOB: November 2, 1997",
+    "bbox": [
+     0.3454968944099379,
+     0.1966019417475728,
+     0.4492753623188406,
+     0.21185852981969486
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Spouse Name:",
+    "bbox": [
+     0.061853002070393376,
+     0.22711511789181693,
+     0.1213768115942029,
+     0.2420249653259362
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Spouse Phone:",
+    "bbox": [
+     0.3454968944099379,
+     0.22330097087378642,
+     0.40476190476190477,
+     0.2382108183079057
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Is the requested medication NEW ☐ or a CONTINUATION ☑ of THERAPY? If so, start date: ________",
+    "bbox": [
+     0.056677018633540376,
+     0.2555478502080444,
+     0.5157867494824017,
+     0.27427184466019416
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Have you been hospitalized in the past year? Yes ☐ No ☑",
+    "bbox": [
+     0.05615942028985507,
+     0.28502080443828015,
+     0.29787784679089024,
+     0.3030513176144244
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Previous Health History",
+    "bbox": [
+     0.055641821946169776,
+     0.3193481276005548,
+     0.16097308488612835,
+     0.33460471567267686
+    ],
+    "label": "Section-header"
+   },
+   {
+    "text": "Primary Care Physician: Dr. Emily Brown",
+    "bbox": [
+     0.05719461697722567,
+     0.35471567267683773,
+     0.2324016563146998,
+     0.37170596393897365
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Last Seen Date: 03/29/1959",
+    "bbox": [
+     0.48731884057971014,
+     0.3509015256588072,
+     0.6037784679089027,
+     0.3658113730929265
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Have you received chiropractic care? Yes ☐ No ☑",
+    "bbox": [
+     0.05253623188405797,
+     0.3866158113730929,
+     0.265527950310559,
+     0.40464632454923716
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Have you received acupuncture care? Yes ☐ No ☑",
+    "bbox": [
+     0.05150103519668737,
+     0.41678224687933424,
+     0.2660455486542443,
+     0.4344660194174757
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Prescription Drugs:",
+    "bbox": [
+     0.05253623188405797,
+     0.4511095700416089,
+     0.1332815734989648,
+     0.4667128987517337
+    ],
+    "label": "Section-header"
+   },
+   {
+    "text": "Antidepressants ☐",
+    "bbox": [
+     0.05150103519668737,
+     0.47295423023578365,
+     0.1327639751552795,
+     0.4895977808599168
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Birth Control Pills ☐",
+    "bbox": [
+     0.05046583850931677,
+     0.49271844660194175,
+     0.14130434782608695,
+     0.5083217753120666
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Diet Pills ☑",
+    "bbox": [
+     0.04994824016563147,
+     0.5128294036061026,
+     0.10429606625258799,
+     0.5277392510402219
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Muscle Relaxers ☐",
+    "bbox": [
+     0.04839544513457557,
+     0.532246879334258,
+     0.1332815734989648,
+     0.5478502080443828
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Pain Pills ☐",
+    "bbox": [
+     0.04787784679089027,
+     0.5523578363384188,
+     0.10326086956521739,
+     0.5672676837725381
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Other:",
+    "bbox": [
+     0.04839544513457557,
+     0.5724687933425797,
+     0.07479296066252587,
+     0.587378640776699
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Anti Inflammatory ☑",
+    "bbox": [
+     0.4849896480331263,
+     0.4684466019417476,
+     0.5758281573498965,
+     0.48474341192787795
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Blood Pressure Medication ☐",
+    "bbox": [
+     0.4849896480331263,
+     0.4878640776699029,
+     0.6112836438923396,
+     0.5034674063800277
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Blood Sugar Medication ☑",
+    "bbox": [
+     0.4849896480331263,
+     0.5079750346740638,
+     0.599120082815735,
+     0.5235783633841886
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Insulin ☑",
+    "bbox": [
+     0.4849896480331263,
+     0.5277392510402219,
+     0.5287267080745341,
+     0.5426490984743412
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Sleeping Pills ☐",
+    "bbox": [
+     0.4849896480331263,
+     0.5471567267683772,
+     0.5574534161490683,
+     0.5634535367545076
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Over-The-Counter Drugs: monistat, motrin",
+    "bbox": [
+     0.04580745341614907,
+     0.6085298196948682,
+     0.229296066252588,
+     0.6248266296809986
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Accidents Or Injuries: dog bite",
+    "bbox": [
+     0.04528985507246377,
+     0.636615811373093,
+     0.17831262939958592,
+     0.6529126213592233
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Vitamins Or Supplements: vitamin b3",
+    "bbox": [
+     0.04425465838509317,
+     0.6647018030513177,
+     0.20678053830227744,
+     0.680998613037448
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Financial Responsibility",
+    "bbox": [
+     0.03907867494824017,
+     0.7042302357836339,
+     0.1482919254658385,
+     0.7205270457697642
+    ],
+    "label": "Section-header"
+   },
+   {
+    "text": "Responsible Party: Other",
+    "bbox": [
+     0.040631469979296064,
+     0.7444521497919556,
+     0.1513975155279503,
+     0.760748959778086
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Type Of Insurance: Automobile",
+    "bbox": [
+     0.3392857142857143,
+     0.7413314840499307,
+     0.47903726708074534,
+     0.7597087378640777
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Insurance Company: Priority Health",
+    "bbox": [
+     0.6394927536231884,
+     0.7368238557558946,
+     0.7960662525879917,
+     0.7552011095700416
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Insurance Address: 5339 Sequoia Square",
+    "bbox": [
+     0.040631469979296064,
+     0.7735783633841886,
+     0.21713250517598343,
+     0.789875173370319
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Insurance Phone: 705 188-7583",
+    "bbox": [
+     0.03907867494824017,
+     0.8016643550624133,
+     0.17831262939958592,
+     0.8179611650485437
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Group #: LN59C",
+    "bbox": [
+     0.3382505175983437,
+     0.7999306518723994,
+     0.4158902691511387,
+     0.8172676837725381
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Member ID: 1QOSXUU56G",
+    "bbox": [
+     0.640527950310559,
+     0.7954230235783634,
+     0.7681159420289855,
+     0.8124133148404993
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Patient Signature:",
+    "bbox": [
+     0.03804347826086957,
+     0.8311373092926491,
+     0.11413043478260869,
+     0.8484743411927878
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Social Security #: 811476374",
+    "bbox": [
+     0.3382505175983437,
+     0.8294036061026352,
+     0.4692028985507246,
+     0.8463938973647711
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Date: 10/30/1957",
+    "bbox": [
+     0.640527950310559,
+     0.8248959778085991,
+     0.718167701863354,
+     0.841886269070735
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Guardian Signature:",
+    "bbox": [
+     0.03804347826086957,
+     0.8609570041608876,
+     0.12318840579710146,
+     0.8779472954230236
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Guardian Social Security #:",
+    "bbox": [
+     0.3382505175983437,
+     0.8581830790568654,
+     0.45729813664596275,
+     0.8751733703190014
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Date:",
+    "bbox": [
+     0.6415631469979296,
+     0.855755894590846,
+     0.6645962732919255,
+     0.8706657420249653
+    ],
+    "label": "Text"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy",
+  "geometry_source": "prompt_layout_all_en cell bboxes (layout blocks)",
+  "raw_model_output": "[{\"bbox\": [1632, 187, 2091, 234], \"category\": \"Section-header\", \"text\": \"Patient Information Form\"}, {\"bbox\": [263, 285, 575, 331], \"category\": \"Text\", \"text\": \"First Name: Jessica\"}, {\"bbox\": [1337, 274, 1632, 321], \"category\": \"Text\", \"text\": \"Last Name: Smith\"}, {\"bbox\": [255, 355, 1452, 401], \"category\": \"Text\", \"text\": \"Marital Status: Single ☐ Married ☐ Divorced ☐ Separated ☑ Widowed ☐\"}, {\"bbox\": [255, 431, 656, 474], \"category\": \"Text\", \"text\": \"Address: 9665A Otter Dr\"}, {\"bbox\": [247, 505, 493, 551], \"category\": \"Text\", \"text\": \"City: Waldport\"}, {\"bbox\": [1335, 494, 1562, 541], \"category\": \"Text\", \"text\": \"State: Oregon\"}, {\"bbox\": [2423, 485, 2612, 532], \"category\": \"Text\", \"text\": \"Zip: 97394\"}, {\"bbox\": [244, 578, 570, 621], \"category\": \"Text\", \"text\": \"Phone: 2719832850\"}, {\"bbox\": [1335, 567, 1736, 611], \"category\": \"Text\", \"text\": \"DOB: November 2, 1997\"}, {\"bbox\": [239, 655, 469, 698], \"category\": \"Text\", \"text\": \"Spouse Name:\"}, {\"bbox\": [1335, 644, 1564, 687], \"category\": \"Text\", \"text\": \"Spouse Phone:\"}, {\"bbox\": [219, 737, 1993, 791], \"category\": \"Text\", \"text\": \"Is the requested medication NEW ☐ or a CONTINUATION ☑ of THERAPY? If so, start date: ________\"}, {\"bbox\": [217, 822, 1151, 874], \"category\": \"Text\", \"text\": \"Have you been hospitalized in the past year? Yes ☐ No ☑\"}, {\"bbox\": [215, 921, 622, 965], \"category\": \"Section-header\", \"text\": \"Previous Health History\"}, {\"bbox\": [221, 1023, 898, 1072], \"category\": \"Text\", \"text\": \"Primary Care Physician: Dr. Emily Brown\"}, {\"bbox\": [1883, 1012, 2333, 1055], \"category\": \"Text\", \"text\": \"Last Seen Date: 03/29/1959\"}, {\"bbox\": [203, 1115, 1026, 1167], \"category\": \"Text\", \"text\": \"Have you received chiropractic care? Yes ☐ No ☑\"}, {\"bbox\": [199, 1202, 1028, 1253], \"category\": \"Text\", \"text\": \"Have you received acupuncture care? Yes ☐ No ☑\"}, {\"bbox\": [203, 1301, 515, 1346], \"category\": \"Section-header\", \"text\": \"Prescription Drugs:\"}, {\"bbox\": [199, 1364, 513, 1412], \"category\": \"Text\", \"text\": \"Antidepressants ☐\"}, {\"bbox\": [195, 1421, 546, 1466], \"category\": \"Text\", \"text\": \"Birth Control Pills ☐\"}, {\"bbox\": [193, 1479, 403, 1522], \"category\": \"Text\", \"text\": \"Diet Pills ☑\"}, {\"bbox\": [187, 1535, 515, 1580], \"category\": \"Text\", \"text\": \"Muscle Relaxers ☐\"}, {\"bbox\": [185, 1593, 399, 1636], \"category\": \"Text\", \"text\": \"Pain Pills ☐\"}, {\"bbox\": [187, 1651, 289, 1694], \"category\": \"Text\", \"text\": \"Other:\"}, {\"bbox\": [1874, 1351, 2225, 1398], \"category\": \"Text\", \"text\": \"Anti Inflammatory ☑\"}, {\"bbox\": [1874, 1407, 2362, 1452], \"category\": \"Text\", \"text\": \"Blood Pressure Medication ☐\"}, {\"bbox\": [1874, 1465, 2315, 1510], \"category\": \"Text\", \"text\": \"Blood Sugar Medication ☑\"}, {\"bbox\": [1874, 1522, 2043, 1565], \"category\": \"Text\", \"text\": \"Insulin ☑\"}, {\"bbox\": [1874, 1578, 2154, 1625], \"category\": \"Text\", \"text\": \"Sleeping Pills ☐\"}, {\"bbox\": [177, 1755, 886, 1802], \"category\": \"Text\", \"text\": \"Over-The-Counter Drugs: monistat, motrin\"}, {\"bbox\": [175, 1836, 689, 1883], \"category\": \"Text\", \"text\": \"Accidents Or Injuries: dog bite\"}, {\"bbox\": [171, 1917, 799, 1964], \"category\": \"Text\", \"text\": \"Vitamins Or Supplements: vitamin b3\"}, {\"bbox\": [151, 2031, 573, 2078], \"category\": \"Section-header\", \"text\": \"Financial Responsibility\"}, {\"bbox\": [157, 2147, 585, 2194], \"category\": \"Text\", \"text\": \"Responsible Party: Other\"}, {\"bbox\": [1311, 2138, 1851, 2191], \"category\": \"Text\", \"text\": \"Type Of Insurance: Automobile\"}, {\"bbox\": [2471, 2125, 3076, 2178], \"category\": \"Text\", \"text\": \"Insurance Company: Priority Health\"}, {\"bbox\": [157, 2231, 839, 2278], \"category\": \"Text\", \"text\": \"Insurance Address: 5339 Sequoia Square\"}, {\"bbox\": [151, 2312, 689, 2359], \"category\": \"Text\", \"text\": \"Insurance Phone: 705 188-7583\"}, {\"bbox\": [1307, 2307, 1607, 2357], \"category\": \"Text\", \"text\": \"Group #: LN59C\"}, {\"bbox\": [2475, 2294, 2968, 2343], \"category\": \"Text\", \"text\": \"Member ID: 1QOSXUU56G\"}, {\"bbox\": [147, 2397, 441, 2447], \"category\": \"Text\", \"text\": \"Patient Signature:\"}, {\"bbox\": [941, 2312, 1157, 2488], \"category\": \"Picture\"}, {\"bbox\": [1307, 2392, 1813, 2441], \"category\": \"Text\", \"text\": \"Social Security #: 811476374\"}, {\"bbox\": [2475, 2379, 2775, 2428], \"category\": \"Text\", \"text\": \"Date: 10/30/1957\"}, {\"bbox\": [147, 2483, 476, 2532], \"category\": \"Text\", \"text\": \"Guardian Signature:\"}, {\"bbox\": [1307, 2475, 1767, 2524], \"category\": \"Text\", \"text\": \"Guardian Social Security #:\"}, {\"bbox\": [2479, 2468, 2568, 2511], \"category\": \"Text\", \"text\": \"Date:\"}]",
+  "task": "prompt_layout_all_en",
+  "generation": {
+   "finish_reason": "stop",
+   "prompt_tokens": 14430,
+   "completion_tokens": 2158,
+   "max_tokens_requested": 24000,
+   "max_model_len": 40960,
+   "temperature": 0.1,
+   "top_p": 1.0,
+   "seed": 0
+  }
+ },
+ "metadata": {
+  "gpu_type": "A10",
+  "gpu_seconds": 9.488298220833334,
+  "startup_gpu_seconds": 102.16750221400001,
+  "is_cold_start": true,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 1440.5933244999032,
+  "warm_batch_wall_seconds": 910.8766292,
+  "item_execution_seconds": 433.881401751,
+  "effective_compute_seconds_per_item": 9.488298220833334,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "127a04b13e25486a8449691a48d7a4ae",
+  "batch_gpu_seconds": 910.8766292,
+  "batch_size": 96,
+  "batch_unique_documents": 93,
+  "batch_distinct_prompts": 2,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 9.488298220833334,
+  "gpu_rate_usd_per_second": 0.000306
+ },
+ "raw_response": {
+  "gpu_seconds": 433.881401751,
+  "gpu_type": "A10"
+ }
+}

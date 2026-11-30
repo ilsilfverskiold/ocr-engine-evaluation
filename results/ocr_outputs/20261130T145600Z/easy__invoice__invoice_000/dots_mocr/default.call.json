@@ -1,0 +1,474 @@
+{
+ "engine": "dots_mocr",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/easy/invoice/invoice_000.png",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "Please output the layout information from the PDF image, including each layout element's bbox, its category, and the corresponding text content within the bbox.\n\n1. Bbox format: [x1, y1, x2, y2]\n\n2. Layout Categories: The possible categories are ['Caption', 'Footnote', 'Formula', 'List-item', 'Page-footer', 'Page-header', 'Picture', 'Section-header', 'Table', 'Text', 'Title'].\n\n3. Text Extraction & Formatting Rules:\n    - Picture: For the 'Picture' category, the text field should be omitted.\n    - Formula: Format its text as LaTeX.\n    - Table: Format its text as HTML.\n    - All Others (Text, Title, etc.): Format their text as Markdown.\n\n4. Constraints:\n    - The output text must be the original text from the image, with no translation.\n    - All layout elements must be sorted according to human reading order.\n\n5. Final Output: The entire output must be a single JSON object.\n",
+ "sent": {
+  "source": "app built-in default prompt",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "dots-studio/dots.mocr@e539fbb52280 vllm==0.21.0 bf16 smart_resize[3136,11289600] T=0.1 top_p=1.0 max_new_tokens=24000",
+ "latency_seconds": 1440.5933244999032,
+ "cost_per_page": 0.0029034192555750004,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "Invoice no: 97159829\n\nDate of issue:\n\n09/18/2015\n\nSeller:\n\nBradley-Andrade\n9879 Elizabeth Common\nLake Jonathan, RI 12335\n\nTax Id: 985-73-8194\nIBAN: GB81LZWO32519172531418\n\nClient:\n\nCastro PLC\nUnit 9678 Box 9664\nDPO AP 69387\n\nTax Id: 994-72-1270\n\nITEMS\n\n<table><thead><tr><td>No.</td><td>Description</td><td>Qty</td><td>UM</td><td>Net price</td><td>Net worth</td><td>VAT [%]</td><td>Gross worth</td></tr></thead><tbody><tr><td>1.</td><td>12\" Marble Lapis Inlay Chess Table Top With 2\" Pieces & 15\" Wooden Stand W537</td><td>2,00</td><td>each</td><td>444,60</td><td>889,20</td><td>10%</td><td>978,12</td></tr></tbody></table>\n\nSUMMARY\n\n<table><thead><tr><td></td><td>VAT [%]</td><td>Net worth</td><td>VAT</td><td>Gross worth</td></tr></thead><tbody><tr><td></td><td>10%</td><td>889,20</td><td>88,92</td><td>978,12</td></tr><tr><td>Total</td><td></td><td>$ 889,20</td><td>$ 88,92</td><td>$ 978,12</td></tr></tbody></table>",
+ "structured_output": {
+  "layout_parse": "json",
+  "preprocessing": {
+   "sent": "fitz 200-DPI re-render of the EXIF-transposed RGB page, PNG",
+   "original_size": [
+    2481,
+    3508
+   ],
+   "model_input_size": [
+    1848,
+    2632
+   ],
+   "server_resize": "smart_resize factor=28 min_pixels=3136 max_pixels=11289600",
+   "expected_visual_tokens": 6204,
+   "fitz_preprocess": true,
+   "bbox_mapping": "model px / model_input_size -> 0-1 of the page as sent",
+   "fitz": {
+    "original_size": [
+     2481,
+     3508
+    ],
+    "rendered_size": [
+     1861,
+     2631
+    ],
+    "zoom_vs_original_pixels": 0.75
+   }
+  },
+  "layout_blocks": [
+   {
+    "label": "Page-header",
+    "bbox": [
+     0.07846320346320346,
+     0.02925531914893617,
+     0.3241341991341991,
+     0.04559270516717325
+    ],
+    "bbox_model_px": [
+     145,
+     77,
+     599,
+     120
+    ],
+    "order": 0,
+    "content": "Invoice no: 97159829"
+   },
+   {
+    "label": "Page-header",
+    "bbox": [
+     0.07846320346320346,
+     0.05851063829787234,
+     0.2077922077922078,
+     0.0737082066869301
+    ],
+    "bbox_model_px": [
+     145,
+     154,
+     384,
+     194
+    ],
+    "order": 1,
+    "content": "Date of issue:"
+   },
+   {
+    "label": "Page-header",
+    "bbox": [
+     0.4832251082251082,
+     0.05851063829787234,
+     0.5903679653679653,
+     0.0737082066869301
+    ],
+    "bbox_model_px": [
+     893,
+     154,
+     1091,
+     194
+    ],
+    "order": 2,
+    "content": "09/18/2015"
+   },
+   {
+    "label": "Section-header",
+    "bbox": [
+     0.07846320346320346,
+     0.18768996960486323,
+     0.15367965367965367,
+     0.2032674772036474
+    ],
+    "bbox_model_px": [
+     145,
+     494,
+     284,
+     535
+    ],
+    "order": 3,
+    "content": "Seller:"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.08279220779220779,
+     0.21504559270516718,
+     0.2916666666666667,
+     0.260258358662614
+    ],
+    "bbox_model_px": [
+     153,
+     566,
+     539,
+     685
+    ],
+    "order": 4,
+    "content": "Bradley-Andrade\n9879 Elizabeth Common\nLake Jonathan, RI 12335"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.08279220779220779,
+     0.2762158054711246,
+     0.38203463203463206,
+     0.3047112462006079
+    ],
+    "bbox_model_px": [
+     153,
+     727,
+     706,
+     802
+    ],
+    "order": 5,
+    "content": "Tax Id: 985-73-8194\nIBAN: GB81LZWO32519172531418"
+   },
+   {
+    "label": "Section-header",
+    "bbox": [
+     0.49783549783549785,
+     0.18768996960486323,
+     0.573051948051948,
+     0.2032674772036474
+    ],
+    "bbox_model_px": [
+     920,
+     494,
+     1059,
+     535
+    ],
+    "order": 6,
+    "content": "Client:"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.5016233766233766,
+     0.21504559270516718,
+     0.6715367965367965,
+     0.2591185410334346
+    ],
+    "bbox_model_px": [
+     927,
+     566,
+     1241,
+     682
+    ],
+    "order": 7,
+    "content": "Castro PLC\nUnit 9678 Box 9664\nDPO AP 69387"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.5016233766233766,
+     0.2762158054711246,
+     0.6742424242424242,
+     0.28951367781155013
+    ],
+    "bbox_model_px": [
+     927,
+     727,
+     1246,
+     762
+    ],
+    "order": 8,
+    "content": "Tax Id: 994-72-1270"
+   },
+   {
+    "label": "Section-header",
+    "bbox": [
+     0.07846320346320346,
+     0.32332826747720367,
+     0.14935064935064934,
+     0.3385258358662614
+    ],
+    "bbox_model_px": [
+     145,
+     851,
+     276,
+     891
+    ],
+    "order": 9,
+    "content": "ITEMS"
+   },
+   {
+    "label": "Table",
+    "bbox": [
+     0.07846320346320346,
+     0.3518237082066869,
+     0.9182900432900433,
+     0.4399696048632219
+    ],
+    "bbox_model_px": [
+     145,
+     926,
+     1697,
+     1158
+    ],
+    "order": 10,
+    "content": "<table><thead><tr><td>No.</td><td>Description</td><td>Qty</td><td>UM</td><td>Net price</td><td>Net worth</td><td>VAT [%]</td><td>Gross worth</td></tr></thead><tbody><tr><td>1.</td><td>12\" Marble Lapis Inlay Chess Table Top With 2\" Pieces & 15\" Wooden Stand W537</td><td>2,00</td><td>each</td><td>444,60</td><td>889,20</td><td>10%</td><td>978,12</td></tr></tbody></table>"
+   },
+   {
+    "label": "Section-header",
+    "bbox": [
+     0.07846320346320346,
+     0.46048632218844987,
+     0.1975108225108225,
+     0.4756838905775076
+    ],
+    "bbox_model_px": [
+     145,
+     1212,
+     365,
+     1252
+    ],
+    "order": 11,
+    "content": "SUMMARY"
+   },
+   {
+    "label": "Table",
+    "bbox": [
+     0.07846320346320346,
+     0.4889817629179331,
+     0.9182900432900433,
+     0.5664893617021277
+    ],
+    "bbox_model_px": [
+     145,
+     1287,
+     1697,
+     1491
+    ],
+    "order": 12,
+    "content": "<table><thead><tr><td></td><td>VAT [%]</td><td>Net worth</td><td>VAT</td><td>Gross worth</td></tr></thead><tbody><tr><td></td><td>10%</td><td>889,20</td><td>88,92</td><td>978,12</td></tr><tr><td>Total</td><td></td><td>$ 889,20</td><td>$ 88,92</td><td>$ 978,12</td></tr></tbody></table>"
+   }
+  ],
+  "tables": [
+   {
+    "html": "<table><thead><tr><td>No.</td><td>Description</td><td>Qty</td><td>UM</td><td>Net price</td><td>Net worth</td><td>VAT [%]</td><td>Gross worth</td></tr></thead><tbody><tr><td>1.</td><td>12\" Marble Lapis Inlay Chess Table Top With 2\" Pieces & 15\" Wooden Stand W537</td><td>2,00</td><td>each</td><td>444,60</td><td>889,20</td><td>10%</td><td>978,12</td></tr></tbody></table>",
+    "bbox": [
+     0.07846320346320346,
+     0.3518237082066869,
+     0.9182900432900433,
+     0.4399696048632219
+    ],
+    "order": 10
+   },
+   {
+    "html": "<table><thead><tr><td></td><td>VAT [%]</td><td>Net worth</td><td>VAT</td><td>Gross worth</td></tr></thead><tbody><tr><td></td><td>10%</td><td>889,20</td><td>88,92</td><td>978,12</td></tr><tr><td>Total</td><td></td><td>$ 889,20</td><td>$ 88,92</td><td>$ 978,12</td></tr></tbody></table>",
+    "bbox": [
+     0.07846320346320346,
+     0.4889817629179331,
+     0.9182900432900433,
+     0.5664893617021277
+    ],
+    "order": 12
+   }
+  ],
+  "text_regions": [
+   {
+    "text": "Invoice no: 97159829",
+    "bbox": [
+     0.07846320346320346,
+     0.02925531914893617,
+     0.3241341991341991,
+     0.04559270516717325
+    ],
+    "label": "Page-header"
+   },
+   {
+    "text": "Date of issue:",
+    "bbox": [
+     0.07846320346320346,
+     0.05851063829787234,
+     0.2077922077922078,
+     0.0737082066869301
+    ],
+    "label": "Page-header"
+   },
+   {
+    "text": "09/18/2015",
+    "bbox": [
+     0.4832251082251082,
+     0.05851063829787234,
+     0.5903679653679653,
+     0.0737082066869301
+    ],
+    "label": "Page-header"
+   },
+   {
+    "text": "Seller:",
+    "bbox": [
+     0.07846320346320346,
+     0.18768996960486323,
+     0.15367965367965367,
+     0.2032674772036474
+    ],
+    "label": "Section-header"
+   },
+   {
+    "text": "Bradley-Andrade\n9879 Elizabeth Common\nLake Jonathan, RI 12335",
+    "bbox": [
+     0.08279220779220779,
+     0.21504559270516718,
+     0.2916666666666667,
+     0.260258358662614
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Tax Id: 985-73-8194\nIBAN: GB81LZWO32519172531418",
+    "bbox": [
+     0.08279220779220779,
+     0.2762158054711246,
+     0.38203463203463206,
+     0.3047112462006079
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Client:",
+    "bbox": [
+     0.49783549783549785,
+     0.18768996960486323,
+     0.573051948051948,
+     0.2032674772036474
+    ],
+    "label": "Section-header"
+   },
+   {
+    "text": "Castro PLC\nUnit 9678 Box 9664\nDPO AP 69387",
+    "bbox": [
+     0.5016233766233766,
+     0.21504559270516718,
+     0.6715367965367965,
+     0.2591185410334346
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Tax Id: 994-72-1270",
+    "bbox": [
+     0.5016233766233766,
+     0.2762158054711246,
+     0.6742424242424242,
+     0.28951367781155013
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "ITEMS",
+    "bbox": [
+     0.07846320346320346,
+     0.32332826747720367,
+     0.14935064935064934,
+     0.3385258358662614
+    ],
+    "label": "Section-header"
+   },
+   {
+    "text": "No. Description Qty UM Net price Net worth VAT [%] Gross worth 1. 12\" Marble Lapis Inlay Chess Table Top With 2\" Pieces & 15\" Wooden Stand W537 2,00 each 444,60 889,20 10% 978,12",
+    "bbox": [
+     0.07846320346320346,
+     0.3518237082066869,
+     0.9182900432900433,
+     0.4399696048632219
+    ],
+    "label": "Table"
+   },
+   {
+    "text": "SUMMARY",
+    "bbox": [
+     0.07846320346320346,
+     0.46048632218844987,
+     0.1975108225108225,
+     0.4756838905775076
+    ],
+    "label": "Section-header"
+   },
+   {
+    "text": "VAT [%] Net worth VAT Gross worth 10% 889,20 88,92 978,12\nTotal $ 889,20 $ 88,92 $ 978,12",
+    "bbox": [
+     0.07846320346320346,
+     0.4889817629179331,
+     0.9182900432900433,
+     0.5664893617021277
+    ],
+    "label": "Table"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy",
+  "geometry_source": "prompt_layout_all_en cell bboxes (layout blocks)",
+  "raw_model_output": "[{\"bbox\": [145, 77, 599, 120], \"category\": \"Page-header\", \"text\": \"Invoice no: 97159829\"}, {\"bbox\": [145, 154, 384, 194], \"category\": \"Page-header\", \"text\": \"Date of issue:\"}, {\"bbox\": [893, 154, 1091, 194], \"category\": \"Page-header\", \"text\": \"09/18/2015\"}, {\"bbox\": [145, 494, 284, 535], \"category\": \"Section-header\", \"text\": \"Seller:\"}, {\"bbox\": [153, 566, 539, 685], \"category\": \"Text\", \"text\": \"Bradley-Andrade\\n9879 Elizabeth Common\\nLake Jonathan, RI 12335\"}, {\"bbox\": [153, 727, 706, 802], \"category\": \"Text\", \"text\": \"Tax Id: 985-73-8194\\nIBAN: GB81LZWO32519172531418\"}, {\"bbox\": [920, 494, 1059, 535], \"category\": \"Section-header\", \"text\": \"Client:\"}, {\"bbox\": [927, 566, 1241, 682], \"category\": \"Text\", \"text\": \"Castro PLC\\nUnit 9678 Box 9664\\nDPO AP 69387\"}, {\"bbox\": [927, 727, 1246, 762], \"category\": \"Text\", \"text\": \"Tax Id: 994-72-1270\"}, {\"bbox\": [145, 851, 276, 891], \"category\": \"Section-header\", \"text\": \"ITEMS\"}, {\"bbox\": [145, 926, 1697, 1158], \"category\": \"Table\", \"text\": \"<table><thead><tr><td>No.</td><td>Description</td><td>Qty</td><td>UM</td><td>Net price</td><td>Net worth</td><td>VAT [%]</td><td>Gross worth</td></tr></thead><tbody><tr><td>1.</td><td>12\\\" Marble Lapis Inlay Chess Table Top With 2\\\" Pieces & 15\\\" Wooden Stand W537</td><td>2,00</td><td>each</td><td>444,60</td><td>889,20</td><td>10%</td><td>978,12</td></tr></tbody></table>\"}, {\"bbox\": [145, 1212, 365, 1252], \"category\": \"Section-header\", \"text\": \"SUMMARY\"}, {\"bbox\": [145, 1287, 1697, 1491], \"category\": \"Table\", \"text\": \"<table><thead><tr><td></td><td>VAT [%]</td><td>Net worth</td><td>VAT</td><td>Gross worth</td></tr></thead><tbody><tr><td></td><td>10%</td><td>889,20</td><td>88,92</td><td>978,12</td></tr><tr><td>Total</td><td></td><td>$ 889,20</td><td>$ 88,92</td><td>$ 978,12</td></tr></tbody></table>\"}]",
+  "task": "prompt_layout_all_en",
+  "generation": {
+   "finish_reason": "stop",
+   "prompt_tokens": 6420,
+   "completion_tokens": 904,
+   "max_tokens_requested": 24000,
+   "max_model_len": 40960,
+   "temperature": 0.1,
+   "top_p": 1.0,
+   "seed": 0
+  }
+ },
+ "metadata": {
+  "gpu_type": "A10",
+  "gpu_seconds": 9.488298220833334,
+  "startup_gpu_seconds": 102.16750221400001,
+  "is_cold_start": true,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 1440.5933244999032,
+  "warm_batch_wall_seconds": 910.8766292,
+  "item_execution_seconds": 172.458778553,
+  "effective_compute_seconds_per_item": 9.488298220833334,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "127a04b13e25486a8449691a48d7a4ae",
+  "batch_gpu_seconds": 910.8766292,
+  "batch_size": 96,
+  "batch_unique_documents": 93,
+  "batch_distinct_prompts": 2,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 9.488298220833334,
+  "gpu_rate_usd_per_second": 0.000306
+ },
+ "raw_response": {
+  "gpu_seconds": 172.458778553,
+  "gpu_type": "A10"
+ }
+}

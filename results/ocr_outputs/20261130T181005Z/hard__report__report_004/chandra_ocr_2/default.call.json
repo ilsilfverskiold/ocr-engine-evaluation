@@ -1,0 +1,204 @@
+{
+ "engine": "chandra_ocr_2",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/hard/report/report_004.png",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "OCR this image to HTML, arranged as layout blocks.  Each layout block should be a div with the data-bbox attribute representing the bounding box of the block in x0 y0 x1 y1 format.  Bboxes are normalized 0-1000. The data-label attribute is the label for the block.\n\nUse the following labels:\n- Caption\n- Footnote\n- Equation-Block\n- List-Group\n- Page-Header\n- Page-Footer\n- Image\n- Section-Header\n- Table\n- Text\n- Complex-Block\n- Code-Block\n- Form\n- Table-Of-Contents\n- Figure\n- Chemical-Block\n- Diagram\n- Bibliography\n- Blank-Page\n\nOnly use these tags ['math', 'br', 'i', 'b', 'u', 'del', 'sup', 'sub', 'table', 'tr', 'td', 'p', 'th', 'div', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'ul', 'ol', 'li', 'input', 'a', 'span', 'img', 'hr', 'tbody', 'small', 'caption', 'strong', 'thead', 'big', 'code', 'chem'], and these attributes ['class', 'colspan', 'rowspan', 'display', 'checked', 'type', 'border', 'value', 'style', 'href', 'alt', 'align', 'data-bbox', 'data-label'].\n\nGuidelines:\n* Inline math: Surround math with <math>...</math> tags. Math expressions should be rendered in KaTeX-compatible LaTeX. Use display for block math.\n* Tables: Use colspan and rowspan attributes to match table structure.\n* Formatting: Maintain consistent formatting with the image, including spacing, indentation, subscripts/superscripts, and special characters.\n* Images: Include a description of any images in the alt attribute of an <img> tag. Do not fill out the src property. Describe in detail inside the div tag. Also convert charts to high fidelity data, and convert diagrams to mermaid.\n* Forms: Mark checkboxes and radio buttons properly.\n* Text: join lines together properly into paragraphs using <p>...</p> tags.  Use <br> tags for line breaks within paragraphs, but only when absolutely necessary to maintain meaning.\n* Chemistry: Use <chem>...</chem> tags for chemical formulas with reactive SMILES.\n* Lists: Preserve indents and proper list markers.\n* Use the simplest possible HTML structure that accurately represents the content of the block.\n* Make sure the text is accurate and easy for a human to read and interpret.  Reading order should be correct and natural.",
+ "sent": {
+  "source": "app built-in default prompt (ocr_layout (chandra OCR_LAYOUT_PROMPT))",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "datalab-to/chandra-ocr-2@af93b47dba1b chandra-ocr==0.2.0 InferenceManager(vllm) ocr_layout headers_footers=True, vllm==0.17.0 bf16 ctx=18000 max_tokens=12384 workers=96",
+ "latency_seconds": 916.0007593749324,
+ "cost_per_page": 0.0043974997669637495,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "Proposed Budget\n\nSmoking Behavior Feasibility Study\n\n<table><tbody><tr><td>1. Purchase of small primates</td><td>$400</td></tr><tr><td>2. Special laboratory equipment</td><td>300</td></tr><tr><td>3. Maintenance of animals</td><td>200</td></tr><tr><td>4. Library research (graduate student)</td><td>700</td></tr><tr><td>5. Overhead (53.72% of item 4)</td><td><u>376</u></td></tr><tr><td>    Estimate</td><td>$1,976</td></tr><tr><td>    Rounded</td><td>$2,000</td></tr></tbody></table>\n\nCOR TI 12916",
+ "structured_output": {
+  "html": "<p>Proposed Budget</p><p>Smoking Behavior Feasibility Study</p><table><tbody><tr><td>1. Purchase of small primates</td><td>$400</td></tr><tr><td>2. Special laboratory equipment</td><td>300</td></tr><tr><td>3. Maintenance of animals</td><td>200</td></tr><tr><td>4. Library research (graduate student)</td><td>700</td></tr><tr><td>5. Overhead (53.72% of item 4)</td><td><u>376</u></td></tr><tr><td>    Estimate</td><td>$1,976</td></tr><tr><td>    Rounded</td><td>$2,000</td></tr></tbody></table><p>COR TI 12916</p>",
+  "layout_blocks": [
+   {
+    "label": "Section-Header",
+    "order": 0,
+    "bbox": [
+     0.39453125,
+     0.15758468335787923,
+     0.548828125,
+     0.17574864997545409
+    ],
+    "bbox_px": [
+     606,
+     321,
+     843,
+     358
+    ],
+    "content": "<p>Proposed Budget</p>"
+   },
+   {
+    "label": "Section-Header",
+    "order": 1,
+    "bbox": [
+     0.298828125,
+     0.18998527245949925,
+     0.634765625,
+     0.21158566519391261
+    ],
+    "bbox_px": [
+     459,
+     387,
+     975,
+     431
+    ],
+    "content": "<p>Smoking Behavior Feasibility Study</p>"
+   },
+   {
+    "label": "Table",
+    "order": 2,
+    "bbox": [
+     0.20638020833333334,
+     0.27884143348060875,
+     0.71875,
+     0.48699067255768286
+    ],
+    "bbox_px": [
+     317,
+     568,
+     1104,
+     992
+    ],
+    "content": "<table><tbody><tr><td>1. Purchase of small primates</td><td>$400</td></tr><tr><td>2. Special laboratory equipment</td><td>300</td></tr><tr><td>3. Maintenance of animals</td><td>200</td></tr><tr><td>4. Library research (graduate student)</td><td>700</td></tr><tr><td>5. Overhead (53.72% of item 4)</td><td><u>376</u></td></tr><tr><td>    Estimate</td><td>$1,976</td></tr><tr><td>    Rounded</td><td>$2,000</td></tr></tbody></table>"
+   },
+   {
+    "label": "Page-Footer",
+    "order": 3,
+    "bbox": [
+     0.75,
+     0.9165439371624938,
+     0.8997395833333334,
+     0.9347079037800687
+    ],
+    "bbox_px": [
+     1152,
+     1867,
+     1382,
+     1904
+    ],
+    "content": "<p>COR TI 12916</p>"
+   }
+  ],
+  "raw_model_output": "<div data-bbox=\"395 158 549 176\" data-label=\"Section-Header\"><p>Proposed Budget</p></div><div data-bbox=\"299 190 635 212\" data-label=\"Section-Header\"><p>Smoking Behavior Feasibility Study</p></div><div data-bbox=\"207 279 719 487\" data-label=\"Table\"><table><tbody><tr><td>1. Purchase of small primates</td><td>$400</td></tr><tr><td>2. Special laboratory equipment</td><td>300</td></tr><tr><td>3. Maintenance of animals</td><td>200</td></tr><tr><td>4. Library research (graduate student)</td><td>700</td></tr><tr><td>5. Overhead (53.72% of item 4)</td><td><u>376</u></td></tr><tr><td>    Estimate</td><td>$1,976</td></tr><tr><td>    Rounded</td><td>$2,000</td></tr></tbody></table></div><div data-bbox=\"750 917 900 935\" data-label=\"Page-Footer\"><p>COR TI 12916</p></div>",
+  "generation": {
+   "finish_reason": null,
+   "finish_reason_note": "not exposed by chandra generate_vllm",
+   "completion_tokens": 334,
+   "max_tokens": 12384,
+   "max_model_len": 18000,
+   "visual_tokens_estimate": 3072,
+   "effective_cap_estimate": 12384,
+   "possible_truncation": false,
+   "error": false,
+   "client_retry_policy": "chandra generate_vllm: up to MAX_VLLM_RETRIES=6 retries on error or detected repetition; retry temperature min(0.2*(n+1), 0.8), top_p 0.95"
+  },
+  "preprocessing": {
+   "exif_transpose": true,
+   "chandra_load_image": "short side upsampled to 1536 px when either side < 1536",
+   "original_size": [
+    754,
+    1000
+   ],
+   "loaded_size": [
+    1536,
+    2037
+   ],
+   "client_resize": "chandra scale_to_fit (<=6,291,456 px, 28 px grid); bboxes are 0-1000 page-relative, mapped by chandra parse_layout to loaded-image pixels"
+  },
+  "render_options": {
+   "include_headers_footers": true,
+   "include_images": true
+  },
+  "tables": [
+   {
+    "html": "<table><tbody><tr><td>1. Purchase of small primates</td><td>$400</td></tr><tr><td>2. Special laboratory equipment</td><td>300</td></tr><tr><td>3. Maintenance of animals</td><td>200</td></tr><tr><td>4. Library research (graduate student)</td><td>700</td></tr><tr><td>5. Overhead (53.72% of item 4)</td><td><u>376</u></td></tr><tr><td>    Estimate</td><td>$1,976</td></tr><tr><td>    Rounded</td><td>$2,000</td></tr></tbody></table>"
+   }
+  ],
+  "text_regions": [
+   {
+    "text": "Proposed Budget",
+    "bbox": [
+     0.39453125,
+     0.15758468335787923,
+     0.548828125,
+     0.17574864997545409
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "Smoking Behavior Feasibility Study",
+    "bbox": [
+     0.298828125,
+     0.18998527245949925,
+     0.634765625,
+     0.21158566519391261
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "1. Purchase of small primates $400 2. Special laboratory equipment 300 3. Maintenance of animals 200 4. Library research (graduate student) 700 5. Overhead (53.72% of item 4) 376 Estimate $1,976 Rounded $2,000",
+    "bbox": [
+     0.20638020833333334,
+     0.27884143348060875,
+     0.71875,
+     0.48699067255768286
+    ],
+    "label": "Table"
+   },
+   {
+    "text": "COR TI 12916",
+    "bbox": [
+     0.75,
+     0.9165439371624938,
+     0.8997395833333334,
+     0.9347079037800687
+    ],
+    "label": "Page-Footer"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy"
+ },
+ "metadata": {
+  "gpu_type": "A100-80GB",
+  "gpu_seconds": 6.336454995625,
+  "startup_gpu_seconds": 219.920664056,
+  "is_cold_start": true,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 916.0007593749324,
+  "warm_batch_wall_seconds": 608.29967958,
+  "item_execution_seconds": null,
+  "effective_compute_seconds_per_item": 6.336454995625,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "cf09d9012bf5497a852e3c7661354f86",
+  "batch_gpu_seconds": 608.29967958,
+  "batch_size": 96,
+  "batch_unique_documents": 93,
+  "batch_distinct_prompts": 2,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 6.336454995625,
+  "gpu_rate_usd_per_second": 0.000694
+ },
+ "raw_response": {
+  "prompt_label": "ocr_layout (chandra OCR_LAYOUT_PROMPT)"
+ }
+}

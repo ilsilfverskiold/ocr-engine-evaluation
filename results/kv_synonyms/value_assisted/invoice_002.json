@@ -130,6 +130,62 @@
           ],
           "reason": "Key \"Seller:\" correctly identifies the seller's name with the complete value.",
           "request_id": "6acecd3e3c6b8fd176f01f7947a4023af1a8f97a32c8b63ea8f6ceebb25b20fa"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "Seller:",
+              "value": "Smith-Cook 174 Justin Causeway West Michaelmouth, ME 69894 Tax Id: 959-84-2124 IBAN: GB20BAKH22085364527355"
+            }
+          ],
+          "reason": "Output ID 3 contains the complete and correct seller name within a larger field.",
+          "request_id": "d2d294a625a0c91fe26cfdb8ceaba2d193f5df458ed66644d6519ad361def0e0"
+        },
+        {
+          "engine": "deepseek_ocr_2",
+          "output": "7c608954a07593d0c0aa8bb712d4bb0168ea28d05708aad1ec640cba55f31c45",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "Seller",
+              "value": "Smith-Cook"
+            }
+          ],
+          "reason": "The key \"Seller\" correctly identifies the seller's name, and the value matches.",
+          "request_id": "7c799acdb9f07a6507c0f826c586f5e7a5bcf6addea07f4b2860c668f61c915f"
+        },
+        {
+          "engine": "deepseek_ocr",
+          "output": "35556290efc73e98291c6babe2fb50684c4c3fdab370116880e776aeefa8ffbc",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "name",
+              "value": "Seller: Smith-Cook"
+            }
+          ],
+          "reason": "Value \"Smith-Cook\" is correctly extracted from the name field.",
+          "request_id": "84bda59b7fa10893e22232a4c10053368946aafdabc6dd93f5b2e3b4e21827bf"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "02819686f0e0915c2b7e35f5565c5ef2fa29c355c9d2aa30cc04e13b9df08c0c",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "seller",
+              "value": "Smith-Cook"
+            }
+          ],
+          "reason": "Output key 'seller' correctly identifies and matches the seller's name.",
+          "request_id": "3d3f3578f3551f27330ad8f35e0b5a31dfe359d7ffc781809e21252c47c6c11c"
         }
       ]
     },
@@ -282,6 +338,56 @@
               "value": "Smith-Cook 174 Justin Causeway West Michaelmouth, ME 69894 Tax Id: 959-84-2124 IBAN: GB20BAKH22085364527355"
             }
           ]
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "Seller:",
+              "value": "Smith-Cook 174 Justin Causeway West Michaelmouth, ME 69894 Tax Id: 959-84-2124 IBAN: GB20BAKH22085364527355"
+            }
+          ],
+          "reason": "Output ID 3 contains the complete and correct seller address within a larger field.",
+          "request_id": "d2d294a625a0c91fe26cfdb8ceaba2d193f5df458ed66644d6519ad361def0e0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 3,
+              "key": "Seller:",
+              "value": "Smith-Cook 174 Justin Causeway West Michaelmouth, ME 69894 Tax Id: 959-84-2124 IBAN: GB20BAKH22085364527355"
+            }
+          ]
+        },
+        {
+          "engine": "deepseek_ocr_2",
+          "output": "7c608954a07593d0c0aa8bb712d4bb0168ea28d05708aad1ec640cba55f31c45",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "West Michaelmouth, ME",
+              "value": "69894"
+            }
+          ],
+          "reason": "The complete seller address is not found in any single or combined output.",
+          "request_id": "7c799acdb9f07a6507c0f826c586f5e7a5bcf6addea07f4b2860c668f61c915f"
+        },
+        {
+          "engine": "deepseek_ocr",
+          "output": "35556290efc73e98291c6babe2fb50684c4c3fdab370116880e776aeefa8ffbc",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "address[0]",
+              "value": "174 Justin Causeway West Michaelmouth, ME 69894"
+            }
+          ],
+          "reason": "The address value is completely extracted and \"address[0]\" is a direct synonym.",
+          "request_id": "84bda59b7fa10893e22232a4c10053368946aafdabc6dd93f5b2e3b4e21827bf"
         }
       ]
     },
@@ -358,6 +464,56 @@
               "value": "Smith-Cook 174 Justin Causeway West Michaelmouth, ME 69894 Tax Id: 959-84-2124 IBAN: GB20BAKH22085364527355"
             }
           ]
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "Seller:",
+              "value": "Smith-Cook 174 Justin Causeway West Michaelmouth, ME 69894 Tax Id: 959-84-2124 IBAN: GB20BAKH22085364527355"
+            }
+          ],
+          "reason": "Output ID 3 contains the complete and correct seller tax ID within a larger field.",
+          "request_id": "d2d294a625a0c91fe26cfdb8ceaba2d193f5df458ed66644d6519ad361def0e0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 3,
+              "key": "Seller:",
+              "value": "Smith-Cook 174 Justin Causeway West Michaelmouth, ME 69894 Tax Id: 959-84-2124 IBAN: GB20BAKH22085364527355"
+            }
+          ]
+        },
+        {
+          "engine": "deepseek_ocr_2",
+          "output": "7c608954a07593d0c0aa8bb712d4bb0168ea28d05708aad1ec640cba55f31c45",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "Tax Id",
+              "value": "959-84-2124"
+            }
+          ],
+          "reason": "The key \"Tax Id\" correctly identifies the seller's tax ID, and the value matches.",
+          "request_id": "7c799acdb9f07a6507c0f826c586f5e7a5bcf6addea07f4b2860c668f61c915f"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "02819686f0e0915c2b7e35f5565c5ef2fa29c355c9d2aa30cc04e13b9df08c0c",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "tax_id",
+              "value": "959-84-2124"
+            }
+          ],
+          "reason": "Output key 'tax_id' correctly identifies and matches the seller's tax ID.",
+          "request_id": "3d3f3578f3551f27330ad8f35e0b5a31dfe359d7ffc781809e21252c47c6c11c"
         }
       ]
     },
@@ -373,6 +529,11 @@
           "key": "IBAN",
           "value": "GB20BAKH22085364527355",
           "request_id": "a64739955f166a6543ca21dae895168eb793effbe6cc54818bf3f3ce632fdaf2"
+        },
+        {
+          "key": "iban",
+          "value": "GB20BAKH22085364527355",
+          "request_id": "3d3f3578f3551f27330ad8f35e0b5a31dfe359d7ffc781809e21252c47c6c11c"
         }
       ],
       "output_rulings": [
@@ -447,6 +608,42 @@
               "value": "Smith-Cook 174 Justin Causeway West Michaelmouth, ME 69894 Tax Id: 959-84-2124 IBAN: GB20BAKH22085364527355"
             }
           ]
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "Seller:",
+              "value": "Smith-Cook 174 Justin Causeway West Michaelmouth, ME 69894 Tax Id: 959-84-2124 IBAN: GB20BAKH22085364527355"
+            }
+          ],
+          "reason": "Output ID 3 contains the complete and correct seller IBAN within a larger field.",
+          "request_id": "d2d294a625a0c91fe26cfdb8ceaba2d193f5df458ed66644d6519ad361def0e0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 3,
+              "key": "Seller:",
+              "value": "Smith-Cook 174 Justin Causeway West Michaelmouth, ME 69894 Tax Id: 959-84-2124 IBAN: GB20BAKH22085364527355"
+            }
+          ]
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "02819686f0e0915c2b7e35f5565c5ef2fa29c355c9d2aa30cc04e13b9df08c0c",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "iban",
+              "value": "GB20BAKH22085364527355"
+            }
+          ],
+          "reason": "Output key 'iban' correctly identifies and matches the seller's IBAN.",
+          "request_id": "3d3f3578f3551f27330ad8f35e0b5a31dfe359d7ffc781809e21252c47c6c11c"
         }
       ]
     },
@@ -606,6 +803,48 @@
           ],
           "reason": "Key \"Client:\" correctly identifies the client's name with the complete value.",
           "request_id": "6acecd3e3c6b8fd176f01f7947a4023af1a8f97a32c8b63ea8f6ceebb25b20fa"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "Client:",
+              "value": "Snyder-Johnson 05173 Heather Mill Jenniferfort, WV 79662 Tax Id: 938-85-4960"
+            }
+          ],
+          "reason": "Output ID 4 contains the complete and correct client name within a larger field.",
+          "request_id": "d2d294a625a0c91fe26cfdb8ceaba2d193f5df458ed66644d6519ad361def0e0"
+        },
+        {
+          "engine": "deepseek_ocr_2",
+          "output": "7c608954a07593d0c0aa8bb712d4bb0168ea28d05708aad1ec640cba55f31c45",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "Client",
+              "value": "Snyder-Johnson"
+            }
+          ],
+          "reason": "The key \"Client\" correctly identifies the client's name, and the value matches.",
+          "request_id": "7c799acdb9f07a6507c0f826c586f5e7a5bcf6addea07f4b2860c668f61c915f"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "02819686f0e0915c2b7e35f5565c5ef2fa29c355c9d2aa30cc04e13b9df08c0c",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "client",
+              "value": "Snyder-Johnson"
+            }
+          ],
+          "reason": "Output key 'client' correctly identifies and matches the client's name.",
+          "request_id": "3d3f3578f3551f27330ad8f35e0b5a31dfe359d7ffc781809e21252c47c6c11c"
         }
       ]
     },
@@ -766,6 +1005,28 @@
               "value": "Snyder-Johnson 05173 Heather Mill Jenniferfort, WV 79662 Tax Id: 938-85-4960"
             }
           ]
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "Client:",
+              "value": "Snyder-Johnson 05173 Heather Mill Jenniferfort, WV 79662 Tax Id: 938-85-4960"
+            }
+          ],
+          "reason": "Output ID 4 contains the complete and correct client address within a larger field.",
+          "request_id": "d2d294a625a0c91fe26cfdb8ceaba2d193f5df458ed66644d6519ad361def0e0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 4,
+              "key": "Client:",
+              "value": "Snyder-Johnson 05173 Heather Mill Jenniferfort, WV 79662 Tax Id: 938-85-4960"
+            }
+          ]
         }
       ]
     },
@@ -853,6 +1114,28 @@
           ],
           "reason": "Output ID 4 contains the complete client tax ID within its value.",
           "request_id": "4855456570a1cdcb70ef26ab06e4a675809737f3ac999b7003b152a73093a71d",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 4,
+              "key": "Client:",
+              "value": "Snyder-Johnson 05173 Heather Mill Jenniferfort, WV 79662 Tax Id: 938-85-4960"
+            }
+          ]
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "Client:",
+              "value": "Snyder-Johnson 05173 Heather Mill Jenniferfort, WV 79662 Tax Id: 938-85-4960"
+            }
+          ],
+          "reason": "Output ID 4 contains the complete and correct client tax ID within a larger field.",
+          "request_id": "d2d294a625a0c91fe26cfdb8ceaba2d193f5df458ed66644d6519ad361def0e0",
           "rejected_because": "output reused",
           "gemini_picked": [
             {
@@ -1002,6 +1285,20 @@
           ],
           "reason": "Output ID 10 correctly identifies item number 1.",
           "request_id": "dcf291edf387d8e5511d578601dd8fe304d1c6335f3cf6dc75243fb80fdd62e7"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59</td><td>1,00</td><td>each</td><td>65,00</td><td>65,00</td><td>10%</td><td>71,50</td></tr><tr><td>2.</td><td>New Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!!</td><td>3,00</td><td>each</td><td>399,99</td><td>1 199,97</td><td>10%</td><td>1 319,97</td></tr><tr><td>3.</td><td>Atari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid</td><td>4,00</td><td>each</td><td>8,50</td><td>34,00</td><td>10%</td><td>37,40</td></tr><tr><td>4.</td><td>Sony PlayStation 1 PS1 Console model scph-7501</td><td>4,00</td><td>each</td><td>14,99</td><td>59,96</td><td>10%</td><td>65,96</td></tr><tr><td>5.</td><td>Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle</td><td>1,00</td><td>each</td><td>85,00</td><td>85,00</td><td>10%</td><td>93,50</td></tr><tr><td>6.</td><td>Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables</td><td>4,00</td><td>each</td><td>99,95</td><td>399,80</td><td>10%</td><td>439,78</td></tr><tr><td>7.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 55</td><td>3,00</td><td>each</td><td>70,00</td><td>210,00</td><td>10%</td><td>231,00</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Output ID 5 contains the complete and correct item number from the table.",
+          "request_id": "d2d294a625a0c91fe26cfdb8ceaba2d193f5df458ed66644d6519ad361def0e0"
         }
       ]
     },
@@ -1111,6 +1408,28 @@
           ],
           "reason": "Output ID 11 correctly provides the complete description for item 1.",
           "request_id": "dcf291edf387d8e5511d578601dd8fe304d1c6335f3cf6dc75243fb80fdd62e7"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59</td><td>1,00</td><td>each</td><td>65,00</td><td>65,00</td><td>10%</td><td>71,50</td></tr><tr><td>2.</td><td>New Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!!</td><td>3,00</td><td>each</td><td>399,99</td><td>1 199,97</td><td>10%</td><td>1 319,97</td></tr><tr><td>3.</td><td>Atari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid</td><td>4,00</td><td>each</td><td>8,50</td><td>34,00</td><td>10%</td><td>37,40</td></tr><tr><td>4.</td><td>Sony PlayStation 1 PS1 Console model scph-7501</td><td>4,00</td><td>each</td><td>14,99</td><td>59,96</td><td>10%</td><td>65,96</td></tr><tr><td>5.</td><td>Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle</td><td>1,00</td><td>each</td><td>85,00</td><td>85,00</td><td>10%</td><td>93,50</td></tr><tr><td>6.</td><td>Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables</td><td>4,00</td><td>each</td><td>99,95</td><td>399,80</td><td>10%</td><td>439,78</td></tr><tr><td>7.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 55</td><td>3,00</td><td>each</td><td>70,00</td><td>210,00</td><td>10%</td><td>231,00</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Output ID 5 contains the complete and correct item description from the table.",
+          "request_id": "d2d294a625a0c91fe26cfdb8ceaba2d193f5df458ed66644d6519ad361def0e0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59</td><td>1,00</td><td>each</td><td>65,00</td><td>65,00</td><td>10%</td><td>71,50</td></tr><tr><td>2.</td><td>New Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!!</td><td>3,00</td><td>each</td><td>399,99</td><td>1 199,97</td><td>10%</td><td>1 319,97</td></tr><tr><td>3.</td><td>Atari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid</td><td>4,00</td><td>each</td><td>8,50</td><td>34,00</td><td>10%</td><td>37,40</td></tr><tr><td>4.</td><td>Sony PlayStation 1 PS1 Console model scph-7501</td><td>4,00</td><td>each</td><td>14,99</td><td>59,96</td><td>10%</td><td>65,96</td></tr><tr><td>5.</td><td>Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle</td><td>1,00</td><td>each</td><td>85,00</td><td>85,00</td><td>10%</td><td>93,50</td></tr><tr><td>6.</td><td>Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables</td><td>4,00</td><td>each</td><td>99,95</td><td>399,80</td><td>10%</td><td>439,78</td></tr><tr><td>7.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 55</td><td>3,00</td><td>each</td><td>70,00</td><td>210,00</td><td>10%</td><td>231,00</td></tr></tbody></table>"
+            }
+          ]
         }
       ]
     },
@@ -1206,6 +1525,28 @@
           ],
           "reason": "Output ID 12 correctly provides the quantity for item 1.",
           "request_id": "dcf291edf387d8e5511d578601dd8fe304d1c6335f3cf6dc75243fb80fdd62e7"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59</td><td>1,00</td><td>each</td><td>65,00</td><td>65,00</td><td>10%</td><td>71,50</td></tr><tr><td>2.</td><td>New Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!!</td><td>3,00</td><td>each</td><td>399,99</td><td>1 199,97</td><td>10%</td><td>1 319,97</td></tr><tr><td>3.</td><td>Atari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid</td><td>4,00</td><td>each</td><td>8,50</td><td>34,00</td><td>10%</td><td>37,40</td></tr><tr><td>4.</td><td>Sony PlayStation 1 PS1 Console model scph-7501</td><td>4,00</td><td>each</td><td>14,99</td><td>59,96</td><td>10%</td><td>65,96</td></tr><tr><td>5.</td><td>Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle</td><td>1,00</td><td>each</td><td>85,00</td><td>85,00</td><td>10%</td><td>93,50</td></tr><tr><td>6.</td><td>Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables</td><td>4,00</td><td>each</td><td>99,95</td><td>399,80</td><td>10%</td><td>439,78</td></tr><tr><td>7.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 55</td><td>3,00</td><td>each</td><td>70,00</td><td>210,00</td><td>10%</td><td>231,00</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Output ID 5 contains the complete and correct item quantity from the table.",
+          "request_id": "d2d294a625a0c91fe26cfdb8ceaba2d193f5df458ed66644d6519ad361def0e0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59</td><td>1,00</td><td>each</td><td>65,00</td><td>65,00</td><td>10%</td><td>71,50</td></tr><tr><td>2.</td><td>New Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!!</td><td>3,00</td><td>each</td><td>399,99</td><td>1 199,97</td><td>10%</td><td>1 319,97</td></tr><tr><td>3.</td><td>Atari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid</td><td>4,00</td><td>each</td><td>8,50</td><td>34,00</td><td>10%</td><td>37,40</td></tr><tr><td>4.</td><td>Sony PlayStation 1 PS1 Console model scph-7501</td><td>4,00</td><td>each</td><td>14,99</td><td>59,96</td><td>10%</td><td>65,96</td></tr><tr><td>5.</td><td>Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle</td><td>1,00</td><td>each</td><td>85,00</td><td>85,00</td><td>10%</td><td>93,50</td></tr><tr><td>6.</td><td>Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables</td><td>4,00</td><td>each</td><td>99,95</td><td>399,80</td><td>10%</td><td>439,78</td></tr><tr><td>7.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 55</td><td>3,00</td><td>each</td><td>70,00</td><td>210,00</td><td>10%</td><td>231,00</td></tr></tbody></table>"
+            }
+          ]
         }
       ]
     },
@@ -2525,6 +2866,28 @@
           ],
           "reason": "Output ID 13 correctly provides the unit of measure for item 1.",
           "request_id": "dcf291edf387d8e5511d578601dd8fe304d1c6335f3cf6dc75243fb80fdd62e7"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59</td><td>1,00</td><td>each</td><td>65,00</td><td>65,00</td><td>10%</td><td>71,50</td></tr><tr><td>2.</td><td>New Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!!</td><td>3,00</td><td>each</td><td>399,99</td><td>1 199,97</td><td>10%</td><td>1 319,97</td></tr><tr><td>3.</td><td>Atari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid</td><td>4,00</td><td>each</td><td>8,50</td><td>34,00</td><td>10%</td><td>37,40</td></tr><tr><td>4.</td><td>Sony PlayStation 1 PS1 Console model scph-7501</td><td>4,00</td><td>each</td><td>14,99</td><td>59,96</td><td>10%</td><td>65,96</td></tr><tr><td>5.</td><td>Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle</td><td>1,00</td><td>each</td><td>85,00</td><td>85,00</td><td>10%</td><td>93,50</td></tr><tr><td>6.</td><td>Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables</td><td>4,00</td><td>each</td><td>99,95</td><td>399,80</td><td>10%</td><td>439,78</td></tr><tr><td>7.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 55</td><td>3,00</td><td>each</td><td>70,00</td><td>210,00</td><td>10%</td><td>231,00</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Output ID 5 contains the complete and correct item unit of measure from the table.",
+          "request_id": "d2d294a625a0c91fe26cfdb8ceaba2d193f5df458ed66644d6519ad361def0e0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59</td><td>1,00</td><td>each</td><td>65,00</td><td>65,00</td><td>10%</td><td>71,50</td></tr><tr><td>2.</td><td>New Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!!</td><td>3,00</td><td>each</td><td>399,99</td><td>1 199,97</td><td>10%</td><td>1 319,97</td></tr><tr><td>3.</td><td>Atari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid</td><td>4,00</td><td>each</td><td>8,50</td><td>34,00</td><td>10%</td><td>37,40</td></tr><tr><td>4.</td><td>Sony PlayStation 1 PS1 Console model scph-7501</td><td>4,00</td><td>each</td><td>14,99</td><td>59,96</td><td>10%</td><td>65,96</td></tr><tr><td>5.</td><td>Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle</td><td>1,00</td><td>each</td><td>85,00</td><td>85,00</td><td>10%</td><td>93,50</td></tr><tr><td>6.</td><td>Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables</td><td>4,00</td><td>each</td><td>99,95</td><td>399,80</td><td>10%</td><td>439,78</td></tr><tr><td>7.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 55</td><td>3,00</td><td>each</td><td>70,00</td><td>210,00</td><td>10%</td><td>231,00</td></tr></tbody></table>"
+            }
+          ]
         }
       ]
     },
@@ -2620,6 +2983,28 @@
           ],
           "reason": "Output ID 14 correctly provides the net price for item 1.",
           "request_id": "dcf291edf387d8e5511d578601dd8fe304d1c6335f3cf6dc75243fb80fdd62e7"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59</td><td>1,00</td><td>each</td><td>65,00</td><td>65,00</td><td>10%</td><td>71,50</td></tr><tr><td>2.</td><td>New Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!!</td><td>3,00</td><td>each</td><td>399,99</td><td>1 199,97</td><td>10%</td><td>1 319,97</td></tr><tr><td>3.</td><td>Atari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid</td><td>4,00</td><td>each</td><td>8,50</td><td>34,00</td><td>10%</td><td>37,40</td></tr><tr><td>4.</td><td>Sony PlayStation 1 PS1 Console model scph-7501</td><td>4,00</td><td>each</td><td>14,99</td><td>59,96</td><td>10%</td><td>65,96</td></tr><tr><td>5.</td><td>Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle</td><td>1,00</td><td>each</td><td>85,00</td><td>85,00</td><td>10%</td><td>93,50</td></tr><tr><td>6.</td><td>Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables</td><td>4,00</td><td>each</td><td>99,95</td><td>399,80</td><td>10%</td><td>439,78</td></tr><tr><td>7.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 55</td><td>3,00</td><td>each</td><td>70,00</td><td>210,00</td><td>10%</td><td>231,00</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Output ID 5 contains the complete and correct item net price from the table.",
+          "request_id": "d2d294a625a0c91fe26cfdb8ceaba2d193f5df458ed66644d6519ad361def0e0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59</td><td>1,00</td><td>each</td><td>65,00</td><td>65,00</td><td>10%</td><td>71,50</td></tr><tr><td>2.</td><td>New Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!!</td><td>3,00</td><td>each</td><td>399,99</td><td>1 199,97</td><td>10%</td><td>1 319,97</td></tr><tr><td>3.</td><td>Atari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid</td><td>4,00</td><td>each</td><td>8,50</td><td>34,00</td><td>10%</td><td>37,40</td></tr><tr><td>4.</td><td>Sony PlayStation 1 PS1 Console model scph-7501</td><td>4,00</td><td>each</td><td>14,99</td><td>59,96</td><td>10%</td><td>65,96</td></tr><tr><td>5.</td><td>Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle</td><td>1,00</td><td>each</td><td>85,00</td><td>85,00</td><td>10%</td><td>93,50</td></tr><tr><td>6.</td><td>Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables</td><td>4,00</td><td>each</td><td>99,95</td><td>399,80</td><td>10%</td><td>439,78</td></tr><tr><td>7.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 55</td><td>3,00</td><td>each</td><td>70,00</td><td>210,00</td><td>10%</td><td>231,00</td></tr></tbody></table>"
+            }
+          ]
         }
       ]
     },
@@ -2723,6 +3108,28 @@
           ],
           "reason": "Output ID 15 correctly provides the net worth for item 1.",
           "request_id": "dcf291edf387d8e5511d578601dd8fe304d1c6335f3cf6dc75243fb80fdd62e7"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59</td><td>1,00</td><td>each</td><td>65,00</td><td>65,00</td><td>10%</td><td>71,50</td></tr><tr><td>2.</td><td>New Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!!</td><td>3,00</td><td>each</td><td>399,99</td><td>1 199,97</td><td>10%</td><td>1 319,97</td></tr><tr><td>3.</td><td>Atari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid</td><td>4,00</td><td>each</td><td>8,50</td><td>34,00</td><td>10%</td><td>37,40</td></tr><tr><td>4.</td><td>Sony PlayStation 1 PS1 Console model scph-7501</td><td>4,00</td><td>each</td><td>14,99</td><td>59,96</td><td>10%</td><td>65,96</td></tr><tr><td>5.</td><td>Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle</td><td>1,00</td><td>each</td><td>85,00</td><td>85,00</td><td>10%</td><td>93,50</td></tr><tr><td>6.</td><td>Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables</td><td>4,00</td><td>each</td><td>99,95</td><td>399,80</td><td>10%</td><td>439,78</td></tr><tr><td>7.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 55</td><td>3,00</td><td>each</td><td>70,00</td><td>210,00</td><td>10%</td><td>231,00</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Output ID 5 contains the complete and correct item net worth from the table.",
+          "request_id": "d2d294a625a0c91fe26cfdb8ceaba2d193f5df458ed66644d6519ad361def0e0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59</td><td>1,00</td><td>each</td><td>65,00</td><td>65,00</td><td>10%</td><td>71,50</td></tr><tr><td>2.</td><td>New Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!!</td><td>3,00</td><td>each</td><td>399,99</td><td>1 199,97</td><td>10%</td><td>1 319,97</td></tr><tr><td>3.</td><td>Atari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid</td><td>4,00</td><td>each</td><td>8,50</td><td>34,00</td><td>10%</td><td>37,40</td></tr><tr><td>4.</td><td>Sony PlayStation 1 PS1 Console model scph-7501</td><td>4,00</td><td>each</td><td>14,99</td><td>59,96</td><td>10%</td><td>65,96</td></tr><tr><td>5.</td><td>Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle</td><td>1,00</td><td>each</td><td>85,00</td><td>85,00</td><td>10%</td><td>93,50</td></tr><tr><td>6.</td><td>Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables</td><td>4,00</td><td>each</td><td>99,95</td><td>399,80</td><td>10%</td><td>439,78</td></tr><tr><td>7.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 55</td><td>3,00</td><td>each</td><td>70,00</td><td>210,00</td><td>10%</td><td>231,00</td></tr></tbody></table>"
+            }
+          ]
         }
       ]
     },
@@ -2907,6 +3314,33 @@
           ],
           "reason": "Output ID 16 correctly provides the VAT percentage for item 1.",
           "request_id": "dcf291edf387d8e5511d578601dd8fe304d1c6335f3cf6dc75243fb80fdd62e7"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59</td><td>1,00</td><td>each</td><td>65,00</td><td>65,00</td><td>10%</td><td>71,50</td></tr><tr><td>2.</td><td>New Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!!</td><td>3,00</td><td>each</td><td>399,99</td><td>1 199,97</td><td>10%</td><td>1 319,97</td></tr><tr><td>3.</td><td>Atari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid</td><td>4,00</td><td>each</td><td>8,50</td><td>34,00</td><td>10%</td><td>37,40</td></tr><tr><td>4.</td><td>Sony PlayStation 1 PS1 Console model scph-7501</td><td>4,00</td><td>each</td><td>14,99</td><td>59,96</td><td>10%</td><td>65,96</td></tr><tr><td>5.</td><td>Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle</td><td>1,00</td><td>each</td><td>85,00</td><td>85,00</td><td>10%</td><td>93,50</td></tr><tr><td>6.</td><td>Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables</td><td>4,00</td><td>each</td><td>99,95</td><td>399,80</td><td>10%</td><td>439,78</td></tr><tr><td>7.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 55</td><td>3,00</td><td>each</td><td>70,00</td><td>210,00</td><td>10%</td><td>231,00</td></tr></tbody></table>"
+            },
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>2 053,73</td><td>205,37</td><td>2 259,10</td></tr><tr><td>Total</td><td>$ 2 053,73</td><td>$ 205,37</td><td>$ 2 259,10</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Output ID 5 contains the complete and correct item VAT percentage from the table.",
+          "request_id": "d2d294a625a0c91fe26cfdb8ceaba2d193f5df458ed66644d6519ad361def0e0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59</td><td>1,00</td><td>each</td><td>65,00</td><td>65,00</td><td>10%</td><td>71,50</td></tr><tr><td>2.</td><td>New Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!!</td><td>3,00</td><td>each</td><td>399,99</td><td>1 199,97</td><td>10%</td><td>1 319,97</td></tr><tr><td>3.</td><td>Atari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid</td><td>4,00</td><td>each</td><td>8,50</td><td>34,00</td><td>10%</td><td>37,40</td></tr><tr><td>4.</td><td>Sony PlayStation 1 PS1 Console model scph-7501</td><td>4,00</td><td>each</td><td>14,99</td><td>59,96</td><td>10%</td><td>65,96</td></tr><tr><td>5.</td><td>Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle</td><td>1,00</td><td>each</td><td>85,00</td><td>85,00</td><td>10%</td><td>93,50</td></tr><tr><td>6.</td><td>Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables</td><td>4,00</td><td>each</td><td>99,95</td><td>399,80</td><td>10%</td><td>439,78</td></tr><tr><td>7.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 55</td><td>3,00</td><td>each</td><td>70,00</td><td>210,00</td><td>10%</td><td>231,00</td></tr></tbody></table>"
+            }
+          ]
         }
       ]
     },
@@ -3002,6 +3436,28 @@
           ],
           "reason": "Output ID 17 correctly provides the gross worth for item 1.",
           "request_id": "dcf291edf387d8e5511d578601dd8fe304d1c6335f3cf6dc75243fb80fdd62e7"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59</td><td>1,00</td><td>each</td><td>65,00</td><td>65,00</td><td>10%</td><td>71,50</td></tr><tr><td>2.</td><td>New Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!!</td><td>3,00</td><td>each</td><td>399,99</td><td>1 199,97</td><td>10%</td><td>1 319,97</td></tr><tr><td>3.</td><td>Atari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid</td><td>4,00</td><td>each</td><td>8,50</td><td>34,00</td><td>10%</td><td>37,40</td></tr><tr><td>4.</td><td>Sony PlayStation 1 PS1 Console model scph-7501</td><td>4,00</td><td>each</td><td>14,99</td><td>59,96</td><td>10%</td><td>65,96</td></tr><tr><td>5.</td><td>Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle</td><td>1,00</td><td>each</td><td>85,00</td><td>85,00</td><td>10%</td><td>93,50</td></tr><tr><td>6.</td><td>Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables</td><td>4,00</td><td>each</td><td>99,95</td><td>399,80</td><td>10%</td><td>439,78</td></tr><tr><td>7.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 55</td><td>3,00</td><td>each</td><td>70,00</td><td>210,00</td><td>10%</td><td>231,00</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Output ID 5 contains the complete and correct item gross worth from the table.",
+          "request_id": "d2d294a625a0c91fe26cfdb8ceaba2d193f5df458ed66644d6519ad361def0e0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59</td><td>1,00</td><td>each</td><td>65,00</td><td>65,00</td><td>10%</td><td>71,50</td></tr><tr><td>2.</td><td>New Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!!</td><td>3,00</td><td>each</td><td>399,99</td><td>1 199,97</td><td>10%</td><td>1 319,97</td></tr><tr><td>3.</td><td>Atari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid</td><td>4,00</td><td>each</td><td>8,50</td><td>34,00</td><td>10%</td><td>37,40</td></tr><tr><td>4.</td><td>Sony PlayStation 1 PS1 Console model scph-7501</td><td>4,00</td><td>each</td><td>14,99</td><td>59,96</td><td>10%</td><td>65,96</td></tr><tr><td>5.</td><td>Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle</td><td>1,00</td><td>each</td><td>85,00</td><td>85,00</td><td>10%</td><td>93,50</td></tr><tr><td>6.</td><td>Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables</td><td>4,00</td><td>each</td><td>99,95</td><td>399,80</td><td>10%</td><td>439,78</td></tr><tr><td>7.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 55</td><td>3,00</td><td>each</td><td>70,00</td><td>210,00</td><td>10%</td><td>231,00</td></tr></tbody></table>"
+            }
+          ]
         }
       ]
     },
@@ -4332,6 +4788,33 @@
           ],
           "reason": "Output ID 18 correctly identifies item number 2.",
           "request_id": "dcf291edf387d8e5511d578601dd8fe304d1c6335f3cf6dc75243fb80fdd62e7"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59</td><td>1,00</td><td>each</td><td>65,00</td><td>65,00</td><td>10%</td><td>71,50</td></tr><tr><td>2.</td><td>New Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!!</td><td>3,00</td><td>each</td><td>399,99</td><td>1 199,97</td><td>10%</td><td>1 319,97</td></tr><tr><td>3.</td><td>Atari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid</td><td>4,00</td><td>each</td><td>8,50</td><td>34,00</td><td>10%</td><td>37,40</td></tr><tr><td>4.</td><td>Sony PlayStation 1 PS1 Console model scph-7501</td><td>4,00</td><td>each</td><td>14,99</td><td>59,96</td><td>10%</td><td>65,96</td></tr><tr><td>5.</td><td>Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle</td><td>1,00</td><td>each</td><td>85,00</td><td>85,00</td><td>10%</td><td>93,50</td></tr><tr><td>6.</td><td>Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables</td><td>4,00</td><td>each</td><td>99,95</td><td>399,80</td><td>10%</td><td>439,78</td></tr><tr><td>7.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 55</td><td>3,00</td><td>each</td><td>70,00</td><td>210,00</td><td>10%</td><td>231,00</td></tr></tbody></table>"
+            },
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>2 053,73</td><td>205,37</td><td>2 259,10</td></tr><tr><td>Total</td><td>$ 2 053,73</td><td>$ 205,37</td><td>$ 2 259,10</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Output ID 5 contains the complete and correct item number from the table.",
+          "request_id": "d2d294a625a0c91fe26cfdb8ceaba2d193f5df458ed66644d6519ad361def0e0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59</td><td>1,00</td><td>each</td><td>65,00</td><td>65,00</td><td>10%</td><td>71,50</td></tr><tr><td>2.</td><td>New Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!!</td><td>3,00</td><td>each</td><td>399,99</td><td>1 199,97</td><td>10%</td><td>1 319,97</td></tr><tr><td>3.</td><td>Atari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid</td><td>4,00</td><td>each</td><td>8,50</td><td>34,00</td><td>10%</td><td>37,40</td></tr><tr><td>4.</td><td>Sony PlayStation 1 PS1 Console model scph-7501</td><td>4,00</td><td>each</td><td>14,99</td><td>59,96</td><td>10%</td><td>65,96</td></tr><tr><td>5.</td><td>Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle</td><td>1,00</td><td>each</td><td>85,00</td><td>85,00</td><td>10%</td><td>93,50</td></tr><tr><td>6.</td><td>Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables</td><td>4,00</td><td>each</td><td>99,95</td><td>399,80</td><td>10%</td><td>439,78</td></tr><tr><td>7.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 55</td><td>3,00</td><td>each</td><td>70,00</td><td>210,00</td><td>10%</td><td>231,00</td></tr></tbody></table>"
+            }
+          ]
         }
       ]
     },
@@ -4449,6 +4932,28 @@
           ],
           "reason": "Output ID 19 correctly provides the complete description for item 2.",
           "request_id": "dcf291edf387d8e5511d578601dd8fe304d1c6335f3cf6dc75243fb80fdd62e7"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59</td><td>1,00</td><td>each</td><td>65,00</td><td>65,00</td><td>10%</td><td>71,50</td></tr><tr><td>2.</td><td>New Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!!</td><td>3,00</td><td>each</td><td>399,99</td><td>1 199,97</td><td>10%</td><td>1 319,97</td></tr><tr><td>3.</td><td>Atari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid</td><td>4,00</td><td>each</td><td>8,50</td><td>34,00</td><td>10%</td><td>37,40</td></tr><tr><td>4.</td><td>Sony PlayStation 1 PS1 Console model scph-7501</td><td>4,00</td><td>each</td><td>14,99</td><td>59,96</td><td>10%</td><td>65,96</td></tr><tr><td>5.</td><td>Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle</td><td>1,00</td><td>each</td><td>85,00</td><td>85,00</td><td>10%</td><td>93,50</td></tr><tr><td>6.</td><td>Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables</td><td>4,00</td><td>each</td><td>99,95</td><td>399,80</td><td>10%</td><td>439,78</td></tr><tr><td>7.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 55</td><td>3,00</td><td>each</td><td>70,00</td><td>210,00</td><td>10%</td><td>231,00</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Output ID 5 contains the complete and correct item description from the table.",
+          "request_id": "d2d294a625a0c91fe26cfdb8ceaba2d193f5df458ed66644d6519ad361def0e0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59</td><td>1,00</td><td>each</td><td>65,00</td><td>65,00</td><td>10%</td><td>71,50</td></tr><tr><td>2.</td><td>New Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!!</td><td>3,00</td><td>each</td><td>399,99</td><td>1 199,97</td><td>10%</td><td>1 319,97</td></tr><tr><td>3.</td><td>Atari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid</td><td>4,00</td><td>each</td><td>8,50</td><td>34,00</td><td>10%</td><td>37,40</td></tr><tr><td>4.</td><td>Sony PlayStation 1 PS1 Console model scph-7501</td><td>4,00</td><td>each</td><td>14,99</td><td>59,96</td><td>10%</td><td>65,96</td></tr><tr><td>5.</td><td>Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle</td><td>1,00</td><td>each</td><td>85,00</td><td>85,00</td><td>10%</td><td>93,50</td></tr><tr><td>6.</td><td>Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables</td><td>4,00</td><td>each</td><td>99,95</td><td>399,80</td><td>10%</td><td>439,78</td></tr><tr><td>7.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 55</td><td>3,00</td><td>each</td><td>70,00</td><td>210,00</td><td>10%</td><td>231,00</td></tr></tbody></table>"
+            }
+          ]
         }
       ]
     },
@@ -4552,6 +5057,28 @@
           ],
           "reason": "Output ID 20 correctly provides the quantity for item 2.",
           "request_id": "dcf291edf387d8e5511d578601dd8fe304d1c6335f3cf6dc75243fb80fdd62e7"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59</td><td>1,00</td><td>each</td><td>65,00</td><td>65,00</td><td>10%</td><td>71,50</td></tr><tr><td>2.</td><td>New Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!!</td><td>3,00</td><td>each</td><td>399,99</td><td>1 199,97</td><td>10%</td><td>1 319,97</td></tr><tr><td>3.</td><td>Atari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid</td><td>4,00</td><td>each</td><td>8,50</td><td>34,00</td><td>10%</td><td>37,40</td></tr><tr><td>4.</td><td>Sony PlayStation 1 PS1 Console model scph-7501</td><td>4,00</td><td>each</td><td>14,99</td><td>59,96</td><td>10%</td><td>65,96</td></tr><tr><td>5.</td><td>Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle</td><td>1,00</td><td>each</td><td>85,00</td><td>85,00</td><td>10%</td><td>93,50</td></tr><tr><td>6.</td><td>Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables</td><td>4,00</td><td>each</td><td>99,95</td><td>399,80</td><td>10%</td><td>439,78</td></tr><tr><td>7.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 55</td><td>3,00</td><td>each</td><td>70,00</td><td>210,00</td><td>10%</td><td>231,00</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Output ID 5 contains the complete and correct item quantity from the table.",
+          "request_id": "d2d294a625a0c91fe26cfdb8ceaba2d193f5df458ed66644d6519ad361def0e0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59</td><td>1,00</td><td>each</td><td>65,00</td><td>65,00</td><td>10%</td><td>71,50</td></tr><tr><td>2.</td><td>New Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!!</td><td>3,00</td><td>each</td><td>399,99</td><td>1 199,97</td><td>10%</td><td>1 319,97</td></tr><tr><td>3.</td><td>Atari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid</td><td>4,00</td><td>each</td><td>8,50</td><td>34,00</td><td>10%</td><td>37,40</td></tr><tr><td>4.</td><td>Sony PlayStation 1 PS1 Console model scph-7501</td><td>4,00</td><td>each</td><td>14,99</td><td>59,96</td><td>10%</td><td>65,96</td></tr><tr><td>5.</td><td>Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle</td><td>1,00</td><td>each</td><td>85,00</td><td>85,00</td><td>10%</td><td>93,50</td></tr><tr><td>6.</td><td>Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables</td><td>4,00</td><td>each</td><td>99,95</td><td>399,80</td><td>10%</td><td>439,78</td></tr><tr><td>7.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 55</td><td>3,00</td><td>each</td><td>70,00</td><td>210,00</td><td>10%</td><td>231,00</td></tr></tbody></table>"
+            }
+          ]
         }
       ]
     },
@@ -4706,6 +5233,28 @@
           ],
           "reason": "Output ID 21 correctly provides the unit of measure for item 2.",
           "request_id": "dcf291edf387d8e5511d578601dd8fe304d1c6335f3cf6dc75243fb80fdd62e7"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59</td><td>1,00</td><td>each</td><td>65,00</td><td>65,00</td><td>10%</td><td>71,50</td></tr><tr><td>2.</td><td>New Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!!</td><td>3,00</td><td>each</td><td>399,99</td><td>1 199,97</td><td>10%</td><td>1 319,97</td></tr><tr><td>3.</td><td>Atari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid</td><td>4,00</td><td>each</td><td>8,50</td><td>34,00</td><td>10%</td><td>37,40</td></tr><tr><td>4.</td><td>Sony PlayStation 1 PS1 Console model scph-7501</td><td>4,00</td><td>each</td><td>14,99</td><td>59,96</td><td>10%</td><td>65,96</td></tr><tr><td>5.</td><td>Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle</td><td>1,00</td><td>each</td><td>85,00</td><td>85,00</td><td>10%</td><td>93,50</td></tr><tr><td>6.</td><td>Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables</td><td>4,00</td><td>each</td><td>99,95</td><td>399,80</td><td>10%</td><td>439,78</td></tr><tr><td>7.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 55</td><td>3,00</td><td>each</td><td>70,00</td><td>210,00</td><td>10%</td><td>231,00</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Output ID 5 contains the complete and correct item unit of measure from the table.",
+          "request_id": "d2d294a625a0c91fe26cfdb8ceaba2d193f5df458ed66644d6519ad361def0e0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59</td><td>1,00</td><td>each</td><td>65,00</td><td>65,00</td><td>10%</td><td>71,50</td></tr><tr><td>2.</td><td>New Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!!</td><td>3,00</td><td>each</td><td>399,99</td><td>1 199,97</td><td>10%</td><td>1 319,97</td></tr><tr><td>3.</td><td>Atari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid</td><td>4,00</td><td>each</td><td>8,50</td><td>34,00</td><td>10%</td><td>37,40</td></tr><tr><td>4.</td><td>Sony PlayStation 1 PS1 Console model scph-7501</td><td>4,00</td><td>each</td><td>14,99</td><td>59,96</td><td>10%</td><td>65,96</td></tr><tr><td>5.</td><td>Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle</td><td>1,00</td><td>each</td><td>85,00</td><td>85,00</td><td>10%</td><td>93,50</td></tr><tr><td>6.</td><td>Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables</td><td>4,00</td><td>each</td><td>99,95</td><td>399,80</td><td>10%</td><td>439,78</td></tr><tr><td>7.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 55</td><td>3,00</td><td>each</td><td>70,00</td><td>210,00</td><td>10%</td><td>231,00</td></tr></tbody></table>"
+            }
+          ]
         }
       ]
     },
@@ -4823,6 +5372,28 @@
           ],
           "reason": "Output ID 22 correctly provides the net price for item 2.",
           "request_id": "dcf291edf387d8e5511d578601dd8fe304d1c6335f3cf6dc75243fb80fdd62e7"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59</td><td>1,00</td><td>each</td><td>65,00</td><td>65,00</td><td>10%</td><td>71,50</td></tr><tr><td>2.</td><td>New Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!!</td><td>3,00</td><td>each</td><td>399,99</td><td>1 199,97</td><td>10%</td><td>1 319,97</td></tr><tr><td>3.</td><td>Atari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid</td><td>4,00</td><td>each</td><td>8,50</td><td>34,00</td><td>10%</td><td>37,40</td></tr><tr><td>4.</td><td>Sony PlayStation 1 PS1 Console model scph-7501</td><td>4,00</td><td>each</td><td>14,99</td><td>59,96</td><td>10%</td><td>65,96</td></tr><tr><td>5.</td><td>Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle</td><td>1,00</td><td>each</td><td>85,00</td><td>85,00</td><td>10%</td><td>93,50</td></tr><tr><td>6.</td><td>Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables</td><td>4,00</td><td>each</td><td>99,95</td><td>399,80</td><td>10%</td><td>439,78</td></tr><tr><td>7.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 55</td><td>3,00</td><td>each</td><td>70,00</td><td>210,00</td><td>10%</td><td>231,00</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Output ID 5 contains the complete and correct item net price from the table.",
+          "request_id": "d2d294a625a0c91fe26cfdb8ceaba2d193f5df458ed66644d6519ad361def0e0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59</td><td>1,00</td><td>each</td><td>65,00</td><td>65,00</td><td>10%</td><td>71,50</td></tr><tr><td>2.</td><td>New Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!!</td><td>3,00</td><td>each</td><td>399,99</td><td>1 199,97</td><td>10%</td><td>1 319,97</td></tr><tr><td>3.</td><td>Atari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid</td><td>4,00</td><td>each</td><td>8,50</td><td>34,00</td><td>10%</td><td>37,40</td></tr><tr><td>4.</td><td>Sony PlayStation 1 PS1 Console model scph-7501</td><td>4,00</td><td>each</td><td>14,99</td><td>59,96</td><td>10%</td><td>65,96</td></tr><tr><td>5.</td><td>Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle</td><td>1,00</td><td>each</td><td>85,00</td><td>85,00</td><td>10%</td><td>93,50</td></tr><tr><td>6.</td><td>Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables</td><td>4,00</td><td>each</td><td>99,95</td><td>399,80</td><td>10%</td><td>439,78</td></tr><tr><td>7.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 55</td><td>3,00</td><td>each</td><td>70,00</td><td>210,00</td><td>10%</td><td>231,00</td></tr></tbody></table>"
+            }
+          ]
         }
       ]
     },
@@ -4926,6 +5497,28 @@
           ],
           "reason": "Output ID 23 correctly provides the net worth for item 2.",
           "request_id": "dcf291edf387d8e5511d578601dd8fe304d1c6335f3cf6dc75243fb80fdd62e7"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59</td><td>1,00</td><td>each</td><td>65,00</td><td>65,00</td><td>10%</td><td>71,50</td></tr><tr><td>2.</td><td>New Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!!</td><td>3,00</td><td>each</td><td>399,99</td><td>1 199,97</td><td>10%</td><td>1 319,97</td></tr><tr><td>3.</td><td>Atari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid</td><td>4,00</td><td>each</td><td>8,50</td><td>34,00</td><td>10%</td><td>37,40</td></tr><tr><td>4.</td><td>Sony PlayStation 1 PS1 Console model scph-7501</td><td>4,00</td><td>each</td><td>14,99</td><td>59,96</td><td>10%</td><td>65,96</td></tr><tr><td>5.</td><td>Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle</td><td>1,00</td><td>each</td><td>85,00</td><td>85,00</td><td>10%</td><td>93,50</td></tr><tr><td>6.</td><td>Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables</td><td>4,00</td><td>each</td><td>99,95</td><td>399,80</td><td>10%</td><td>439,78</td></tr><tr><td>7.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 55</td><td>3,00</td><td>each</td><td>70,00</td><td>210,00</td><td>10%</td><td>231,00</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Output ID 5 contains the complete and correct item net worth from the table.",
+          "request_id": "d2d294a625a0c91fe26cfdb8ceaba2d193f5df458ed66644d6519ad361def0e0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59</td><td>1,00</td><td>each</td><td>65,00</td><td>65,00</td><td>10%</td><td>71,50</td></tr><tr><td>2.</td><td>New Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!!</td><td>3,00</td><td>each</td><td>399,99</td><td>1 199,97</td><td>10%</td><td>1 319,97</td></tr><tr><td>3.</td><td>Atari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid</td><td>4,00</td><td>each</td><td>8,50</td><td>34,00</td><td>10%</td><td>37,40</td></tr><tr><td>4.</td><td>Sony PlayStation 1 PS1 Console model scph-7501</td><td>4,00</td><td>each</td><td>14,99</td><td>59,96</td><td>10%</td><td>65,96</td></tr><tr><td>5.</td><td>Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle</td><td>1,00</td><td>each</td><td>85,00</td><td>85,00</td><td>10%</td><td>93,50</td></tr><tr><td>6.</td><td>Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables</td><td>4,00</td><td>each</td><td>99,95</td><td>399,80</td><td>10%</td><td>439,78</td></tr><tr><td>7.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 55</td><td>3,00</td><td>each</td><td>70,00</td><td>210,00</td><td>10%</td><td>231,00</td></tr></tbody></table>"
+            }
+          ]
         }
       ]
     },
@@ -5123,6 +5716,33 @@
           ],
           "reason": "Output ID 24 correctly provides the VAT percentage for item 2.",
           "request_id": "dcf291edf387d8e5511d578601dd8fe304d1c6335f3cf6dc75243fb80fdd62e7"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59</td><td>1,00</td><td>each</td><td>65,00</td><td>65,00</td><td>10%</td><td>71,50</td></tr><tr><td>2.</td><td>New Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!!</td><td>3,00</td><td>each</td><td>399,99</td><td>1 199,97</td><td>10%</td><td>1 319,97</td></tr><tr><td>3.</td><td>Atari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid</td><td>4,00</td><td>each</td><td>8,50</td><td>34,00</td><td>10%</td><td>37,40</td></tr><tr><td>4.</td><td>Sony PlayStation 1 PS1 Console model scph-7501</td><td>4,00</td><td>each</td><td>14,99</td><td>59,96</td><td>10%</td><td>65,96</td></tr><tr><td>5.</td><td>Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle</td><td>1,00</td><td>each</td><td>85,00</td><td>85,00</td><td>10%</td><td>93,50</td></tr><tr><td>6.</td><td>Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables</td><td>4,00</td><td>each</td><td>99,95</td><td>399,80</td><td>10%</td><td>439,78</td></tr><tr><td>7.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 55</td><td>3,00</td><td>each</td><td>70,00</td><td>210,00</td><td>10%</td><td>231,00</td></tr></tbody></table>"
+            },
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>2 053,73</td><td>205,37</td><td>2 259,10</td></tr><tr><td>Total</td><td>$ 2 053,73</td><td>$ 205,37</td><td>$ 2 259,10</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Output ID 5 contains the complete and correct item VAT percentage from the table.",
+          "request_id": "d2d294a625a0c91fe26cfdb8ceaba2d193f5df458ed66644d6519ad361def0e0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59</td><td>1,00</td><td>each</td><td>65,00</td><td>65,00</td><td>10%</td><td>71,50</td></tr><tr><td>2.</td><td>New Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!!</td><td>3,00</td><td>each</td><td>399,99</td><td>1 199,97</td><td>10%</td><td>1 319,97</td></tr><tr><td>3.</td><td>Atari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid</td><td>4,00</td><td>each</td><td>8,50</td><td>34,00</td><td>10%</td><td>37,40</td></tr><tr><td>4.</td><td>Sony PlayStation 1 PS1 Console model scph-7501</td><td>4,00</td><td>each</td><td>14,99</td><td>59,96</td><td>10%</td><td>65,96</td></tr><tr><td>5.</td><td>Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle</td><td>1,00</td><td>each</td><td>85,00</td><td>85,00</td><td>10%</td><td>93,50</td></tr><tr><td>6.</td><td>Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables</td><td>4,00</td><td>each</td><td>99,95</td><td>399,80</td><td>10%</td><td>439,78</td></tr><tr><td>7.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 55</td><td>3,00</td><td>each</td><td>70,00</td><td>210,00</td><td>10%</td><td>231,00</td></tr></tbody></table>"
+            }
+          ]
         }
       ]
     },
@@ -5240,6 +5860,28 @@
           ],
           "reason": "Output ID 25 correctly provides the gross worth for item 2.",
           "request_id": "dcf291edf387d8e5511d578601dd8fe304d1c6335f3cf6dc75243fb80fdd62e7"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59</td><td>1,00</td><td>each</td><td>65,00</td><td>65,00</td><td>10%</td><td>71,50</td></tr><tr><td>2.</td><td>New Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!!</td><td>3,00</td><td>each</td><td>399,99</td><td>1 199,97</td><td>10%</td><td>1 319,97</td></tr><tr><td>3.</td><td>Atari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid</td><td>4,00</td><td>each</td><td>8,50</td><td>34,00</td><td>10%</td><td>37,40</td></tr><tr><td>4.</td><td>Sony PlayStation 1 PS1 Console model scph-7501</td><td>4,00</td><td>each</td><td>14,99</td><td>59,96</td><td>10%</td><td>65,96</td></tr><tr><td>5.</td><td>Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle</td><td>1,00</td><td>each</td><td>85,00</td><td>85,00</td><td>10%</td><td>93,50</td></tr><tr><td>6.</td><td>Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables</td><td>4,00</td><td>each</td><td>99,95</td><td>399,80</td><td>10%</td><td>439,78</td></tr><tr><td>7.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 55</td><td>3,00</td><td>each</td><td>70,00</td><td>210,00</td><td>10%</td><td>231,00</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Output ID 5 contains the complete and correct item gross worth from the table.",
+          "request_id": "d2d294a625a0c91fe26cfdb8ceaba2d193f5df458ed66644d6519ad361def0e0",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 59</td><td>1,00</td><td>each</td><td>65,00</td><td>65,00</td><td>10%</td><td>71,50</td></tr><tr><td>2.</td><td>New Sony Playstation 4 Slim 1TB 3 Game Bundle Console. Sealed!!!</td><td>3,00</td><td>each</td><td>399,99</td><td>1 199,97</td><td>10%</td><td>1 319,97</td></tr><tr><td>3.</td><td>Atari Flashback 4 Classic Game Console 75 built in games Space Invaders Asteroid</td><td>4,00</td><td>each</td><td>8,50</td><td>34,00</td><td>10%</td><td>37,40</td></tr><tr><td>4.</td><td>Sony PlayStation 1 PS1 Console model scph-7501</td><td>4,00</td><td>each</td><td>14,99</td><td>59,96</td><td>10%</td><td>65,96</td></tr><tr><td>5.</td><td>Nintendo Wii Console - 2 Remotes w/ Covers, Nunchucks, Sensor Sega Game Bundle</td><td>1,00</td><td>each</td><td>85,00</td><td>85,00</td><td>10%</td><td>93,50</td></tr><tr><td>6.</td><td>Sony PlayStation 3 PS3 Super Slim Black Console 20 GB *Tested* Console & Cables</td><td>4,00</td><td>each</td><td>99,95</td><td>399,80</td><td>10%</td><td>439,78</td></tr><tr><td>7.</td><td>Nintendo Gameboy Pocket Console Green with Box MGB-001 Japan Tested Working 55</td><td>3,00</td><td>each</td><td>70,00</td><td>210,00</td><td>10%</td><td>231,00</td></tr></tbody></table>"
+            }
+          ]
         }
       ]
     },
@@ -7151,6 +7793,20 @@
           ],
           "reason": "Output ID 32 correctly provides the VAT percentage for item 3.",
           "request_id": "dcf291edf387d8e5511d578601dd8fe304d1c6335f3cf6dc75243fb80fdd62e7"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>2 053,73</td><td>205,37</td><td>2 259,10</td></tr><tr><td>Total</td><td>$ 2 053,73</td><td>$ 205,37</td><td>$ 2 259,10</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Output ID 6 is for summary, not specific item VAT. Item table unavailable.",
+          "request_id": "eee0030b5030bfed5d14cf69924a1cbb35adebfb46c49c39715676afdb79eaa1"
         }
       ]
     },
@@ -9035,6 +9691,20 @@
           ],
           "reason": "Output ID 40 correctly provides the VAT percentage for Item 4.",
           "request_id": "23dedd66cf32078d6e3aa15cb9c3f8092be3c4afbb67e0043479928001b8574d"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>2 053,73</td><td>205,37</td><td>2 259,10</td></tr><tr><td>Total</td><td>$ 2 053,73</td><td>$ 205,37</td><td>$ 2 259,10</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Output ID 6 is for summary, not specific item VAT. Item table unavailable.",
+          "request_id": "eee0030b5030bfed5d14cf69924a1cbb35adebfb46c49c39715676afdb79eaa1"
         }
       ]
     },
@@ -10978,6 +11648,20 @@
           ],
           "reason": "Output ID 48 correctly provides the VAT percentage for Item 5.",
           "request_id": "23dedd66cf32078d6e3aa15cb9c3f8092be3c4afbb67e0043479928001b8574d"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>2 053,73</td><td>205,37</td><td>2 259,10</td></tr><tr><td>Total</td><td>$ 2 053,73</td><td>$ 205,37</td><td>$ 2 259,10</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Output ID 6 is for summary, not specific item VAT. Item table unavailable.",
+          "request_id": "eee0030b5030bfed5d14cf69924a1cbb35adebfb46c49c39715676afdb79eaa1"
         }
       ]
     },
@@ -12894,6 +13578,20 @@
           ],
           "reason": "Output ID 56 correctly provides the VAT percentage for Item 6.",
           "request_id": "23dedd66cf32078d6e3aa15cb9c3f8092be3c4afbb67e0043479928001b8574d"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>2 053,73</td><td>205,37</td><td>2 259,10</td></tr><tr><td>Total</td><td>$ 2 053,73</td><td>$ 205,37</td><td>$ 2 259,10</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Output ID 6 is for summary, not specific item VAT. Item table unavailable.",
+          "request_id": "eee0030b5030bfed5d14cf69924a1cbb35adebfb46c49c39715676afdb79eaa1"
         }
       ]
     },
@@ -14804,6 +15502,20 @@
           ],
           "reason": "Output ID 64 correctly provides the VAT percentage for Item 7.",
           "request_id": "cebc857807f69f8c74247ccd8f9d1af9cefc47bd7bbb7517714c53aa233922e2"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>2 053,73</td><td>205,37</td><td>2 259,10</td></tr><tr><td>Total</td><td>$ 2 053,73</td><td>$ 205,37</td><td>$ 2 259,10</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Output ID 6 is for summary, not specific item VAT. Item table unavailable.",
+          "request_id": "eee0030b5030bfed5d14cf69924a1cbb35adebfb46c49c39715676afdb79eaa1"
         }
       ]
     },
@@ -15036,6 +15748,20 @@
           ],
           "reason": "Output ID 66 is a direct and complete match for the summary VAT percentage.",
           "request_id": "cebc857807f69f8c74247ccd8f9d1af9cefc47bd7bbb7517714c53aa233922e2"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>2 053,73</td><td>205,37</td><td>2 259,10</td></tr><tr><td>Total</td><td>$ 2 053,73</td><td>$ 205,37</td><td>$ 2 259,10</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Correctly extracts the 10% VAT rate from the summary table.",
+          "request_id": "eee0030b5030bfed5d14cf69924a1cbb35adebfb46c49c39715676afdb79eaa1"
         }
       ]
     },
@@ -15196,6 +15922,28 @@
           ],
           "reason": "Output ID 67 correctly provides the net worth for the 10% VAT breakdown.",
           "request_id": "cebc857807f69f8c74247ccd8f9d1af9cefc47bd7bbb7517714c53aa233922e2"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>2 053,73</td><td>205,37</td><td>2 259,10</td></tr><tr><td>Total</td><td>$ 2 053,73</td><td>$ 205,37</td><td>$ 2 259,10</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Correctly extracts the 10% net worth from the summary table.",
+          "request_id": "eee0030b5030bfed5d14cf69924a1cbb35adebfb46c49c39715676afdb79eaa1",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>2 053,73</td><td>205,37</td><td>2 259,10</td></tr><tr><td>Total</td><td>$ 2 053,73</td><td>$ 205,37</td><td>$ 2 259,10</td></tr></tbody></table>"
+            }
+          ]
         }
       ]
     },
@@ -15371,6 +16119,28 @@
           ],
           "reason": "Output ID 68 correctly provides the VAT amount for the 10% VAT breakdown.",
           "request_id": "cebc857807f69f8c74247ccd8f9d1af9cefc47bd7bbb7517714c53aa233922e2"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>2 053,73</td><td>205,37</td><td>2 259,10</td></tr><tr><td>Total</td><td>$ 2 053,73</td><td>$ 205,37</td><td>$ 2 259,10</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Correctly extracts the 10% VAT amount from the summary table.",
+          "request_id": "eee0030b5030bfed5d14cf69924a1cbb35adebfb46c49c39715676afdb79eaa1",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>2 053,73</td><td>205,37</td><td>2 259,10</td></tr><tr><td>Total</td><td>$ 2 053,73</td><td>$ 205,37</td><td>$ 2 259,10</td></tr></tbody></table>"
+            }
+          ]
         }
       ]
     },
@@ -15517,6 +16287,28 @@
           ],
           "reason": "Output ID 69 correctly provides the gross worth for the 10% VAT breakdown.",
           "request_id": "cebc857807f69f8c74247ccd8f9d1af9cefc47bd7bbb7517714c53aa233922e2"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>2 053,73</td><td>205,37</td><td>2 259,10</td></tr><tr><td>Total</td><td>$ 2 053,73</td><td>$ 205,37</td><td>$ 2 259,10</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Correctly extracts the 10% gross worth from the summary table.",
+          "request_id": "eee0030b5030bfed5d14cf69924a1cbb35adebfb46c49c39715676afdb79eaa1",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>2 053,73</td><td>205,37</td><td>2 259,10</td></tr><tr><td>Total</td><td>$ 2 053,73</td><td>$ 205,37</td><td>$ 2 259,10</td></tr></tbody></table>"
+            }
+          ]
         }
       ]
     },
@@ -15603,6 +16395,28 @@
           ],
           "reason": "Output ID 22 contains the complete value including currency symbol.",
           "request_id": "9fa7adebb0fd8f67a4afffb7f9327b1e942385bf323e2ef2962a4c6bb1b1a1f8"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>2 053,73</td><td>205,37</td><td>2 259,10</td></tr><tr><td>Total</td><td>$ 2 053,73</td><td>$ 205,37</td><td>$ 2 259,10</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Correctly extracts the total net worth from the summary table.",
+          "request_id": "eee0030b5030bfed5d14cf69924a1cbb35adebfb46c49c39715676afdb79eaa1",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>2 053,73</td><td>205,37</td><td>2 259,10</td></tr><tr><td>Total</td><td>$ 2 053,73</td><td>$ 205,37</td><td>$ 2 259,10</td></tr></tbody></table>"
+            }
+          ]
         }
       ]
     },
@@ -15711,6 +16525,28 @@
           ],
           "reason": "Output ID 71 correctly provides the total VAT amount, including currency symbol.",
           "request_id": "cebc857807f69f8c74247ccd8f9d1af9cefc47bd7bbb7517714c53aa233922e2"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>2 053,73</td><td>205,37</td><td>2 259,10</td></tr><tr><td>Total</td><td>$ 2 053,73</td><td>$ 205,37</td><td>$ 2 259,10</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Correctly extracts the total VAT amount from the summary table.",
+          "request_id": "eee0030b5030bfed5d14cf69924a1cbb35adebfb46c49c39715676afdb79eaa1",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>2 053,73</td><td>205,37</td><td>2 259,10</td></tr><tr><td>Total</td><td>$ 2 053,73</td><td>$ 205,37</td><td>$ 2 259,10</td></tr></tbody></table>"
+            }
+          ]
         }
       ]
     },
@@ -15801,6 +16637,28 @@
               "value": "Net worth: $ 2 053,73; VAT: $ 205,37; Gross worth: $ 2 259,10"
             }
           ]
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>2 053,73</td><td>205,37</td><td>2 259,10</td></tr><tr><td>Total</td><td>$ 2 053,73</td><td>$ 205,37</td><td>$ 2 259,10</td></tr></tbody></table>"
+            }
+          ],
+          "reason": "Correctly extracts the total gross worth from the summary table.",
+          "request_id": "eee0030b5030bfed5d14cf69924a1cbb35adebfb46c49c39715676afdb79eaa1",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>2 053,73</td><td>205,37</td><td>2 259,10</td></tr><tr><td>Total</td><td>$ 2 053,73</td><td>$ 205,37</td><td>$ 2 259,10</td></tr></tbody></table>"
+            }
+          ]
         }
       ]
     },
@@ -15834,6 +16692,34 @@
           ],
           "reason": "Output ID 1 key and value perfectly match the invoice number.",
           "request_id": "4855456570a1cdcb70ef26ab06e4a675809737f3ac999b7003b152a73093a71d"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "1191dfcfd72c1ac11319885e086be5f43e1d690e8050fa7929f4a7a29f8a07f1",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "Invoice no: 16662010",
+              "value": "Invoice no: 16662010"
+            }
+          ],
+          "reason": "Output ID 1 contains the complete and correct invoice number.",
+          "request_id": "d2d294a625a0c91fe26cfdb8ceaba2d193f5df458ed66644d6519ad361def0e0"
+        },
+        {
+          "engine": "deepseek_ocr",
+          "output": "35556290efc73e98291c6babe2fb50684c4c3fdab370116880e776aeefa8ffbc",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "summary",
+              "value": "Invoice no: 16662010"
+            }
+          ],
+          "reason": "Value \"16662010\" is correctly extracted from the summary field.",
+          "request_id": "84bda59b7fa10893e22232a4c10053368946aafdabc6dd93f5b2e3b4e21827bf"
         }
       ]
     },
@@ -15867,6 +16753,27 @@
           ],
           "reason": "The date value is extracted as part of the value for an incorrect key.",
           "request_id": "9cc5965db92a3b4981b4c023e940f2d41928d42ddc037813f66fd4248deb40ec"
+        },
+        {
+          "engine": "deepseek_ocr",
+          "output": "35556290efc73e98291c6babe2fb50684c4c3fdab370116880e776aeefa8ffbc",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "date",
+              "value": "08/28/2016"
+            }
+          ],
+          "reason": "The date value is completely extracted and \"date\" is a direct synonym.",
+          "request_id": "84bda59b7fa10893e22232a4c10053368946aafdabc6dd93f5b2e3b4e21827bf"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "date",
+          "value": "08/28/2016",
+          "request_id": "84bda59b7fa10893e22232a4c10053368946aafdabc6dd93f5b2e3b4e21827bf"
         }
       ]
     }

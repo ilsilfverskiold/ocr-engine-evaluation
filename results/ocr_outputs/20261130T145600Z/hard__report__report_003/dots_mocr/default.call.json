@@ -1,0 +1,263 @@
+{
+ "engine": "dots_mocr",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/hard/report/report_003.png",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "Please output the layout information from the PDF image, including each layout element's bbox, its category, and the corresponding text content within the bbox.\n\n1. Bbox format: [x1, y1, x2, y2]\n\n2. Layout Categories: The possible categories are ['Caption', 'Footnote', 'Formula', 'List-item', 'Page-footer', 'Page-header', 'Picture', 'Section-header', 'Table', 'Text', 'Title'].\n\n3. Text Extraction & Formatting Rules:\n    - Picture: For the 'Picture' category, the text field should be omitted.\n    - Formula: Format its text as LaTeX.\n    - Table: Format its text as HTML.\n    - All Others (Text, Title, etc.): Format their text as Markdown.\n\n4. Constraints:\n    - The output text must be the original text from the image, with no translation.\n    - All layout elements must be sorted according to human reading order.\n\n5. Final Output: The entire output must be a single JSON object.\n",
+ "sent": {
+  "source": "app built-in default prompt",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "dots-studio/dots.mocr@e539fbb52280 vllm==0.21.0 bf16 smart_resize[3136,11289600] T=0.1 top_p=1.0 max_new_tokens=24000",
+ "latency_seconds": 1440.5933244999032,
+ "cost_per_page": 0.0029034192555750004,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "Airport Contact Administration\nWashington Dulles International Airport\n\nPro B. 1745\nWashington, D.C. 20031\n\nSTAMP\n\nRECEIPT\nWashington Dulles\nInternational Airport\nWashington Flyer Taxi Service\n(703) 661-8230\n(703) 528-4440\n\nNAME $ 40 7/16\nFROM L. J. 14\nTO L. 2\nDATE 11/11/72\nDRIVER C-7 CAB NO.\n\nTNWL 0009762",
+ "structured_output": {
+  "layout_parse": "json",
+  "preprocessing": {
+   "sent": "fitz 200-DPI re-render of the EXIF-transposed RGB page, PNG",
+   "original_size": [
+    754,
+    1000
+   ],
+   "model_input_size": [
+    1568,
+    2072
+   ],
+   "server_resize": "smart_resize factor=28 min_pixels=3136 max_pixels=11289600",
+   "expected_visual_tokens": 4144,
+   "fitz_preprocess": true,
+   "bbox_mapping": "model px / model_input_size -> 0-1 of the page as sent",
+   "fitz": {
+    "original_size": [
+     754,
+     1000
+    ],
+    "rendered_size": [
+     1571,
+     2084
+    ],
+    "zoom_vs_original_pixels": 2.0833
+   }
+  },
+  "layout_blocks": [
+   {
+    "label": "Page-header",
+    "bbox": [
+     0.7889030612244898,
+     0.14816602316602318,
+     0.8188775510204082,
+     0.3441119691119691
+    ],
+    "bbox_model_px": [
+     1237,
+     307,
+     1284,
+     713
+    ],
+    "order": 0,
+    "content": "Airport Contact Administration\nWashington Dulles International Airport"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.8360969387755102,
+     0.2249034749034749,
+     0.8679846938775511,
+     0.3441119691119691
+    ],
+    "bbox_model_px": [
+     1311,
+     466,
+     1361,
+     713
+    ],
+    "order": 1,
+    "content": "Pro B. 1745\nWashington, D.C. 20031"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.6339285714285714,
+     0.10424710424710425,
+     0.6473214285714286,
+     0.1438223938223938
+    ],
+    "bbox_model_px": [
+     994,
+     216,
+     1015,
+     298
+    ],
+    "order": 2,
+    "content": "STAMP"
+   },
+   {
+    "label": "Title",
+    "bbox": [
+     0.6581632653061225,
+     0.5284749034749034,
+     0.8475765306122449,
+     0.6052123552123552
+    ],
+    "bbox_model_px": [
+     1032,
+     1095,
+     1329,
+     1254
+    ],
+    "order": 3,
+    "content": "RECEIPT\nWashington Dulles\nInternational Airport\nWashington Flyer Taxi Service\n(703) 661-8230\n(703) 528-4440"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.6026785714285714,
+     0.6298262548262549,
+     0.857780612244898,
+     0.7075289575289575
+    ],
+    "bbox_model_px": [
+     945,
+     1305,
+     1345,
+     1466
+    ],
+    "order": 4,
+    "content": "NAME $ 40 7/16\nFROM L. J. 14\nTO L. 2\nDATE 11/11/72\nDRIVER C-7 CAB NO."
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.7034438775510204,
+     0.9015444015444015,
+     0.8781887755102041,
+     0.9276061776061776
+    ],
+    "bbox_model_px": [
+     1103,
+     1868,
+     1377,
+     1922
+    ],
+    "order": 5,
+    "content": "TNWL 0009762"
+   }
+  ],
+  "text_regions": [
+   {
+    "text": "Airport Contact Administration\nWashington Dulles International Airport",
+    "bbox": [
+     0.7889030612244898,
+     0.14816602316602318,
+     0.8188775510204082,
+     0.3441119691119691
+    ],
+    "label": "Page-header"
+   },
+   {
+    "text": "Pro B. 1745\nWashington, D.C. 20031",
+    "bbox": [
+     0.8360969387755102,
+     0.2249034749034749,
+     0.8679846938775511,
+     0.3441119691119691
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "STAMP",
+    "bbox": [
+     0.6339285714285714,
+     0.10424710424710425,
+     0.6473214285714286,
+     0.1438223938223938
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "RECEIPT\nWashington Dulles\nInternational Airport\nWashington Flyer Taxi Service\n(703) 661-8230\n(703) 528-4440",
+    "bbox": [
+     0.6581632653061225,
+     0.5284749034749034,
+     0.8475765306122449,
+     0.6052123552123552
+    ],
+    "label": "Title"
+   },
+   {
+    "text": "NAME $ 40 7/16\nFROM L. J. 14\nTO L. 2\nDATE 11/11/72\nDRIVER C-7 CAB NO.",
+    "bbox": [
+     0.6026785714285714,
+     0.6298262548262549,
+     0.857780612244898,
+     0.7075289575289575
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "TNWL 0009762",
+    "bbox": [
+     0.7034438775510204,
+     0.9015444015444015,
+     0.8781887755102041,
+     0.9276061776061776
+    ],
+    "label": "Text"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy",
+  "geometry_source": "prompt_layout_all_en cell bboxes (layout blocks)",
+  "raw_model_output": "[{\"bbox\": [1237, 307, 1284, 713], \"category\": \"Page-header\", \"text\": \"Airport Contact Administration\\nWashington Dulles International Airport\"}, {\"bbox\": [1311, 466, 1361, 713], \"category\": \"Text\", \"text\": \"Pro B. 1745\\nWashington, D.C. 20031\"}, {\"bbox\": [994, 216, 1015, 298], \"category\": \"Text\", \"text\": \"STAMP\"}, {\"bbox\": [1032, 1095, 1329, 1254], \"category\": \"Title\", \"text\": \"RECEIPT\\nWashington Dulles\\nInternational Airport\\nWashington Flyer Taxi Service\\n(703) 661-8230\\n(703) 528-4440\"}, {\"bbox\": [945, 1305, 1345, 1466], \"category\": \"Text\", \"text\": \"NAME $ 40 7/16\\nFROM L. J. 14\\nTO L. 2\\nDATE 11/11/72\\nDRIVER C-7 CAB NO.\"}, {\"bbox\": [1103, 1868, 1377, 1922], \"category\": \"Text\", \"text\": \"TNWL 0009762\"}]",
+  "task": "prompt_layout_all_en",
+  "generation": {
+   "finish_reason": "stop",
+   "prompt_tokens": 4360,
+   "completion_tokens": 357,
+   "max_tokens_requested": 24000,
+   "max_model_len": 40960,
+   "temperature": 0.1,
+   "top_p": 1.0,
+   "seed": 0
+  }
+ },
+ "metadata": {
+  "gpu_type": "A10",
+  "gpu_seconds": 9.488298220833334,
+  "startup_gpu_seconds": 102.16750221400001,
+  "is_cold_start": true,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 1440.5933244999032,
+  "warm_batch_wall_seconds": 910.8766292,
+  "item_execution_seconds": 68.20362054199995,
+  "effective_compute_seconds_per_item": 9.488298220833334,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "127a04b13e25486a8449691a48d7a4ae",
+  "batch_gpu_seconds": 910.8766292,
+  "batch_size": 96,
+  "batch_unique_documents": 93,
+  "batch_distinct_prompts": 2,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 9.488298220833334,
+  "gpu_rate_usd_per_second": 0.000306
+ },
+ "raw_response": {
+  "gpu_seconds": 68.20362054199995,
+  "gpu_type": "A10"
+ }
+}

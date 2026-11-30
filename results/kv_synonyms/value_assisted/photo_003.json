@@ -150,6 +150,34 @@
           ],
           "reason": "Output value matches expected; correctly identifies unit price for Item 5.",
           "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "d2b38982612fb5e23e578314c1c776fd86617432fa4a7bcdb3797b3e418fe641",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 12,
+              "key": "table[0][4].price",
+              "value": "2 @ 21.99"
+            }
+          ],
+          "reason": "The output contains the correct unit price for Item 5 within its price field.",
+          "request_id": "10bc7d95699c0de81967504f0364cacb8c24f53fa55c0fd1ab73727f96d4168a"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "44b549b91974f8627affa537abc7713c7d3f452ca93fa98e9e9e6f3ab1e79b07",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "description",
+              "value": "CELERY STICKS CUT 300G\nCOMESSA T/TILLA WHT WRAPS BS\nF/L RECYCLED C/BAG 24L\nLOAF BANANA\nPINEAPPLE QUEEN\n2 @ 21.99\nCOMBO PROMO\nSUPER M FL/MILK C/SODA 300ML\nSUPER M FL/MILK S/BERRY 300ML\nTOMATOES LONG LIFE 2KG"
+            }
+          ],
+          "reason": "Value is embedded within a concatenated description field, not extracted separately.",
+          "request_id": "c628a8ef0f6851160b936aae2d2bf74bacbaa8530db057f78f80bd2b1af17890"
         }
       ]
     },
@@ -315,6 +343,20 @@
           ],
           "reason": "Output value matches expected; correctly identifies non-VAT net amount.",
           "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
+        },
+        {
+          "engine": "lighton_ocr_3_0_8b",
+          "output": "0476306fead77672b77938b57d95a65ee7f4b3fdb31c1aeee6b07ce29b278357",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 19,
+              "key": "*Non Vat",
+              "value": "114.98"
+            }
+          ],
+          "reason": "The output key '*Non Vat' correctly identifies the non-VAT net amount.",
+          "request_id": "182ac8ad9245d7edb65b240fe09ffb3606d04418248f305697f256aa494f72ef"
         }
       ]
     },
@@ -7403,6 +7445,34 @@
           ],
           "reason": "Output value matches expected; correctly identifies non-VAT amount.",
           "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "d2b38982612fb5e23e578314c1c776fd86617432fa4a7bcdb3797b3e418fe641",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 26,
+              "key": "table[0][11].price",
+              "value": "0.00"
+            }
+          ],
+          "reason": "No output ID corresponds to '*Non Vat — VAT' with the expected value '0.00'.",
+          "request_id": "10bc7d95699c0de81967504f0364cacb8c24f53fa55c0fd1ab73727f96d4168a"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "44b549b91974f8627affa537abc7713c7d3f452ca93fa98e9e9e6f3ab1e79b07",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "invoice.change",
+              "value": "0.00"
+            }
+          ],
+          "reason": "Output ID 3 is for 'CHANGE', not '*Non Vat — VAT'.",
+          "request_id": "c628a8ef0f6851160b936aae2d2bf74bacbaa8530db057f78f80bd2b1af17890"
         }
       ]
     },
@@ -7528,6 +7598,20 @@
           ],
           "reason": "Output value matches expected; correctly identifies non-VAT total amount.",
           "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
+        },
+        {
+          "engine": "lighton_ocr_3_0_8b",
+          "output": "0476306fead77672b77938b57d95a65ee7f4b3fdb31c1aeee6b07ce29b278357",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 18,
+              "key": "TOTAL",
+              "value": "114.98"
+            }
+          ],
+          "reason": "The output key 'TOTAL' correctly identifies the non-VAT total amount.",
+          "request_id": "182ac8ad9245d7edb65b240fe09ffb3606d04418248f305697f256aa494f72ef"
         }
       ]
     },
@@ -7903,6 +7987,20 @@
           ],
           "reason": "Output value contains the complete customer care email address.",
           "request_id": "bfade548a85813e4d21fee38ef67d683cea7d4bab8e7725436939741fb05411f"
+        },
+        {
+          "engine": "deepseek_ocr_2",
+          "output": "301d18b0b539c194aa0720b042757a244a6a6616270a3c3daf07b25206e9f2c6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 31,
+              "key": "tax[28]",
+              "value": "Customer Care: care@fnv.co.za"
+            }
+          ],
+          "reason": "The output value contains the complete and correct email address.",
+          "request_id": "76d4e058f004091f5671e4d556a27d2a539b2ec7ec0e57c512c78e615e3f51e2"
         }
       ]
     },
@@ -8011,6 +8109,34 @@
           ],
           "reason": "Output value matches expected; key is a direct synonym for phone.",
           "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
+        },
+        {
+          "engine": "lighton_ocr_3_0_8b",
+          "output": "0476306fead77672b77938b57d95a65ee7f4b3fdb31c1aeee6b07ce29b278357",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 26,
+              "key": "Customer Care",
+              "value": "0860 007 728"
+            }
+          ],
+          "reason": "The output value matches the complete customer care telephone number.",
+          "request_id": "182ac8ad9245d7edb65b240fe09ffb3606d04418248f305697f256aa494f72ef"
+        },
+        {
+          "engine": "deepseek_ocr_2",
+          "output": "301d18b0b539c194aa0720b042757a244a6a6616270a3c3daf07b25206e9f2c6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 32,
+              "key": "tax[29]",
+              "value": "Customer Care: 0860 007 728"
+            }
+          ],
+          "reason": "The output value contains the complete and correct telephone number.",
+          "request_id": "76d4e058f004091f5671e4d556a27d2a539b2ec7ec0e57c512c78e615e3f51e2"
         }
       ]
     },
@@ -8312,6 +8438,44 @@
           ],
           "reason": "Output value matches expected; correctly identifies VAT totals total amount.",
           "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "d2b38982612fb5e23e578314c1c776fd86617432fa4a7bcdb3797b3e418fe641",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "table[0][9].price",
+              "value": "213.44"
+            },
+            {
+              "output_id": 24,
+              "key": "table[0][10].price",
+              "value": "213.44"
+            }
+          ],
+          "reason": "Ambiguous; both remaining candidates are assigned to other specific total fields.",
+          "request_id": "10bc7d95699c0de81967504f0364cacb8c24f53fa55c0fd1ab73727f96d4168a"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "44b549b91974f8627affa537abc7713c7d3f452ca93fa98e9e9e6f3ab1e79b07",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "invoice.total",
+              "value": "213.44"
+            },
+            {
+              "output_id": 2,
+              "key": "invoice.card",
+              "value": "213.44"
+            }
+          ],
+          "reason": "Output IDs 1 and 2 are already assigned to 'TOTAL' and 'Card'.",
+          "request_id": "c628a8ef0f6851160b936aae2d2bf74bacbaa8530db057f78f80bd2b1af17890"
         }
       ]
     },
@@ -15487,6 +15651,34 @@
           ],
           "reason": "Output value matches expected; key is a direct synonym for change.",
           "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "d2b38982612fb5e23e578314c1c776fd86617432fa4a7bcdb3797b3e418fe641",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 26,
+              "key": "table[0][11].price",
+              "value": "0.00"
+            }
+          ],
+          "reason": "The output ID correctly provides the change amount.",
+          "request_id": "10bc7d95699c0de81967504f0364cacb8c24f53fa55c0fd1ab73727f96d4168a"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "44b549b91974f8627affa537abc7713c7d3f452ca93fa98e9e9e6f3ab1e79b07",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "invoice.change",
+              "value": "0.00"
+            }
+          ],
+          "reason": "Output key 'invoice.change' correctly identifies and matches the reference 'CHANGE'.",
+          "request_id": "c628a8ef0f6851160b936aae2d2bf74bacbaa8530db057f78f80bd2b1af17890"
         }
       ],
       "synonyms": [
@@ -15494,6 +15686,11 @@
           "key": "totals.change",
           "value": "0",
           "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
+        },
+        {
+          "key": "invoice.change",
+          "value": "0.00",
+          "request_id": "c628a8ef0f6851160b936aae2d2bf74bacbaa8530db057f78f80bd2b1af17890"
         }
       ]
     },
@@ -15549,6 +15746,34 @@
           ],
           "reason": "Output value matches expected; key is a direct synonym for total.",
           "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "d2b38982612fb5e23e578314c1c776fd86617432fa4a7bcdb3797b3e418fe641",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 22,
+              "key": "table[0][9].price",
+              "value": "213.44"
+            }
+          ],
+          "reason": "The output ID is explicitly linked to the 'TOTAL' item in the table.",
+          "request_id": "10bc7d95699c0de81967504f0364cacb8c24f53fa55c0fd1ab73727f96d4168a"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "44b549b91974f8627affa537abc7713c7d3f452ca93fa98e9e9e6f3ab1e79b07",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "invoice.total",
+              "value": "213.44"
+            }
+          ],
+          "reason": "Output key 'invoice.total' correctly identifies and matches the reference 'TOTAL'.",
+          "request_id": "c628a8ef0f6851160b936aae2d2bf74bacbaa8530db057f78f80bd2b1af17890"
         }
       ]
     },
@@ -15618,6 +15843,41 @@
           ],
           "reason": "Output value matches expected; identifies amount paid by card.",
           "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "d2b38982612fb5e23e578314c1c776fd86617432fa4a7bcdb3797b3e418fe641",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 24,
+              "key": "table[0][10].price",
+              "value": "213.44"
+            }
+          ],
+          "reason": "The output ID is explicitly linked to the 'Card' payment method.",
+          "request_id": "10bc7d95699c0de81967504f0364cacb8c24f53fa55c0fd1ab73727f96d4168a"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "44b549b91974f8627affa537abc7713c7d3f452ca93fa98e9e9e6f3ab1e79b07",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 2,
+              "key": "invoice.card",
+              "value": "213.44"
+            }
+          ],
+          "reason": "Output key 'invoice.card' correctly identifies and matches the reference 'Card'.",
+          "request_id": "c628a8ef0f6851160b936aae2d2bf74bacbaa8530db057f78f80bd2b1af17890"
+        }
+      ],
+      "synonyms": [
+        {
+          "key": "invoice.card",
+          "value": "213.44",
+          "request_id": "c628a8ef0f6851160b936aae2d2bf74bacbaa8530db057f78f80bd2b1af17890"
         }
       ]
     },
@@ -15679,6 +15939,34 @@
           ],
           "reason": "Output value matches expected; key is a direct synonym for telephone.",
           "request_id": "46274232d8a6a326afec6b2552bdfa06c0d5dca02920992a0e588a07bbb75de8"
+        },
+        {
+          "engine": "lighton_ocr_3_0_8b",
+          "output": "0476306fead77672b77938b57d95a65ee7f4b3fdb31c1aeee6b07ce29b278357",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 2,
+              "key": "Curie Ave, Hospital Park, Bloemfontein",
+              "value": "Tel: 071 849 8137"
+            }
+          ],
+          "reason": "The output value contains the complete telephone number with explicit 'Tel:' prefix.",
+          "request_id": "182ac8ad9245d7edb65b240fe09ffb3606d04418248f305697f256aa494f72ef"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "d2b38982612fb5e23e578314c1c776fd86617432fa4a7bcdb3797b3e418fe641",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 2,
+              "key": "text",
+              "value": "Showgate Centre Curie Ave, Hospital Park, Bloemfontein Tel: 071 849 8137 TAX INVOICE"
+            }
+          ],
+          "reason": "The output contains the complete telephone number within a larger text block.",
+          "request_id": "10bc7d95699c0de81967504f0364cacb8c24f53fa55c0fd1ab73727f96d4168a"
         }
       ],
       "synonyms": [

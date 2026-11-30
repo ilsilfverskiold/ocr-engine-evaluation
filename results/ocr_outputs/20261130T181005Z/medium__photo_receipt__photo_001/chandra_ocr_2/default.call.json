@@ -1,0 +1,1549 @@
+{
+ "engine": "chandra_ocr_2",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/medium/photo_receipt/photo_001.png",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "OCR this image to HTML, arranged as layout blocks.  Each layout block should be a div with the data-bbox attribute representing the bounding box of the block in x0 y0 x1 y1 format.  Bboxes are normalized 0-1000. The data-label attribute is the label for the block.\n\nUse the following labels:\n- Caption\n- Footnote\n- Equation-Block\n- List-Group\n- Page-Header\n- Page-Footer\n- Image\n- Section-Header\n- Table\n- Text\n- Complex-Block\n- Code-Block\n- Form\n- Table-Of-Contents\n- Figure\n- Chemical-Block\n- Diagram\n- Bibliography\n- Blank-Page\n\nOnly use these tags ['math', 'br', 'i', 'b', 'u', 'del', 'sup', 'sub', 'table', 'tr', 'td', 'p', 'th', 'div', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'ul', 'ol', 'li', 'input', 'a', 'span', 'img', 'hr', 'tbody', 'small', 'caption', 'strong', 'thead', 'big', 'code', 'chem'], and these attributes ['class', 'colspan', 'rowspan', 'display', 'checked', 'type', 'border', 'value', 'style', 'href', 'alt', 'align', 'data-bbox', 'data-label'].\n\nGuidelines:\n* Inline math: Surround math with <math>...</math> tags. Math expressions should be rendered in KaTeX-compatible LaTeX. Use display for block math.\n* Tables: Use colspan and rowspan attributes to match table structure.\n* Formatting: Maintain consistent formatting with the image, including spacing, indentation, subscripts/superscripts, and special characters.\n* Images: Include a description of any images in the alt attribute of an <img> tag. Do not fill out the src property. Describe in detail inside the div tag. Also convert charts to high fidelity data, and convert diagrams to mermaid.\n* Forms: Mark checkboxes and radio buttons properly.\n* Text: join lines together properly into paragraphs using <p>...</p> tags.  Use <br> tags for line breaks within paragraphs, but only when absolutely necessary to maintain meaning.\n* Chemistry: Use <chem>...</chem> tags for chemical formulas with reactive SMILES.\n* Lists: Preserve indents and proper list markers.\n* Use the simplest possible HTML structure that accurately represents the content of the block.\n* Make sure the text is accurate and easy for a human to read and interpret.  Reading order should be correct and natural.",
+ "sent": {
+  "source": "app built-in default prompt (ocr_layout (chandra OCR_LAYOUT_PROMPT))",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "datalab-to/chandra-ocr-2@af93b47dba1b chandra-ocr==0.2.0 InferenceManager(vllm) ocr_layout headers_footers=True, vllm==0.17.0 bf16 ctx=18000 max_tokens=12384 workers=96",
+ "latency_seconds": 916.0007593749324,
+ "cost_per_page": 0.0043974997669637495,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "(Signature)\n\nSUPER SEVEN CASH & CARRY SDN BHD\n\n(590150-A)\n\nPASARAYA BORONG SUPER SEVEN\n\nNO. 1 Jalan Euro 1\n\nOff Jalan Batu Tiga\n\nSungai Buloh Seksyen U3 Shah Alam, 40150\n\n<http://www.super7.com.my>\n\nTEL : 03-78590861\n\nFAX : 03-78590864\n\nGST ID : 000639090688\n\nTAX INVOICE\n\nCustomer : [77853745]\n\nMrs. ONG GUAT CHYE\n\nTAX INVOICE NO : 179509            COUNTER : 004\n\nOPERATOR : [NUR ATIQAH BINTI MUH-CASHIER]\n\n01-03-2018                                              09:23:06 AM\n\n(RM)\n\n=====\n\nTENDERLION @43.37\n\n40212                                      \\*1                                      43.37 ZR\n\nD31 TENDERLOIN @49.42\n\n40240                                      \\*1                                      49.42 ZR\n\nD31 TENDERLOIN @43.90\n\n40240                                      \\*1                                      43.90 ZR\n\nD31 TENDERLOIN @49.66\n\n40240                                      \\*1                                      49.66 ZR\n\nAYAMAS CHICKEN FRANKFURTER 340G @4.30\n\n9556276020392                      \\*8                                      34.40 SR\n\nBUTTERCUP LUXURY SPREAD 500G @9.90\n\n6888010995552                      \\*1                                      9.90 SR\n\nBUTTERCUP LUXURY SPREAD 500G @9.90\n\n6888010995552                      \\*1                                      9.90 SR\n\nQY CINCAU 2KG @3.90\n\n9554100149455                      \\*1                                      3.90 SR\n\nCRAB NUGGET 500G MUSHROOM @8.20\n\n9557240160502                      \\*20                                      164.00 SR\n\n-----\n\nQUANTITY : 35 Units\n\n-----\n\nTotal Sales (Incl. GST @6%)                                      RM408.45\n\nRounding Adjustment                                                                                                                                      RM0.00\n\nNet Total                                                                                                                                                                                      RM408.45 ✓\n\nPayment Method                                                                                                                                                                                      MASTER CARD\n\n-----\n\nGST Summary\n\nSales Amt\n\nTax Amt\n\nZR (0%)\n\n(RM)\n\n(RM)\n\nSR (6%)\n\n186.35\n\n0.00\n\n209.53\n\n12.57 ✓\n\n-----\n\nPLEASE VERIFY YOUR RECEIPT  \nBEFORE LEAVING THE COUNTER.  \nGOODS SOLD ARE NOT RETURNABLE.\n\n408-45\n\n-----\n\nTHANK YOU",
+ "structured_output": {
+  "html": "<p style=\"text-align: center;\">(Signature)</p><p>SUPER SEVEN CASH &amp; CARRY SDN BHD</p><p>(590150-A)</p><p>PASARAYA BORONG SUPER SEVEN</p><p>NO. 1 Jalan Euro 1</p><p>Off Jalan Batu Tiga</p><p>Sungai Buloh Seksyen U3 Shah Alam, 40150</p><p><a href=\"http://www.super7.com.my\">http://www.super7.com.my</a></p><p>TEL : 03-78590861</p><p>FAX : 03-78590864</p><p>GST ID : 000639090688</p><p style=\"text-align: center;\">TAX INVOICE</p><p>Customer : [77853745]</p><p>Mrs. ONG GUAT CHYE</p><p>TAX INVOICE NO : 179509            COUNTER : 004</p><p>OPERATOR : [NUR ATIQAH BINTI MUH-CASHIER]</p><p>01-03-2018                                              09:23:06 AM</p><p style=\"text-align: right;\">(RM)</p><p>=====</p><p>TENDERLION @43.37</p><p>40212                                      *1                                      43.37 ZR</p><p>D31 TENDERLOIN @49.42</p><p>40240                                      *1                                      49.42 ZR</p><p>D31 TENDERLOIN @43.90</p><p>40240                                      *1                                      43.90 ZR</p><p>D31 TENDERLOIN @49.66</p><p>40240                                      *1                                      49.66 ZR</p><p>AYAMAS CHICKEN FRANKFURTER 340G @4.30</p><p>9556276020392                      *8                                      34.40 SR</p><p>BUTTERCUP LUXURY SPREAD 500G @9.90</p><p>6888010995552                      *1                                      9.90 SR</p><p>BUTTERCUP LUXURY SPREAD 500G @9.90</p><p>6888010995552                      *1                                      9.90 SR</p><p>QY CINCAU 2KG @3.90</p><p>9554100149455                      *1                                      3.90 SR</p><p>CRAB NUGGET 500G MUSHROOM @8.20</p><p>9557240160502                      *20                                      164.00 SR</p><p>-----</p><p>QUANTITY : 35 Units</p><p>-----</p><p>Total Sales (Incl. GST @6%)                                      RM408.45</p><p>Rounding Adjustment                                                                                                                                      RM0.00</p><p>Net Total                                                                                                                                                                                      RM408.45 ✓</p><p>Payment Method                                                                                                                                                                                      MASTER CARD</p><p>-----</p><p>GST Summary</p><p>Sales Amt</p><p>Tax Amt</p><p>ZR (0%)</p><p>(RM)</p><p>(RM)</p><p>SR (6%)</p><p>186.35</p><p>0.00</p><p>209.53</p><p>12.57 ✓</p><p>-----</p><p>PLEASE VERIFY YOUR RECEIPT<br/>BEFORE LEAVING THE COUNTER.<br/>GOODS SOLD ARE NOT RETURNABLE.</p><p>408-45</p><p>-----</p><p>THANK YOU</p>",
+  "layout_blocks": [
+   {
+    "label": "Text",
+    "order": 0,
+    "bbox": [
+     0.034505208333333336,
+     0.05287817938420348,
+     0.6653645833333334,
+     0.07585899152164212
+    ],
+    "bbox_px": [
+     53,
+     237,
+     1022,
+     340
+    ],
+    "content": "<p style=\"text-align: center;\">(Signature)</p><p>SUPER SEVEN CASH &amp; CARRY SDN BHD</p>"
+   },
+   {
+    "label": "Text",
+    "order": 1,
+    "bbox": [
+     0.034505208333333336,
+     0.07385095939312807,
+     0.24544270833333334,
+     0.09080767514502454
+    ],
+    "bbox_px": [
+     53,
+     331,
+     377,
+     407
+    ],
+    "content": "<p>(590150-A)</p>"
+   },
+   {
+    "label": "Text",
+    "order": 2,
+    "bbox": [
+     0.044921875,
+     0.0858991521642124,
+     0.583984375,
+     0.106871932173137
+    ],
+    "bbox_px": [
+     69,
+     385,
+     897,
+     479
+    ],
+    "content": "<p>PASARAYA BORONG SUPER SEVEN</p>"
+   },
+   {
+    "label": "Text",
+    "order": 3,
+    "bbox": [
+     0.044921875,
+     0.10285586791610889,
+     0.3958333333333333,
+     0.12182061579651941
+    ],
+    "bbox_px": [
+     69,
+     461,
+     608,
+     546
+    ],
+    "content": "<p>NO. 1 Jalan Euro 1</p>"
+   },
+   {
+    "label": "Text",
+    "order": 4,
+    "bbox": [
+     0.044921875,
+     0.11981258366800536,
+     0.4147135416666667,
+     0.13788487282463185
+    ],
+    "bbox_px": [
+     69,
+     537,
+     637,
+     618
+    ],
+    "content": "<p>Off Jalan Batu Tiga</p>"
+   },
+   {
+    "label": "Text",
+    "order": 5,
+    "bbox": [
+     0.044921875,
+     0.13386880856760375,
+     0.8014322916666666,
+     0.15595716198125836
+    ],
+    "bbox_px": [
+     69,
+     600,
+     1231,
+     699
+    ],
+    "content": "<p>Sungai Buloh Seksyen U3 Shah Alam, 40150</p>"
+   },
+   {
+    "label": "Text",
+    "order": 6,
+    "bbox": [
+     0.044921875,
+     0.15082552431950022,
+     0.5123697916666666,
+     0.17090584560464078
+    ],
+    "bbox_px": [
+     69,
+     676,
+     787,
+     766
+    ],
+    "content": "<p><a href=\"http://www.super7.com.my\">http://www.super7.com.my</a></p>"
+   },
+   {
+    "label": "Text",
+    "order": 7,
+    "bbox": [
+     0.044921875,
+     0.16889781347612673,
+     0.3736979166666667,
+     0.18697010263275324
+    ],
+    "bbox_px": [
+     69,
+     757,
+     574,
+     838
+    ],
+    "content": "<p>TEL : 03-78590861</p>"
+   },
+   {
+    "label": "Text",
+    "order": 8,
+    "bbox": [
+     0.044921875,
+     0.18496207050423918,
+     0.37890625,
+     0.20281124497991967
+    ],
+    "bbox_px": [
+     69,
+     829,
+     582,
+     909
+    ],
+    "content": "<p>FAX : 03-78590864</p>"
+   },
+   {
+    "label": "Text",
+    "order": 9,
+    "bbox": [
+     0.044921875,
+     0.21686746987951808,
+     0.4544270833333333,
+     0.23493975903614459
+    ],
+    "bbox_px": [
+     69,
+     972,
+     698,
+     1053
+    ],
+    "content": "<p>GST ID : 000639090688</p>"
+   },
+   {
+    "label": "Section-Header",
+    "order": 10,
+    "bbox": [
+     0.3313802083333333,
+     0.250780901383311,
+     0.548828125,
+     0.2679607318161535
+    ],
+    "bbox_px": [
+     509,
+     1124,
+     843,
+     1201
+    ],
+    "content": "<p style=\"text-align: center;\">TAX INVOICE</p>"
+   },
+   {
+    "label": "Text",
+    "order": 11,
+    "bbox": [
+     0.044921875,
+     0.2838018741633199,
+     0.4498697916666667,
+     0.3029897367246765
+    ],
+    "bbox_px": [
+     69,
+     1272,
+     691,
+     1358
+    ],
+    "content": "<p>Customer : [77853745]</p>"
+   },
+   {
+    "label": "Text",
+    "order": 12,
+    "bbox": [
+     0.044921875,
+     0.3009817045961624,
+     0.3977864583333333,
+     0.31682284694332885
+    ],
+    "bbox_px": [
+     69,
+     1349,
+     611,
+     1420
+    ],
+    "content": "<p>Mrs. ONG GUAT CHYE</p>"
+   },
+   {
+    "label": "Text",
+    "order": 13,
+    "bbox": [
+     0.044921875,
+     0.32998661311914324,
+     0.81640625,
+     0.3498438197233378
+    ],
+    "bbox_px": [
+     69,
+     1479,
+     1254,
+     1568
+    ],
+    "content": "<p>TAX INVOICE NO : 179509            COUNTER : 004</p>"
+   },
+   {
+    "label": "Text",
+    "order": 14,
+    "bbox": [
+     0.044921875,
+     0.34783578759482375,
+     0.8274739583333334,
+     0.36590807675145026
+    ],
+    "bbox_px": [
+     69,
+     1559,
+     1271,
+     1640
+    ],
+    "content": "<p>OPERATOR : [NUR ATIQAH BINTI MUH-CASHIER]</p>"
+   },
+   {
+    "label": "Text",
+    "order": 15,
+    "bbox": [
+     0.044921875,
+     0.3639000446229362,
+     0.81640625,
+     0.3828647925033467
+    ],
+    "bbox_px": [
+     69,
+     1631,
+     1254,
+     1716
+    ],
+    "content": "<p>01-03-2018                                              09:23:06 AM</p>"
+   },
+   {
+    "label": "Text",
+    "order": 16,
+    "bbox": [
+     0.693359375,
+     0.3808567603748327,
+     0.7766927083333334,
+     0.3958054439982151
+    ],
+    "bbox_px": [
+     1065,
+     1707,
+     1193,
+     1774
+    ],
+    "content": "<p style=\"text-align: right;\">(RM)</p>"
+   },
+   {
+    "label": "Text",
+    "order": 17,
+    "bbox": [
+     0.044921875,
+     0.41298527443105754,
+     0.3997395833333333,
+     0.42994199018295404
+    ],
+    "bbox_px": [
+     69,
+     1851,
+     614,
+     1927
+    ],
+    "content": "<p>=====</p><p>TENDERLION @43.37</p>"
+   },
+   {
+    "label": "Text",
+    "order": 18,
+    "bbox": [
+     0.044921875,
+     0.42882641677822403,
+     0.798828125,
+     0.44489067380633646
+    ],
+    "bbox_px": [
+     69,
+     1922,
+     1227,
+     1994
+    ],
+    "content": "<p>40212                                      *1                                      43.37 ZR</p>"
+   },
+   {
+    "label": "Text",
+    "order": 19,
+    "bbox": [
+     0.044921875,
+     0.44489067380633646,
+     0.474609375,
+     0.46184738955823296
+    ],
+    "bbox_px": [
+     69,
+     1994,
+     729,
+     2070
+    ],
+    "content": "<p>D31 TENDERLOIN @49.42</p>"
+   },
+   {
+    "label": "Text",
+    "order": 20,
+    "bbox": [
+     0.044921875,
+     0.4609549308344489,
+     0.798828125,
+     0.4779116465863454
+    ],
+    "bbox_px": [
+     69,
+     2066,
+     1227,
+     2142
+    ],
+    "content": "<p>40240                                      *1                                      49.42 ZR</p>"
+   },
+   {
+    "label": "Text",
+    "order": 21,
+    "bbox": [
+     0.044921875,
+     0.4767960731816154,
+     0.474609375,
+     0.4939759036144578
+    ],
+    "bbox_px": [
+     69,
+     2137,
+     729,
+     2214
+    ],
+    "content": "<p>D31 TENDERLOIN @43.90</p>"
+   },
+   {
+    "label": "Text",
+    "order": 22,
+    "bbox": [
+     0.044921875,
+     0.4928603302097278,
+     0.798828125,
+     0.5098170459616242
+    ],
+    "bbox_px": [
+     69,
+     2209,
+     1227,
+     2285
+    ],
+    "content": "<p>40240                                      *1                                      43.90 ZR</p>"
+   },
+   {
+    "label": "Text",
+    "order": 23,
+    "bbox": [
+     0.044921875,
+     0.5098170459616242,
+     0.474609375,
+     0.5258813029897367
+    ],
+    "bbox_px": [
+     69,
+     2285,
+     729,
+     2357
+    ],
+    "content": "<p>D31 TENDERLOIN @49.66</p>"
+   },
+   {
+    "label": "Text",
+    "order": 24,
+    "bbox": [
+     0.044921875,
+     0.5249888442659527,
+     0.798828125,
+     0.5419455600178492
+    ],
+    "bbox_px": [
+     69,
+     2353,
+     1227,
+     2429
+    ],
+    "content": "<p>40240                                      *1                                      49.66 ZR</p>"
+   },
+   {
+    "label": "Text",
+    "order": 25,
+    "bbox": [
+     0.044921875,
+     0.5408299866131191,
+     0.7786458333333334,
+     0.5589022757697456
+    ],
+    "bbox_px": [
+     69,
+     2424,
+     1196,
+     2505
+    ],
+    "content": "<p>AYAMAS CHICKEN FRANKFURTER 340G @4.30</p>"
+   },
+   {
+    "label": "Text",
+    "order": 26,
+    "bbox": [
+     0.044921875,
+     0.5577867023650156,
+     0.81640625,
+     0.573850959393128
+    ],
+    "bbox_px": [
+     69,
+     2500,
+     1254,
+     2572
+    ],
+    "content": "<p>9556276020392                      *8                                      34.40 SR</p>"
+   },
+   {
+    "label": "Text",
+    "order": 27,
+    "bbox": [
+     0.044921875,
+     0.5729585006693441,
+     0.7213541666666666,
+     0.5899152164212406
+    ],
+    "bbox_px": [
+     69,
+     2568,
+     1108,
+     2644
+    ],
+    "content": "<p>BUTTERCUP LUXURY SPREAD 500G @9.90</p>"
+   },
+   {
+    "label": "Text",
+    "order": 28,
+    "bbox": [
+     0.044921875,
+     0.5887996430165104,
+     0.81640625,
+     0.605979473449353
+    ],
+    "bbox_px": [
+     69,
+     2639,
+     1254,
+     2716
+    ],
+    "content": "<p>6888010995552                      *1                                      9.90 SR</p>"
+   },
+   {
+    "label": "Text",
+    "order": 29,
+    "bbox": [
+     0.044921875,
+     0.604863900044623,
+     0.7213541666666666,
+     0.6218206157965194
+    ],
+    "bbox_px": [
+     69,
+     2711,
+     1108,
+     2787
+    ],
+    "content": "<p>BUTTERCUP LUXURY SPREAD 500G @9.90</p>"
+   },
+   {
+    "label": "Text",
+    "order": 30,
+    "bbox": [
+     0.044921875,
+     0.6209281570727354,
+     0.81640625,
+     0.6378848728246319
+    ],
+    "bbox_px": [
+     69,
+     2783,
+     1254,
+     2859
+    ],
+    "content": "<p>6888010995552                      *1                                      9.90 SR</p>"
+   },
+   {
+    "label": "Text",
+    "order": 31,
+    "bbox": [
+     0.044921875,
+     0.6369924141008478,
+     0.4348958333333333,
+     0.6539491298527443
+    ],
+    "bbox_px": [
+     69,
+     2855,
+     668,
+     2931
+    ],
+    "content": "<p>QY CINCAU 2KG @3.90</p>"
+   },
+   {
+    "label": "Text",
+    "order": 32,
+    "bbox": [
+     0.044921875,
+     0.6528335564480143,
+     0.81640625,
+     0.6697902721999107
+    ],
+    "bbox_px": [
+     69,
+     2926,
+     1254,
+     3002
+    ],
+    "content": "<p>9554100149455                      *1                                      3.90 SR</p>"
+   },
+   {
+    "label": "Text",
+    "order": 33,
+    "bbox": [
+     0.044921875,
+     0.6688978134761268,
+     0.6653645833333334,
+     0.6858545292280233
+    ],
+    "bbox_px": [
+     69,
+     2998,
+     1022,
+     3074
+    ],
+    "content": "<p>CRAB NUGGET 500G MUSHROOM @8.20</p>"
+   },
+   {
+    "label": "Text",
+    "order": 34,
+    "bbox": [
+     0.044921875,
+     0.6849620705042392,
+     0.81640625,
+     0.7019187862561357
+    ],
+    "bbox_px": [
+     69,
+     3070,
+     1254,
+     3146
+    ],
+    "content": "<p>9557240160502                      *20                                      164.00 SR</p>"
+   },
+   {
+    "label": "Text",
+    "order": 35,
+    "bbox": [
+     0.044921875,
+     0.7199910754127622,
+     0.4186197916666667,
+     0.7358322177599286
+    ],
+    "bbox_px": [
+     69,
+     3227,
+     643,
+     3298
+    ],
+    "content": "<p>-----</p><p>QUANTITY : 35 Units</p>"
+   },
+   {
+    "label": "Text",
+    "order": 36,
+    "bbox": [
+     0.044921875,
+     0.749888442659527,
+     0.8196614583333334,
+     0.7679607318161535
+    ],
+    "bbox_px": [
+     69,
+     3361,
+     1259,
+     3442
+    ],
+    "content": "<p>-----</p><p>Total Sales (Incl. GST @6%)                                      RM408.45</p>"
+   },
+   {
+    "label": "Text",
+    "order": 37,
+    "bbox": [
+     0.044921875,
+     0.7668451584114234,
+     0.8196614583333334,
+     0.7849174475680499
+    ],
+    "bbox_px": [
+     69,
+     3437,
+     1259,
+     3518
+    ],
+    "content": "<p>Rounding Adjustment                                                                                                                                      RM0.00</p>"
+   },
+   {
+    "label": "Text",
+    "order": 38,
+    "bbox": [
+     0.044921875,
+     0.782909415439536,
+     0.8196614583333334,
+     0.7998661311914324
+    ],
+    "bbox_px": [
+     69,
+     3509,
+     1259,
+     3585
+    ],
+    "content": "<p>Net Total                                                                                                                                                                                      RM408.45 ✓</p>"
+   },
+   {
+    "label": "Text",
+    "order": 39,
+    "bbox": [
+     0.044921875,
+     0.7989736724676484,
+     0.81640625,
+     0.8148148148148148
+    ],
+    "bbox_px": [
+     69,
+     3581,
+     1254,
+     3652
+    ],
+    "content": "<p>Payment Method                                                                                                                                                                                      MASTER CARD</p><p>-----</p>"
+   },
+   {
+    "label": "Text",
+    "order": 40,
+    "bbox": [
+     0.0625,
+     0.8299866131191432,
+     0.2825520833333333,
+     0.8469433288710397
+    ],
+    "bbox_px": [
+     96,
+     3720,
+     434,
+     3796
+    ],
+    "content": "<p>GST Summary</p>"
+   },
+   {
+    "label": "Text",
+    "order": 41,
+    "bbox": [
+     0.427734375,
+     0.8299866131191432,
+     0.607421875,
+     0.8627844712182061
+    ],
+    "bbox_px": [
+     657,
+     3720,
+     933,
+     3867
+    ],
+    "content": "<p>Sales Amt</p>"
+   },
+   {
+    "label": "Text",
+    "order": 42,
+    "bbox": [
+     0.67578125,
+     0.8299866131191432,
+     0.81640625,
+     0.8627844712182061
+    ],
+    "bbox_px": [
+     1038,
+     3720,
+     1254,
+     3867
+    ],
+    "content": "<p>Tax Amt</p>"
+   },
+   {
+    "label": "Text",
+    "order": 43,
+    "bbox": [
+     0.0625,
+     0.8618920124944222,
+     0.20377604166666666,
+     0.8788487282463187
+    ],
+    "bbox_px": [
+     96,
+     3863,
+     313,
+     3939
+    ],
+    "content": "<p>ZR (0%)</p>"
+   },
+   {
+    "label": "Text",
+    "order": 44,
+    "bbox": [
+     0.4876302083333333,
+     0.8618920124944222,
+     0.6087239583333334,
+     0.8788487282463187
+    ],
+    "bbox_px": [
+     749,
+     3863,
+     935,
+     3939
+    ],
+    "content": "<p>(RM)</p>"
+   },
+   {
+    "label": "Text",
+    "order": 45,
+    "bbox": [
+     0.7194010416666666,
+     0.8618920124944222,
+     0.8177083333333334,
+     0.8788487282463187
+    ],
+    "bbox_px": [
+     1105,
+     3863,
+     1256,
+     3939
+    ],
+    "content": "<p>(RM)</p>"
+   },
+   {
+    "label": "Text",
+    "order": 46,
+    "bbox": [
+     0.0625,
+     0.8779562695225346,
+     0.20377604166666666,
+     0.8949129852744311
+    ],
+    "bbox_px": [
+     96,
+     3935,
+     313,
+     4011
+    ],
+    "content": "<p>SR (6%)</p>"
+   },
+   {
+    "label": "Text",
+    "order": 47,
+    "bbox": [
+     0.4869791666666667,
+     0.8779562695225346,
+     0.607421875,
+     0.8949129852744311
+    ],
+    "bbox_px": [
+     748,
+     3935,
+     933,
+     4011
+    ],
+    "content": "<p>186.35</p>"
+   },
+   {
+    "label": "Text",
+    "order": 48,
+    "bbox": [
+     0.7194010416666666,
+     0.8618920124944222,
+     0.8177083333333334,
+     0.8788487282463187
+    ],
+    "bbox_px": [
+     1105,
+     3863,
+     1256,
+     3939
+    ],
+    "content": "<p>0.00</p>"
+   },
+   {
+    "label": "Text",
+    "order": 49,
+    "bbox": [
+     0.7154947916666666,
+     0.8779562695225346,
+     0.81640625,
+     0.8949129852744311
+    ],
+    "bbox_px": [
+     1099,
+     3935,
+     1254,
+     4011
+    ],
+    "content": "<p>209.53</p>"
+   },
+   {
+    "label": "Text",
+    "order": 50,
+    "bbox": [
+     0.7194010416666666,
+     0.8779562695225346,
+     0.8177083333333334,
+     0.8949129852744311
+    ],
+    "bbox_px": [
+     1105,
+     3935,
+     1256,
+     4011
+    ],
+    "content": "<p>12.57 ✓</p>"
+   },
+   {
+    "label": "Text",
+    "order": 51,
+    "bbox": [
+     0.044921875,
+     0.9098616688978135,
+     0.6217447916666666,
+     0.9618473895582329
+    ],
+    "bbox_px": [
+     69,
+     4078,
+     955,
+     4311
+    ],
+    "content": "<p>-----</p><p>PLEASE VERIFY YOUR RECEIPT<br/>BEFORE LEAVING THE COUNTER.<br/>GOODS SOLD ARE NOT RETURNABLE.</p>"
+   },
+   {
+    "label": "Text",
+    "order": 52,
+    "bbox": [
+     0.603515625,
+     0.9049531459170014,
+     0.9544270833333334,
+     0.9399821508255243
+    ],
+    "bbox_px": [
+     927,
+     4056,
+     1466,
+     4213
+    ],
+    "content": "<p>408-45</p>"
+   },
+   {
+    "label": "Text",
+    "order": 53,
+    "bbox": [
+     0.044921875,
+     0.9788041053101294,
+     0.2265625,
+     0.9959839357429718
+    ],
+    "bbox_px": [
+     69,
+     4387,
+     348,
+     4464
+    ],
+    "content": "<p>-----</p><p>THANK YOU</p>"
+   }
+  ],
+  "raw_model_output": "<div data-bbox=\"35 53 666 76\" data-label=\"Text\"><p style=\"text-align: center;\">(Signature)</p><p>SUPER SEVEN CASH &amp; CARRY SDN BHD</p></div><div data-bbox=\"35 74 246 91\" data-label=\"Text\"><p>(590150-A)</p></div><div data-bbox=\"45 86 584 107\" data-label=\"Text\"><p>PASARAYA BORONG SUPER SEVEN</p></div><div data-bbox=\"45 103 396 122\" data-label=\"Text\"><p>NO. 1 Jalan Euro 1</p></div><div data-bbox=\"45 120 415 138\" data-label=\"Text\"><p>Off Jalan Batu Tiga</p></div><div data-bbox=\"45 134 802 156\" data-label=\"Text\"><p>Sungai Buloh Seksyen U3 Shah Alam, 40150</p></div><div data-bbox=\"45 151 513 171\" data-label=\"Text\"><p><a href=\"http://www.super7.com.my\">http://www.super7.com.my</a></p></div><div data-bbox=\"45 169 374 187\" data-label=\"Text\"><p>TEL : 03-78590861</p></div><div data-bbox=\"45 185 379 203\" data-label=\"Text\"><p>FAX : 03-78590864</p></div><div data-bbox=\"45 217 455 235\" data-label=\"Text\"><p>GST ID : 000639090688</p></div><div data-bbox=\"332 251 549 268\" data-label=\"Section-Header\"><p style=\"text-align: center;\">TAX INVOICE</p></div><div data-bbox=\"45 284 450 303\" data-label=\"Text\"><p>Customer : [77853745]</p></div><div data-bbox=\"45 301 398 317\" data-label=\"Text\"><p>Mrs. ONG GUAT CHYE</p></div><div data-bbox=\"45 330 817 350\" data-label=\"Text\"><p>TAX INVOICE NO : 179509            COUNTER : 004</p></div><div data-bbox=\"45 348 828 366\" data-label=\"Text\"><p>OPERATOR : [NUR ATIQAH BINTI MUH-CASHIER]</p></div><div data-bbox=\"45 364 817 383\" data-label=\"Text\"><p>01-03-2018                                              09:23:06 AM</p></div><div data-bbox=\"694 381 777 396\" data-label=\"Text\"><p style=\"text-align: right;\">(RM)</p></div><div data-bbox=\"45 413 400 430\" data-label=\"Text\"><p>=====</p><p>TENDERLION @43.37</p></div><div data-bbox=\"45 429 799 445\" data-label=\"Text\"><p>40212                                      *1                                      43.37 ZR</p></div><div data-bbox=\"45 445 475 462\" data-label=\"Text\"><p>D31 TENDERLOIN @49.42</p></div><div data-bbox=\"45 461 799 478\" data-label=\"Text\"><p>40240                                      *1                                      49.42 ZR</p></div><div data-bbox=\"45 477 475 494\" data-label=\"Text\"><p>D31 TENDERLOIN @43.90</p></div><div data-bbox=\"45 493 799 510\" data-label=\"Text\"><p>40240                                      *1                                      43.90 ZR</p></div><div data-bbox=\"45 510 475 526\" data-label=\"Text\"><p>D31 TENDERLOIN @49.66</p></div><div data-bbox=\"45 525 799 542\" data-label=\"Text\"><p>40240                                      *1                                      49.66 ZR</p></div><div data-bbox=\"45 541 779 559\" data-label=\"Text\"><p>AYAMAS CHICKEN FRANKFURTER 340G @4.30</p></div><div data-bbox=\"45 558 817 574\" data-label=\"Text\"><p>9556276020392                      *8                                      34.40 SR</p></div><div data-bbox=\"45 573 722 590\" data-label=\"Text\"><p>BUTTERCUP LUXURY SPREAD 500G @9.90</p></div><div data-bbox=\"45 589 817 606\" data-label=\"Text\"><p>6888010995552                      *1                                      9.90 SR</p></div><div data-bbox=\"45 605 722 622\" data-label=\"Text\"><p>BUTTERCUP LUXURY SPREAD 500G @9.90</p></div><div data-bbox=\"45 621 817 638\" data-label=\"Text\"><p>6888010995552                      *1                                      9.90 SR</p></div><div data-bbox=\"45 637 435 654\" data-label=\"Text\"><p>QY CINCAU 2KG @3.90</p></div><div data-bbox=\"45 653 817 670\" data-label=\"Text\"><p>9554100149455                      *1                                      3.90 SR</p></div><div data-bbox=\"45 669 666 686\" data-label=\"Text\"><p>CRAB NUGGET 500G MUSHROOM @8.20</p></div><div data-bbox=\"45 685 817 702\" data-label=\"Text\"><p>9557240160502                      *20                                      164.00 SR</p></div><div data-bbox=\"45 720 419 736\" data-label=\"Text\"><p>-----</p><p>QUANTITY : 35 Units</p></div><div data-bbox=\"45 750 820 768\" data-label=\"Text\"><p>-----</p><p>Total Sales (Incl. GST @6%)                                      RM408.45</p></div><div data-bbox=\"45 767 820 785\" data-label=\"Text\"><p>Rounding Adjustment                                                                                                                                      RM0.00</p></div><div data-bbox=\"45 783 820 800\" data-label=\"Text\"><p>Net Total                                                                                                                                                                                      RM408.45 ✓</p></div><div data-bbox=\"45 799 817 815\" data-label=\"Text\"><p>Payment Method                                                                                                                                                                                      MASTER CARD</p><p>-----</p></div><div data-bbox=\"63 830 283 847\" data-label=\"Text\"><p>GST Summary</p></div><div data-bbox=\"428 830 608 863\" data-label=\"Text\"><p>Sales Amt</p></div><div data-bbox=\"676 830 817 863\" data-label=\"Text\"><p>Tax Amt</p></div><div data-bbox=\"63 862 204 879\" data-label=\"Text\"><p>ZR (0%)</p></div><div data-bbox=\"488 862 609 879\" data-label=\"Text\"><p>(RM)</p></div><div data-bbox=\"720 862 818 879\" data-label=\"Text\"><p>(RM)</p></div><div data-bbox=\"63 878 204 895\" data-label=\"Text\"><p>SR (6%)</p></div><div data-bbox=\"487 878 608 895\" data-label=\"Text\"><p>186.35</p></div><div data-bbox=\"720 862 818 879\" data-label=\"Text\"><p>0.00</p></div><div data-bbox=\"716 878 817 895\" data-label=\"Text\"><p>209.53</p></div><div data-bbox=\"720 878 818 895\" data-label=\"Text\"><p>12.57 ✓</p></div><div data-bbox=\"45 910 622 962\" data-label=\"Text\"><p>-----</p><p>PLEASE VERIFY YOUR RECEIPT<br/>BEFORE LEAVING THE COUNTER.<br/>GOODS SOLD ARE NOT RETURNABLE.</p></div><div data-bbox=\"604 905 955 940\" data-label=\"Text\"><p>408-45</p></div><div data-bbox=\"45 979 227 996\" data-label=\"Text\"><p>-----</p><p>THANK YOU</p></div>",
+  "generation": {
+   "finish_reason": null,
+   "finish_reason_note": "not exposed by chandra generate_vllm",
+   "completion_tokens": 2599,
+   "max_tokens": 12384,
+   "max_model_len": 18000,
+   "visual_tokens_estimate": 6164,
+   "effective_cap_estimate": 11836,
+   "possible_truncation": false,
+   "error": false,
+   "client_retry_policy": "chandra generate_vllm: up to MAX_VLLM_RETRIES=6 retries on error or detected repetition; retry temperature min(0.2*(n+1), 0.8), top_p 0.95"
+  },
+  "preprocessing": {
+   "exif_transpose": true,
+   "chandra_load_image": "short side upsampled to 1536 px when either side < 1536",
+   "original_size": [
+    744,
+    2171
+   ],
+   "loaded_size": [
+    1536,
+    4482
+   ],
+   "client_resize": "chandra scale_to_fit (<=6,291,456 px, 28 px grid); bboxes are 0-1000 page-relative, mapped by chandra parse_layout to loaded-image pixels"
+  },
+  "render_options": {
+   "include_headers_footers": true,
+   "include_images": true
+  },
+  "text_regions": [
+   {
+    "text": "(Signature) SUPER SEVEN CASH & CARRY SDN BHD",
+    "bbox": [
+     0.034505208333333336,
+     0.05287817938420348,
+     0.6653645833333334,
+     0.07585899152164212
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "(590150-A)",
+    "bbox": [
+     0.034505208333333336,
+     0.07385095939312807,
+     0.24544270833333334,
+     0.09080767514502454
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "PASARAYA BORONG SUPER SEVEN",
+    "bbox": [
+     0.044921875,
+     0.0858991521642124,
+     0.583984375,
+     0.106871932173137
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "NO. 1 Jalan Euro 1",
+    "bbox": [
+     0.044921875,
+     0.10285586791610889,
+     0.3958333333333333,
+     0.12182061579651941
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Off Jalan Batu Tiga",
+    "bbox": [
+     0.044921875,
+     0.11981258366800536,
+     0.4147135416666667,
+     0.13788487282463185
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Sungai Buloh Seksyen U3 Shah Alam, 40150",
+    "bbox": [
+     0.044921875,
+     0.13386880856760375,
+     0.8014322916666666,
+     0.15595716198125836
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "http://www.super7.com.my",
+    "bbox": [
+     0.044921875,
+     0.15082552431950022,
+     0.5123697916666666,
+     0.17090584560464078
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "TEL : 03-78590861",
+    "bbox": [
+     0.044921875,
+     0.16889781347612673,
+     0.3736979166666667,
+     0.18697010263275324
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "FAX : 03-78590864",
+    "bbox": [
+     0.044921875,
+     0.18496207050423918,
+     0.37890625,
+     0.20281124497991967
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "GST ID : 000639090688",
+    "bbox": [
+     0.044921875,
+     0.21686746987951808,
+     0.4544270833333333,
+     0.23493975903614459
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "TAX INVOICE",
+    "bbox": [
+     0.3313802083333333,
+     0.250780901383311,
+     0.548828125,
+     0.2679607318161535
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "Customer : [77853745]",
+    "bbox": [
+     0.044921875,
+     0.2838018741633199,
+     0.4498697916666667,
+     0.3029897367246765
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Mrs. ONG GUAT CHYE",
+    "bbox": [
+     0.044921875,
+     0.3009817045961624,
+     0.3977864583333333,
+     0.31682284694332885
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "TAX INVOICE NO : 179509            COUNTER : 004",
+    "bbox": [
+     0.044921875,
+     0.32998661311914324,
+     0.81640625,
+     0.3498438197233378
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "OPERATOR : [NUR ATIQAH BINTI MUH-CASHIER]",
+    "bbox": [
+     0.044921875,
+     0.34783578759482375,
+     0.8274739583333334,
+     0.36590807675145026
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "01-03-2018                                              09:23:06 AM",
+    "bbox": [
+     0.044921875,
+     0.3639000446229362,
+     0.81640625,
+     0.3828647925033467
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "(RM)",
+    "bbox": [
+     0.693359375,
+     0.3808567603748327,
+     0.7766927083333334,
+     0.3958054439982151
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "===== TENDERLION @43.37",
+    "bbox": [
+     0.044921875,
+     0.41298527443105754,
+     0.3997395833333333,
+     0.42994199018295404
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "40212                                      *1                                      43.37 ZR",
+    "bbox": [
+     0.044921875,
+     0.42882641677822403,
+     0.798828125,
+     0.44489067380633646
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "D31 TENDERLOIN @49.42",
+    "bbox": [
+     0.044921875,
+     0.44489067380633646,
+     0.474609375,
+     0.46184738955823296
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "40240                                      *1                                      49.42 ZR",
+    "bbox": [
+     0.044921875,
+     0.4609549308344489,
+     0.798828125,
+     0.4779116465863454
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "D31 TENDERLOIN @43.90",
+    "bbox": [
+     0.044921875,
+     0.4767960731816154,
+     0.474609375,
+     0.4939759036144578
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "40240                                      *1                                      43.90 ZR",
+    "bbox": [
+     0.044921875,
+     0.4928603302097278,
+     0.798828125,
+     0.5098170459616242
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "D31 TENDERLOIN @49.66",
+    "bbox": [
+     0.044921875,
+     0.5098170459616242,
+     0.474609375,
+     0.5258813029897367
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "40240                                      *1                                      49.66 ZR",
+    "bbox": [
+     0.044921875,
+     0.5249888442659527,
+     0.798828125,
+     0.5419455600178492
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "AYAMAS CHICKEN FRANKFURTER 340G @4.30",
+    "bbox": [
+     0.044921875,
+     0.5408299866131191,
+     0.7786458333333334,
+     0.5589022757697456
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "9556276020392                      *8                                      34.40 SR",
+    "bbox": [
+     0.044921875,
+     0.5577867023650156,
+     0.81640625,
+     0.573850959393128
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "BUTTERCUP LUXURY SPREAD 500G @9.90",
+    "bbox": [
+     0.044921875,
+     0.5729585006693441,
+     0.7213541666666666,
+     0.5899152164212406
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "6888010995552                      *1                                      9.90 SR",
+    "bbox": [
+     0.044921875,
+     0.5887996430165104,
+     0.81640625,
+     0.605979473449353
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "BUTTERCUP LUXURY SPREAD 500G @9.90",
+    "bbox": [
+     0.044921875,
+     0.604863900044623,
+     0.7213541666666666,
+     0.6218206157965194
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "6888010995552                      *1                                      9.90 SR",
+    "bbox": [
+     0.044921875,
+     0.6209281570727354,
+     0.81640625,
+     0.6378848728246319
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "QY CINCAU 2KG @3.90",
+    "bbox": [
+     0.044921875,
+     0.6369924141008478,
+     0.4348958333333333,
+     0.6539491298527443
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "9554100149455                      *1                                      3.90 SR",
+    "bbox": [
+     0.044921875,
+     0.6528335564480143,
+     0.81640625,
+     0.6697902721999107
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "CRAB NUGGET 500G MUSHROOM @8.20",
+    "bbox": [
+     0.044921875,
+     0.6688978134761268,
+     0.6653645833333334,
+     0.6858545292280233
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "9557240160502                      *20                                      164.00 SR",
+    "bbox": [
+     0.044921875,
+     0.6849620705042392,
+     0.81640625,
+     0.7019187862561357
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "----- QUANTITY : 35 Units",
+    "bbox": [
+     0.044921875,
+     0.7199910754127622,
+     0.4186197916666667,
+     0.7358322177599286
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "----- Total Sales (Incl. GST @6%)                                      RM408.45",
+    "bbox": [
+     0.044921875,
+     0.749888442659527,
+     0.8196614583333334,
+     0.7679607318161535
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Rounding Adjustment                                                                                                                                      RM0.00",
+    "bbox": [
+     0.044921875,
+     0.7668451584114234,
+     0.8196614583333334,
+     0.7849174475680499
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Net Total                                                                                                                                                                                      RM408.45 ✓",
+    "bbox": [
+     0.044921875,
+     0.782909415439536,
+     0.8196614583333334,
+     0.7998661311914324
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Payment Method                                                                                                                                                                                      MASTER CARD -----",
+    "bbox": [
+     0.044921875,
+     0.7989736724676484,
+     0.81640625,
+     0.8148148148148148
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "GST Summary",
+    "bbox": [
+     0.0625,
+     0.8299866131191432,
+     0.2825520833333333,
+     0.8469433288710397
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Sales Amt",
+    "bbox": [
+     0.427734375,
+     0.8299866131191432,
+     0.607421875,
+     0.8627844712182061
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Tax Amt",
+    "bbox": [
+     0.67578125,
+     0.8299866131191432,
+     0.81640625,
+     0.8627844712182061
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "ZR (0%)",
+    "bbox": [
+     0.0625,
+     0.8618920124944222,
+     0.20377604166666666,
+     0.8788487282463187
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "(RM)",
+    "bbox": [
+     0.4876302083333333,
+     0.8618920124944222,
+     0.6087239583333334,
+     0.8788487282463187
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "(RM)",
+    "bbox": [
+     0.7194010416666666,
+     0.8618920124944222,
+     0.8177083333333334,
+     0.8788487282463187
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "SR (6%)",
+    "bbox": [
+     0.0625,
+     0.8779562695225346,
+     0.20377604166666666,
+     0.8949129852744311
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "186.35",
+    "bbox": [
+     0.4869791666666667,
+     0.8779562695225346,
+     0.607421875,
+     0.8949129852744311
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "0.00",
+    "bbox": [
+     0.7194010416666666,
+     0.8618920124944222,
+     0.8177083333333334,
+     0.8788487282463187
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "209.53",
+    "bbox": [
+     0.7154947916666666,
+     0.8779562695225346,
+     0.81640625,
+     0.8949129852744311
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "12.57 ✓",
+    "bbox": [
+     0.7194010416666666,
+     0.8779562695225346,
+     0.8177083333333334,
+     0.8949129852744311
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "----- PLEASE VERIFY YOUR RECEIPT BEFORE LEAVING THE COUNTER. GOODS SOLD ARE NOT RETURNABLE.",
+    "bbox": [
+     0.044921875,
+     0.9098616688978135,
+     0.6217447916666666,
+     0.9618473895582329
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "408-45",
+    "bbox": [
+     0.603515625,
+     0.9049531459170014,
+     0.9544270833333334,
+     0.9399821508255243
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "----- THANK YOU",
+    "bbox": [
+     0.044921875,
+     0.9788041053101294,
+     0.2265625,
+     0.9959839357429718
+    ],
+    "label": "Text"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy"
+ },
+ "metadata": {
+  "gpu_type": "A100-80GB",
+  "gpu_seconds": 6.336454995625,
+  "startup_gpu_seconds": 219.920664056,
+  "is_cold_start": true,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 916.0007593749324,
+  "warm_batch_wall_seconds": 608.29967958,
+  "item_execution_seconds": null,
+  "effective_compute_seconds_per_item": 6.336454995625,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "cf09d9012bf5497a852e3c7661354f86",
+  "batch_gpu_seconds": 608.29967958,
+  "batch_size": 96,
+  "batch_unique_documents": 93,
+  "batch_distinct_prompts": 2,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 6.336454995625,
+  "gpu_rate_usd_per_second": 0.000694
+ },
+ "raw_response": {
+  "prompt_label": "ocr_layout (chandra OCR_LAYOUT_PROMPT)"
+ }
+}

@@ -1,0 +1,226 @@
+{
+ "engine": "chandra_ocr_2",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/hard/report/report_003.png",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "OCR this image to HTML, arranged as layout blocks.  Each layout block should be a div with the data-bbox attribute representing the bounding box of the block in x0 y0 x1 y1 format.  Bboxes are normalized 0-1000. The data-label attribute is the label for the block.\n\nUse the following labels:\n- Caption\n- Footnote\n- Equation-Block\n- List-Group\n- Page-Header\n- Page-Footer\n- Image\n- Section-Header\n- Table\n- Text\n- Complex-Block\n- Code-Block\n- Form\n- Table-Of-Contents\n- Figure\n- Chemical-Block\n- Diagram\n- Bibliography\n- Blank-Page\n\nOnly use these tags ['math', 'br', 'i', 'b', 'u', 'del', 'sup', 'sub', 'table', 'tr', 'td', 'p', 'th', 'div', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'ul', 'ol', 'li', 'input', 'a', 'span', 'img', 'hr', 'tbody', 'small', 'caption', 'strong', 'thead', 'big', 'code', 'chem'], and these attributes ['class', 'colspan', 'rowspan', 'display', 'checked', 'type', 'border', 'value', 'style', 'href', 'alt', 'align', 'data-bbox', 'data-label'].\n\nGuidelines:\n* Inline math: Surround math with <math>...</math> tags. Math expressions should be rendered in KaTeX-compatible LaTeX. Use display for block math.\n* Tables: Use colspan and rowspan attributes to match table structure.\n* Formatting: Maintain consistent formatting with the image, including spacing, indentation, subscripts/superscripts, and special characters.\n* Images: Include a description of any images in the alt attribute of an <img> tag. Do not fill out the src property. Describe in detail inside the div tag. Also convert charts to high fidelity data, and convert diagrams to mermaid.\n* Forms: Mark checkboxes and radio buttons properly.\n* Text: join lines together properly into paragraphs using <p>...</p> tags.  Use <br> tags for line breaks within paragraphs, but only when absolutely necessary to maintain meaning.\n* Chemistry: Use <chem>...</chem> tags for chemical formulas with reactive SMILES.\n* Lists: Preserve indents and proper list markers.\n* Use the simplest possible HTML structure that accurately represents the content of the block.\n* Make sure the text is accurate and easy for a human to read and interpret.  Reading order should be correct and natural.",
+ "sent": {
+  "source": "app built-in default prompt (ocr_layout (chandra OCR_LAYOUT_PROMPT))",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "datalab-to/chandra-ocr-2@af93b47dba1b chandra-ocr==0.2.0 InferenceManager(vllm) ocr_layout headers_footers=True, vllm==0.17.0 bf16 ctx=18000 max_tokens=12384 workers=96",
+ "latency_seconds": 916.0007593749324,
+ "cost_per_page": 0.0043974997669637495,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "STAMP\n\nAirport Contract Administrator  \nWashington Dulles International Airport  \nPOB 17045  \nWashington, DC 20011\n\nRECEIPT  \nWashington Dulles  \nInternational Airport  \nWashington Flyer Taxi Service  \n(703) 661-8230  \n(703) 528-4440\n\nNAME S 40 70  \nFROM D.C.  \nTO D.C.  \nDATE 11/11/74  \nDRIVER 107 CAB NO.\n\nTNWL 0009762",
+ "structured_output": {
+  "html": "<p>STAMP</p><p>Airport Contract Administrator<br/>Washington Dulles International Airport<br/>POB 17045<br/>Washington, DC 20011</p><p>RECEIPT<br/>Washington Dulles<br/>International Airport<br/>Washington Flyer Taxi Service<br/>(703) 661-8230<br/>(703) 528-4440</p><p>NAME S 40 70<br/>FROM D.C.<br/>TO D.C.<br/>DATE 11/11/74<br/>DRIVER 107 CAB NO.</p><p>TNWL 0009762</p>",
+  "layout_blocks": [
+   {
+    "label": "Text",
+    "order": 0,
+    "bbox": [
+     0.6295572916666666,
+     0.10260186548846342,
+     0.6458333333333334,
+     0.14482081492390772
+    ],
+    "bbox_px": [
+     967,
+     209,
+     992,
+     295
+    ],
+    "content": "<p>STAMP</p>"
+   },
+   {
+    "label": "Text",
+    "order": 1,
+    "bbox": [
+     0.7845052083333334,
+     0.14482081492390772,
+     0.8678385416666666,
+     0.3446244477172312
+    ],
+    "bbox_px": [
+     1205,
+     295,
+     1333,
+     702
+    ],
+    "content": "<p>Airport Contract Administrator<br/>Washington Dulles International Airport<br/>POB 17045<br/>Washington, DC 20011</p>"
+   },
+   {
+    "label": "Text",
+    "order": 2,
+    "bbox": [
+     0.6529947916666666,
+     0.5238095238095238,
+     0.8509114583333334,
+     0.6057928325969563
+    ],
+    "bbox_px": [
+     1003,
+     1067,
+     1307,
+     1234
+    ],
+    "content": "<p>RECEIPT<br/>Washington Dulles<br/>International Airport<br/>Washington Flyer Taxi Service<br/>(703) 661-8230<br/>(703) 528-4440</p>"
+   },
+   {
+    "label": "Text",
+    "order": 3,
+    "bbox": [
+     0.59765625,
+     0.6146293568973982,
+     0.8977864583333334,
+     0.7098674521354934
+    ],
+    "bbox_px": [
+     918,
+     1252,
+     1379,
+     1446
+    ],
+    "content": "<p>NAME S 40 70<br/>FROM D.C.<br/>TO D.C.<br/>DATE 11/11/74<br/>DRIVER 107 CAB NO.</p>"
+   },
+   {
+    "label": "Text",
+    "order": 4,
+    "bbox": [
+     0.6979166666666666,
+     0.8978890525282278,
+     0.880859375,
+     0.9278350515463918
+    ],
+    "bbox_px": [
+     1072,
+     1829,
+     1353,
+     1890
+    ],
+    "content": "<p>TNWL 0009762</p>"
+   }
+  ],
+  "raw_model_output": "<div data-bbox=\"630 103 646 145\" data-label=\"Text\"><p>STAMP</p></div><div data-bbox=\"785 145 868 345\" data-label=\"Text\"><p>Airport Contract Administrator<br/>Washington Dulles International Airport<br/>POB 17045<br/>Washington, DC 20011</p></div><div data-bbox=\"653 524 851 606\" data-label=\"Text\"><p>RECEIPT<br/>Washington Dulles<br/>International Airport<br/>Washington Flyer Taxi Service<br/>(703) 661-8230<br/>(703) 528-4440</p></div><div data-bbox=\"598 615 898 710\" data-label=\"Text\"><p>NAME S 40 70<br/>FROM D.C.<br/>TO D.C.<br/>DATE 11/11/74<br/>DRIVER 107 CAB NO.</p></div><div data-bbox=\"698 898 881 928\" data-label=\"Text\"><p>TNWL 0009762</p></div>",
+  "generation": {
+   "finish_reason": null,
+   "finish_reason_note": "not exposed by chandra generate_vllm",
+   "completion_tokens": 303,
+   "max_tokens": 12384,
+   "max_model_len": 18000,
+   "visual_tokens_estimate": 3072,
+   "effective_cap_estimate": 12384,
+   "possible_truncation": false,
+   "error": false,
+   "client_retry_policy": "chandra generate_vllm: up to MAX_VLLM_RETRIES=6 retries on error or detected repetition; retry temperature min(0.2*(n+1), 0.8), top_p 0.95"
+  },
+  "preprocessing": {
+   "exif_transpose": true,
+   "chandra_load_image": "short side upsampled to 1536 px when either side < 1536",
+   "original_size": [
+    754,
+    1000
+   ],
+   "loaded_size": [
+    1536,
+    2037
+   ],
+   "client_resize": "chandra scale_to_fit (<=6,291,456 px, 28 px grid); bboxes are 0-1000 page-relative, mapped by chandra parse_layout to loaded-image pixels"
+  },
+  "render_options": {
+   "include_headers_footers": true,
+   "include_images": true
+  },
+  "text_regions": [
+   {
+    "text": "STAMP",
+    "bbox": [
+     0.6295572916666666,
+     0.10260186548846342,
+     0.6458333333333334,
+     0.14482081492390772
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Airport Contract Administrator Washington Dulles International Airport POB 17045 Washington, DC 20011",
+    "bbox": [
+     0.7845052083333334,
+     0.14482081492390772,
+     0.8678385416666666,
+     0.3446244477172312
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "RECEIPT Washington Dulles International Airport Washington Flyer Taxi Service (703) 661-8230 (703) 528-4440",
+    "bbox": [
+     0.6529947916666666,
+     0.5238095238095238,
+     0.8509114583333334,
+     0.6057928325969563
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "NAME S 40 70 FROM D.C. TO D.C. DATE 11/11/74 DRIVER 107 CAB NO.",
+    "bbox": [
+     0.59765625,
+     0.6146293568973982,
+     0.8977864583333334,
+     0.7098674521354934
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "TNWL 0009762",
+    "bbox": [
+     0.6979166666666666,
+     0.8978890525282278,
+     0.880859375,
+     0.9278350515463918
+    ],
+    "label": "Text"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy"
+ },
+ "metadata": {
+  "gpu_type": "A100-80GB",
+  "gpu_seconds": 6.336454995625,
+  "startup_gpu_seconds": 219.920664056,
+  "is_cold_start": true,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 916.0007593749324,
+  "warm_batch_wall_seconds": 608.29967958,
+  "item_execution_seconds": null,
+  "effective_compute_seconds_per_item": 6.336454995625,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "cf09d9012bf5497a852e3c7661354f86",
+  "batch_gpu_seconds": 608.29967958,
+  "batch_size": 96,
+  "batch_unique_documents": 93,
+  "batch_distinct_prompts": 2,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 6.336454995625,
+  "gpu_rate_usd_per_second": 0.000694
+ },
+ "raw_response": {
+  "prompt_label": "ocr_layout (chandra OCR_LAYOUT_PROMPT)"
+ }
+}

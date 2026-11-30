@@ -102,6 +102,34 @@
           ],
           "reason": "Output 3 contains the complete seller name as the first line of its value.",
           "request_id": "8e9772ef66f1d2f41266fad58066d0881d849d0f4a2657c55d7da5a4495557e4"
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "44e6047959501d998b99085931263e555eaff6462efbfb0c4f0027a1a9722265",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "Seller:",
+              "value": "Gordon, Alvarado and Jones\n943 Sean Park Suite 284\nNorth Derrick, OR 67536"
+            }
+          ],
+          "reason": "Output ID 3 contains the complete seller name as part of a combined field.",
+          "request_id": "32cbe3229c991020676899b692e10bca36d5eda6a5cac1e64e9080e680e2e6eb"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "69731a5892641a65428a92d265865fa1efe74cf4da945be229aa5ab13a60bbc5",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "seller",
+              "value": "Gordon, Alvarado and Jones\n943 Sean Park Suite 284\nNorth Derrick, OR 67536"
+            }
+          ],
+          "reason": "Output ID 3 contains the complete seller name as part of its value.",
+          "request_id": "f8ed8f39c7749dd4d368efa61dc82b4a97ced93a4fbbf1e89e4d9c126a9acd8a"
         }
       ]
     },
@@ -297,6 +325,42 @@
           ],
           "reason": "Output ID 3 contains the address but is already assigned to Seller Name.",
           "request_id": "8e9772ef66f1d2f41266fad58066d0881d849d0f4a2657c55d7da5a4495557e4"
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "44e6047959501d998b99085931263e555eaff6462efbfb0c4f0027a1a9722265",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "Seller:",
+              "value": "Gordon, Alvarado and Jones\n943 Sean Park Suite 284\nNorth Derrick, OR 67536"
+            }
+          ],
+          "reason": "Output ID 3 contains the complete seller address as part of a combined field.",
+          "request_id": "32cbe3229c991020676899b692e10bca36d5eda6a5cac1e64e9080e680e2e6eb",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 3,
+              "key": "Seller:",
+              "value": "Gordon, Alvarado and Jones\n943 Sean Park Suite 284\nNorth Derrick, OR 67536"
+            }
+          ]
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "69731a5892641a65428a92d265865fa1efe74cf4da945be229aa5ab13a60bbc5",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "seller",
+              "value": "Gordon, Alvarado and Jones\n943 Sean Park Suite 284\nNorth Derrick, OR 67536"
+            }
+          ],
+          "reason": "Output ID 3 contains the address but is already assigned to Seller Name.",
+          "request_id": "f8ed8f39c7749dd4d368efa61dc82b4a97ced93a4fbbf1e89e4d9c126a9acd8a"
         }
       ]
     },
@@ -389,6 +453,34 @@
               "value": "Gordon, Alvarado and Jones\n943 Sean Park Suite 284\nNorth Derrick, OR 67536\n\nTax Id: 936-79-2794\nIBAN: GB47JKAT88391563723291"
             }
           ]
+        },
+        {
+          "engine": "deepseek_ocr_2",
+          "output": "3cbc2e0973eb8b58bb69a7c0082af58987dded0bb5a652adef55be098e70ef6a",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "Seller.Gordons, Alvarado and Jones, 943 Sean Park Suite 284, North Derrick, OR 67536, ",
+              "value": "936.79"
+            }
+          ],
+          "reason": "The extracted value is an incomplete fragment of the expected Seller Tax ID.",
+          "request_id": "782d5dd7d9eee1a312aab09ba0d3bf1229b4a30a3ece966499ede7705b6ff318"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "69731a5892641a65428a92d265865fa1efe74cf4da945be229aa5ab13a60bbc5",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "tax_id",
+              "value": "936-79-2794"
+            }
+          ],
+          "reason": "Output ID 5's key and value perfectly match the Seller Tax Id.",
+          "request_id": "f8ed8f39c7749dd4d368efa61dc82b4a97ced93a4fbbf1e89e4d9c126a9acd8a"
         }
       ]
     },
@@ -404,6 +496,11 @@
           "key": "IBAN",
           "value": "GB47JKAT88391563723291",
           "request_id": "ba17fc0484c8a763490ca31b6a8a8039b6aba9e6cad090084c15f489e361c7cf"
+        },
+        {
+          "key": "iban",
+          "value": "GB47JKAT88391563723291",
+          "request_id": "f8ed8f39c7749dd4d368efa61dc82b4a97ced93a4fbbf1e89e4d9c126a9acd8a"
         }
       ],
       "output_rulings": [
@@ -450,6 +547,20 @@
               "value": "Gordon, Alvarado and Jones\n943 Sean Park Suite 284\nNorth Derrick, OR 67536\n\nTax Id: 936-79-2794\nIBAN: GB47JKAT88391563723291"
             }
           ]
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "69731a5892641a65428a92d265865fa1efe74cf4da945be229aa5ab13a60bbc5",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "iban",
+              "value": "GB47JKAT88391563723291"
+            }
+          ],
+          "reason": "Output ID 6's key and value perfectly match the Seller IBAN.",
+          "request_id": "f8ed8f39c7749dd4d368efa61dc82b4a97ced93a4fbbf1e89e4d9c126a9acd8a"
         }
       ]
     },
@@ -581,6 +692,34 @@
           ],
           "reason": "Output 6 contains the complete client name as the first line of its value.",
           "request_id": "8e9772ef66f1d2f41266fad58066d0881d849d0f4a2657c55d7da5a4495557e4"
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "44e6047959501d998b99085931263e555eaff6462efbfb0c4f0027a1a9722265",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "Client:",
+              "value": "Manning-Ho\n92026 Michael Terrace Apt. 138\nWest Michael, IL 42693"
+            }
+          ],
+          "reason": "Output ID 6 contains the complete client name as part of a combined field.",
+          "request_id": "32cbe3229c991020676899b692e10bca36d5eda6a5cac1e64e9080e680e2e6eb"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "69731a5892641a65428a92d265865fa1efe74cf4da945be229aa5ab13a60bbc5",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "client",
+              "value": "Manning-Ho\n92026 Michael Terrace Apt. 138\nWest Michael, IL 42693"
+            }
+          ],
+          "reason": "Output ID 4 contains the client name but is already assigned to Client Address.",
+          "request_id": "f8ed8f39c7749dd4d368efa61dc82b4a97ced93a4fbbf1e89e4d9c126a9acd8a"
         }
       ]
     },
@@ -774,6 +913,42 @@
           ],
           "reason": "Output ID 6 contains the address but is already assigned to Client Name.",
           "request_id": "8e9772ef66f1d2f41266fad58066d0881d849d0f4a2657c55d7da5a4495557e4"
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "44e6047959501d998b99085931263e555eaff6462efbfb0c4f0027a1a9722265",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "Client:",
+              "value": "Manning-Ho\n92026 Michael Terrace Apt. 138\nWest Michael, IL 42693"
+            }
+          ],
+          "reason": "Output ID 6 contains the complete client address as part of a combined field.",
+          "request_id": "32cbe3229c991020676899b692e10bca36d5eda6a5cac1e64e9080e680e2e6eb",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 6,
+              "key": "Client:",
+              "value": "Manning-Ho\n92026 Michael Terrace Apt. 138\nWest Michael, IL 42693"
+            }
+          ]
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "69731a5892641a65428a92d265865fa1efe74cf4da945be229aa5ab13a60bbc5",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "client",
+              "value": "Manning-Ho\n92026 Michael Terrace Apt. 138\nWest Michael, IL 42693"
+            }
+          ],
+          "reason": "Output ID 4 contains the complete client address as part of its value.",
+          "request_id": "f8ed8f39c7749dd4d368efa61dc82b4a97ced93a4fbbf1e89e4d9c126a9acd8a"
         }
       ]
     },
@@ -930,6 +1105,20 @@
               "value": "Manning-Ho\n92026 Michael Terrace Apt. 138\nWest Michael, IL 42693\n\nTax Id: 960-85-1578"
             }
           ]
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "44e6047959501d998b99085931263e555eaff6462efbfb0c4f0027a1a9722265",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 7,
+              "key": "Tax Id:",
+              "value": "960-85-1578"
+            }
+          ],
+          "reason": "Output ID 7's key and value perfectly match the client tax ID.",
+          "request_id": "32cbe3229c991020676899b692e10bca36d5eda6a5cac1e64e9080e680e2e6eb"
         }
       ]
     },
@@ -1036,6 +1225,34 @@
           ],
           "reason": "Output ID 10 correctly provides the item number for Item 1.",
           "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "44e6047959501d998b99085931263e555eaff6462efbfb0c4f0027a1a9722265",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 8,
+              "key": "ITEMS.No.",
+              "value": "1."
+            }
+          ],
+          "reason": "Output ID 8's key and value perfectly match Item 1 number.",
+          "request_id": "32cbe3229c991020676899b692e10bca36d5eda6a5cac1e64e9080e680e2e6eb"
+        },
+        {
+          "engine": "chandra_ocr_2",
+          "output": "b0e76939f34f90b3351a4fe29c69720a79baa520541a9b0405e1e8f754ea5580",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 18,
+              "key": "line_height",
+              "value": "1.2"
+            }
+          ],
+          "reason": "No output ID correctly provides the value '1.' for Item 1 No. The candidate is incorrect.",
+          "request_id": "d9001116a69e82d398b25be71d28af0593f039e86d73c7e4bc9385e4f7051553"
         }
       ]
     },
@@ -1150,6 +1367,20 @@
           ],
           "reason": "Output ID 11 correctly provides the complete description for Item 1.",
           "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "44e6047959501d998b99085931263e555eaff6462efbfb0c4f0027a1a9722265",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 9,
+              "key": "ITEMS.Description",
+              "value": "CCNA 200-301 50 GB AUG 2020 Cisco Video/Official Books/Exam Dumps/Licences"
+            }
+          ],
+          "reason": "Output ID 9's key and value perfectly match Item 1 description.",
+          "request_id": "32cbe3229c991020676899b692e10bca36d5eda6a5cac1e64e9080e680e2e6eb"
         }
       ]
     },
@@ -1277,6 +1508,20 @@
           ],
           "reason": "Output ID 12 correctly provides the quantity for Item 1.",
           "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "44e6047959501d998b99085931263e555eaff6462efbfb0c4f0027a1a9722265",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 10,
+              "key": "ITEMS.Qty",
+              "value": "5,00"
+            }
+          ],
+          "reason": "Output ID 10's key and value perfectly match Item 1 quantity.",
+          "request_id": "32cbe3229c991020676899b692e10bca36d5eda6a5cac1e64e9080e680e2e6eb"
         }
       ]
     },
@@ -1409,6 +1654,20 @@
           ],
           "reason": "Output ID 13 correctly provides the unit of measure for Item 1.",
           "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "44e6047959501d998b99085931263e555eaff6462efbfb0c4f0027a1a9722265",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 11,
+              "key": "ITEMS.UM",
+              "value": "each"
+            }
+          ],
+          "reason": "Output ID 11's key and value perfectly match Item 1 unit of measure.",
+          "request_id": "32cbe3229c991020676899b692e10bca36d5eda6a5cac1e64e9080e680e2e6eb"
         }
       ]
     },
@@ -1531,6 +1790,20 @@
           ],
           "reason": "Output ID 14 correctly provides the net price for Item 1.",
           "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "44e6047959501d998b99085931263e555eaff6462efbfb0c4f0027a1a9722265",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 12,
+              "key": "ITEMS.Net price",
+              "value": "1,99"
+            }
+          ],
+          "reason": "Output ID 12's key and value perfectly match Item 1 net price.",
+          "request_id": "32cbe3229c991020676899b692e10bca36d5eda6a5cac1e64e9080e680e2e6eb"
         }
       ]
     },
@@ -1653,6 +1926,20 @@
           ],
           "reason": "Output ID 15 correctly provides the net worth for Item 1.",
           "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "44e6047959501d998b99085931263e555eaff6462efbfb0c4f0027a1a9722265",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 13,
+              "key": "ITEMS.Net worth",
+              "value": "9,95"
+            }
+          ],
+          "reason": "Output ID 13's key and value perfectly match Item 1 net worth.",
+          "request_id": "32cbe3229c991020676899b692e10bca36d5eda6a5cac1e64e9080e680e2e6eb"
         }
       ]
     },
@@ -1842,6 +2129,20 @@
           ],
           "reason": "Output ID 16 correctly provides the VAT percentage for Item 1.",
           "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "44e6047959501d998b99085931263e555eaff6462efbfb0c4f0027a1a9722265",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 14,
+              "key": "ITEMS.VAT [%]",
+              "value": "10%"
+            }
+          ],
+          "reason": "Output ID 14's key and value perfectly match Item 1 VAT percentage.",
+          "request_id": "32cbe3229c991020676899b692e10bca36d5eda6a5cac1e64e9080e680e2e6eb"
         }
       ]
     },
@@ -1978,6 +2279,20 @@
           ],
           "reason": "Output ID 17 correctly provides the gross worth for Item 1.",
           "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "44e6047959501d998b99085931263e555eaff6462efbfb0c4f0027a1a9722265",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 15,
+              "key": "ITEMS.Gross worth",
+              "value": "10,94"
+            }
+          ],
+          "reason": "Output ID 15's key and value perfectly match Item 1 gross worth.",
+          "request_id": "32cbe3229c991020676899b692e10bca36d5eda6a5cac1e64e9080e680e2e6eb"
         }
       ]
     },
@@ -2086,6 +2401,20 @@
           ],
           "reason": "Output ID 18 correctly provides the item number for Item 2.",
           "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
+        },
+        {
+          "engine": "chandra_ocr_2",
+          "output": "b0e76939f34f90b3351a4fe29c69720a79baa520541a9b0405e1e8f754ea5580",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 18,
+              "key": "line_height",
+              "value": "1.2"
+            }
+          ],
+          "reason": "No output ID correctly provides the value '2.' for Item 2 No. The candidate is incorrect.",
+          "request_id": "d9001116a69e82d398b25be71d28af0593f039e86d73c7e4bc9385e4f7051553"
         }
       ]
     },
@@ -2380,6 +2709,20 @@
           ],
           "reason": "Output ID 20 correctly provides the quantity for Item 2.",
           "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "44e6047959501d998b99085931263e555eaff6462efbfb0c4f0027a1a9722265",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 10,
+              "key": "ITEMS.Qty",
+              "value": "5,00"
+            }
+          ],
+          "reason": "Output ID 10 is already assigned to Item 1 Qty; no other candidate.",
+          "request_id": "32cbe3229c991020676899b692e10bca36d5eda6a5cac1e64e9080e680e2e6eb"
         }
       ]
     },
@@ -2557,6 +2900,20 @@
           ],
           "reason": "Output ID 21 correctly provides the unit of measure for Item 2.",
           "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "44e6047959501d998b99085931263e555eaff6462efbfb0c4f0027a1a9722265",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 11,
+              "key": "ITEMS.UM",
+              "value": "each"
+            }
+          ],
+          "reason": "Output ID 11 is already assigned to Item 1 UM; no other candidate.",
+          "request_id": "32cbe3229c991020676899b692e10bca36d5eda6a5cac1e64e9080e680e2e6eb"
         }
       ]
     },
@@ -3009,6 +3366,20 @@
           ],
           "reason": "Output ID 24 correctly provides the VAT percentage for Item 2.",
           "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "44e6047959501d998b99085931263e555eaff6462efbfb0c4f0027a1a9722265",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 14,
+              "key": "ITEMS.VAT [%]",
+              "value": "10%"
+            }
+          ],
+          "reason": "Output ID 14 is already assigned to Item 1 VAT %; no other candidate.",
+          "request_id": "32cbe3229c991020676899b692e10bca36d5eda6a5cac1e64e9080e680e2e6eb"
         }
       ]
     },
@@ -3494,6 +3865,20 @@
           ],
           "reason": "Output ID 29 correctly provides the unit of measure for Item 3.",
           "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "44e6047959501d998b99085931263e555eaff6462efbfb0c4f0027a1a9722265",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 11,
+              "key": "ITEMS.UM",
+              "value": "each"
+            }
+          ],
+          "reason": "Output ID 11 is already assigned to Item 1 UM; no other candidate.",
+          "request_id": "32cbe3229c991020676899b692e10bca36d5eda6a5cac1e64e9080e680e2e6eb"
         }
       ]
     },
@@ -3812,6 +4197,20 @@
           ],
           "reason": "Output ID 32 correctly provides the VAT percentage for Item 3.",
           "request_id": "469fe9c896594008a33603c44490e384bae2365ff6d1263fb08678cafdd7921a"
+        },
+        {
+          "engine": "qwen3_vl",
+          "output": "44e6047959501d998b99085931263e555eaff6462efbfb0c4f0027a1a9722265",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 14,
+              "key": "ITEMS.VAT [%]",
+              "value": "10%"
+            }
+          ],
+          "reason": "Output ID 14 is already assigned to Item 1 VAT %; no other candidate.",
+          "request_id": "32cbe3229c991020676899b692e10bca36d5eda6a5cac1e64e9080e680e2e6eb"
         }
       ]
     },
@@ -4587,6 +4986,34 @@
           ],
           "reason": "Output key contains reference key and value; it is a direct match.",
           "request_id": "26b601b877d0801a2d077ef6a7c3d503057ebc585f0c291333ffd6cca804a0b0"
+        },
+        {
+          "engine": "deepseek_ocr",
+          "output": "c463efcd142cedbe9cba90cd5b3c0b3a5fb41136c60c5e6a539fded767e626e1",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "name",
+              "value": "Invoice no: 25698672"
+            }
+          ],
+          "reason": "The output value contains the complete and correct invoice number.",
+          "request_id": "af4a92118bcb718b90bcdd68ce100ccaf2a5b63d69b27ef9c9f20f2dc1731bb8"
+        },
+        {
+          "engine": "chandra_ocr_2",
+          "output": "b0e76939f34f90b3351a4fe29c69720a79baa520541a9b0405e1e8f754ea5580",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 2,
+              "key": "text",
+              "value": "Invoice no: 25698672"
+            }
+          ],
+          "reason": "Output ID 2 contains the complete invoice number value within its text.",
+          "request_id": "d9001116a69e82d398b25be71d28af0593f039e86d73c7e4bc9385e4f7051553"
         }
       ]
     },

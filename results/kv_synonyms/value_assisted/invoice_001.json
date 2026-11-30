@@ -141,6 +141,72 @@
           ],
           "reason": "Combined seller name and address correctly represent the complete seller information.",
           "request_id": "63f487d33ca1ce3d9da72f79b1689e1f2bf3e8ed208e6ed04a011a8eeb01fe25"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "f749c125a1ee9cedc8a8ec930e1413af7122e0f76af31f5d1ff70f4b01e6d9e6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "Seller:",
+              "value": "Trujillo-Hunt\n430 Mark Ferry Suite 495\nMaxside, DC 65686\n\nTax Id: 992-71-8540\nIBAN: GB73HCPH34959888432899"
+            }
+          ],
+          "reason": "Key 'Seller:' correctly identifies the field; value contains the complete address.",
+          "request_id": "f800e7ef442f7bc2130454a20dc74de848c2689546d981fc8b4ca58b2da2fb14"
+        },
+        {
+          "engine": "deepseek_ocr_2",
+          "output": "55656dc19d9d0b2a5d91c310614a0d9d3a2226483708d0af1dcc27b74a72d1fe",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "Seller.Trujillo-Hunt.Lee and Sons",
+              "value": "430 Mark Ferry Suite 495"
+            },
+            {
+              "output_id": 4,
+              "key": "Seller.Trujillo-Hunt.8552 Karen Islands",
+              "value": "Maxside, DC 65686"
+            }
+          ],
+          "reason": "Seller name is missing from the extracted values; address is incomplete.",
+          "request_id": "7a3b4cb98af3a1ece857e3d7073c44305f8fd575f6879c3617116195c7a9ddad"
+        },
+        {
+          "engine": "deepseek_ocr",
+          "output": "586aa13e2d71fd894fb5736e18a95fef873a4f6882cfc5d13607e1fb039429a4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 2,
+              "key": "data[0].name",
+              "value": "Trujillo-Hunt"
+            },
+            {
+              "output_id": 3,
+              "key": "data[0].description",
+              "value": "430 Mark Ferry Suite 495 Maxside, DC 65686"
+            }
+          ],
+          "reason": "Combines seller name and address from corresponding data fields.",
+          "request_id": "f3bfae846dc6bfd18e50ed59732ecf2148159f647c199bfba3676821d713d44b"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "b0a34d639b3150e29bc7626fbdddb1fdbc4d468edc4052ff309024947b8f90ce",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 3,
+              "key": "seller",
+              "value": "Trujillo-Hunt"
+            }
+          ],
+          "reason": "The output value is only a fragment of the complete expected seller address.",
+          "request_id": "8615957bf5abe40cf7d8f783ed7b93b7798720a81136108f909e341dc28e04af"
         }
       ]
     },
@@ -186,6 +252,48 @@
           ],
           "reason": "Output contains the complete and correct seller tax ID.",
           "request_id": "5705bbbb7d5e5699d7610792d867ff812f89a5a49371893aa5980c015f8b8af1"
+        },
+        {
+          "engine": "deepseek_ocr_2",
+          "output": "55656dc19d9d0b2a5d91c310614a0d9d3a2226483708d0af1dcc27b74a72d1fe",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "Seller.Trujillo-Hunt.East Roger, ID 40416",
+              "value": "Tax Id: 992-71-8540"
+            }
+          ],
+          "reason": "Value contains the complete seller tax ID.",
+          "request_id": "7a3b4cb98af3a1ece857e3d7073c44305f8fd575f6879c3617116195c7a9ddad"
+        },
+        {
+          "engine": "deepseek_ocr",
+          "output": "586aa13e2d71fd894fb5736e18a95fef873a4f6882cfc5d13607e1fb039429a4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 11,
+              "key": "data[1].name",
+              "value": "Tax Id: 992-71-8540 IBAN: GB73HCPH34959888432899"
+            }
+          ],
+          "reason": "Contains the complete Tax ID for the seller within its value.",
+          "request_id": "f3bfae846dc6bfd18e50ed59732ecf2148159f647c199bfba3676821d713d44b"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "b0a34d639b3150e29bc7626fbdddb1fdbc4d468edc4052ff309024947b8f90ce",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "tax_id",
+              "value": "992-71-8540"
+            }
+          ],
+          "reason": "Output ID 6 provides the complete and correct seller tax ID.",
+          "request_id": "8615957bf5abe40cf7d8f783ed7b93b7798720a81136108f909e341dc28e04af"
         }
       ]
     },
@@ -196,6 +304,11 @@
           "key": "IBAN",
           "value": "GB73HCPH34959888432899",
           "request_id": "1087a6ca15383e6fe7761869c069748900e8d9f2e2e81ad99b4795924f8a9bff"
+        },
+        {
+          "key": "iban",
+          "value": "GB73HCPH34959888432899",
+          "request_id": "8615957bf5abe40cf7d8f783ed7b93b7798720a81136108f909e341dc28e04af"
         }
       ],
       "pairs": [
@@ -219,6 +332,111 @@
           ],
           "reason": "Output contains the complete and correct seller IBAN.",
           "request_id": "5705bbbb7d5e5699d7610792d867ff812f89a5a49371893aa5980c015f8b8af1"
+        },
+        {
+          "engine": "deepseek_ocr_2",
+          "output": "55656dc19d9d0b2a5d91c310614a0d9d3a2226483708d0af1dcc27b74a72d1fe",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "Seller.Trujillo-Hunt.Tax Id: 929-86-0601",
+              "value": "IBAN: GB73HCPH34959888432899"
+            }
+          ],
+          "reason": "Value contains the complete seller IBAN.",
+          "request_id": "7a3b4cb98af3a1ece857e3d7073c44305f8fd575f6879c3617116195c7a9ddad"
+        },
+        {
+          "engine": "deepseek_ocr",
+          "output": "586aa13e2d71fd894fb5736e18a95fef873a4f6882cfc5d13607e1fb039429a4",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 11,
+              "key": "data[1].name",
+              "value": "Tax Id: 992-71-8540 IBAN: GB73HCPH34959888432899"
+            },
+            {
+              "output_id": 29,
+              "key": "data[3].name",
+              "value": "Tax Id: 992-71-8540 IBAN: GB73HCPH34959888432899"
+            },
+            {
+              "output_id": 47,
+              "key": "data[5].name",
+              "value": "Tax Id: 992-71-8540 IBAN: GB73HCPH34959888432899"
+            },
+            {
+              "output_id": 65,
+              "key": "data[7].name",
+              "value": "Tax Id: 992-71-8540 IBAN: GB73HCPH34959888432899"
+            },
+            {
+              "output_id": 83,
+              "key": "data[9].name",
+              "value": "Tax Id: 992-71-8540 IBAN: GB73HCPH34959888432899"
+            },
+            {
+              "output_id": 101,
+              "key": "data[11].name",
+              "value": "Tax Id: 992-71-8540 IBAN: GB73HCPH34959888432899"
+            },
+            {
+              "output_id": 119,
+              "key": "data[13].name",
+              "value": "Tax Id: 992-71-8540 IBAN: GB73HCPH34959888432899"
+            },
+            {
+              "output_id": 137,
+              "key": "data[15].name",
+              "value": "Tax Id: 992-71-8540 IBAN: GB73HCPH34959888432899"
+            },
+            {
+              "output_id": 155,
+              "key": "data[17].name",
+              "value": "Tax Id: 992-71-8540 IBAN: GB73HCPH34959888432899"
+            },
+            {
+              "output_id": 173,
+              "key": "data[19].name",
+              "value": "Tax Id: 992-71-8540 IBAN: GB73HCPH34959888432899"
+            },
+            {
+              "output_id": 191,
+              "key": "data[21].name",
+              "value": "Tax Id: 992-71-8540 IBAN: GB73HCPH34959888432899"
+            },
+            {
+              "output_id": 209,
+              "key": "data[23].name",
+              "value": "Tax Id: 992-71-8540 IBAN: GB73HCPH34959888432899"
+            }
+          ],
+          "reason": "Contains the complete IBAN for the seller within its value.",
+          "request_id": "f3bfae846dc6bfd18e50ed59732ecf2148159f647c199bfba3676821d713d44b",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 11,
+              "key": "data[1].name",
+              "value": "Tax Id: 992-71-8540 IBAN: GB73HCPH34959888432899"
+            }
+          ]
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "b0a34d639b3150e29bc7626fbdddb1fdbc4d468edc4052ff309024947b8f90ce",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 7,
+              "key": "iban",
+              "value": "GB73HCPH34959888432899"
+            }
+          ],
+          "reason": "Output ID 7 provides the complete and correct seller IBAN.",
+          "request_id": "8615957bf5abe40cf7d8f783ed7b93b7798720a81136108f909e341dc28e04af"
         }
       ]
     },
@@ -361,6 +579,34 @@
           ],
           "reason": "Combined client name and address correctly represent the complete client information.",
           "request_id": "63f487d33ca1ce3d9da72f79b1689e1f2bf3e8ed208e6ed04a011a8eeb01fe25"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "f749c125a1ee9cedc8a8ec930e1413af7122e0f76af31f5d1ff70f4b01e6d9e6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "Client:",
+              "value": "Lee and Sons\n8552 Karen Islands\nEast Roger, ID 40416\n\nTax Id: 929-86-0601"
+            }
+          ],
+          "reason": "Key 'Client:' correctly identifies the field; value contains the complete address.",
+          "request_id": "f800e7ef442f7bc2130454a20dc74de848c2689546d981fc8b4ca58b2da2fb14"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "b0a34d639b3150e29bc7626fbdddb1fdbc4d468edc4052ff309024947b8f90ce",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "client",
+              "value": "Lee and Sons"
+            }
+          ],
+          "reason": "The output value is only a fragment of the complete expected client address.",
+          "request_id": "8615957bf5abe40cf7d8f783ed7b93b7798720a81136108f909e341dc28e04af"
         }
       ]
     },
@@ -420,6 +666,20 @@
           ],
           "reason": "Key and value match 'Client — Tax Id' exactly; not assigned elsewhere.",
           "request_id": "cd0383e67479fac0ad11c89d395487b880f93ebc7a07714ef5af9a2f71af1ee9"
+        },
+        {
+          "engine": "glm_ocr",
+          "output": "b0a34d639b3150e29bc7626fbdddb1fdbc4d468edc4052ff309024947b8f90ce",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "tax_id",
+              "value": "929-86-0601"
+            }
+          ],
+          "reason": "Output ID 5 provides the complete and correct client tax ID.",
+          "request_id": "8615957bf5abe40cf7d8f783ed7b93b7798720a81136108f909e341dc28e04af"
         }
       ]
     },
@@ -502,6 +762,34 @@
           ],
           "reason": "Output ID 10 correctly provides the item number for Item 1.",
           "request_id": "63f487d33ca1ce3d9da72f79b1689e1f2bf3e8ed208e6ed04a011a8eeb01fe25"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "f749c125a1ee9cedc8a8ec930e1413af7122e0f76af31f5d1ff70f4b01e6d9e6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr><tr><td>1.</td><td>Care & Repair of Furniture</td><td>2,00</td><td>each</td><td>4,25</td><td>8,50</td><td>10%</td><td>9,35</td></tr></table>"
+            }
+          ],
+          "reason": "Value '1.' from the table matches the item number.",
+          "request_id": "f800e7ef442f7bc2130454a20dc74de848c2689546d981fc8b4ca58b2da2fb14"
+        },
+        {
+          "engine": "deepseek_ocr",
+          "output": "586aa13e2d71fd894fb5736e18a95fef873a4f6882cfc5d13607e1fb039429a4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "data[0].id",
+              "value": "1"
+            }
+          ],
+          "reason": "Matches item number 1 from the first data entry.",
+          "request_id": "f3bfae846dc6bfd18e50ed59732ecf2148159f647c199bfba3676821d713d44b"
         }
       ],
       "synonyms": [
@@ -859,6 +1147,56 @@
           ],
           "reason": "Output ID 11 correctly provides the description for Item 1.",
           "request_id": "63f487d33ca1ce3d9da72f79b1689e1f2bf3e8ed208e6ed04a011a8eeb01fe25"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "f749c125a1ee9cedc8a8ec930e1413af7122e0f76af31f5d1ff70f4b01e6d9e6",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr><tr><td>1.</td><td>Care & Repair of Furniture</td><td>2,00</td><td>each</td><td>4,25</td><td>8,50</td><td>10%</td><td>9,35</td></tr></table>"
+            }
+          ],
+          "reason": "Value 'Care & Repair of Furniture' from the table matches description.",
+          "request_id": "f800e7ef442f7bc2130454a20dc74de848c2689546d981fc8b4ca58b2da2fb14",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr><tr><td>1.</td><td>Care & Repair of Furniture</td><td>2,00</td><td>each</td><td>4,25</td><td>8,50</td><td>10%</td><td>9,35</td></tr></table>"
+            }
+          ]
+        },
+        {
+          "engine": "deepseek_ocr_2",
+          "output": "55656dc19d9d0b2a5d91c310614a0d9d3a2226483708d0af1dcc27b74a72d1fe",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 11,
+              "key": "ITEM.1.",
+              "value": "Care & Repair of Furniture"
+            }
+          ],
+          "reason": "Value matches the item description exactly.",
+          "request_id": "7a3b4cb98af3a1ece857e3d7073c44305f8fd575f6879c3617116195c7a9ddad"
+        },
+        {
+          "engine": "deepseek_ocr",
+          "output": "586aa13e2d71fd894fb5736e18a95fef873a4f6882cfc5d13607e1fb039429a4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 12,
+              "key": "data[1].description",
+              "value": "Care & Repair of Furniture"
+            }
+          ],
+          "reason": "Matches the description for item 1.",
+          "request_id": "f3bfae846dc6bfd18e50ed59732ecf2148159f647c199bfba3676821d713d44b"
         }
       ],
       "synonyms": [
@@ -1216,6 +1554,42 @@
           ],
           "reason": "Output ID 12 correctly provides the quantity for Item 1.",
           "request_id": "63f487d33ca1ce3d9da72f79b1689e1f2bf3e8ed208e6ed04a011a8eeb01fe25"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "f749c125a1ee9cedc8a8ec930e1413af7122e0f76af31f5d1ff70f4b01e6d9e6",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr><tr><td>1.</td><td>Care & Repair of Furniture</td><td>2,00</td><td>each</td><td>4,25</td><td>8,50</td><td>10%</td><td>9,35</td></tr></table>"
+            }
+          ],
+          "reason": "Value '2,00' from the table matches the item quantity.",
+          "request_id": "f800e7ef442f7bc2130454a20dc74de848c2689546d981fc8b4ca58b2da2fb14",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr><tr><td>1.</td><td>Care & Repair of Furniture</td><td>2,00</td><td>each</td><td>4,25</td><td>8,50</td><td>10%</td><td>9,35</td></tr></table>"
+            }
+          ]
+        },
+        {
+          "engine": "deepseek_ocr",
+          "output": "586aa13e2d71fd894fb5736e18a95fef873a4f6882cfc5d13607e1fb039429a4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 4,
+              "key": "data[0].qty",
+              "value": "2"
+            }
+          ],
+          "reason": "Matches the quantity for item 1. Value is '2' which is '2,00'.",
+          "request_id": "f3bfae846dc6bfd18e50ed59732ecf2148159f647c199bfba3676821d713d44b"
         }
       ],
       "synonyms": [
@@ -1587,6 +1961,42 @@
           ],
           "reason": "Output ID 13 correctly provides the unit of measure for Item 1.",
           "request_id": "63f487d33ca1ce3d9da72f79b1689e1f2bf3e8ed208e6ed04a011a8eeb01fe25"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "f749c125a1ee9cedc8a8ec930e1413af7122e0f76af31f5d1ff70f4b01e6d9e6",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr><tr><td>1.</td><td>Care & Repair of Furniture</td><td>2,00</td><td>each</td><td>4,25</td><td>8,50</td><td>10%</td><td>9,35</td></tr></table>"
+            }
+          ],
+          "reason": "Value 'each' from the table matches the unit of measure.",
+          "request_id": "f800e7ef442f7bc2130454a20dc74de848c2689546d981fc8b4ca58b2da2fb14",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr><tr><td>1.</td><td>Care & Repair of Furniture</td><td>2,00</td><td>each</td><td>4,25</td><td>8,50</td><td>10%</td><td>9,35</td></tr></table>"
+            }
+          ]
+        },
+        {
+          "engine": "deepseek_ocr_2",
+          "output": "55656dc19d9d0b2a5d91c310614a0d9d3a2226483708d0af1dcc27b74a72d1fe",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 12,
+              "key": "ITEM.2,00",
+              "value": "each"
+            }
+          ],
+          "reason": "Value matches the item unit of measure exactly.",
+          "request_id": "7a3b4cb98af3a1ece857e3d7073c44305f8fd575f6879c3617116195c7a9ddad"
         }
       ],
       "synonyms": [
@@ -1930,6 +2340,42 @@
           ],
           "reason": "Output ID 14 correctly provides the net price for Item 1.",
           "request_id": "63f487d33ca1ce3d9da72f79b1689e1f2bf3e8ed208e6ed04a011a8eeb01fe25"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "f749c125a1ee9cedc8a8ec930e1413af7122e0f76af31f5d1ff70f4b01e6d9e6",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr><tr><td>1.</td><td>Care & Repair of Furniture</td><td>2,00</td><td>each</td><td>4,25</td><td>8,50</td><td>10%</td><td>9,35</td></tr></table>"
+            }
+          ],
+          "reason": "Value '4,25' from the table matches the item net price.",
+          "request_id": "f800e7ef442f7bc2130454a20dc74de848c2689546d981fc8b4ca58b2da2fb14",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr><tr><td>1.</td><td>Care & Repair of Furniture</td><td>2,00</td><td>each</td><td>4,25</td><td>8,50</td><td>10%</td><td>9,35</td></tr></table>"
+            }
+          ]
+        },
+        {
+          "engine": "deepseek_ocr",
+          "output": "586aa13e2d71fd894fb5736e18a95fef873a4f6882cfc5d13607e1fb039429a4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "data[0].net price",
+              "value": "4.25"
+            }
+          ],
+          "reason": "Matches the net price for item 1. Value is '4.25' which is '4,25'.",
+          "request_id": "f3bfae846dc6bfd18e50ed59732ecf2148159f647c199bfba3676821d713d44b"
         }
       ],
       "synonyms": [
@@ -2398,6 +2844,61 @@
           ],
           "reason": "Output ID 15 correctly provides the net worth for Item 1.",
           "request_id": "63f487d33ca1ce3d9da72f79b1689e1f2bf3e8ed208e6ed04a011a8eeb01fe25"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "f749c125a1ee9cedc8a8ec930e1413af7122e0f76af31f5d1ff70f4b01e6d9e6",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr><tr><td>1.</td><td>Care & Repair of Furniture</td><td>2,00</td><td>each</td><td>4,25</td><td>8,50</td><td>10%</td><td>9,35</td></tr></table>"
+            },
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr><tr><td>10%</td><td>8,50</td><td>0,85</td><td>9,35</td></tr><tr><td>Total</td><td>$ 8,50</td><td>$ 0,85</td><td>$ 9,35</td></tr></table>"
+            }
+          ],
+          "reason": "Value '8,50' from the table matches the item net worth.",
+          "request_id": "f800e7ef442f7bc2130454a20dc74de848c2689546d981fc8b4ca58b2da2fb14",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr><tr><td>1.</td><td>Care & Repair of Furniture</td><td>2,00</td><td>each</td><td>4,25</td><td>8,50</td><td>10%</td><td>9,35</td></tr></table>"
+            }
+          ]
+        },
+        {
+          "engine": "deepseek_ocr_2",
+          "output": "55656dc19d9d0b2a5d91c310614a0d9d3a2226483708d0af1dcc27b74a72d1fe",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 13,
+              "key": "ITEM.4,25",
+              "value": "8,50"
+            }
+          ],
+          "reason": "Value matches the item net worth exactly.",
+          "request_id": "7a3b4cb98af3a1ece857e3d7073c44305f8fd575f6879c3617116195c7a9ddad"
+        },
+        {
+          "engine": "deepseek_ocr",
+          "output": "586aa13e2d71fd894fb5736e18a95fef873a4f6882cfc5d13607e1fb039429a4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 7,
+              "key": "data[0].net worth",
+              "value": "8.5"
+            }
+          ],
+          "reason": "Matches the net worth for item 1. Value is '8.5' which is '8,50'.",
+          "request_id": "f3bfae846dc6bfd18e50ed59732ecf2148159f647c199bfba3676821d713d44b"
         }
       ]
     },
@@ -2845,6 +3346,47 @@
           ],
           "reason": "Output ID 16 correctly provides the VAT percentage for Item 1.",
           "request_id": "63f487d33ca1ce3d9da72f79b1689e1f2bf3e8ed208e6ed04a011a8eeb01fe25"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "f749c125a1ee9cedc8a8ec930e1413af7122e0f76af31f5d1ff70f4b01e6d9e6",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr><tr><td>1.</td><td>Care & Repair of Furniture</td><td>2,00</td><td>each</td><td>4,25</td><td>8,50</td><td>10%</td><td>9,35</td></tr></table>"
+            },
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr><tr><td>10%</td><td>8,50</td><td>0,85</td><td>9,35</td></tr><tr><td>Total</td><td>$ 8,50</td><td>$ 0,85</td><td>$ 9,35</td></tr></table>"
+            }
+          ],
+          "reason": "Value '10%' from the table matches the item VAT percentage.",
+          "request_id": "f800e7ef442f7bc2130454a20dc74de848c2689546d981fc8b4ca58b2da2fb14",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr><tr><td>1.</td><td>Care & Repair of Furniture</td><td>2,00</td><td>each</td><td>4,25</td><td>8,50</td><td>10%</td><td>9,35</td></tr></table>"
+            }
+          ]
+        },
+        {
+          "engine": "deepseek_ocr",
+          "output": "586aa13e2d71fd894fb5736e18a95fef873a4f6882cfc5d13607e1fb039429a4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 8,
+              "key": "data[0].vat",
+              "value": "10"
+            }
+          ],
+          "reason": "Matches the VAT percentage for item 1. Value is '10' which is '10%'.",
+          "request_id": "f3bfae846dc6bfd18e50ed59732ecf2148159f647c199bfba3676821d713d44b"
         }
       ]
     },
@@ -3306,6 +3848,61 @@
           ],
           "reason": "Output ID 17 correctly provides the gross worth for Item 1.",
           "request_id": "63f487d33ca1ce3d9da72f79b1689e1f2bf3e8ed208e6ed04a011a8eeb01fe25"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "f749c125a1ee9cedc8a8ec930e1413af7122e0f76af31f5d1ff70f4b01e6d9e6",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr><tr><td>1.</td><td>Care & Repair of Furniture</td><td>2,00</td><td>each</td><td>4,25</td><td>8,50</td><td>10%</td><td>9,35</td></tr></table>"
+            },
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr><tr><td>10%</td><td>8,50</td><td>0,85</td><td>9,35</td></tr><tr><td>Total</td><td>$ 8,50</td><td>$ 0,85</td><td>$ 9,35</td></tr></table>"
+            }
+          ],
+          "reason": "Value '9,35' from the table matches the item gross worth.",
+          "request_id": "f800e7ef442f7bc2130454a20dc74de848c2689546d981fc8b4ca58b2da2fb14",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr><tr><td>1.</td><td>Care & Repair of Furniture</td><td>2,00</td><td>each</td><td>4,25</td><td>8,50</td><td>10%</td><td>9,35</td></tr></table>"
+            }
+          ]
+        },
+        {
+          "engine": "deepseek_ocr_2",
+          "output": "55656dc19d9d0b2a5d91c310614a0d9d3a2226483708d0af1dcc27b74a72d1fe",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 14,
+              "key": "ITEM.10%",
+              "value": "9,35"
+            }
+          ],
+          "reason": "Value matches the item gross worth exactly.",
+          "request_id": "7a3b4cb98af3a1ece857e3d7073c44305f8fd575f6879c3617116195c7a9ddad"
+        },
+        {
+          "engine": "deepseek_ocr",
+          "output": "586aa13e2d71fd894fb5736e18a95fef873a4f6882cfc5d13607e1fb039429a4",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 9,
+              "key": "data[0].gross worth",
+              "value": "9.35"
+            }
+          ],
+          "reason": "Matches the gross worth for item 1. Value is '9.35' which is '9,35'.",
+          "request_id": "f3bfae846dc6bfd18e50ed59732ecf2148159f647c199bfba3676821d713d44b"
         }
       ]
     },
@@ -3717,6 +4314,157 @@
           ],
           "reason": "Output ID 18 correctly provides the summary VAT percentage.",
           "request_id": "63f487d33ca1ce3d9da72f79b1689e1f2bf3e8ed208e6ed04a011a8eeb01fe25"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "f749c125a1ee9cedc8a8ec930e1413af7122e0f76af31f5d1ff70f4b01e6d9e6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr><tr><td>10%</td><td>8,50</td><td>0,85</td><td>9,35</td></tr><tr><td>Total</td><td>$ 8,50</td><td>$ 0,85</td><td>$ 9,35</td></tr></table>"
+            }
+          ],
+          "reason": "Value '10%' from the summary table matches the VAT percentage.",
+          "request_id": "f800e7ef442f7bc2130454a20dc74de848c2689546d981fc8b4ca58b2da2fb14"
+        },
+        {
+          "engine": "deepseek_ocr",
+          "output": "586aa13e2d71fd894fb5736e18a95fef873a4f6882cfc5d13607e1fb039429a4",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 8,
+              "key": "data[0].vat",
+              "value": "10"
+            },
+            {
+              "output_id": 17,
+              "key": "data[1].vat",
+              "value": "10"
+            },
+            {
+              "output_id": 26,
+              "key": "data[2].vat",
+              "value": "10"
+            },
+            {
+              "output_id": 35,
+              "key": "data[3].vat",
+              "value": "10"
+            },
+            {
+              "output_id": 44,
+              "key": "data[4].vat",
+              "value": "10"
+            },
+            {
+              "output_id": 53,
+              "key": "data[5].vat",
+              "value": "10"
+            },
+            {
+              "output_id": 62,
+              "key": "data[6].vat",
+              "value": "10"
+            },
+            {
+              "output_id": 71,
+              "key": "data[7].vat",
+              "value": "10"
+            },
+            {
+              "output_id": 80,
+              "key": "data[8].vat",
+              "value": "10"
+            },
+            {
+              "output_id": 82,
+              "key": "data[9].id",
+              "value": "10"
+            },
+            {
+              "output_id": 89,
+              "key": "data[9].vat",
+              "value": "10"
+            },
+            {
+              "output_id": 98,
+              "key": "data[10].vat",
+              "value": "10"
+            },
+            {
+              "output_id": 107,
+              "key": "data[11].vat",
+              "value": "10"
+            },
+            {
+              "output_id": 116,
+              "key": "data[12].vat",
+              "value": "10"
+            },
+            {
+              "output_id": 125,
+              "key": "data[13].vat",
+              "value": "10"
+            },
+            {
+              "output_id": 134,
+              "key": "data[14].vat",
+              "value": "10"
+            },
+            {
+              "output_id": 143,
+              "key": "data[15].vat",
+              "value": "10"
+            },
+            {
+              "output_id": 152,
+              "key": "data[16].vat",
+              "value": "10"
+            },
+            {
+              "output_id": 161,
+              "key": "data[17].vat",
+              "value": "10"
+            },
+            {
+              "output_id": 170,
+              "key": "data[18].vat",
+              "value": "10"
+            },
+            {
+              "output_id": 179,
+              "key": "data[19].vat",
+              "value": "10"
+            },
+            {
+              "output_id": 188,
+              "key": "data[20].vat",
+              "value": "10"
+            },
+            {
+              "output_id": 197,
+              "key": "data[21].vat",
+              "value": "10"
+            },
+            {
+              "output_id": 206,
+              "key": "data[22].vat",
+              "value": "10"
+            }
+          ],
+          "reason": "Matches the VAT percentage for the summary. Value is '10' which is '10%'.",
+          "request_id": "f3bfae846dc6bfd18e50ed59732ecf2148159f647c199bfba3676821d713d44b",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 8,
+              "key": "data[0].vat",
+              "value": "10"
+            }
+          ]
         }
       ]
     },
@@ -4154,6 +4902,179 @@
           ],
           "reason": "Output ID 19 correctly provides the summary net worth.",
           "request_id": "63f487d33ca1ce3d9da72f79b1689e1f2bf3e8ed208e6ed04a011a8eeb01fe25"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "f749c125a1ee9cedc8a8ec930e1413af7122e0f76af31f5d1ff70f4b01e6d9e6",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr><tr><td>1.</td><td>Care & Repair of Furniture</td><td>2,00</td><td>each</td><td>4,25</td><td>8,50</td><td>10%</td><td>9,35</td></tr></table>"
+            },
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr><tr><td>10%</td><td>8,50</td><td>0,85</td><td>9,35</td></tr><tr><td>Total</td><td>$ 8,50</td><td>$ 0,85</td><td>$ 9,35</td></tr></table>"
+            }
+          ],
+          "reason": "Value '8,50' from the summary table matches the net worth.",
+          "request_id": "f800e7ef442f7bc2130454a20dc74de848c2689546d981fc8b4ca58b2da2fb14",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr><tr><td>10%</td><td>8,50</td><td>0,85</td><td>9,35</td></tr><tr><td>Total</td><td>$ 8,50</td><td>$ 0,85</td><td>$ 9,35</td></tr></table>"
+            }
+          ]
+        },
+        {
+          "engine": "deepseek_ocr_2",
+          "output": "55656dc19d9d0b2a5d91c310614a0d9d3a2226483708d0af1dcc27b74a72d1fe",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 13,
+              "key": "ITEM.4,25",
+              "value": "8,50"
+            }
+          ],
+          "reason": "Ambiguous value; cannot confirm summary net worth without currency.",
+          "request_id": "7a3b4cb98af3a1ece857e3d7073c44305f8fd575f6879c3617116195c7a9ddad"
+        },
+        {
+          "engine": "deepseek_ocr",
+          "output": "586aa13e2d71fd894fb5736e18a95fef873a4f6882cfc5d13607e1fb039429a4",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 7,
+              "key": "data[0].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 16,
+              "key": "data[1].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 25,
+              "key": "data[2].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 34,
+              "key": "data[3].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 43,
+              "key": "data[4].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 52,
+              "key": "data[5].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 61,
+              "key": "data[6].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 70,
+              "key": "data[7].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 79,
+              "key": "data[8].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 88,
+              "key": "data[9].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 97,
+              "key": "data[10].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 106,
+              "key": "data[11].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 115,
+              "key": "data[12].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 124,
+              "key": "data[13].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 133,
+              "key": "data[14].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 142,
+              "key": "data[15].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 151,
+              "key": "data[16].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 160,
+              "key": "data[17].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 169,
+              "key": "data[18].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 178,
+              "key": "data[19].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 187,
+              "key": "data[20].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 196,
+              "key": "data[21].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 205,
+              "key": "data[22].net worth",
+              "value": "8.5"
+            }
+          ],
+          "reason": "Matches the net worth for the summary. Value is '8.5' which is '8,50'.",
+          "request_id": "f3bfae846dc6bfd18e50ed59732ecf2148159f647c199bfba3676821d713d44b",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 7,
+              "key": "data[0].net worth",
+              "value": "8.5"
+            }
+          ]
         }
       ]
     },
@@ -4238,6 +5159,28 @@
           ],
           "reason": "Output ID 20 correctly provides the summary VAT amount.",
           "request_id": "63f487d33ca1ce3d9da72f79b1689e1f2bf3e8ed208e6ed04a011a8eeb01fe25"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "f749c125a1ee9cedc8a8ec930e1413af7122e0f76af31f5d1ff70f4b01e6d9e6",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr><tr><td>10%</td><td>8,50</td><td>0,85</td><td>9,35</td></tr><tr><td>Total</td><td>$ 8,50</td><td>$ 0,85</td><td>$ 9,35</td></tr></table>"
+            }
+          ],
+          "reason": "Value '0,85' from the summary table matches the VAT amount.",
+          "request_id": "f800e7ef442f7bc2130454a20dc74de848c2689546d981fc8b4ca58b2da2fb14",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr><tr><td>10%</td><td>8,50</td><td>0,85</td><td>9,35</td></tr><tr><td>Total</td><td>$ 8,50</td><td>$ 0,85</td><td>$ 9,35</td></tr></table>"
+            }
+          ]
         }
       ]
     },
@@ -4661,6 +5604,179 @@
           ],
           "reason": "Output ID 21 correctly provides the summary gross worth.",
           "request_id": "63f487d33ca1ce3d9da72f79b1689e1f2bf3e8ed208e6ed04a011a8eeb01fe25"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "f749c125a1ee9cedc8a8ec930e1413af7122e0f76af31f5d1ff70f4b01e6d9e6",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr><tr><td>1.</td><td>Care & Repair of Furniture</td><td>2,00</td><td>each</td><td>4,25</td><td>8,50</td><td>10%</td><td>9,35</td></tr></table>"
+            },
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr><tr><td>10%</td><td>8,50</td><td>0,85</td><td>9,35</td></tr><tr><td>Total</td><td>$ 8,50</td><td>$ 0,85</td><td>$ 9,35</td></tr></table>"
+            }
+          ],
+          "reason": "Value '9,35' from the summary table matches the gross worth.",
+          "request_id": "f800e7ef442f7bc2130454a20dc74de848c2689546d981fc8b4ca58b2da2fb14",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr><tr><td>10%</td><td>8,50</td><td>0,85</td><td>9,35</td></tr><tr><td>Total</td><td>$ 8,50</td><td>$ 0,85</td><td>$ 9,35</td></tr></table>"
+            }
+          ]
+        },
+        {
+          "engine": "deepseek_ocr_2",
+          "output": "55656dc19d9d0b2a5d91c310614a0d9d3a2226483708d0af1dcc27b74a72d1fe",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 14,
+              "key": "ITEM.10%",
+              "value": "9,35"
+            }
+          ],
+          "reason": "Ambiguous value; cannot confirm summary gross worth without currency.",
+          "request_id": "7a3b4cb98af3a1ece857e3d7073c44305f8fd575f6879c3617116195c7a9ddad"
+        },
+        {
+          "engine": "deepseek_ocr",
+          "output": "586aa13e2d71fd894fb5736e18a95fef873a4f6882cfc5d13607e1fb039429a4",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 9,
+              "key": "data[0].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 18,
+              "key": "data[1].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 27,
+              "key": "data[2].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 36,
+              "key": "data[3].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 45,
+              "key": "data[4].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 54,
+              "key": "data[5].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 63,
+              "key": "data[6].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 72,
+              "key": "data[7].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 81,
+              "key": "data[8].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 90,
+              "key": "data[9].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 99,
+              "key": "data[10].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 108,
+              "key": "data[11].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 117,
+              "key": "data[12].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 126,
+              "key": "data[13].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 135,
+              "key": "data[14].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 144,
+              "key": "data[15].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 153,
+              "key": "data[16].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 162,
+              "key": "data[17].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 171,
+              "key": "data[18].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 180,
+              "key": "data[19].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 189,
+              "key": "data[20].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 198,
+              "key": "data[21].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 207,
+              "key": "data[22].gross worth",
+              "value": "9.35"
+            }
+          ],
+          "reason": "Matches the gross worth for the summary. Value is '9.35' which is '9,35'.",
+          "request_id": "f3bfae846dc6bfd18e50ed59732ecf2148159f647c199bfba3676821d713d44b",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 9,
+              "key": "data[0].gross worth",
+              "value": "9.35"
+            }
+          ]
         }
       ]
     },
@@ -5009,6 +6125,179 @@
               "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>8,50</td><td>0,85</td><td>9,35</td></tr><tr><td>Total</td><td>$ 8,50</td><td>$ 0,85</td><td>$ 9,35</td></tr></tbody></table>"
             }
           ]
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "f749c125a1ee9cedc8a8ec930e1413af7122e0f76af31f5d1ff70f4b01e6d9e6",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr><tr><td>1.</td><td>Care & Repair of Furniture</td><td>2,00</td><td>each</td><td>4,25</td><td>8,50</td><td>10%</td><td>9,35</td></tr></table>"
+            },
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr><tr><td>10%</td><td>8,50</td><td>0,85</td><td>9,35</td></tr><tr><td>Total</td><td>$ 8,50</td><td>$ 0,85</td><td>$ 9,35</td></tr></table>"
+            }
+          ],
+          "reason": "Value '$ 8,50' from the summary total row matches the net worth.",
+          "request_id": "f800e7ef442f7bc2130454a20dc74de848c2689546d981fc8b4ca58b2da2fb14",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr><tr><td>10%</td><td>8,50</td><td>0,85</td><td>9,35</td></tr><tr><td>Total</td><td>$ 8,50</td><td>$ 0,85</td><td>$ 9,35</td></tr></table>"
+            }
+          ]
+        },
+        {
+          "engine": "deepseek_ocr_2",
+          "output": "55656dc19d9d0b2a5d91c310614a0d9d3a2226483708d0af1dcc27b74a72d1fe",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 13,
+              "key": "ITEM.4,25",
+              "value": "8,50"
+            }
+          ],
+          "reason": "Currency symbol missing from candidate value for total net worth.",
+          "request_id": "7a3b4cb98af3a1ece857e3d7073c44305f8fd575f6879c3617116195c7a9ddad"
+        },
+        {
+          "engine": "deepseek_ocr",
+          "output": "586aa13e2d71fd894fb5736e18a95fef873a4f6882cfc5d13607e1fb039429a4",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 7,
+              "key": "data[0].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 16,
+              "key": "data[1].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 25,
+              "key": "data[2].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 34,
+              "key": "data[3].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 43,
+              "key": "data[4].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 52,
+              "key": "data[5].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 61,
+              "key": "data[6].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 70,
+              "key": "data[7].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 79,
+              "key": "data[8].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 88,
+              "key": "data[9].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 97,
+              "key": "data[10].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 106,
+              "key": "data[11].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 115,
+              "key": "data[12].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 124,
+              "key": "data[13].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 133,
+              "key": "data[14].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 142,
+              "key": "data[15].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 151,
+              "key": "data[16].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 160,
+              "key": "data[17].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 169,
+              "key": "data[18].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 178,
+              "key": "data[19].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 187,
+              "key": "data[20].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 196,
+              "key": "data[21].net worth",
+              "value": "8.5"
+            },
+            {
+              "output_id": 205,
+              "key": "data[22].net worth",
+              "value": "8.5"
+            }
+          ],
+          "reason": "Matches the total net worth for the summary. Value is '8.5' which is '$ 8,50'.",
+          "request_id": "f3bfae846dc6bfd18e50ed59732ecf2148159f647c199bfba3676821d713d44b",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 7,
+              "key": "data[0].net worth",
+              "value": "8.5"
+            }
+          ]
         }
       ]
     },
@@ -5096,6 +6385,28 @@
               "output_id": 6,
               "key": "SUMMARY",
               "value": "<table><thead><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td>10%</td><td>8,50</td><td>0,85</td><td>9,35</td></tr><tr><td>Total</td><td>$ 8,50</td><td>$ 0,85</td><td>$ 9,35</td></tr></tbody></table>"
+            }
+          ]
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "f749c125a1ee9cedc8a8ec930e1413af7122e0f76af31f5d1ff70f4b01e6d9e6",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr><tr><td>10%</td><td>8,50</td><td>0,85</td><td>9,35</td></tr><tr><td>Total</td><td>$ 8,50</td><td>$ 0,85</td><td>$ 9,35</td></tr></table>"
+            }
+          ],
+          "reason": "Value '$ 0,85' from the summary total row matches the VAT amount.",
+          "request_id": "f800e7ef442f7bc2130454a20dc74de848c2689546d981fc8b4ca58b2da2fb14",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr><tr><td>10%</td><td>8,50</td><td>0,85</td><td>9,35</td></tr><tr><td>Total</td><td>$ 8,50</td><td>$ 0,85</td><td>$ 9,35</td></tr></table>"
             }
           ]
         }
@@ -5488,6 +6799,179 @@
           ],
           "reason": "Key and value match 'SUMMARY — Total — Gross worth' exactly.",
           "request_id": "cd0383e67479fac0ad11c89d395487b880f93ebc7a07714ef5af9a2f71af1ee9"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "f749c125a1ee9cedc8a8ec930e1413af7122e0f76af31f5d1ff70f4b01e6d9e6",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 5,
+              "key": "ITEMS",
+              "value": "<table><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr><tr><td>1.</td><td>Care & Repair of Furniture</td><td>2,00</td><td>each</td><td>4,25</td><td>8,50</td><td>10%</td><td>9,35</td></tr></table>"
+            },
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr><tr><td>10%</td><td>8,50</td><td>0,85</td><td>9,35</td></tr><tr><td>Total</td><td>$ 8,50</td><td>$ 0,85</td><td>$ 9,35</td></tr></table>"
+            }
+          ],
+          "reason": "Value '$ 9,35' from the summary total row matches the gross worth.",
+          "request_id": "f800e7ef442f7bc2130454a20dc74de848c2689546d981fc8b4ca58b2da2fb14",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 6,
+              "key": "SUMMARY",
+              "value": "<table><tr><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr><tr><td>10%</td><td>8,50</td><td>0,85</td><td>9,35</td></tr><tr><td>Total</td><td>$ 8,50</td><td>$ 0,85</td><td>$ 9,35</td></tr></table>"
+            }
+          ]
+        },
+        {
+          "engine": "deepseek_ocr_2",
+          "output": "55656dc19d9d0b2a5d91c310614a0d9d3a2226483708d0af1dcc27b74a72d1fe",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 14,
+              "key": "ITEM.10%",
+              "value": "9,35"
+            }
+          ],
+          "reason": "Currency symbol missing from candidate value for total gross worth.",
+          "request_id": "7a3b4cb98af3a1ece857e3d7073c44305f8fd575f6879c3617116195c7a9ddad"
+        },
+        {
+          "engine": "deepseek_ocr",
+          "output": "586aa13e2d71fd894fb5736e18a95fef873a4f6882cfc5d13607e1fb039429a4",
+          "verdict": "rejected",
+          "looked_at": [
+            {
+              "output_id": 9,
+              "key": "data[0].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 18,
+              "key": "data[1].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 27,
+              "key": "data[2].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 36,
+              "key": "data[3].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 45,
+              "key": "data[4].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 54,
+              "key": "data[5].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 63,
+              "key": "data[6].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 72,
+              "key": "data[7].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 81,
+              "key": "data[8].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 90,
+              "key": "data[9].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 99,
+              "key": "data[10].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 108,
+              "key": "data[11].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 117,
+              "key": "data[12].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 126,
+              "key": "data[13].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 135,
+              "key": "data[14].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 144,
+              "key": "data[15].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 153,
+              "key": "data[16].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 162,
+              "key": "data[17].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 171,
+              "key": "data[18].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 180,
+              "key": "data[19].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 189,
+              "key": "data[20].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 198,
+              "key": "data[21].gross worth",
+              "value": "9.35"
+            },
+            {
+              "output_id": 207,
+              "key": "data[22].gross worth",
+              "value": "9.35"
+            }
+          ],
+          "reason": "Matches the total gross worth for the summary. Value is '9.35' which is '$ 9,35'.",
+          "request_id": "f3bfae846dc6bfd18e50ed59732ecf2148159f647c199bfba3676821d713d44b",
+          "rejected_because": "output reused",
+          "gemini_picked": [
+            {
+              "output_id": 9,
+              "key": "data[0].gross worth",
+              "value": "9.35"
+            }
+          ]
         }
       ]
     },
@@ -5521,6 +7005,20 @@
           ],
           "reason": "Key and value match the reference field exactly.",
           "request_id": "9acd4dbeb62c2eb5b4301009fe19d4f3a34bf9a94ddb097546dd56046d827d5d"
+        },
+        {
+          "engine": "lighton_ocr_3_4b",
+          "output": "f749c125a1ee9cedc8a8ec930e1413af7122e0f76af31f5d1ff70f4b01e6d9e6",
+          "verdict": "accepted",
+          "looked_at": [
+            {
+              "output_id": 1,
+              "key": "Invoice no: 62517865",
+              "value": "Invoice no: 62517865"
+            }
+          ],
+          "reason": "Key and value match the reference field and expected value.",
+          "request_id": "f800e7ef442f7bc2130454a20dc74de848c2689546d981fc8b4ca58b2da2fb14"
         }
       ]
     },

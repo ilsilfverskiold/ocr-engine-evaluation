@@ -1,0 +1,415 @@
+{
+ "engine": "chandra_ocr_2",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/medium/lease/lease_001.png",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "OCR this image to HTML, arranged as layout blocks.  Each layout block should be a div with the data-bbox attribute representing the bounding box of the block in x0 y0 x1 y1 format.  Bboxes are normalized 0-1000. The data-label attribute is the label for the block.\n\nUse the following labels:\n- Caption\n- Footnote\n- Equation-Block\n- List-Group\n- Page-Header\n- Page-Footer\n- Image\n- Section-Header\n- Table\n- Text\n- Complex-Block\n- Code-Block\n- Form\n- Table-Of-Contents\n- Figure\n- Chemical-Block\n- Diagram\n- Bibliography\n- Blank-Page\n\nOnly use these tags ['math', 'br', 'i', 'b', 'u', 'del', 'sup', 'sub', 'table', 'tr', 'td', 'p', 'th', 'div', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'ul', 'ol', 'li', 'input', 'a', 'span', 'img', 'hr', 'tbody', 'small', 'caption', 'strong', 'thead', 'big', 'code', 'chem'], and these attributes ['class', 'colspan', 'rowspan', 'display', 'checked', 'type', 'border', 'value', 'style', 'href', 'alt', 'align', 'data-bbox', 'data-label'].\n\nGuidelines:\n* Inline math: Surround math with <math>...</math> tags. Math expressions should be rendered in KaTeX-compatible LaTeX. Use display for block math.\n* Tables: Use colspan and rowspan attributes to match table structure.\n* Formatting: Maintain consistent formatting with the image, including spacing, indentation, subscripts/superscripts, and special characters.\n* Images: Include a description of any images in the alt attribute of an <img> tag. Do not fill out the src property. Describe in detail inside the div tag. Also convert charts to high fidelity data, and convert diagrams to mermaid.\n* Forms: Mark checkboxes and radio buttons properly.\n* Text: join lines together properly into paragraphs using <p>...</p> tags.  Use <br> tags for line breaks within paragraphs, but only when absolutely necessary to maintain meaning.\n* Chemistry: Use <chem>...</chem> tags for chemical formulas with reactive SMILES.\n* Lists: Preserve indents and proper list markers.\n* Use the simplest possible HTML structure that accurately represents the content of the block.\n* Make sure the text is accurate and easy for a human to read and interpret.  Reading order should be correct and natural.",
+ "sent": {
+  "source": "app built-in default prompt (ocr_layout (chandra OCR_LAYOUT_PROMPT))",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "datalab-to/chandra-ocr-2@af93b47dba1b chandra-ocr==0.2.0 InferenceManager(vllm) ocr_layout headers_footers=True, vllm==0.17.0 bf16 ctx=18000 max_tokens=12384 workers=96",
+ "latency_seconds": 916.0007593749324,
+ "cost_per_page": 0.0043974997669637495,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "## CALIFORNIA COMMERCIAL LEASE AGREEMENT\n\nThis Lease Agreement made the 2025-04-07, by and between Terrence Rogahn [name of lessor], of 76232 S 1st Avenue [street address], State of California, hereinafter referred to as \"Lessor\", and Zieme - Leuschke [name of lessee], of 238 Cullen Lock [street address], State of California, hereinafter referred to as \"Lessee\", collectively referred to herein as the \"Parties\", agree as follows:\n\n### 1. DESCRIPTION OF LEASED PREMISES:\n\nThe Lessor agrees to lease to the Lessee the following described 9664 square feet (SF) of Retail Space located at 125 S Broadway Street [street address], State of California.\n\n### 2. TERM OF LEASE:\n\nThe term of this Lease shall be for a period of 3 year(s) 5 month(s) commencing on the 7 day of April 2025 day of April 2025, and expiring at Midnight on the 7 day of September 2028 day of September 2028. (\"Initial Term\")\n\n### 3. BASE RENT:\n\nThe net monthly payment shall be 2572 dollars (\\$2572) per month. A security deposit of 1180 dollars (\\$1180) is required. payable monthly with the first payment due upon the is required. payable monthly with the first payment due upon the commencement of the Lease and each monthly installment payable thereafter on the 1st day of each month\n\n### 4. Options to Renew (Check one):\n\n- Lessee may not renew the Lease.\n- The Lessee may have the right to renew the Lease with a total of \\_\\_\\_\\_ renewal period(s) with each term being \\_\\_\\_\\_ year(s) \\_\\_\\_\\_ month(s) which may be exercised by giving written notice to Lessor no less than 60 days prior to the expiration of the Lease or renewal period.\n\nPrepared using zipForm® software\n\nPage 5 of 8",
+ "structured_output": {
+  "html": "<h2>CALIFORNIA COMMERCIAL LEASE AGREEMENT</h2><p>This Lease Agreement made the <u>2025-04-07</u>, by and between <u>Terrence Rogahn</u> [name of lessor], of <u>76232 S 1st Avenue</u> [street address], State of <u>California</u>, hereinafter referred to as \"Lessor\", and <u>Zieme - Leuschke</u> [name of lessee], of <u>238 Cullen Lock</u> [street address], State of <u>California</u>, hereinafter referred to as \"Lessee\", collectively referred to herein as the \"Parties\", agree as follows:</p><h3>1. DESCRIPTION OF LEASED PREMISES:</h3><p>The Lessor agrees to lease to the Lessee the following described <u>9664</u> square feet (SF) of <u>Retail Space</u> located at <u>125 S Broadway Street</u> [street address], State of California.</p><h3>2. TERM OF LEASE:</h3><p>The term of this Lease shall be for a period of <u>3</u> year(s) <u>5</u> month(s) commencing on the <u>7</u> day of <u>April 2025</u> day of <u>April 2025</u>, and expiring at Midnight on the <u>7</u> day of <u>September 2028</u> day of <u>September 2028</u>. (\"Initial Term\")</p><h3>3. BASE RENT:</h3><p>The net monthly payment shall be <u>2572</u> dollars ($2572) per month. A security deposit of <u>1180</u> dollars ($1180) is required. payable monthly with the first payment due upon the is required. payable monthly with the first payment due upon the commencement of the Lease and each monthly installment payable thereafter on the 1st day of each month</p><h3>4. Options to Renew (Check one):</h3><ul style=\"list-style-type: none;\"><li><input checked=\"\" type=\"checkbox\"/> Lessee may not renew the Lease.</li><li><input checked=\"\" type=\"checkbox\"/> The Lessee may have the right to renew the Lease with a total of ____ renewal period(s) with each term being ____ year(s) ____ month(s) which may be exercised by giving written notice to Lessor no less than 60 days prior to the expiration of the Lease or renewal period.</li></ul><p>Prepared using zipForm® software</p><p>Page 5 of 8</p>",
+  "layout_blocks": [
+   {
+    "label": "Section-Header",
+    "order": 0,
+    "bbox": [
+     0.2798374809547994,
+     0.11177278973889143,
+     0.712544438801422,
+     0.12963811268896014
+    ],
+    "bbox_px": [
+     551,
+     244,
+     1403,
+     283
+    ],
+    "content": "<h2>CALIFORNIA COMMERCIAL LEASE AGREEMENT</h2>"
+   },
+   {
+    "label": "Text",
+    "order": 1,
+    "bbox": [
+     0.07973590655154901,
+     0.16674301420064133,
+     0.9217877094972067,
+     0.28080622995877236
+    ],
+    "bbox_px": [
+     157,
+     364,
+     1815,
+     613
+    ],
+    "content": "<p>This Lease Agreement made the <u>2025-04-07</u>, by and between <u>Terrence Rogahn</u> [name of lessor], of <u>76232 S 1st Avenue</u> [street address], State of <u>California</u>, hereinafter referred to as \"Lessor\", and <u>Zieme - Leuschke</u> [name of lessee], of <u>238 Cullen Lock</u> [street address], State of <u>California</u>, hereinafter referred to as \"Lessee\", collectively referred to herein as the \"Parties\", agree as follows:</p>"
+   },
+   {
+    "label": "Section-Header",
+    "order": 2,
+    "bbox": [
+     0.08176739461655663,
+     0.30554283096655976,
+     0.4027425088877603,
+     0.32157581310123684
+    ],
+    "bbox_px": [
+     161,
+     667,
+     793,
+     702
+    ],
+    "content": "<h3>1. DESCRIPTION OF LEASED PREMISES:</h3>"
+   },
+   {
+    "label": "Text",
+    "order": 3,
+    "bbox": [
+     0.08176739461655663,
+     0.3389830508474576,
+     0.9065515490096495,
+     0.3925790196976638
+    ],
+    "bbox_px": [
+     161,
+     740,
+     1785,
+     857
+    ],
+    "content": "<p>The Lessor agrees to lease to the Lessee the following described <u>9664</u> square feet (SF) of <u>Retail Space</u> located at <u>125 S Broadway Street</u> [street address], State of California.</p>"
+   },
+   {
+    "label": "Section-Header",
+    "order": 4,
+    "bbox": [
+     0.08176739461655663,
+     0.4246449839670179,
+     0.23971559167089893,
+     0.4406779661016949
+    ],
+    "bbox_px": [
+     161,
+     927,
+     472,
+     962
+    ],
+    "content": "<h3>2. TERM OF LEASE:</h3>"
+   },
+   {
+    "label": "Text",
+    "order": 5,
+    "bbox": [
+     0.08176739461655663,
+     0.4548786074209803,
+     0.8567800914169629,
+     0.5455794777828676
+    ],
+    "bbox_px": [
+     161,
+     993,
+     1687,
+     1191
+    ],
+    "content": "<p>The term of this Lease shall be for a period of <u>3</u> year(s) <u>5</u> month(s) commencing on the <u>7</u> day of <u>April 2025</u> day of <u>April 2025</u>, and expiring at Midnight on the <u>7</u> day of <u>September 2028</u> day of <u>September 2028</u>. (\"Initial Term\")</p>"
+   },
+   {
+    "label": "Section-Header",
+    "order": 6,
+    "bbox": [
+     0.08176739461655663,
+     0.57581310123683,
+     0.20162519045200608,
+     0.5927622537792029
+    ],
+    "bbox_px": [
+     161,
+     1257,
+     397,
+     1294
+    ],
+    "content": "<h3>3. BASE RENT:</h3>"
+   },
+   {
+    "label": "Text",
+    "order": 7,
+    "bbox": [
+     0.08176739461655663,
+     0.6069628950984883,
+     0.9228034535297105,
+     0.6729271644525882
+    ],
+    "bbox_px": [
+     161,
+     1325,
+     1817,
+     1469
+    ],
+    "content": "<p>The net monthly payment shall be <u>2572</u> dollars ($2572) per month. A security deposit of <u>1180</u> dollars ($1180) is required. payable monthly with the first payment due upon the is required. payable monthly with the first payment due upon the commencement of the Lease and each monthly installment payable thereafter on the 1st day of each month</p>"
+   },
+   {
+    "label": "Section-Header",
+    "order": 8,
+    "bbox": [
+     0.08176739461655663,
+     0.6976637654603757,
+     0.3448450990350432,
+     0.7169033440219881
+    ],
+    "bbox_px": [
+     161,
+     1523,
+     679,
+     1565
+    ],
+    "content": "<h3>4. Options to Renew (Check one):</h3>"
+   },
+   {
+    "label": "List-Group",
+    "order": 9,
+    "bbox": [
+     0.08583037074657186,
+     0.7278973889143381,
+     0.9187404773996953,
+     0.8135593220338984
+    ],
+    "bbox_px": [
+     169,
+     1589,
+     1809,
+     1776
+    ],
+    "content": "<ul style=\"list-style-type: none;\"><li><input checked=\"\" type=\"checkbox\"/> Lessee may not renew the Lease.</li><li><input checked=\"\" type=\"checkbox\"/> The Lessee may have the right to renew the Lease with a total of ____ renewal period(s) with each term being ____ year(s) ____ month(s) which may be exercised by giving written notice to Lessor no less than 60 days prior to the expiration of the Lease or renewal period.</li></ul>"
+   },
+   {
+    "label": "Page-Footer",
+    "order": 10,
+    "bbox": [
+     0.08379888268156424,
+     0.874942739349519,
+     0.27577450482478416,
+     0.8877691250572607
+    ],
+    "bbox_px": [
+     165,
+     1910,
+     543,
+     1938
+    ],
+    "content": "<p>Prepared using zipForm® software</p>"
+   },
+   {
+    "label": "Page-Footer",
+    "order": 11,
+    "bbox": [
+     0.8339258506856272,
+     0.9335776454420522,
+     0.909598781107161,
+     0.9486944571690334
+    ],
+    "bbox_px": [
+     1642,
+     2038,
+     1791,
+     2071
+    ],
+    "content": "<p>Page 5 of 8</p>"
+   }
+  ],
+  "raw_model_output": "<div data-bbox=\"280 112 713 130\" data-label=\"Section-Header\"><h2>CALIFORNIA COMMERCIAL LEASE AGREEMENT</h2></div><div data-bbox=\"80 167 922 281\" data-label=\"Text\"><p>This Lease Agreement made the <u>2025-04-07</u>, by and between <u>Terrence Rogahn</u> [name of lessor], of <u>76232 S 1st Avenue</u> [street address], State of <u>California</u>, hereinafter referred to as \"Lessor\", and <u>Zieme - Leuschke</u> [name of lessee], of <u>238 Cullen Lock</u> [street address], State of <u>California</u>, hereinafter referred to as \"Lessee\", collectively referred to herein as the \"Parties\", agree as follows:</p></div><div data-bbox=\"82 306 403 322\" data-label=\"Section-Header\"><h3>1. DESCRIPTION OF LEASED PREMISES:</h3></div><div data-bbox=\"82 339 907 393\" data-label=\"Text\"><p>The Lessor agrees to lease to the Lessee the following described <u>9664</u> square feet (SF) of <u>Retail Space</u> located at <u>125 S Broadway Street</u> [street address], State of California.</p></div><div data-bbox=\"82 425 240 441\" data-label=\"Section-Header\"><h3>2. TERM OF LEASE:</h3></div><div data-bbox=\"82 455 857 546\" data-label=\"Text\"><p>The term of this Lease shall be for a period of <u>3</u> year(s) <u>5</u> month(s) commencing on the <u>7</u> day of <u>April 2025</u> day of <u>April 2025</u>, and expiring at Midnight on the <u>7</u> day of <u>September 2028</u> day of <u>September 2028</u>. (\"Initial Term\")</p></div><div data-bbox=\"82 576 202 593\" data-label=\"Section-Header\"><h3>3. BASE RENT:</h3></div><div data-bbox=\"82 607 923 673\" data-label=\"Text\"><p>The net monthly payment shall be <u>2572</u> dollars ($2572) per month. A security deposit of <u>1180</u> dollars ($1180) is required. payable monthly with the first payment due upon the is required. payable monthly with the first payment due upon the commencement of the Lease and each monthly installment payable thereafter on the 1st day of each month</p></div><div data-bbox=\"82 698 345 717\" data-label=\"Section-Header\"><h3>4. Options to Renew (Check one):</h3></div><div data-bbox=\"86 728 919 814\" data-label=\"List-Group\"><ul style=\"list-style-type: none;\"><li><input checked=\"\" type=\"checkbox\"/> Lessee may not renew the Lease.</li><li><input checked=\"\" type=\"checkbox\"/> The Lessee may have the right to renew the Lease with a total of ____ renewal period(s) with each term being ____ year(s) ____ month(s) which may be exercised by giving written notice to Lessor no less than 60 days prior to the expiration of the Lease or renewal period.</li></ul></div><div data-bbox=\"84 875 276 888\" data-label=\"Page-Footer\"><p>Prepared using zipForm® software</p></div><div data-bbox=\"834 934 910 949\" data-label=\"Page-Footer\"><p>Page 5 of 8</p></div>",
+  "generation": {
+   "finish_reason": null,
+   "finish_reason_note": "not exposed by chandra generate_vllm",
+   "completion_tokens": 971,
+   "max_tokens": 12384,
+   "max_model_len": 18000,
+   "visual_tokens_estimate": 4148,
+   "effective_cap_estimate": 12384,
+   "possible_truncation": false,
+   "error": false,
+   "client_retry_policy": "chandra generate_vllm: up to MAX_VLLM_RETRIES=6 retries on error or detected repetition; retry temperature min(0.2*(n+1), 0.8), top_p 0.95"
+  },
+  "preprocessing": {
+   "exif_transpose": true,
+   "chandra_load_image": "short side upsampled to 1536 px when either side < 1536",
+   "original_size": [
+    1969,
+    2183
+   ],
+   "loaded_size": [
+    1969,
+    2183
+   ],
+   "client_resize": "chandra scale_to_fit (<=6,291,456 px, 28 px grid); bboxes are 0-1000 page-relative, mapped by chandra parse_layout to loaded-image pixels"
+  },
+  "render_options": {
+   "include_headers_footers": true,
+   "include_images": true
+  },
+  "text_regions": [
+   {
+    "text": "CALIFORNIA COMMERCIAL LEASE AGREEMENT",
+    "bbox": [
+     0.2798374809547994,
+     0.11177278973889143,
+     0.712544438801422,
+     0.12963811268896014
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "This Lease Agreement made the 2025-04-07 , by and between Terrence Rogahn [name of lessor], of 76232 S 1st Avenue [street address], State of California , hereinafter referred to as \"Lessor\", and Zieme - Leuschke [name of lessee], of 238 Cullen Lock [street address], State of California , hereinafter referred to as \"Lessee\", collectively referred to herein as the \"Parties\", agree as follows:",
+    "bbox": [
+     0.07973590655154901,
+     0.16674301420064133,
+     0.9217877094972067,
+     0.28080622995877236
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "1. DESCRIPTION OF LEASED PREMISES:",
+    "bbox": [
+     0.08176739461655663,
+     0.30554283096655976,
+     0.4027425088877603,
+     0.32157581310123684
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "The Lessor agrees to lease to the Lessee the following described 9664 square feet (SF) of Retail Space located at 125 S Broadway Street [street address], State of California.",
+    "bbox": [
+     0.08176739461655663,
+     0.3389830508474576,
+     0.9065515490096495,
+     0.3925790196976638
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "2. TERM OF LEASE:",
+    "bbox": [
+     0.08176739461655663,
+     0.4246449839670179,
+     0.23971559167089893,
+     0.4406779661016949
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "The term of this Lease shall be for a period of 3 year(s) 5 month(s) commencing on the 7 day of April 2025 day of April 2025 , and expiring at Midnight on the 7 day of September 2028 day of September 2028 . (\"Initial Term\")",
+    "bbox": [
+     0.08176739461655663,
+     0.4548786074209803,
+     0.8567800914169629,
+     0.5455794777828676
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "3. BASE RENT:",
+    "bbox": [
+     0.08176739461655663,
+     0.57581310123683,
+     0.20162519045200608,
+     0.5927622537792029
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "The net monthly payment shall be 2572 dollars ($2572) per month. A security deposit of 1180 dollars ($1180) is required. payable monthly with the first payment due upon the is required. payable monthly with the first payment due upon the commencement of the Lease and each monthly installment payable thereafter on the 1st day of each month",
+    "bbox": [
+     0.08176739461655663,
+     0.6069628950984883,
+     0.9228034535297105,
+     0.6729271644525882
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "4. Options to Renew (Check one):",
+    "bbox": [
+     0.08176739461655663,
+     0.6976637654603757,
+     0.3448450990350432,
+     0.7169033440219881
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "Lessee may not renew the Lease. The Lessee may have the right to renew the Lease with a total of ____ renewal period(s) with each term being ____ year(s) ____ month(s) which may be exercised by giving written notice to Lessor no less than 60 days prior to the expiration of the Lease or renewal period.",
+    "bbox": [
+     0.08583037074657186,
+     0.7278973889143381,
+     0.9187404773996953,
+     0.8135593220338984
+    ],
+    "label": "List-Group"
+   },
+   {
+    "text": "Prepared using zipForm® software",
+    "bbox": [
+     0.08379888268156424,
+     0.874942739349519,
+     0.27577450482478416,
+     0.8877691250572607
+    ],
+    "label": "Page-Footer"
+   },
+   {
+    "text": "Page 5 of 8",
+    "bbox": [
+     0.8339258506856272,
+     0.9335776454420522,
+     0.909598781107161,
+     0.9486944571690334
+    ],
+    "label": "Page-Footer"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy"
+ },
+ "metadata": {
+  "gpu_type": "A100-80GB",
+  "gpu_seconds": 6.336454995625,
+  "startup_gpu_seconds": 219.920664056,
+  "is_cold_start": true,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 916.0007593749324,
+  "warm_batch_wall_seconds": 608.29967958,
+  "item_execution_seconds": null,
+  "effective_compute_seconds_per_item": 6.336454995625,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "cf09d9012bf5497a852e3c7661354f86",
+  "batch_gpu_seconds": 608.29967958,
+  "batch_size": 96,
+  "batch_unique_documents": 93,
+  "batch_distinct_prompts": 2,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 6.336454995625,
+  "gpu_rate_usd_per_second": 0.000694
+ },
+ "raw_response": {
+  "prompt_label": "ocr_layout (chandra OCR_LAYOUT_PROMPT)"
+ }
+}

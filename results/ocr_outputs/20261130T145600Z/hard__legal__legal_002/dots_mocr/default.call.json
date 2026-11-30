@@ -1,0 +1,361 @@
+{
+ "engine": "dots_mocr",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/hard/legal/legal_002.png",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "Please output the layout information from the PDF image, including each layout element's bbox, its category, and the corresponding text content within the bbox.\n\n1. Bbox format: [x1, y1, x2, y2]\n\n2. Layout Categories: The possible categories are ['Caption', 'Footnote', 'Formula', 'List-item', 'Page-footer', 'Page-header', 'Picture', 'Section-header', 'Table', 'Text', 'Title'].\n\n3. Text Extraction & Formatting Rules:\n    - Picture: For the 'Picture' category, the text field should be omitted.\n    - Formula: Format its text as LaTeX.\n    - Table: Format its text as HTML.\n    - All Others (Text, Title, etc.): Format their text as Markdown.\n\n4. Constraints:\n    - The output text must be the original text from the image, with no translation.\n    - All layout elements must be sorted according to human reading order.\n\n5. Final Output: The entire output must be a single JSON object.\n",
+ "sent": {
+  "source": "app built-in default prompt",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "dots-studio/dots.mocr@e539fbb52280 vllm==0.21.0 bf16 smart_resize[3136,11289600] T=0.1 top_p=1.0 max_new_tokens=24000",
+ "latency_seconds": 1440.5933244999032,
+ "cost_per_page": 0.0029034192555750004,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "WILLIAM D. HASSETT, JR.\n\nSTATLER HILTON BUILDING\n100 DELAWARE AVENUE\nBUFFALO, NEW YORK 14202\n\nJuly 27, 1976\n\nMs. Norma Parish\nThe Tobacco Institute, Inc.\n1776 K Street, N.W.\nWashington, D.C. 20006\n\nDear Norma:\n\nMr. Hassett is out of town (and I assume Mr. Dwyer might be traveling, too).\n\nI just talked with Mr. Jack Lewis of our area Grocery Manufacturers Representatives. They would definitely be interested in hearing Mr. Dwyer but they do not meet in the summer months. Should another visit in the September through May period be scheduled, by all means contact Mr. Lewis. The group consists of several tobacco products people and interested general membership and they would welcome a presentation by the Tobacco Institute.\n\n![](picture_7)\n\ncc: Mr. Hassett\n\nTINY 0017324",
+ "structured_output": {
+  "layout_parse": "json",
+  "preprocessing": {
+   "sent": "fitz 200-DPI re-render of the EXIF-transposed RGB page, PNG",
+   "original_size": [
+    783,
+    1000
+   ],
+   "model_input_size": [
+    1624,
+    2072
+   ],
+   "server_resize": "smart_resize factor=28 min_pixels=3136 max_pixels=11289600",
+   "expected_visual_tokens": 4292,
+   "fitz_preprocess": true,
+   "bbox_mapping": "model px / model_input_size -> 0-1 of the page as sent",
+   "fitz": {
+    "original_size": [
+     783,
+     1000
+    ],
+    "rendered_size": [
+     1632,
+     2084
+    ],
+    "zoom_vs_original_pixels": 2.0833
+   }
+  },
+  "layout_blocks": [
+   {
+    "label": "Title",
+    "bbox": [
+     0.36761083743842365,
+     0.08011583011583012,
+     0.5615763546798029,
+     0.09314671814671814
+    ],
+    "bbox_model_px": [
+     597,
+     166,
+     912,
+     193
+    ],
+    "order": 0,
+    "content": "WILLIAM D. HASSETT, JR."
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.3786945812807882,
+     0.09555984555984556,
+     0.5498768472906403,
+     0.12982625482625482
+    ],
+    "bbox_model_px": [
+     615,
+     198,
+     893,
+     269
+    ],
+    "order": 1,
+    "content": "STATLER HILTON BUILDING\n100 DELAWARE AVENUE\nBUFFALO, NEW YORK 14202"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.38485221674876846,
+     0.18146718146718147,
+     0.5086206896551724,
+     0.19546332046332046
+    ],
+    "bbox_model_px": [
+     625,
+     376,
+     826,
+     405
+    ],
+    "order": 2,
+    "content": "July 27, 1976"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.2124384236453202,
+     0.2582046332046332,
+     0.4667487684729064,
+     0.3156370656370656
+    ],
+    "bbox_model_px": [
+     345,
+     535,
+     758,
+     654
+    ],
+    "order": 3,
+    "content": "Ms. Norma Parish\nThe Tobacco Institute, Inc.\n1776 K Street, N.W.\nWashington, D.C. 20006"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.2124384236453202,
+     0.33204633204633205,
+     0.31527093596059114,
+     0.34314671814671815
+    ],
+    "bbox_model_px": [
+     345,
+     688,
+     512,
+     711
+    ],
+    "order": 4,
+    "content": "Dear Norma:"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.21182266009852216,
+     0.36003861003861004,
+     0.6305418719211823,
+     0.38803088803088803
+    ],
+    "bbox_model_px": [
+     344,
+     746,
+     1024,
+     804
+    ],
+    "order": 5,
+    "content": "Mr. Hassett is out of town (and I assume Mr. Dwyer might be traveling, too)."
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.21182266009852216,
+     0.40444015444015446,
+     0.6681034482758621,
+     0.5497104247104247
+    ],
+    "bbox_model_px": [
+     344,
+     838,
+     1085,
+     1139
+    ],
+    "order": 6,
+    "content": "I just talked with Mr. Jack Lewis of our area Grocery Manufacturers Representatives. They would definitely be interested in hearing Mr. Dwyer but they do not meet in the summer months. Should another visit in the September through May period be scheduled, by all means contact Mr. Lewis. The group consists of several tobacco products people and interested general membership and they would welcome a presentation by the Tobacco Institute."
+   },
+   {
+    "label": "Picture",
+    "bbox": [
+     0.3842364532019704,
+     0.5675675675675675,
+     0.6089901477832512,
+     0.638996138996139
+    ],
+    "bbox_model_px": [
+     624,
+     1176,
+     989,
+     1324
+    ],
+    "order": 7,
+    "content": ""
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.21182266009852216,
+     0.6872586872586872,
+     0.3620689655172414,
+     0.696911196911197
+    ],
+    "bbox_model_px": [
+     344,
+     1424,
+     588,
+     1444
+    ],
+    "order": 8,
+    "content": "cc: Mr. Hassett"
+   },
+   {
+    "label": "Page-footer",
+    "bbox": [
+     0.7881773399014779,
+     0.9044401544401545,
+     0.8897783251231527,
+     0.9155405405405406
+    ],
+    "bbox_model_px": [
+     1280,
+     1874,
+     1445,
+     1897
+    ],
+    "order": 9,
+    "content": "TINY 0017324"
+   }
+  ],
+  "text_regions": [
+   {
+    "text": "WILLIAM D. HASSETT, JR.",
+    "bbox": [
+     0.36761083743842365,
+     0.08011583011583012,
+     0.5615763546798029,
+     0.09314671814671814
+    ],
+    "label": "Title"
+   },
+   {
+    "text": "STATLER HILTON BUILDING\n100 DELAWARE AVENUE\nBUFFALO, NEW YORK 14202",
+    "bbox": [
+     0.3786945812807882,
+     0.09555984555984556,
+     0.5498768472906403,
+     0.12982625482625482
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "July 27, 1976",
+    "bbox": [
+     0.38485221674876846,
+     0.18146718146718147,
+     0.5086206896551724,
+     0.19546332046332046
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Ms. Norma Parish\nThe Tobacco Institute, Inc.\n1776 K Street, N.W.\nWashington, D.C. 20006",
+    "bbox": [
+     0.2124384236453202,
+     0.2582046332046332,
+     0.4667487684729064,
+     0.3156370656370656
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Dear Norma:",
+    "bbox": [
+     0.2124384236453202,
+     0.33204633204633205,
+     0.31527093596059114,
+     0.34314671814671815
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Mr. Hassett is out of town (and I assume Mr. Dwyer might be traveling, too).",
+    "bbox": [
+     0.21182266009852216,
+     0.36003861003861004,
+     0.6305418719211823,
+     0.38803088803088803
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "I just talked with Mr. Jack Lewis of our area Grocery Manufacturers Representatives. They would definitely be interested in hearing Mr. Dwyer but they do not meet in the summer months. Should another visit in the September through May period be scheduled, by all means contact Mr. Lewis. The group consists of several tobacco products people and interested general membership and they would welcome a presentation by the Tobacco Institute.",
+    "bbox": [
+     0.21182266009852216,
+     0.40444015444015446,
+     0.6681034482758621,
+     0.5497104247104247
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "cc: Mr. Hassett",
+    "bbox": [
+     0.21182266009852216,
+     0.6872586872586872,
+     0.3620689655172414,
+     0.696911196911197
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "TINY 0017324",
+    "bbox": [
+     0.7881773399014779,
+     0.9044401544401545,
+     0.8897783251231527,
+     0.9155405405405406
+    ],
+    "label": "Page-footer"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy",
+  "geometry_source": "prompt_layout_all_en cell bboxes (layout blocks)",
+  "raw_model_output": "[{\"bbox\": [597, 166, 912, 193], \"category\": \"Title\", \"text\": \"WILLIAM D. HASSETT, JR.\"}, {\"bbox\": [615, 198, 893, 269], \"category\": \"Text\", \"text\": \"STATLER HILTON BUILDING\\n100 DELAWARE AVENUE\\nBUFFALO, NEW YORK 14202\"}, {\"bbox\": [625, 376, 826, 405], \"category\": \"Text\", \"text\": \"July 27, 1976\"}, {\"bbox\": [345, 535, 758, 654], \"category\": \"Text\", \"text\": \"Ms. Norma Parish\\nThe Tobacco Institute, Inc.\\n1776 K Street, N.W.\\nWashington, D.C. 20006\"}, {\"bbox\": [345, 688, 512, 711], \"category\": \"Text\", \"text\": \"Dear Norma:\"}, {\"bbox\": [344, 746, 1024, 804], \"category\": \"Text\", \"text\": \"Mr. Hassett is out of town (and I assume Mr. Dwyer might be traveling, too).\"}, {\"bbox\": [344, 838, 1085, 1139], \"category\": \"Text\", \"text\": \"I just talked with Mr. Jack Lewis of our area Grocery Manufacturers Representatives. They would definitely be interested in hearing Mr. Dwyer but they do not meet in the summer months. Should another visit in the September through May period be scheduled, by all means contact Mr. Lewis. The group consists of several tobacco products people and interested general membership and they would welcome a presentation by the Tobacco Institute.\"}, {\"bbox\": [624, 1176, 989, 1324], \"category\": \"Picture\"}, {\"bbox\": [344, 1424, 588, 1444], \"category\": \"Text\", \"text\": \"cc: Mr. Hassett\"}, {\"bbox\": [1280, 1874, 1445, 1897], \"category\": \"Page-footer\", \"text\": \"TINY 0017324\"}]",
+  "task": "prompt_layout_all_en",
+  "generation": {
+   "finish_reason": "stop",
+   "prompt_tokens": 4508,
+   "completion_tokens": 559,
+   "max_tokens_requested": 24000,
+   "max_model_len": 40960,
+   "temperature": 0.1,
+   "top_p": 1.0,
+   "seed": 0
+  }
+ },
+ "metadata": {
+  "gpu_type": "A10",
+  "gpu_seconds": 9.488298220833334,
+  "startup_gpu_seconds": 102.16750221400001,
+  "is_cold_start": true,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 1440.5933244999032,
+  "warm_batch_wall_seconds": 910.8766292,
+  "item_execution_seconds": 64.56660376399998,
+  "effective_compute_seconds_per_item": 9.488298220833334,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "127a04b13e25486a8449691a48d7a4ae",
+  "batch_gpu_seconds": 910.8766292,
+  "batch_size": 96,
+  "batch_unique_documents": 93,
+  "batch_distinct_prompts": 2,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 9.488298220833334,
+  "gpu_rate_usd_per_second": 0.000306
+ },
+ "raw_response": {
+  "gpu_seconds": 64.56660376399998,
+  "gpu_type": "A10"
+ }
+}

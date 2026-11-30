@@ -1,0 +1,334 @@
+{
+ "engine": "dots_mocr",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/medium/tax_form/tax_001.png",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "Please output the layout information from the PDF image, including each layout element's bbox, its category, and the corresponding text content within the bbox.\n\n1. Bbox format: [x1, y1, x2, y2]\n\n2. Layout Categories: The possible categories are ['Caption', 'Footnote', 'Formula', 'List-item', 'Page-footer', 'Page-header', 'Picture', 'Section-header', 'Table', 'Text', 'Title'].\n\n3. Text Extraction & Formatting Rules:\n    - Picture: For the 'Picture' category, the text field should be omitted.\n    - Formula: Format its text as LaTeX.\n    - Table: Format its text as HTML.\n    - All Others (Text, Title, etc.): Format their text as Markdown.\n\n4. Constraints:\n    - The output text must be the original text from the image, with no translation.\n    - All layout elements must be sorted according to human reading order.\n\n5. Final Output: The entire output must be a single JSON object.\n",
+ "sent": {
+  "source": "app built-in default prompt",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "dots-studio/dots.mocr@e539fbb52280 vllm==0.21.0 bf16 smart_resize[3136,11289600] T=0.1 top_p=1.0 max_new_tokens=24000",
+ "latency_seconds": 1440.5933244999032,
+ "cost_per_page": 0.0029034192555750004,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "Form 1040\n\nDepartment of the Treasury—Internal Revenue Service\nU.S. Individual Income Tax Return\n\n2024\n\nOMB No. 1545-0074\n\nIRS Use Only—Do not write or staple in this space.\n\n![](picture_5)\n\nFor Disclosure, Privacy Act, and Paperwork Reduction Act Notice, see separate instructions.\n\nCat. No. 11320B\n\nForm 1040 (2024)",
+ "structured_output": {
+  "layout_parse": "json",
+  "preprocessing": {
+   "sent": "fitz 200-DPI re-render of the EXIF-transposed RGB page, PNG",
+   "original_size": [
+    1680,
+    2200
+   ],
+   "model_input_size": [
+    1260,
+    1652
+   ],
+   "server_resize": "smart_resize factor=28 min_pixels=3136 max_pixels=11289600",
+   "expected_visual_tokens": 2655,
+   "fitz_preprocess": true,
+   "bbox_mapping": "model px / model_input_size -> 0-1 of the page as sent",
+   "fitz": {
+    "original_size": [
+     1680,
+     2200
+    ],
+    "rendered_size": [
+     1260,
+     1650
+    ],
+    "zoom_vs_original_pixels": 0.75
+   }
+  },
+  "layout_blocks": [
+   {
+    "label": "Text",
+    "bbox": [
+     0.04285714285714286,
+     0.0526634382566586,
+     0.1349206349206349,
+     0.0811138014527845
+    ],
+    "bbox_model_px": [
+     54,
+     87,
+     170,
+     134
+    ],
+    "order": 0,
+    "content": "Form 1040"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.14444444444444443,
+     0.056295399515738496,
+     0.4531746031746032,
+     0.08292978208232446
+    ],
+    "bbox_model_px": [
+     182,
+     93,
+     571,
+     137
+    ],
+    "order": 1,
+    "content": "Department of the Treasury—Internal Revenue Service\nU.S. Individual Income Tax Return"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.4801587301587302,
+     0.056295399515738496,
+     0.569047619047619,
+     0.07929782082324455
+    ],
+    "bbox_model_px": [
+     605,
+     93,
+     717,
+     131
+    ],
+    "order": 2,
+    "content": "2024"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.5777777777777777,
+     0.07082324455205811,
+     0.6888888888888889,
+     0.0811138014527845
+    ],
+    "bbox_model_px": [
+     728,
+     117,
+     868,
+     134
+    ],
+    "order": 3,
+    "content": "OMB No. 1545-0074"
+   },
+   {
+    "label": "Text",
+    "bbox": [
+     0.7047619047619048,
+     0.07082324455205811,
+     0.9325396825396826,
+     0.0811138014527845
+    ],
+    "bbox_model_px": [
+     888,
+     117,
+     1175,
+     134
+    ],
+    "order": 4,
+    "content": "IRS Use Only—Do not write or staple in this space."
+   },
+   {
+    "label": "Picture",
+    "bbox": [
+     0.04285714285714286,
+     0.08232445520581114,
+     0.9484126984126984,
+     0.9449152542372882
+    ],
+    "bbox_model_px": [
+     54,
+     136,
+     1195,
+     1561
+    ],
+    "order": 5,
+    "content": ""
+   },
+   {
+    "label": "Page-footer",
+    "bbox": [
+     0.04523809523809524,
+     0.9497578692493946,
+     0.5634920634920635,
+     0.9612590799031477
+    ],
+    "bbox_model_px": [
+     57,
+     1569,
+     710,
+     1588
+    ],
+    "order": 6,
+    "content": "For Disclosure, Privacy Act, and Paperwork Reduction Act Notice, see separate instructions."
+   },
+   {
+    "label": "Page-footer",
+    "bbox": [
+     0.6714285714285714,
+     0.9497578692493946,
+     0.7476190476190476,
+     0.9582324455205811
+    ],
+    "bbox_model_px": [
+     846,
+     1569,
+     942,
+     1583
+    ],
+    "order": 7,
+    "content": "Cat. No. 11320B"
+   },
+   {
+    "label": "Page-footer",
+    "bbox": [
+     0.8587301587301587,
+     0.9461259079903148,
+     0.9484126984126984,
+     0.9582324455205811
+    ],
+    "bbox_model_px": [
+     1082,
+     1563,
+     1195,
+     1583
+    ],
+    "order": 8,
+    "content": "Form 1040 (2024)"
+   }
+  ],
+  "text_regions": [
+   {
+    "text": "Form 1040",
+    "bbox": [
+     0.04285714285714286,
+     0.0526634382566586,
+     0.1349206349206349,
+     0.0811138014527845
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Department of the Treasury—Internal Revenue Service\nU.S. Individual Income Tax Return",
+    "bbox": [
+     0.14444444444444443,
+     0.056295399515738496,
+     0.4531746031746032,
+     0.08292978208232446
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "2024",
+    "bbox": [
+     0.4801587301587302,
+     0.056295399515738496,
+     0.569047619047619,
+     0.07929782082324455
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "OMB No. 1545-0074",
+    "bbox": [
+     0.5777777777777777,
+     0.07082324455205811,
+     0.6888888888888889,
+     0.0811138014527845
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "IRS Use Only—Do not write or staple in this space.",
+    "bbox": [
+     0.7047619047619048,
+     0.07082324455205811,
+     0.9325396825396826,
+     0.0811138014527845
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "For Disclosure, Privacy Act, and Paperwork Reduction Act Notice, see separate instructions.",
+    "bbox": [
+     0.04523809523809524,
+     0.9497578692493946,
+     0.5634920634920635,
+     0.9612590799031477
+    ],
+    "label": "Page-footer"
+   },
+   {
+    "text": "Cat. No. 11320B",
+    "bbox": [
+     0.6714285714285714,
+     0.9497578692493946,
+     0.7476190476190476,
+     0.9582324455205811
+    ],
+    "label": "Page-footer"
+   },
+   {
+    "text": "Form 1040 (2024)",
+    "bbox": [
+     0.8587301587301587,
+     0.9461259079903148,
+     0.9484126984126984,
+     0.9582324455205811
+    ],
+    "label": "Page-footer"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy",
+  "geometry_source": "prompt_layout_all_en cell bboxes (layout blocks)",
+  "raw_model_output": "[{\"bbox\": [54, 87, 170, 134], \"category\": \"Text\", \"text\": \"Form 1040\"}, {\"bbox\": [182, 93, 571, 137], \"category\": \"Text\", \"text\": \"Department of the Treasury—Internal Revenue Service\\nU.S. Individual Income Tax Return\"}, {\"bbox\": [605, 93, 717, 131], \"category\": \"Text\", \"text\": \"2024\"}, {\"bbox\": [728, 117, 868, 134], \"category\": \"Text\", \"text\": \"OMB No. 1545-0074\"}, {\"bbox\": [888, 117, 1175, 134], \"category\": \"Text\", \"text\": \"IRS Use Only—Do not write or staple in this space.\"}, {\"bbox\": [54, 136, 1195, 1561], \"category\": \"Picture\"}, {\"bbox\": [57, 1569, 710, 1588], \"category\": \"Page-footer\", \"text\": \"For Disclosure, Privacy Act, and Paperwork Reduction Act Notice, see separate instructions.\"}, {\"bbox\": [846, 1569, 942, 1583], \"category\": \"Page-footer\", \"text\": \"Cat. No. 11320B\"}, {\"bbox\": [1082, 1563, 1195, 1583], \"category\": \"Page-footer\", \"text\": \"Form 1040 (2024)\"}]",
+  "task": "prompt_layout_all_en",
+  "generation": {
+   "finish_reason": "stop",
+   "prompt_tokens": 2871,
+   "completion_tokens": 404,
+   "max_tokens_requested": 24000,
+   "max_model_len": 40960,
+   "temperature": 0.1,
+   "top_p": 1.0,
+   "seed": 0
+  }
+ },
+ "metadata": {
+  "gpu_type": "A10",
+  "gpu_seconds": 9.488298220833334,
+  "startup_gpu_seconds": 102.16750221400001,
+  "is_cold_start": true,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 1440.5933244999032,
+  "warm_batch_wall_seconds": 910.8766292,
+  "item_execution_seconds": 185.70834205299997,
+  "effective_compute_seconds_per_item": 9.488298220833334,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "127a04b13e25486a8449691a48d7a4ae",
+  "batch_gpu_seconds": 910.8766292,
+  "batch_size": 96,
+  "batch_unique_documents": 93,
+  "batch_distinct_prompts": 2,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 9.488298220833334,
+  "gpu_rate_usd_per_second": 0.000306
+ },
+ "raw_response": {
+  "gpu_seconds": 185.70834205299997,
+  "gpu_type": "A10"
+ }
+}
