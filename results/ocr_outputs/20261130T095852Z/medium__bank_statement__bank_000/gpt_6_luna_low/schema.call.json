@@ -1,0 +1,781 @@
+{
+ "engine": "gpt_6_luna_low",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/medium/bank_statement/bank_000.png",
+ "pass_name": "schema",
+ "legs_fed": [
+  "schema"
+ ],
+ "prompt_sent": "Extract the values from this document as JSON conforming exactly to this schema. Use null for fields not present on the page. Output only JSON.\n\nSchema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"Account Overview — Beginning of Period Value — Current Period\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Account Overview — Account Transfers Out — Current Period\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Account Overview — Dividends — Current Period\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Account Overview — Dividends — YTD Period\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Account Overview — Aggregate Portfolio Movement — Current Period\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Account Overview — Aggregate Portfolio Movement — YTD Period\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Account Overview — Additional Deposits — YTD Period\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Account Overview — Capital Appreciation — YTD Period\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Account Overview — Other — YTD Period\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Account Overview — ENDING ACCOUNT VALUE — YTD Period\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"XLK — Traded As\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"XLK — EOD Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"XLK — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"XLK — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VGT — ETF\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VGT — EOD Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VGT — YTD Price Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VGT — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VGT — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VGT — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"SPY — EOD Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"SPY — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"SPY — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VUG — ETF\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VUG — YTD Price Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VUG — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VUG — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"QQQ — ETF\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"QQQ — EOD Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"QQQ — YTD Price Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"QQQ — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"QQQ — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IVV — ETF\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IVV — EOD Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IVV — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IVV — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VXUS — ETF\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VXUS — EOD Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VXUS — YTD Price Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VXUS — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VXUS — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VWO — EOD Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VWO — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IEMG — ETF\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IEMG — EOD Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IEMG — YTD Price Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IEMG — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IEMG — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IJH — YTD Price Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IJH — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IJH — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VTI — ETF\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VTI — Traded As\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VTI — EOD Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VTI — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IEFA — Traded As\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IEFA — EOD Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IEFA — YTD Price Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IEFA — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VTV — Traded As\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VTV — EOD Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VTV — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VTV — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VTV — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VOO — ETF\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VOO — EOD Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VOO — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Your Representative — Your Financial Consultant\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Contact Information — Business\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DIVIDEND REINVESTMENT PREFERENCES — Automatically apply dividends toward new share acquisitions\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DIVIDEND REINVESTMENT PREFERENCES — Allow partial share ownership for investments\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Daily Balances — 2023-12-27 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Daily Balances — 2023-12-26 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Daily Balances — 2023-12-23 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Daily Balances — 2023-12-22 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Daily Balances — 2023-12-20 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Daily Balances — 2023-12-19 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Daily Balances — 2023-12-16 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Daily Balances — 2023-12-15 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Daily Balances — 2023-12-13 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Daily Balances — 2023-12-12 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Daily Balances — 2023-12-08 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Daily Balances — 2023-12-05 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Daily Balances — 2023-12-02 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Daily Balances — 2023-12-01 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Get your statements online — App Store\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Get your statements online — Google Play\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    }\n  },\n  \"required\": [\n    \"Account Overview — Beginning of Period Value — Current Period\",\n    \"Account Overview — Account Transfers Out — Current Period\",\n    \"Account Overview — Dividends — Current Period\",\n    \"Account Overview — Dividends — YTD Period\",\n    \"Account Overview — Aggregate Portfolio Movement — Current Period\",\n    \"Account Overview — Aggregate Portfolio Movement — YTD Period\",\n    \"Account Overview — Additional Deposits — YTD Period\",\n    \"Account Overview — Capital Appreciation — YTD Period\",\n    \"Account Overview — Other — YTD Period\",\n    \"Account Overview — ENDING ACCOUNT VALUE — YTD Period\",\n    \"XLK — Traded As\",\n    \"XLK — EOD Price\",\n    \"XLK — One Day Change\",\n    \"XLK — Classification\",\n    \"VGT — ETF\",\n    \"VGT — EOD Price\",\n    \"VGT — YTD Price Change\",\n    \"VGT — Avg. Daily Volume\",\n    \"VGT — One Day Change\",\n    \"VGT — Classification\",\n    \"SPY — EOD Price\",\n    \"SPY — One Day Change\",\n    \"SPY — Classification\",\n    \"VUG — ETF\",\n    \"VUG — YTD Price Change\",\n    \"VUG — Avg. Daily Volume\",\n    \"VUG — Classification\",\n    \"QQQ — ETF\",\n    \"QQQ — EOD Price\",\n    \"QQQ — YTD Price Change\",\n    \"QQQ — Avg. Daily Volume\",\n    \"QQQ — One Day Change\",\n    \"IVV — ETF\",\n    \"IVV — EOD Price\",\n    \"IVV — Avg. Daily Volume\",\n    \"IVV — One Day Change\",\n    \"VXUS — ETF\",\n    \"VXUS — EOD Price\",\n    \"VXUS — YTD Price Change\",\n    \"VXUS — One Day Change\",\n    \"VXUS — Classification\",\n    \"VWO — EOD Price\",\n    \"VWO — Classification\",\n    \"IEMG — ETF\",\n    \"IEMG — EOD Price\",\n    \"IEMG — YTD Price Change\",\n    \"IEMG — One Day Change\",\n    \"IEMG — Classification\",\n    \"IJH — YTD Price Change\",\n    \"IJH — One Day Change\",\n    \"IJH — Classification\",\n    \"VTI — ETF\",\n    \"VTI — Traded As\",\n    \"VTI — EOD Price\",\n    \"VTI — Classification\",\n    \"IEFA — Traded As\",\n    \"IEFA — EOD Price\",\n    \"IEFA — YTD Price Change\",\n    \"IEFA — Classification\",\n    \"VTV — Traded As\",\n    \"VTV — EOD Price\",\n    \"VTV — Avg. Daily Volume\",\n    \"VTV — One Day Change\",\n    \"VTV — Classification\",\n    \"VOO — ETF\",\n    \"VOO — EOD Price\",\n    \"VOO — Classification\",\n    \"Your Representative — Your Financial Consultant\",\n    \"Contact Information — Business\",\n    \"DIVIDEND REINVESTMENT PREFERENCES — Automatically apply dividends toward new share acquisitions\",\n    \"DIVIDEND REINVESTMENT PREFERENCES — Allow partial share ownership for investments\",\n    \"Daily Balances — 2023-12-27 — Amount\",\n    \"Daily Balances — 2023-12-26 — Amount\",\n    \"Daily Balances — 2023-12-23 — Amount\",\n    \"Daily Balances — 2023-12-22 — Amount\",\n    \"Daily Balances — 2023-12-20 — Amount\",\n    \"Daily Balances — 2023-12-19 — Amount\",\n    \"Daily Balances — 2023-12-16 — Amount\",\n    \"Daily Balances — 2023-12-15 — Amount\",\n    \"Daily Balances — 2023-12-13 — Amount\",\n    \"Daily Balances — 2023-12-12 — Amount\",\n    \"Daily Balances — 2023-12-08 — Amount\",\n    \"Daily Balances — 2023-12-05 — Amount\",\n    \"Daily Balances — 2023-12-02 — Amount\",\n    \"Daily Balances — 2023-12-01 — Amount\",\n    \"Get your statements online — App Store\",\n    \"Get your statements online — Google Play\"\n  ],\n  \"additionalProperties\": false\n}",
+ "sent": {
+  "source": "task prompt",
+  "constraint": "JSON mode (json_object; schema stays in the prompt - strict json_schema cannot express the ask)",
+  "schema_separately": false
+ },
+ "response_format": "json",
+ "json_schema_sent": true,
+ "json_schema": {
+  "type": "object",
+  "properties": {
+   "Account Overview — Beginning of Period Value — Current Period": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Account Overview — Account Transfers Out — Current Period": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Account Overview — Dividends — Current Period": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Account Overview — Dividends — YTD Period": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Account Overview — Aggregate Portfolio Movement — Current Period": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Account Overview — Aggregate Portfolio Movement — YTD Period": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Account Overview — Additional Deposits — YTD Period": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Account Overview — Capital Appreciation — YTD Period": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Account Overview — Other — YTD Period": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Account Overview — ENDING ACCOUNT VALUE — YTD Period": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "XLK — Traded As": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "XLK — EOD Price": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "XLK — One Day Change": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "XLK — Classification": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VGT — ETF": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VGT — EOD Price": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VGT — YTD Price Change": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VGT — Avg. Daily Volume": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VGT — One Day Change": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VGT — Classification": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "SPY — EOD Price": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "SPY — One Day Change": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "SPY — Classification": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VUG — ETF": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VUG — YTD Price Change": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VUG — Avg. Daily Volume": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VUG — Classification": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "QQQ — ETF": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "QQQ — EOD Price": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "QQQ — YTD Price Change": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "QQQ — Avg. Daily Volume": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "QQQ — One Day Change": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IVV — ETF": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IVV — EOD Price": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IVV — Avg. Daily Volume": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IVV — One Day Change": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VXUS — ETF": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VXUS — EOD Price": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VXUS — YTD Price Change": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VXUS — One Day Change": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VXUS — Classification": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VWO — EOD Price": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VWO — Classification": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IEMG — ETF": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IEMG — EOD Price": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IEMG — YTD Price Change": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IEMG — One Day Change": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IEMG — Classification": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IJH — YTD Price Change": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IJH — One Day Change": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IJH — Classification": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VTI — ETF": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VTI — Traded As": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VTI — EOD Price": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VTI — Classification": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IEFA — Traded As": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IEFA — EOD Price": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IEFA — YTD Price Change": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IEFA — Classification": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VTV — Traded As": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VTV — EOD Price": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VTV — Avg. Daily Volume": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VTV — One Day Change": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VTV — Classification": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VOO — ETF": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VOO — EOD Price": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VOO — Classification": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Your Representative — Your Financial Consultant": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Contact Information — Business": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "DIVIDEND REINVESTMENT PREFERENCES — Automatically apply dividends toward new share acquisitions": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "DIVIDEND REINVESTMENT PREFERENCES — Allow partial share ownership for investments": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Daily Balances — 2023-12-27 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Daily Balances — 2023-12-26 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Daily Balances — 2023-12-23 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Daily Balances — 2023-12-22 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Daily Balances — 2023-12-20 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Daily Balances — 2023-12-19 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Daily Balances — 2023-12-16 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Daily Balances — 2023-12-15 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Daily Balances — 2023-12-13 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Daily Balances — 2023-12-12 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Daily Balances — 2023-12-08 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Daily Balances — 2023-12-05 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Daily Balances — 2023-12-02 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Daily Balances — 2023-12-01 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Get your statements online — App Store": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Get your statements online — Google Play": {
+    "type": [
+     "string",
+     "null"
+    ]
+   }
+  },
+  "required": [
+   "Account Overview — Beginning of Period Value — Current Period",
+   "Account Overview — Account Transfers Out — Current Period",
+   "Account Overview — Dividends — Current Period",
+   "Account Overview — Dividends — YTD Period",
+   "Account Overview — Aggregate Portfolio Movement — Current Period",
+   "Account Overview — Aggregate Portfolio Movement — YTD Period",
+   "Account Overview — Additional Deposits — YTD Period",
+   "Account Overview — Capital Appreciation — YTD Period",
+   "Account Overview — Other — YTD Period",
+   "Account Overview — ENDING ACCOUNT VALUE — YTD Period",
+   "XLK — Traded As",
+   "XLK — EOD Price",
+   "XLK — One Day Change",
+   "XLK — Classification",
+   "VGT — ETF",
+   "VGT — EOD Price",
+   "VGT — YTD Price Change",
+   "VGT — Avg. Daily Volume",
+   "VGT — One Day Change",
+   "VGT — Classification",
+   "SPY — EOD Price",
+   "SPY — One Day Change",
+   "SPY — Classification",
+   "VUG — ETF",
+   "VUG — YTD Price Change",
+   "VUG — Avg. Daily Volume",
+   "VUG — Classification",
+   "QQQ — ETF",
+   "QQQ — EOD Price",
+   "QQQ — YTD Price Change",
+   "QQQ — Avg. Daily Volume",
+   "QQQ — One Day Change",
+   "IVV — ETF",
+   "IVV — EOD Price",
+   "IVV — Avg. Daily Volume",
+   "IVV — One Day Change",
+   "VXUS — ETF",
+   "VXUS — EOD Price",
+   "VXUS — YTD Price Change",
+   "VXUS — One Day Change",
+   "VXUS — Classification",
+   "VWO — EOD Price",
+   "VWO — Classification",
+   "IEMG — ETF",
+   "IEMG — EOD Price",
+   "IEMG — YTD Price Change",
+   "IEMG — One Day Change",
+   "IEMG — Classification",
+   "IJH — YTD Price Change",
+   "IJH — One Day Change",
+   "IJH — Classification",
+   "VTI — ETF",
+   "VTI — Traded As",
+   "VTI — EOD Price",
+   "VTI — Classification",
+   "IEFA — Traded As",
+   "IEFA — EOD Price",
+   "IEFA — YTD Price Change",
+   "IEFA — Classification",
+   "VTV — Traded As",
+   "VTV — EOD Price",
+   "VTV — Avg. Daily Volume",
+   "VTV — One Day Change",
+   "VTV — Classification",
+   "VOO — ETF",
+   "VOO — EOD Price",
+   "VOO — Classification",
+   "Your Representative — Your Financial Consultant",
+   "Contact Information — Business",
+   "DIVIDEND REINVESTMENT PREFERENCES — Automatically apply dividends toward new share acquisitions",
+   "DIVIDEND REINVESTMENT PREFERENCES — Allow partial share ownership for investments",
+   "Daily Balances — 2023-12-27 — Amount",
+   "Daily Balances — 2023-12-26 — Amount",
+   "Daily Balances — 2023-12-23 — Amount",
+   "Daily Balances — 2023-12-22 — Amount",
+   "Daily Balances — 2023-12-20 — Amount",
+   "Daily Balances — 2023-12-19 — Amount",
+   "Daily Balances — 2023-12-16 — Amount",
+   "Daily Balances — 2023-12-15 — Amount",
+   "Daily Balances — 2023-12-13 — Amount",
+   "Daily Balances — 2023-12-12 — Amount",
+   "Daily Balances — 2023-12-08 — Amount",
+   "Daily Balances — 2023-12-05 — Amount",
+   "Daily Balances — 2023-12-02 — Amount",
+   "Daily Balances — 2023-12-01 — Amount",
+   "Get your statements online — App Store",
+   "Get your statements online — Google Play"
+  ],
+  "additionalProperties": false
+ },
+ "model_version": "gpt-6-luna effort=low (no dated snapshot exists; returned id recorded per call)",
+ "latency_seconds": 24.38760795793496,
+ "cost_per_page": 0.0042489,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "{\n  \"Account Overview — Beginning of Period Value — Current Period\": \"$637,990.00\",\n  \"Account Overview — Account Transfers Out — Current Period\": \"$0.00\",\n  \"Account Overview — Dividends — Current Period\": \"$0.00\",\n  \"Account Overview — Dividends — YTD Period\": \"$14,691.25\",\n  \"Account Overview — Aggregate Portfolio Movement — Current Period\": \"-$25,497.13\",\n  \"Account Overview — Aggregate Portfolio Movement — YTD Period\": \"-$217,594.40\",\n  \"Account Overview — Additional Deposits — YTD Period\": \"$89,254.60\",\n  \"Account Overview — Capital Appreciation — YTD Period\": \"$123,685.00\",\n  \"Account Overview — Other — YTD Period\": \"-$27,602.05\",\n  \"Account Overview — ENDING ACCOUNT VALUE — YTD Period\": \"$634,902.90\",\n  \"XLK — Traded As\": \"XLK\",\n  \"XLK — EOD Price\": \"234.47\",\n  \"XLK — One Day Change\": \"-0.0127\",\n  \"XLK — Classification\": \"Equity\",\n  \"VGT — ETF\": \"Vanguard Information Technology ETF\",\n  \"VGT — EOD Price\": \"627.57\",\n  \"VGT — YTD Price Change\": \"0.305\",\n  \"VGT — Avg. Daily Volume\": \"453405\",\n  \"VGT — One Day Change\": \"-0.0125\",\n  \"VGT — Classification\": \"Equity\",\n  \"SPY — EOD Price\": \"588.22\",\n  \"SPY — One Day Change\": \"-0.0114\",\n  \"SPY — Classification\": \"Equity\",\n  \"VUG — ETF\": \"Vanguard Growth ETF\",\n  \"VUG — YTD Price Change\": \"0.339\",\n  \"VUG — Avg. Daily Volume\": \"1145739\",\n  \"VUG — Classification\": \"Equity\",\n  \"QQQ — ETF\": \"Invesco QQQ Trust Series I\",\n  \"QQQ — EOD Price\": \"515.61\",\n  \"QQQ — YTD Price Change\": \"0.2665\",\n  \"QQQ — Avg. Daily Volume\": \"29009270\",\n  \"QQQ — One Day Change\": \"-0.0133\",\n  \"IVV — ETF\": \"iShares Core S&P 500 ETF\",\n  \"IVV — EOD Price\": \"590.98\",\n  \"IVV — Avg. Daily Volume\": \"5875330\",\n  \"IVV — One Day Change\": \"-0.011\",\n  \"VXUS — ETF\": \"Vanguard Total International Stock ETF\",\n  \"VXUS — EOD Price\": \"59\",\n  \"VXUS — YTD Price Change\": \"0.052\",\n  \"VXUS — One Day Change\": \"-0.0067\",\n  \"VXUS — Classification\": \"Equity\",\n  \"VWO — EOD Price\": \"44.11\",\n  \"VWO — Classification\": \"Equity\",\n  \"IEMG — ETF\": \"iShares Core MSCI Emerging Markets ETF\",\n  \"IEMG — EOD Price\": \"52.31\",\n  \"IEMG — YTD Price Change\": \"0.0667\",\n  \"IEMG — One Day Change\": \"-0.0082\",\n  \"IEMG — Classification\": \"Equity\",\n  \"IJH — YTD Price Change\": \"0.1366\",\n  \"IJH — One Day Change\": \"-0.007\",\n  \"IJH — Classification\": \"Equity\",\n  \"VTI — ETF\": \"Vanguard Total Stock Market ETF\",\n  \"VTI — Traded As\": \"VTI\",\n  \"VTI — EOD Price\": \"290.82\",\n  \"VTI — Classification\": \"Equity\",\n  \"IEFA — Traded As\": \"IEFA\",\n  \"IEFA — EOD Price\": \"70.32\",\n  \"IEFA — YTD Price Change\": \"0.0332\",\n  \"IEFA — Classification\": \"Equity\",\n  \"VTV — Traded As\": \"VTV\",\n  \"VTV — EOD Price\": \"168.94\",\n  \"VTV — Avg. Daily Volume\": \"1827734\",\n  \"VTV — One Day Change\": \"-0.0101\",\n  \"VTV — Classification\": \"Equity\",\n  \"VOO — ETF\": \"Vanguard S&P 500 ETF\",\n  \"VOO — EOD Price\": \"540.99\",\n  \"VOO — Classification\": \"Equity\",\n  \"Your Representative — Your Financial Consultant\": \"Dr. Gregory Frami\",\n  \"Contact Information — Business\": \"663 999-5582\",\n  \"DIVIDEND REINVESTMENT PREFERENCES — Automatically apply dividends toward new share acquisitions\": \"YES\",\n  \"DIVIDEND REINVESTMENT PREFERENCES — Allow partial share ownership for investments\": \"NO\",\n  \"Daily Balances — 2023-12-27 — Amount\": \"$706,159.00\",\n  \"Daily Balances — 2023-12-26 — Amount\": \"$705,795.00\",\n  \"Daily Balances — 2023-12-23 — Amount\": \"$706,412.00\",\n  \"Daily Balances — 2023-12-22 — Amount\": \"$706,373.00\",\n  \"Daily Balances — 2023-12-20 — Amount\": \"$706,666.00\",\n  \"Daily Balances — 2023-12-19 — Amount\": \"$707,119.00\",\n  \"Daily Balances — 2023-12-16 — Amount\": \"$706,759.00\",\n  \"Daily Balances — 2023-12-15 — Amount\": \"$706,899.00\",\n  \"Daily Balances — 2023-12-13 — Amount\": \"$707,955.00\",\n  \"Daily Balances — 2023-12-12 — Amount\": \"$708,475.00\",\n  \"Daily Balances — 2023-12-08 — Amount\": \"$709,423.00\",\n  \"Daily Balances — 2023-12-05 — Amount\": \"$709,301.00\",\n  \"Daily Balances — 2023-12-02 — Amount\": \"$709,708.00\",\n  \"Daily Balances — 2023-12-01 — Amount\": \"$709,311.00\",\n  \"Get your statements online — App Store\": null,\n  \"Get your statements online — Google Play\": null\n}",
+ "structured_output": {},
+ "metadata": {
+  "prompt_used": "Extract the values from this document as JSON conforming exactly to this schema. Use null for fields not present on the page. Output only JSON.\n\nSchema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"Account Overview — Beginning of Period Value — Current Period\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Account Overview — Account Transfers Out — Current Period\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Account Overview — Dividends — Current Period\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Account Overview — Dividends — YTD Period\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Account Overview — Aggregate Portfolio Movement — Current Period\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Account Overview — Aggregate Portfolio Movement — YTD Period\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Account Overview — Additional Deposits — YTD Period\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Account Overview — Capital Appreciation — YTD Period\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Account Overview — Other — YTD Period\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Account Overview — ENDING ACCOUNT VALUE — YTD Period\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"XLK — Traded As\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"XLK — EOD Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"XLK — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"XLK — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VGT — ETF\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VGT — EOD Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VGT — YTD Price Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VGT — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VGT — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VGT — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"SPY — EOD Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"SPY — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"SPY — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VUG — ETF\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VUG — YTD Price Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VUG — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VUG — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"QQQ — ETF\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"QQQ — EOD Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"QQQ — YTD Price Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"QQQ — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"QQQ — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IVV — ETF\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IVV — EOD Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IVV — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IVV — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VXUS — ETF\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VXUS — EOD Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VXUS — YTD Price Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VXUS — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VXUS — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VWO — EOD Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VWO — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IEMG — ETF\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IEMG — EOD Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IEMG — YTD Price Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IEMG — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IEMG — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IJH — YTD Price Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IJH — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IJH — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VTI — ETF\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VTI — Traded As\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VTI — EOD Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VTI — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IEFA — Traded As\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IEFA — EOD Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IEFA — YTD Price Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IEFA — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VTV — Traded As\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VTV — EOD Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VTV — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VTV — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VTV — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VOO — ETF\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VOO — EOD Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VOO — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Your Representative — Your Financial Consultant\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Contact Information — Business\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DIVIDEND REINVESTMENT PREFERENCES — Automatically apply dividends toward new share acquisitions\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DIVIDEND REINVESTMENT PREFERENCES — Allow partial share ownership for investments\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Daily Balances — 2023-12-27 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Daily Balances — 2023-12-26 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Daily Balances — 2023-12-23 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Daily Balances — 2023-12-22 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Daily Balances — 2023-12-20 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Daily Balances — 2023-12-19 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Daily Balances — 2023-12-16 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Daily Balances — 2023-12-15 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Daily Balances — 2023-12-13 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Daily Balances — 2023-12-12 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Daily Balances — 2023-12-08 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Daily Balances — 2023-12-05 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Daily Balances — 2023-12-02 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Daily Balances — 2023-12-01 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Get your statements online — App Store\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Get your statements online — Google Play\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    }\n  },\n  \"required\": [\n    \"Account Overview — Beginning of Period Value — Current Period\",\n    \"Account Overview — Account Transfers Out — Current Period\",\n    \"Account Overview — Dividends — Current Period\",\n    \"Account Overview — Dividends — YTD Period\",\n    \"Account Overview — Aggregate Portfolio Movement — Current Period\",\n    \"Account Overview — Aggregate Portfolio Movement — YTD Period\",\n    \"Account Overview — Additional Deposits — YTD Period\",\n    \"Account Overview — Capital Appreciation — YTD Period\",\n    \"Account Overview — Other — YTD Period\",\n    \"Account Overview — ENDING ACCOUNT VALUE — YTD Period\",\n    \"XLK — Traded As\",\n    \"XLK — EOD Price\",\n    \"XLK — One Day Change\",\n    \"XLK — Classification\",\n    \"VGT — ETF\",\n    \"VGT — EOD Price\",\n    \"VGT — YTD Price Change\",\n    \"VGT — Avg. Daily Volume\",\n    \"VGT — One Day Change\",\n    \"VGT — Classification\",\n    \"SPY — EOD Price\",\n    \"SPY — One Day Change\",\n    \"SPY — Classification\",\n    \"VUG — ETF\",\n    \"VUG — YTD Price Change\",\n    \"VUG — Avg. Daily Volume\",\n    \"VUG — Classification\",\n    \"QQQ — ETF\",\n    \"QQQ — EOD Price\",\n    \"QQQ — YTD Price Change\",\n    \"QQQ — Avg. Daily Volume\",\n    \"QQQ — One Day Change\",\n    \"IVV — ETF\",\n    \"IVV — EOD Price\",\n    \"IVV — Avg. Daily Volume\",\n    \"IVV — One Day Change\",\n    \"VXUS — ETF\",\n    \"VXUS — EOD Price\",\n    \"VXUS — YTD Price Change\",\n    \"VXUS — One Day Change\",\n    \"VXUS — Classification\",\n    \"VWO — EOD Price\",\n    \"VWO — Classification\",\n    \"IEMG — ETF\",\n    \"IEMG — EOD Price\",\n    \"IEMG — YTD Price Change\",\n    \"IEMG — One Day Change\",\n    \"IEMG — Classification\",\n    \"IJH — YTD Price Change\",\n    \"IJH — One Day Change\",\n    \"IJH — Classification\",\n    \"VTI — ETF\",\n    \"VTI — Traded As\",\n    \"VTI — EOD Price\",\n    \"VTI — Classification\",\n    \"IEFA — Traded As\",\n    \"IEFA — EOD Price\",\n    \"IEFA — YTD Price Change\",\n    \"IEFA — Classification\",\n    \"VTV — Traded As\",\n    \"VTV — EOD Price\",\n    \"VTV — Avg. Daily Volume\",\n    \"VTV — One Day Change\",\n    \"VTV — Classification\",\n    \"VOO — ETF\",\n    \"VOO — EOD Price\",\n    \"VOO — Classification\",\n    \"Your Representative — Your Financial Consultant\",\n    \"Contact Information — Business\",\n    \"DIVIDEND REINVESTMENT PREFERENCES — Automatically apply dividends toward new share acquisitions\",\n    \"DIVIDEND REINVESTMENT PREFERENCES — Allow partial share ownership for investments\",\n    \"Daily Balances — 2023-12-27 — Amount\",\n    \"Daily Balances — 2023-12-26 — Amount\",\n    \"Daily Balances — 2023-12-23 — Amount\",\n    \"Daily Balances — 2023-12-22 — Amount\",\n    \"Daily Balances — 2023-12-20 — Amount\",\n    \"Daily Balances — 2023-12-19 — Amount\",\n    \"Daily Balances — 2023-12-16 — Amount\",\n    \"Daily Balances — 2023-12-15 — Amount\",\n    \"Daily Balances — 2023-12-13 — Amount\",\n    \"Daily Balances — 2023-12-12 — Amount\",\n    \"Daily Balances — 2023-12-08 — Amount\",\n    \"Daily Balances — 2023-12-05 — Amount\",\n    \"Daily Balances — 2023-12-02 — Amount\",\n    \"Daily Balances — 2023-12-01 — Amount\",\n    \"Get your statements online — App Store\",\n    \"Get your statements online — Google Play\"\n  ],\n  \"additionalProperties\": false\n}",
+  "returned_model": "gpt-6-luna",
+  "reasoning_effort": "low",
+  "input_tokens": 32249,
+  "cached_input_tokens": 0,
+  "output_tokens": 2048,
+  "reasoning_tokens": 624,
+  "leg": "schema",
+  "max_output_tokens": 32768,
+  "temperature": "not_supported_omitted",
+  "image_detail": "auto",
+  "status": "completed",
+  "incomplete_details": null,
+  "sdk_max_retries": 0
+ },
+ "raw_response": {
+  "id": "resp_0ec24aeb547bf25b006b0d52e1129087d2a1fdc877d50aef08",
+  "access_programs": null,
+  "created_at": 1796035298.0,
+  "incomplete_details": null,
+  "instructions": null,
+  "metadata": {},
+  "model": "gpt-6-luna",
+  "object": "response",
+  "output": [
+   {
+    "id": "rs_0ec24aeb547bf25b006b0d52ea74e887d2a8d50c846c5b7c7b",
+    "summary": [],
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrDVLqJ_0CuUBHMfJoiW43WgME9cuW1uypdrdhoVEIXez8OZWYHKGO_I1AGKC6f-UUmtIsaJrnJ5M1_xWzjE3YWlxexZ8-ZA2B2fd9bIFx_b_hBlhUvCKkRuLkvmf3_bI-npnyP_GZK7CRErdobVJmLRJ4Z-i9gHobsrcYOVAYhDPTbEQI3W_gWgoQx_sIqTotoJ93Au-3l6T0wLuUKeR8FPxVjlsZhS8Et9YddED547WQMybcYKoDANnv_2qniIx-BlC5xibNPvju4zjIW5rtrnqbp5X3InyedCd-zQoMnelYzSHnHwdcrTSwjE2addC24R3NXtww4lU4tLz1aZXI1PEApZBR6Sze1AdL3qUKXhdR0jW3CGCX2QSSYWiefNvSeEQoqYWbwFylmds_i_cW6NtXpS0_fRBZxXcrvEsc2B3Ykkbdl6kg36YVJgJyrjnUv50M_Aitq1leqRTr4EqXlVPif6Fp78yjtgZhbwAF6YhVXxM3XHSjaeXT_v3UjUv6oEq-Tnp3M9C6GcgAuYEy0Clky6TkNankIRNhUxTLoZI2zPKJiLZVAGmwq8FnKOr_xguo42Pg5BOkEN0SWtVSHjjChlq7y4WelJIfPbpalYY6D0Jfen2so56Nxl0IHqe0PwJkjzIcF7VMdwPgFI5VfASg4m7d64Ufrvfd9j3mIaOtDUMJ-hp1MiIUbfQCxyFIbz0OQcyeoLN-bcVKQ7jCA1RZkPC2MvgEru9g1eDhhTnxP7TDq1gSC5QYsEV_DtpSuoEL2pKWlf72Xx8utYnUbe1U5EDnBSQg1-dleC6yFyOUeVw6Rw7lWOXyLc8aUa5G5gD_VGJA_WoNvEvEx4f1PKvtvqXZJrYBoRA4P2mXWoNkWFfxUoIOxRBEZz5VMhLptUoo8dZfjGMI3YEoBslJ3I7VCPaa21mL8_qUz-Joigokeaxyvqxlqxlq_0q8qhJ3llZ-4D9hIcJuqEaiZbW3LuRnJ4uHsBL5Huvl73RQm3IF-qGVrofUOo2vM3rtDYpcpojvMX7W-pFxzX_LA18ssdTUQm-fvfxP_kkWlz5gbbLHIO8t2t1yBLMKeRil9sMOb8qCqeCv4MgsN768nvUVgeiyHoq_T94HvjDYKOjFAhrjChyruyySmB0ZmsixzGvJcLnsOWNTzNwxx1dNIRNdVc2o7yhZ2lCIkqLv100289gXph6s9DqiByM2jYzl12Qf8CTirhT_f5L6j9-GGPuiX6NxeN15MnAPIvnyq-neSk7JJIbbMcaHf1b0wLWE2RLzCnwo7fPHMOLHS3C4Y0FjbfydTPD-OLlDxtOPby50hG6OTe27gdzJ6S4XMQwS0Cc8AYtE-hd8MdJw9rv5DSPXQutXdGnLUGK36lPWEnQxhCw8tPnTnRYMCOkqxf81HdIikik1wNoSHX4zQMGXeMrBL8360qgdd4h3k78qr5WMIHD3sZ0V2VpXg6CMokx-4vVlCKGRuaHGJa1xVKZP4S75NJsTXv7bGvd7PE4MNV-t44BAI0WLS8mViYQaR3UydRjJ4Cb_KCsmYKL-JcxQcJAe76zQ3xf_bSA8YE9tArbgq5j3YIYMqcx5uArfjj3_28YZoq3XNBlxHqrKLz_KMDqDJ1BQnUJ0fQ_G2_Y_kPAm4Z62TgS_zSnappkEcz9xClOEV5MkzzLdswtbwchGByZZrWFnkqaPunTxLMHpr6tX0utpfcFP3U26Jw7ou8YXeulYZBNdYdgP6h-fuyjTJAAu7X7wvzxw-aBPlXp4rhHRwx9uQnIhXQv6EaPgd2gnXuAcxcDFvTGpEFblEP24fBVNBo-LqPMjAoMtcPHGM_4cuiXbi2rHFs7GBQPYyIRixOX_g1QY1LvJPrNmEHfCqEzamaGxEKyxMvAdkbLDoHfyGOVUS0Hpt7RTF8QgqgivAHwnYGWc5eNmKDqgXsc-NWrd8Q8cYOjCTbQTsz3w8lXg93vTIprOwyXosGSgW957wrx2iFGowERQQn8sOKUcncoJQ7rWxat2Uo3vvhMYfRApHD-5hWDyc3eaovjTjabkqh_ec5SymG5YFxWxWtnfCand0v2v0R2I0KOwXpJb41OqYg8PR_6dVWsTN4gFtIfkPYvaCjZUqVC9UK8hZvOj0B8d0r9CDrqWBNlsNRTPgdrU6Gd7hzR2kqUbtirhZ7N7NwWg58qF81t1JdZ2-CdTlJdd3wQcDBa3eEyihDacm5oECx5zptYJxJvZ7ykAfMq_U_VUunxTGrLVf3XEfC4h7VOXQxQxo5KLPOQrjfYPUYADEqDixFq71wNbo93J2LIoclRnUd6gPCpCkDlv4cI8N1Thua0PMlT079fTZwevhaJgMreMyUuab80caifJE_FL1Cv4aisMpvB3_jXCB7lfv0hi1qRmrC50vM4m8V-SybQe8TG855dshIIen6GFZHy52T4mf3l1sP452qfz1YR_Uj48gHx-5VEXAGIVjzC7AxP4MEmp8rKazX356dLzJzSjna5qIW0jQEjYwoCwus9ZClZpakxwyhnhlE_P-gYXYeYxUD3uNeZ2iDVtwTMP3oubcNx6fbR2WbU1ElGJUIX2CvXBNEwQgR-gVEZjglT44NrMmRY_p8WPykx-u-LWxlzzsjbT4H--kEqGp7nGznMt34S2KfyXpgHA562nGQlF6kJZsYgwL3-jkZfySLAwkjLfukbyu2vZlEiYXDHhNm-yu3UKDjniCpXerxd6ZXQURVtX32GDZs9vdT7jsNDfaK33ofpO6qEUEMLpN4H07Bem3lUr5FTN-vhE2sciPvHjMHVc-Q5zv3wvc_z-eLw38HJxSTkXVzgOS7vWhVaFwrIn3aCPpFppickCUjHwaUlb5K2k9qPKXdUScQlJBt27tbgvd9K_UMwhs-fTUpMybo_QHc5-VPfeHpRqFGcI1_0cWMe8taX7F03sq_GFUFJ8mcuBAIaG47kE7pY0jMZz4FwvGc4wy2LgzQS7E9ZuBfVsa9iGoINdV-WB3vwoB_7h4LltP0rO-oq8AfIwvr3-GdnJ-q5ucKwwSpux0NmFJRdzM7HHyoVrtTB7FEpRGDyuOoqg6uEboSCZtFoqgBbQhbBFxh3gQRA3ws2sgvvH9JfmZCjYi953F19qHsZoDlauOZMm77hymNRlJ8Es_Frj_A_3MrZ2aQssZsgHlKsCReIhvHA7HTsyGfAKb_G3DGudr4S2aI-aLbssm_lWQtP8F4A2HeH3BEvihWA04OgJ-0XkydBSfbkRBkNxh76pPS3CC05ur3CwMTIozOGM9xh2CF5hAdabvfDX-REiaVxYUIIQ4aGxlm51a_21UXGqztzqB7CTWK7Dl1OFEGreEqJCId1jpCyhvJBK_D3wCgDApON-BcuG_F0QFcOBH9XkyiyKMbbG9ZdG1pmCdvd4dNjAUMyCsxATV3NFFuqEeGoQf6RfqOXCzHsqRiwi1M4hvJwQ88SJwp9Uhp0rpfjKcZKchfjlk7BVap4mmQax9wI3Xg9jDKOUvq-Z1Grr6JpWZN2Cii6ny1MrUpKE5ORAqBOGEe-m31uQK1XdNLinqKs_lgnXTyy8LKBXsNpYAjq-QQSVDEuUT9J2VC4LKD961aZnp0mDB2AG5ZSvdUjFyA0DaLQf_VlDiwKkt2pe2w6j5ZhhIJGm74ViRpC6XzRaBih5iG7QWsfWe4QZrwHpUKzrEkCyi8-wNRisvX5BLx7_LWxMNIrUZrusyoJrG5AJSFo5l3tmMv3HOkFHj13UqGNPmYpbfUQJx2KX2Ux23Roxq-zr4AwmRaX7cwkKIOgplWhNgaD09qQXwK6-aMJLyeRG9WHdNP9zYu8Ftkh-Tnbus5LAeNQ2WU2IKeTsDgfuI1EKRImjKDnW2bVAfOsNEYQobbJpNxcwZXJDt6ImaoGfoBag0bffxHafRKoPqHBAJ_GYoSLxWH2GXXdsEkXYFjT9Is0kGnEJ7lnQ6D8hTVWaGDGLEhAfN9QwqndCS4DVtWEE8kewBvjZiP4ztU1rQTatP7YniVUZO-jzwMhZIA-E5eJwt2cpO_p-jRd3TzVZdxviaSwzQM207DdG_1PrGSlGRkn8HRJVNmERxcXCj_T_pMPSBLLXkERSAjIIOsPeoSQSBfBRa26b9VaJDurVbdGy9akAiRwTNDWbP7JQJyWueL5mJezCdLeNgeG0LPXjfgRp6EKNGC-fO-s_-z2mcCvCITBiiDwnVWUPmBBgkeXT2xHcQY5YHBEiA2lQkqvNNgtUbP9hfllQfIruhaom2_xGdEjq4TBZJoPF0eW0mIpOMi7mnaXIl5Kj2cPMlHXoBsgMNVAbKlW9J8yNaQrD19UwYIfzQDtlnSUndCX1D7zhvgqq4z4wsyOsQJVmpj3NkF_NpmV00dYflg7hugBScVlVRDalQfj9UsrHoprMXyF5P50xfhFmBelpyuuoFa-TSTwoUlGRik5OQBv9SVmL2_czEuo1OrpYeEWTqUQUps8IWnUld6SBCtSezOPCwcI-JhjIsNsBj_MOTUat-4bSW78IQrbgYPnBirXiDYQlucpauiikan_qAnyK7S8sdlTUcTtvZrd8-1gqA2IcqvK0rUD1kMdwnY1CYvq_G57dFM1zPnu8h1n5b2vjd5eWUkJ56pPJw1QCToa1tlOZV8ARjjFEMlYbYllehPB8RSdX22IxzTekB2hCPXDxRJ12Yr91R7lsMQ5Zn5KA38tqITGVsFrYYm8NgunnaELlZFyXo0SId7DtOvY1nTolPrgMgyjHTKU1EQYtEEsNQk3KkuLlE9C7-sahCyLUM8whoOpVCRFG2cPUdoV_Cz5A1MATnTl5rykZC9bII5hgZffQXrI1yL4QT4mCWKZSGQk6mbXHo73o0rUZdCcTWSzS2ppI3fnyQe9sPXRxDr5HbZPawTOj01vlxvsbhOQXGz47jyw2x2qnVDXHH9WPNjdkkYx-VKTI1dj5PHMjSBceMXPIb8E_K6WbXfZTx0MUtscdJpFU6t-jdw7YKoY2U2cz2NXN9w942C0uLX_BxB76cXmb2fPMCmtNJFxpZcx5OyRl_nFvLaGMrOc4lmbTk4qLEn5yizHSkdnOc336jjLbqpj2cgBijqxaNIkH9OAPZ2YApVSIbLWzanz23FOmVO_rSJT764mrYBGZs8nsRAxJ95gfSBHg77TD0cIYfNLY7wb4ZrenuCiFdxt5cfhWsdzPRHECxl_Bkz5Bqkus-ep3uBpXIT3POtGBcCm68pwWbkhOV8ob8bI1lSsgdFejQ0HagbdYH2X4nUSfF9_tQ5bPXDUuRh5Ddr1aBcZ4IiFjiKMvHWyCxx8RJdj-DmesluQfII-XiwpCqupwS2bMKZpf6kKyS0hXdQHpytL0nooQ4F3bwObAjH_G2FRrXsp6zHeIpksVPlbwhIbQZ0-HKU_o5A1ZVwoS023V6A_xEIf65OmU6GPs51CKCAme7XHF2MJWZhz8wEM99mKo2qJ68LzhiYY7WjkLA8lkgjrhH4M9rIdD0hG7RBx2Q3VyqXMPgyUjLfJWVnOQturoYCz-15qWrWHB95htoTSrBounFjB-tclNXGi0LfFZfk9pqHQLR1A90GdbzratKScsfPoYSyyHD8EFOa7ze_ksRxku9hXBJqHsehqo7s-QnK5adgVve0mwMrMmomD1JpY0EMWUYvR6ViMEXu4PMlVS5CV8PGJAEy3dagUzFupvmt6W2xKe_sUnx6SAO0aCKziKSTqNn1B3012bIUmVPsYIO8r3dAWHppOwQ0aYAQlDh2T5vhtGCZT1OnxY3E1Yx0OV6c64oOWRRCCUewOFBqgqlO9pvrMZBe4wdTQBdOKgFhbGnIcpbuVZzZkKACKA5Qcmtbcdq9cU6hkBzp1Ax7wISNl_hYxExBjx1J7CJ0T2hwa1t1LmL9GNCtdk2Pi-BsWjQhhaND0NN0QONqAXsydsbSdtbVw1uAvkYSm1hXPH7wQRSjJvHMXEUYw_wdbjpNko7RRSiFQCzuhWRGkN4hry4cQLhbRUwM2EdCCxiEPxk9HIWiOB0pEKFuQzVTBVEXXpuAyJ-a_w9qUfN5i79EsdESGmFAP1wwbBDBUSMCzdj1dFwZLI8b4NniFQOoXVO4oiwsnk8DI7Qk010ln7WUtYnQEWkGDeA0LZwOkvdyG5OCZQ5dZwv5C_b9lcOPL9UgShirEnGoPPVvdfpMx6jfEFN_PVT1wDl-ovBu8KSjXyvvpGCY4NDnzmHnILA95XJ2ISr26iox_toUdTxTanbuf3SUcGz5JD4F87u1nT-oBZqLN5jslNIio-ieuS_-vrJndvyfv3TgzKDyrOPuOf3aaTkTtHTu468b-SmECsUMFrdvfEOqZ9Bw2IO5wdEcrFNH9zXy1pEKHuv54i3_pOS7-8K8Tak3ADnEJ8TweElzEefe0lB5Av8GdpRmjRhVNj0j-rCR3YhPTxKSkeE-QAYBYI6GROy9xqrP4W_UdpBlfyxHYb_27Hr7HYfIwpq6hvpa5rxxxIa_-odm6Z7exC5NwlBBaPtm04IxtidAr8KiDsv54U7kFvDjZovGWkv-jVyT64iWx3B8FFVTV87BKMrpI39Uluq-WSoDG9vY9_5H5GIFGnWFlBDqYRkiX866ah9vyG3hbaNYrwMcnp2ELIOpX3896jfg4fAYMD265lesEMH9h5bP2j5Azck25nyMhuBZX96WyOq4oxVPCdnjAudEtuDnlwjHPSpcPd9C9_VoV7j9LFVfod9bteuYju-dY8LRx_l-f9YeJvITj1YyqoNnFab4Ri4Bv2x_Uq-C-R1wGacVBUM0okptTi4diWTTf0Ve9xoVd0io6LQlPsCvAUIo5i0L-6WNsERLWCO56p1d89fbLz58p5NGgZL7P-xHrSihWc19kS2Ctsk6BBBc4AIBN2AcRYLm-cWO6_laXnQ7WVQX01txHvqLKcJmUL82-bEIpnbiSD9zdeIz8ykNAYhpw1wnTnHtZlsS4QfYJzZoEsegoU7vTzUuVcOnypyWdwMie-O3KCrnF1kvoGOcnJ51F16r5tYNYjuOgnKlMJMYOurTTVaySi8b31sMaZuu2vuq2q8dJaaxbcITVrSrVfdEof0wj9yTk7DXdowkShzazbJovaS9PWmqD3FvmCupjVfpo3l2BZ9BBgBLcRjZ21cVdLkKoR6lrw3DAWKn8bN3OvjRX1-a1SRkPPC9_Yz0oQywgBFFHD16vNl6gZ25YMIAt4-XmumQfccAgpjUkyspuR25Km6fSWI2lWNHEXAJP9gkAC0GiuCjbLGworc13a8KB7fhgI7C9P-50CKI8WiSHuPUjZlWG4OXMyEQz_KO_BNsdh8UNZBcA-X2o0xdJbkWycJ6lhLbDPBNhLcWXHC_D42jKBgcg_73BSxvi-5gLSxhSbxgowkJ0GscVy7Mad9W6grI4PD3Cn5-MirfTU9pm9OCPsK9xFsq05L8Rp",
+    "status": null
+   },
+   {
+    "id": "rs_0ec24aeb547bf25b006b0d52eb292887d298e810dcccf1c2a9",
+    "summary": [],
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrDVLrVXfifSCSR0-VaelWI67MqwVRomGuuyTTioRLIU0On2PE4IFcaCdmNIBTitIO8CBmSlrWBrJJhYCMg1ZSES3QOyB2gqDrMBEQxl54CZOeNGQHKqaMmDFx0gH69VO4U2Woyh9TaBj0nJqADuoXmLzpLzU5L7A9CmZma-p5j9A03g9xT1TLIac_JKLUlzWNxMq7KiewZ86nLabgQSmJOiYIxSQ3V-e2KOrgsHBkVOrfeXQ0f8CHBC1uE8t6ZBPj8yqYJwDD5xlwGcTCz3BGpgyTAaU1Xz9rn9I3C46TcOHdaoRQW7mcsYMTz7eq20DuxUC493PlEdzGutIn9tJkE6VJB-D96FojL5QEXuXbfgK_f5pse2mwIM0MldwK0-ZjhL_EYMHT7Qz7yciAgUC7H7Ppk3wcF92_Hgz-rNtMD-blWiQshkZ8OU2xiYI9TDQtZCF0l-OamvxW_mQ_AOfUArejN8Cw8I90gBkhk0WSAE9T5jCXNWaxhLztd6H6sl_ZeT9Ir0FCowgY7g_B8V5jq-IM1B30NjxVYt3Oi7-tJHxuwRQKbjeyiqvy7N7A6FTNElMKQW_lXVh4v59iOoCM2j_dPfveUbF3nof6G2Fa0D_qaD96y3UG20-7LeEdJUyHWYpRGe7JaukkOraYIjPqXUulqIdNjfuTJcfJ8G2vu9mTeDI2DKvj3bPXknfkAIcQTyLQfclCYc_6BgKUNJecX5CVBQm_BrP0gwJ5bdDvYQ9VZP_lQXgMzhTtdS2apsEe6ULh29_CT9AQfrX605WnBPWrtCQYZ9Vhvd9rbPNen8cfWFGUKMBLX5MnuFxNWqiTGEjI-DgwfQlXGexRsQxWO2ITtFHmnpb1haYmEu2STk2aGNqCQ9ls22OXRAu8wUkccHjLUEvLj_b5dWaeX7yaBNWSZqb-iVbUHCZrwYZs9g8m8VSLLj1KJ1Gd8p66vs0oV_Lr_oi713sIwiDLI6BhwVROmz0-FzA0BnahZbdGfs3SftsFLvCvcTRqsYYundiT1KVPXiY-AL-AdIC6Bd_hRCQbcdhI0wnuW4lKUK-iPzO0tidNd_cOkznevFUeAs7T1g16d9eU5K23SbRu5OabA03OqGPu4oK8zGnp-lbZyiqaHJPagIamkJ8Spk1yZPuu_mYGlPp_5oKUuVNC-k_L0ppS379sX5JA3Ii0j6BAFsTADQBFJTg7E8CHKoEBoD9bZoVmIcXhp0Qcgi1eCMkQD5kqMPvvQQfcGXenNwoJ_kWfCGtZZx0UdpNG2e4hbsDwG8rk8ezjL2HMLRbJQZA7Y1bSU8rEQXFdrvePThCMDkDvQITi8Lc1I8PTlAjNZFezT2uiIvucGEShEi64p32QyrlO4H76k0xOwJGFsVqTxCTcdKTFcqt7K-OaG5tVKwflGd7DPnHC2tREazWo4EtbmnRjZnizru1_jbhRs_e1gO1Q_5meGUCiCK7_3SFKZ6H0TE2WD9Rr3hTqxRj1D8IMPMVsYNM_Q3Qjbg-9JVFHvJGHFhrpoNl8Gem2LNw7ZajMXHzGfzpblalhNg3ZgxIEdOnbt7ZQu26cgA-FdU-budFP03PndWTRpZYbN8kLaevsfWJPOLPcyUyN2Ji4dKuOpNhrt0k58SLo7ysqVw5YjPxnm77e3XL5wba_2o9Uqvpvs5mnDlea-hzB1khGmr5I49KkKz9o6WduIaTSh4WAqDTegD2dS8WdlfLXTevcy1j3SkTJF-38tJ6MCgxptKZJvfjsKo-_EG_FzRNXHL36n03BtIfp22c6OLp88_QtMWXgQxCjypMx-kugW5PveX3XjAMvp8hAFTEATczFyYeS1TegogOtY-8IixSs9jS6VHDXyH-61jYpZt8n5Cqu7_zluIq7ImiJuSdZ1NZrev2GZckP24ifzN_vbcgPR49sVp0JaT0YWN8Yaa_LelOMeS0v7bXlNfD7J7IFG99sb803d02DzNjokGNNjEL6kmAVL6-mAQ-TufvBkyTv9Z67IeMCCefhuqjyrcUI4kpEsKWL0l5tipjBEXC0wOL4ZoUMq5JU3dcAs-vG5Bl7zAkSdX0JOQdpmxCil0WFM3AMpQAm6Jxx0JXp7du4X7mKUJTENx0tmj2pAlopp59oUy2cxu0g-0BsXgoNR5UN8Jq4Xk9Xb9YucOqmr7CLPwuGIkk6_eweIMazeEZzliMpGa9ifCaDhhkTK-iZhedVzafh1pLBsqipdsaiT-A-3dPz6IeGuV6zxY2oWbatosjCGntf9pFfpQfx4cdv9IpLKFQZb8BBUNALeHVJD2OyCjTGTgIieEPJY5zQjp9zLFstXOhC71gjElY9OHCUwQ4j2-L9C_9klRTrFf0UeJjr2QssJtZRdkHYo8NYJW7Ijr8_U73yXE6pq28Qp3vi0jmVoCcclmcWRXoRUGEHkgBBAjZCrqWWMzPMSr9aLxLbiuNTJG8wQHitt3mScKmFuPOoa6xVk1pNcXPx79YMx8Ly1izRebKBrBNUqYl_nLCrduyXWEwlqeozsRokYzy_uaSAxHciBcqkUF9AKipfnw84YaWY66E3f9YECdQfTKxifeNYZ6lPJyOTU-v2VIw4Sb0ZXV7HzOKBglP-GsdZzxVFtizQ0AFWt9H8JJjUTUuEiBTPz-e17ljqMPiOIQA6zqIqY8UOGNcLBqrsl-Fmc2Awg_aUcVQLGy5mEY2itsROFuraV77ZJkRr67gZ1j2pejdLt4Mn-wHpl2z3RJOd4RBnb9b0aT4DWcubXE4o2TSkql_WtSWyGgu5gHTV3-U8HkkM7srMz0vP_A9nGvQo6aGEPw_T_TdWqsv04TvZIoCBLx206dXbhuojxp4QmN4zNJZhgXC6cY2C_Paej_WuW-eZ4EJEthHMQhvzYZfxQEiaWIHyXYKjK2SW0G0d8vO95BLPQDavwbpsS13es40ha-TtutZ8eNB2w2ZE-WicKUs7bSgcnhQ0FeeV6OXJ2mdBNL0t6lb5HjM3Xys5z2Jv2iqia38Lr0568VNfhFrySNpkFY1koTGryNwnvJvaZ-DAZ2OvKsl4IfKXtsmC6WGPWYM47U9oSkM76dRr2SbzvWklC07lGQz8pbG21m1Eb9Xddift2AhuNHAmNV4Frf1S9HAkknVyGmxARbF9yrAWf6mHNzapkA30PxT7Lk_zkNDwCXR6CyrA-aU29GnF9cAB1YAAcuWkzogDWuhcvcBVNvl-GLBpeWfl_vtgblXbfKbNgZ_S8K2IraF7OxkkrY_O2_aifoabnaZsAqc5jVN_1Ne4iid2AQ1q9ayjgjC438ZR8g3xOrKSOmEJgJ9cK9elMT8Rulb2rlT9qoR0X9r5AXR2jMvqXyjtYt7prp7HZ_ZOYPTBf8YsGH_aHr1C9xttlmoot4v7s3n56xQOX00MFdPzgHWTYQ_HIZ7IfG65G25qdJuhVotmVB0ue4NdxiHIw2Ad7OGQXIYe7I864zjv",
+    "status": null
+   },
+   {
+    "id": "msg_0ec24aeb547bf25b006b0d52eb425087d2a7e3ed5fa61e00ec",
+    "content": [
+     {
+      "annotations": [],
+      "text": "{\n  \"Account Overview — Beginning of Period Value — Current Period\": \"$637,990.00\",\n  \"Account Overview — Account Transfers Out — Current Period\": \"$0.00\",\n  \"Account Overview — Dividends — Current Period\": \"$0.00\",\n  \"Account Overview — Dividends — YTD Period\": \"$14,691.25\",\n  \"Account Overview — Aggregate Portfolio Movement — Current Period\": \"-$25,497.13\",\n  \"Account Overview — Aggregate Portfolio Movement — YTD Period\": \"-$217,594.40\",\n  \"Account Overview — Additional Deposits — YTD Period\": \"$89,254.60\",\n  \"Account Overview — Capital Appreciation — YTD Period\": \"$123,685.00\",\n  \"Account Overview — Other — YTD Period\": \"-$27,602.05\",\n  \"Account Overview — ENDING ACCOUNT VALUE — YTD Period\": \"$634,902.90\",\n  \"XLK — Traded As\": \"XLK\",\n  \"XLK — EOD Price\": \"234.47\",\n  \"XLK — One Day Change\": \"-0.0127\",\n  \"XLK — Classification\": \"Equity\",\n  \"VGT — ETF\": \"Vanguard Information Technology ETF\",\n  \"VGT — EOD Price\": \"627.57\",\n  \"VGT — YTD Price Change\": \"0.305\",\n  \"VGT — Avg. Daily Volume\": \"453405\",\n  \"VGT — One Day Change\": \"-0.0125\",\n  \"VGT — Classification\": \"Equity\",\n  \"SPY — EOD Price\": \"588.22\",\n  \"SPY — One Day Change\": \"-0.0114\",\n  \"SPY — Classification\": \"Equity\",\n  \"VUG — ETF\": \"Vanguard Growth ETF\",\n  \"VUG — YTD Price Change\": \"0.339\",\n  \"VUG — Avg. Daily Volume\": \"1145739\",\n  \"VUG — Classification\": \"Equity\",\n  \"QQQ — ETF\": \"Invesco QQQ Trust Series I\",\n  \"QQQ — EOD Price\": \"515.61\",\n  \"QQQ — YTD Price Change\": \"0.2665\",\n  \"QQQ — Avg. Daily Volume\": \"29009270\",\n  \"QQQ — One Day Change\": \"-0.0133\",\n  \"IVV — ETF\": \"iShares Core S&P 500 ETF\",\n  \"IVV — EOD Price\": \"590.98\",\n  \"IVV — Avg. Daily Volume\": \"5875330\",\n  \"IVV — One Day Change\": \"-0.011\",\n  \"VXUS — ETF\": \"Vanguard Total International Stock ETF\",\n  \"VXUS — EOD Price\": \"59\",\n  \"VXUS — YTD Price Change\": \"0.052\",\n  \"VXUS — One Day Change\": \"-0.0067\",\n  \"VXUS — Classification\": \"Equity\",\n  \"VWO — EOD Price\": \"44.11\",\n  \"VWO — Classification\": \"Equity\",\n  \"IEMG — ETF\": \"iShares Core MSCI Emerging Markets ETF\",\n  \"IEMG — EOD Price\": \"52.31\",\n  \"IEMG — YTD Price Change\": \"0.0667\",\n  \"IEMG — One Day Change\": \"-0.0082\",\n  \"IEMG — Classification\": \"Equity\",\n  \"IJH — YTD Price Change\": \"0.1366\",\n  \"IJH — One Day Change\": \"-0.007\",\n  \"IJH — Classification\": \"Equity\",\n  \"VTI — ETF\": \"Vanguard Total Stock Market ETF\",\n  \"VTI — Traded As\": \"VTI\",\n  \"VTI — EOD Price\": \"290.82\",\n  \"VTI — Classification\": \"Equity\",\n  \"IEFA — Traded As\": \"IEFA\",\n  \"IEFA — EOD Price\": \"70.32\",\n  \"IEFA — YTD Price Change\": \"0.0332\",\n  \"IEFA — Classification\": \"Equity\",\n  \"VTV — Traded As\": \"VTV\",\n  \"VTV — EOD Price\": \"168.94\",\n  \"VTV — Avg. Daily Volume\": \"1827734\",\n  \"VTV — One Day Change\": \"-0.0101\",\n  \"VTV — Classification\": \"Equity\",\n  \"VOO — ETF\": \"Vanguard S&P 500 ETF\",\n  \"VOO — EOD Price\": \"540.99\",\n  \"VOO — Classification\": \"Equity\",\n  \"Your Representative — Your Financial Consultant\": \"Dr. Gregory Frami\",\n  \"Contact Information — Business\": \"663 999-5582\",\n  \"DIVIDEND REINVESTMENT PREFERENCES — Automatically apply dividends toward new share acquisitions\": \"YES\",\n  \"DIVIDEND REINVESTMENT PREFERENCES — Allow partial share ownership for investments\": \"NO\",\n  \"Daily Balances — 2023-12-27 — Amount\": \"$706,159.00\",\n  \"Daily Balances — 2023-12-26 — Amount\": \"$705,795.00\",\n  \"Daily Balances — 2023-12-23 — Amount\": \"$706,412.00\",\n  \"Daily Balances — 2023-12-22 — Amount\": \"$706,373.00\",\n  \"Daily Balances — 2023-12-20 — Amount\": \"$706,666.00\",\n  \"Daily Balances — 2023-12-19 — Amount\": \"$707,119.00\",\n  \"Daily Balances — 2023-12-16 — Amount\": \"$706,759.00\",\n  \"Daily Balances — 2023-12-15 — Amount\": \"$706,899.00\",\n  \"Daily Balances — 2023-12-13 — Amount\": \"$707,955.00\",\n  \"Daily Balances — 2023-12-12 — Amount\": \"$708,475.00\",\n  \"Daily Balances — 2023-12-08 — Amount\": \"$709,423.00\",\n  \"Daily Balances — 2023-12-05 — Amount\": \"$709,301.00\",\n  \"Daily Balances — 2023-12-02 — Amount\": \"$709,708.00\",\n  \"Daily Balances — 2023-12-01 — Amount\": \"$709,311.00\",\n  \"Get your statements online — App Store\": null,\n  \"Get your statements online — Google Play\": null\n}",
+      "type": "output_text",
+      "logprobs": []
+     }
+    ],
+    "role": "assistant",
+    "status": "completed",
+    "type": "message",
+    "phase": "final_answer"
+   }
+  ],
+  "parallel_tool_calls": true,
+  "temperature": 1.0,
+  "tool_choice": "auto",
+  "tools": [],
+  "top_p": 0.98,
+  "background": false,
+  "completed_at": 1796035314.0,
+  "conversation": null,
+  "image": {
+   "context_compression": "disabled"
+  },
+  "input_transformations": [],
+  "max_output_tokens": 32768,
+  "max_tool_calls": null,
+  "moderation": null,
+  "previous_response_id": null,
+  "prompt": null,
+  "prompt_cache_diagnostics": null,
+  "prompt_cache_key": null,
+  "prompt_cache_options": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+   "context": "all_turns",
+   "effort": "low",
+   "generate_summary": null,
+   "mode": "standard",
+   "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "status": "completed",
+  "text": {
+   "format": {
+    "type": "json_object"
+   },
+   "verbosity": "medium"
+  },
+  "tool_usage": {
+   "image_gen": {
+    "input_tokens": 0,
+    "input_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cached_tokens": null,
+    "cached_tokens_details": null,
+    "output_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    }
+   },
+   "web_search": {
+    "num_requests": 0
+   }
+  },
+  "top_logprobs": 0,
+  "truncation": "disabled",
+  "usage": {
+   "input_tokens": 32249,
+   "input_tokens_details": {
+    "cache_write_tokens": 32246,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 32246
+    }
+   },
+   "output_tokens": 2048,
+   "output_tokens_details": {
+    "reasoning_tokens": 624
+   },
+   "total_tokens": 34297
+  },
+  "user": null,
+  "billing": {
+   "payer": "openai"
+  },
+  "frequency_penalty": 0.0,
+  "presence_penalty": 0.0,
+  "store": true
+ }
+}

@@ -1,0 +1,618 @@
+{
+ "engine": "gpt_6_luna_low",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/medium/medical/medical_001.png",
+ "pass_name": "schema",
+ "legs_fed": [
+  "schema"
+ ],
+ "prompt_sent": "Extract the values from this document as JSON conforming exactly to this schema. Use null for fields not present on the page. Output only JSON.\n\nSchema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"Document title\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"FIRST NAME\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"LAST NAME\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"MARITAL STATUS — Single\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"MARITAL STATUS — Married\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"MARITAL STATUS — Divorced\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"MARITAL STATUS — Separated\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"MARITAL STATUS — Widowed\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"ADDRESS\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"CITY\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"STATE\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"ZIP\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"PHONE\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DOB\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"SPOUSE NAME\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"SPOUSE PHONE\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Is the requested medication NEW\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Is the requested medication a CONTINUATION of THERAPY?\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"If so, start date\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Have you been hospitalized in the past year? — Yes\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Have you been hospitalized in the past year? — No\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Allergies\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Blurred Vision\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Chest Pain\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Coughing\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Dental Problems\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Double Vision\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Excessive Bruising\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Excessive Thirst\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Fatigue\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Headaches\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Irregular Heart Rate\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Muscle Pain\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Shortness Of Breath\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Tuberculosis Exposure\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Black Outs\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Calf Pain\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Chills\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Coughing Up Blood\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Difficulty Emptying Bowel Or Bladder\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Enlarged Glands\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Excessive Stress\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Eye Pain\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Fever\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Hearing Loss\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Joint Swelling\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Seizures\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Stomach Trouble Or Ulcers\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Weight Gain Or Loss Greater Than10 Lbs\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Family Health History — Father — Age If Living\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Family Health History — Father — Age At Death\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Family Health History — Father — Chronic Health Problems\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Family Health History — Sister — Age If Living\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Family Health History — Sister — Age At Death\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Family Health History — Sister — Chronic Health Problems\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Family Health History — Row 3 — Relation\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Family Health History — Row 3 — Age If Living\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Family Health History — Row 3 — Age At Death\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Family Health History — Row 3 — Chronic Health Problems\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Family Health History — Row 4 — Relation\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Family Health History — Row 4 — Age If Living\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Family Health History — Row 4 — Age At Death\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Family Health History — Row 4 — Chronic Health Problems\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    }\n  },\n  \"required\": [\n    \"Document title\",\n    \"FIRST NAME\",\n    \"LAST NAME\",\n    \"MARITAL STATUS — Single\",\n    \"MARITAL STATUS — Married\",\n    \"MARITAL STATUS — Divorced\",\n    \"MARITAL STATUS — Separated\",\n    \"MARITAL STATUS — Widowed\",\n    \"ADDRESS\",\n    \"CITY\",\n    \"STATE\",\n    \"ZIP\",\n    \"PHONE\",\n    \"DOB\",\n    \"SPOUSE NAME\",\n    \"SPOUSE PHONE\",\n    \"Is the requested medication NEW\",\n    \"Is the requested medication a CONTINUATION of THERAPY?\",\n    \"If so, start date\",\n    \"Have you been hospitalized in the past year? — Yes\",\n    \"Have you been hospitalized in the past year? — No\",\n    \"Review of Symptoms — Allergies\",\n    \"Review of Symptoms — Blurred Vision\",\n    \"Review of Symptoms — Chest Pain\",\n    \"Review of Symptoms — Coughing\",\n    \"Review of Symptoms — Dental Problems\",\n    \"Review of Symptoms — Double Vision\",\n    \"Review of Symptoms — Excessive Bruising\",\n    \"Review of Symptoms — Excessive Thirst\",\n    \"Review of Symptoms — Fatigue\",\n    \"Review of Symptoms — Headaches\",\n    \"Review of Symptoms — Irregular Heart Rate\",\n    \"Review of Symptoms — Muscle Pain\",\n    \"Review of Symptoms — Shortness Of Breath\",\n    \"Review of Symptoms — Tuberculosis Exposure\",\n    \"Review of Symptoms — Black Outs\",\n    \"Review of Symptoms — Calf Pain\",\n    \"Review of Symptoms — Chills\",\n    \"Review of Symptoms — Coughing Up Blood\",\n    \"Review of Symptoms — Difficulty Emptying Bowel Or Bladder\",\n    \"Review of Symptoms — Enlarged Glands\",\n    \"Review of Symptoms — Excessive Stress\",\n    \"Review of Symptoms — Eye Pain\",\n    \"Review of Symptoms — Fever\",\n    \"Review of Symptoms — Hearing Loss\",\n    \"Review of Symptoms — Joint Swelling\",\n    \"Review of Symptoms — Seizures\",\n    \"Review of Symptoms — Stomach Trouble Or Ulcers\",\n    \"Review of Symptoms — Weight Gain Or Loss Greater Than10 Lbs\",\n    \"Family Health History — Father — Age If Living\",\n    \"Family Health History — Father — Age At Death\",\n    \"Family Health History — Father — Chronic Health Problems\",\n    \"Family Health History — Sister — Age If Living\",\n    \"Family Health History — Sister — Age At Death\",\n    \"Family Health History — Sister — Chronic Health Problems\",\n    \"Family Health History — Row 3 — Relation\",\n    \"Family Health History — Row 3 — Age If Living\",\n    \"Family Health History — Row 3 — Age At Death\",\n    \"Family Health History — Row 3 — Chronic Health Problems\",\n    \"Family Health History — Row 4 — Relation\",\n    \"Family Health History — Row 4 — Age If Living\",\n    \"Family Health History — Row 4 — Age At Death\",\n    \"Family Health History — Row 4 — Chronic Health Problems\"\n  ],\n  \"additionalProperties\": false\n}",
+ "sent": {
+  "source": "task prompt",
+  "constraint": "JSON mode (json_object; schema stays in the prompt - strict json_schema cannot express the ask)",
+  "schema_separately": false
+ },
+ "response_format": "json",
+ "json_schema_sent": true,
+ "json_schema": {
+  "type": "object",
+  "properties": {
+   "Document title": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "FIRST NAME": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "LAST NAME": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "MARITAL STATUS — Single": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "MARITAL STATUS — Married": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "MARITAL STATUS — Divorced": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "MARITAL STATUS — Separated": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "MARITAL STATUS — Widowed": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "ADDRESS": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "CITY": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "STATE": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "ZIP": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "PHONE": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "DOB": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "SPOUSE NAME": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "SPOUSE PHONE": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "Is the requested medication NEW": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Is the requested medication a CONTINUATION of THERAPY?": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "If so, start date": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "Have you been hospitalized in the past year? — Yes": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Have you been hospitalized in the past year? — No": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Review of Symptoms — Allergies": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Review of Symptoms — Blurred Vision": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Review of Symptoms — Chest Pain": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Review of Symptoms — Coughing": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Review of Symptoms — Dental Problems": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Review of Symptoms — Double Vision": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Review of Symptoms — Excessive Bruising": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Review of Symptoms — Excessive Thirst": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Review of Symptoms — Fatigue": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Review of Symptoms — Headaches": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Review of Symptoms — Irregular Heart Rate": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Review of Symptoms — Muscle Pain": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Review of Symptoms — Shortness Of Breath": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Review of Symptoms — Tuberculosis Exposure": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Review of Symptoms — Black Outs": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Review of Symptoms — Calf Pain": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Review of Symptoms — Chills": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Review of Symptoms — Coughing Up Blood": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Review of Symptoms — Difficulty Emptying Bowel Or Bladder": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Review of Symptoms — Enlarged Glands": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Review of Symptoms — Excessive Stress": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Review of Symptoms — Eye Pain": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Review of Symptoms — Fever": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Review of Symptoms — Hearing Loss": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Review of Symptoms — Joint Swelling": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Review of Symptoms — Seizures": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Review of Symptoms — Stomach Trouble Or Ulcers": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Review of Symptoms — Weight Gain Or Loss Greater Than10 Lbs": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Family Health History — Father — Age If Living": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Family Health History — Father — Age At Death": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "Family Health History — Father — Chronic Health Problems": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Family Health History — Sister — Age If Living": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Family Health History — Sister — Age At Death": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "Family Health History — Sister — Chronic Health Problems": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Family Health History — Row 3 — Relation": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "Family Health History — Row 3 — Age If Living": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "Family Health History — Row 3 — Age At Death": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "Family Health History — Row 3 — Chronic Health Problems": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "Family Health History — Row 4 — Relation": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "Family Health History — Row 4 — Age If Living": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "Family Health History — Row 4 — Age At Death": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "Family Health History — Row 4 — Chronic Health Problems": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   }
+  },
+  "required": [
+   "Document title",
+   "FIRST NAME",
+   "LAST NAME",
+   "MARITAL STATUS — Single",
+   "MARITAL STATUS — Married",
+   "MARITAL STATUS — Divorced",
+   "MARITAL STATUS — Separated",
+   "MARITAL STATUS — Widowed",
+   "ADDRESS",
+   "CITY",
+   "STATE",
+   "ZIP",
+   "PHONE",
+   "DOB",
+   "SPOUSE NAME",
+   "SPOUSE PHONE",
+   "Is the requested medication NEW",
+   "Is the requested medication a CONTINUATION of THERAPY?",
+   "If so, start date",
+   "Have you been hospitalized in the past year? — Yes",
+   "Have you been hospitalized in the past year? — No",
+   "Review of Symptoms — Allergies",
+   "Review of Symptoms — Blurred Vision",
+   "Review of Symptoms — Chest Pain",
+   "Review of Symptoms — Coughing",
+   "Review of Symptoms — Dental Problems",
+   "Review of Symptoms — Double Vision",
+   "Review of Symptoms — Excessive Bruising",
+   "Review of Symptoms — Excessive Thirst",
+   "Review of Symptoms — Fatigue",
+   "Review of Symptoms — Headaches",
+   "Review of Symptoms — Irregular Heart Rate",
+   "Review of Symptoms — Muscle Pain",
+   "Review of Symptoms — Shortness Of Breath",
+   "Review of Symptoms — Tuberculosis Exposure",
+   "Review of Symptoms — Black Outs",
+   "Review of Symptoms — Calf Pain",
+   "Review of Symptoms — Chills",
+   "Review of Symptoms — Coughing Up Blood",
+   "Review of Symptoms — Difficulty Emptying Bowel Or Bladder",
+   "Review of Symptoms — Enlarged Glands",
+   "Review of Symptoms — Excessive Stress",
+   "Review of Symptoms — Eye Pain",
+   "Review of Symptoms — Fever",
+   "Review of Symptoms — Hearing Loss",
+   "Review of Symptoms — Joint Swelling",
+   "Review of Symptoms — Seizures",
+   "Review of Symptoms — Stomach Trouble Or Ulcers",
+   "Review of Symptoms — Weight Gain Or Loss Greater Than10 Lbs",
+   "Family Health History — Father — Age If Living",
+   "Family Health History — Father — Age At Death",
+   "Family Health History — Father — Chronic Health Problems",
+   "Family Health History — Sister — Age If Living",
+   "Family Health History — Sister — Age At Death",
+   "Family Health History — Sister — Chronic Health Problems",
+   "Family Health History — Row 3 — Relation",
+   "Family Health History — Row 3 — Age If Living",
+   "Family Health History — Row 3 — Age At Death",
+   "Family Health History — Row 3 — Chronic Health Problems",
+   "Family Health History — Row 4 — Relation",
+   "Family Health History — Row 4 — Age If Living",
+   "Family Health History — Row 4 — Age At Death",
+   "Family Health History — Row 4 — Chronic Health Problems"
+  ],
+  "additionalProperties": false
+ },
+ "model_version": "gpt-6-luna effort=low (no dated snapshot exists; returned id recorded per call)",
+ "latency_seconds": 6.724267167039216,
+ "cost_per_page": 0.0010701,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "{\n  \"Document title\": \"Health Intake Questionnaire\",\n  \"FIRST NAME\": \"Daniel\",\n  \"LAST NAME\": \"Brown\",\n  \"MARITAL STATUS — Single\": false,\n  \"MARITAL STATUS — Married\": false,\n  \"MARITAL STATUS — Divorced\": false,\n  \"MARITAL STATUS — Separated\": false,\n  \"MARITAL STATUS — Widowed\": true,\n  \"ADDRESS\": \"8574 Aspen Ave\",\n  \"CITY\": \"Waimanalo\",\n  \"STATE\": \"HI\",\n  \"ZIP\": \"96795\",\n  \"PHONE\": \"(493) 716-1180\",\n  \"DOB\": \"10-06-1961\",\n  \"SPOUSE NAME\": null,\n  \"SPOUSE PHONE\": null,\n  \"Is the requested medication NEW\": false,\n  \"Is the requested medication a CONTINUATION of THERAPY?\": true,\n  \"If so, start date\": null,\n  \"Have you been hospitalized in the past year? — Yes\": true,\n  \"Have you been hospitalized in the past year? — No\": false,\n  \"Review of Symptoms — Allergies\": true,\n  \"Review of Symptoms — Blurred Vision\": false,\n  \"Review of Symptoms — Chest Pain\": true,\n  \"Review of Symptoms — Coughing\": true,\n  \"Review of Symptoms — Dental Problems\": false,\n  \"Review of Symptoms — Double Vision\": false,\n  \"Review of Symptoms — Excessive Bruising\": true,\n  \"Review of Symptoms — Excessive Thirst\": false,\n  \"Review of Symptoms — Fatigue\": false,\n  \"Review of Symptoms — Headaches\": false,\n  \"Review of Symptoms — Irregular Heart Rate\": false,\n  \"Review of Symptoms — Muscle Pain\": false,\n  \"Review of Symptoms — Shortness Of Breath\": false,\n  \"Review of Symptoms — Tuberculosis Exposure\": true,\n  \"Review of Symptoms — Black Outs\": true,\n  \"Review of Symptoms — Calf Pain\": false,\n  \"Review of Symptoms — Chills\": true,\n  \"Review of Symptoms — Coughing Up Blood\": false,\n  \"Review of Symptoms — Difficulty Emptying Bowel Or Bladder\": true,\n  \"Review of Symptoms — Enlarged Glands\": true,\n  \"Review of Symptoms — Excessive Stress\": true,\n  \"Review of Symptoms — Eye Pain\": false,\n  \"Review of Symptoms — Fever\": false,\n  \"Review of Symptoms — Hearing Loss\": false,\n  \"Review of Symptoms — Joint Swelling\": false,\n  \"Review of Symptoms — Seizures\": false,\n  \"Review of Symptoms — Stomach Trouble Or Ulcers\": true,\n  \"Review of Symptoms — Weight Gain Or Loss Greater Than10 Lbs\": true,\n  \"Family Health History — Father — Age If Living\": \"55\",\n  \"Family Health History — Father — Age At Death\": null,\n  \"Family Health History — Father — Chronic Health Problems\": \"diabetes, dementia\",\n  \"Family Health History — Sister — Age If Living\": \"27\",\n  \"Family Health History — Sister — Age At Death\": null,\n  \"Family Health History — Sister — Chronic Health Problems\": \"adhd\",\n  \"Family Health History — Row 3 — Relation\": null,\n  \"Family Health History — Row 3 — Age If Living\": null,\n  \"Family Health History — Row 3 — Age At Death\": null,\n  \"Family Health History — Row 3 — Chronic Health Problems\": null,\n  \"Family Health History — Row 4 — Relation\": null,\n  \"Family Health History — Row 4 — Age If Living\": null,\n  \"Family Health History — Row 4 — Age At Death\": null,\n  \"Family Health History — Row 4 — Chronic Health Problems\": null\n}",
+ "structured_output": {},
+ "metadata": {
+  "prompt_used": "Extract the values from this document as JSON conforming exactly to this schema. Use null for fields not present on the page. Output only JSON.\n\nSchema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"Document title\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"FIRST NAME\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"LAST NAME\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"MARITAL STATUS — Single\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"MARITAL STATUS — Married\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"MARITAL STATUS — Divorced\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"MARITAL STATUS — Separated\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"MARITAL STATUS — Widowed\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"ADDRESS\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"CITY\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"STATE\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"ZIP\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"PHONE\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DOB\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"SPOUSE NAME\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"SPOUSE PHONE\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Is the requested medication NEW\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Is the requested medication a CONTINUATION of THERAPY?\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"If so, start date\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Have you been hospitalized in the past year? — Yes\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Have you been hospitalized in the past year? — No\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Allergies\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Blurred Vision\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Chest Pain\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Coughing\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Dental Problems\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Double Vision\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Excessive Bruising\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Excessive Thirst\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Fatigue\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Headaches\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Irregular Heart Rate\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Muscle Pain\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Shortness Of Breath\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Tuberculosis Exposure\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Black Outs\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Calf Pain\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Chills\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Coughing Up Blood\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Difficulty Emptying Bowel Or Bladder\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Enlarged Glands\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Excessive Stress\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Eye Pain\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Fever\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Hearing Loss\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Joint Swelling\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Seizures\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Stomach Trouble Or Ulcers\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Review of Symptoms — Weight Gain Or Loss Greater Than10 Lbs\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Family Health History — Father — Age If Living\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Family Health History — Father — Age At Death\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Family Health History — Father — Chronic Health Problems\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Family Health History — Sister — Age If Living\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Family Health History — Sister — Age At Death\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Family Health History — Sister — Chronic Health Problems\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Family Health History — Row 3 — Relation\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Family Health History — Row 3 — Age If Living\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Family Health History — Row 3 — Age At Death\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Family Health History — Row 3 — Chronic Health Problems\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Family Health History — Row 4 — Relation\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Family Health History — Row 4 — Age If Living\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Family Health History — Row 4 — Age At Death\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Family Health History — Row 4 — Chronic Health Problems\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    }\n  },\n  \"required\": [\n    \"Document title\",\n    \"FIRST NAME\",\n    \"LAST NAME\",\n    \"MARITAL STATUS — Single\",\n    \"MARITAL STATUS — Married\",\n    \"MARITAL STATUS — Divorced\",\n    \"MARITAL STATUS — Separated\",\n    \"MARITAL STATUS — Widowed\",\n    \"ADDRESS\",\n    \"CITY\",\n    \"STATE\",\n    \"ZIP\",\n    \"PHONE\",\n    \"DOB\",\n    \"SPOUSE NAME\",\n    \"SPOUSE PHONE\",\n    \"Is the requested medication NEW\",\n    \"Is the requested medication a CONTINUATION of THERAPY?\",\n    \"If so, start date\",\n    \"Have you been hospitalized in the past year? — Yes\",\n    \"Have you been hospitalized in the past year? — No\",\n    \"Review of Symptoms — Allergies\",\n    \"Review of Symptoms — Blurred Vision\",\n    \"Review of Symptoms — Chest Pain\",\n    \"Review of Symptoms — Coughing\",\n    \"Review of Symptoms — Dental Problems\",\n    \"Review of Symptoms — Double Vision\",\n    \"Review of Symptoms — Excessive Bruising\",\n    \"Review of Symptoms — Excessive Thirst\",\n    \"Review of Symptoms — Fatigue\",\n    \"Review of Symptoms — Headaches\",\n    \"Review of Symptoms — Irregular Heart Rate\",\n    \"Review of Symptoms — Muscle Pain\",\n    \"Review of Symptoms — Shortness Of Breath\",\n    \"Review of Symptoms — Tuberculosis Exposure\",\n    \"Review of Symptoms — Black Outs\",\n    \"Review of Symptoms — Calf Pain\",\n    \"Review of Symptoms — Chills\",\n    \"Review of Symptoms — Coughing Up Blood\",\n    \"Review of Symptoms — Difficulty Emptying Bowel Or Bladder\",\n    \"Review of Symptoms — Enlarged Glands\",\n    \"Review of Symptoms — Excessive Stress\",\n    \"Review of Symptoms — Eye Pain\",\n    \"Review of Symptoms — Fever\",\n    \"Review of Symptoms — Hearing Loss\",\n    \"Review of Symptoms — Joint Swelling\",\n    \"Review of Symptoms — Seizures\",\n    \"Review of Symptoms — Stomach Trouble Or Ulcers\",\n    \"Review of Symptoms — Weight Gain Or Loss Greater Than10 Lbs\",\n    \"Family Health History — Father — Age If Living\",\n    \"Family Health History — Father — Age At Death\",\n    \"Family Health History — Father — Chronic Health Problems\",\n    \"Family Health History — Sister — Age If Living\",\n    \"Family Health History — Sister — Age At Death\",\n    \"Family Health History — Sister — Chronic Health Problems\",\n    \"Family Health History — Row 3 — Relation\",\n    \"Family Health History — Row 3 — Age If Living\",\n    \"Family Health History — Row 3 — Age At Death\",\n    \"Family Health History — Row 3 — Chronic Health Problems\",\n    \"Family Health History — Row 4 — Relation\",\n    \"Family Health History — Row 4 — Age If Living\",\n    \"Family Health History — Row 4 — Age At Death\",\n    \"Family Health History — Row 4 — Chronic Health Problems\"\n  ],\n  \"additionalProperties\": false\n}",
+  "returned_model": "gpt-6-luna",
+  "reasoning_effort": "low",
+  "input_tokens": 6306,
+  "cached_input_tokens": 0,
+  "output_tokens": 879,
+  "reasoning_tokens": 80,
+  "leg": "schema",
+  "max_output_tokens": 32768,
+  "temperature": "not_supported_omitted",
+  "image_detail": "auto",
+  "status": "completed",
+  "incomplete_details": null,
+  "sdk_max_retries": 0
+ },
+ "raw_response": {
+  "id": "resp_0fa1bbea8b42c0b1006b0d53747d2887d299646d6d1c61ab52",
+  "access_programs": null,
+  "created_at": 1796035444.0,
+  "incomplete_details": null,
+  "instructions": null,
+  "metadata": {},
+  "model": "gpt-6-luna",
+  "object": "response",
+  "output": [
+   {
+    "id": "rs_0fa1bbea8b42c0b1006b0d5375cf1487d2a4b2fca7aa6c438e",
+    "summary": [],
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrDVN1tNTcdTxtiyNTdh263putmSeKbfJYMTUOvSH_yEj6UXuz4MLKfLNgBE7ZWTUS7QZ_CjWJE8fCXzIIqyxna4fzG-NTjAOt--85DHZsZf-jSh7DIzEfKg8CTTviJ-yFT-rRQVxSqJ_8jgDpVAiu9ezi2Ak3697S-wFnXVNBNArlE5riB3M9oTIgRvip5ElbrOao9hInkpgrC2S7kmvSv9L7e3lF8qg_RblH85gdAmEdVanZi4u8vDNsDsmWLUNLLlZ--uD3-BNuCTuqqjkBCMExBQWEhvDwvBEXg76k6EYILNke4MFbIFs9ZOalQrNDCPsTYOF567W0SI2sXMq-w3SugA3dAthDy0QtV33M6L4HofcQYkrEkxbPHSEHjHrItZ_PTf_h60TQK1HWgUNxDM33wx9ycys8yzPU4EuWj7UePMylaUKqIBvAYL95arQwr2xXnJsNSYocInNuRnUbvqIUfHwHQTU1Q98C1VRrzvBnVbJVcfkKqObu89iJTZ0zJkVZxgi8q1Vz9gkyOx3FvIBrH9V0Q6-tOKVA5sanOIzOlfVhkIykc7LruFsY8Qc_k5EmfCSZ4_LzGCuwOesL7fPPiauZNZLmmjnBWEAVqjPu_D4V1bzTjwuKuTkXzoT0ROyrbWNHLf4kav5ETisONBvvgs-3HqLCRf9-51nUZ1j8bK4QDaTPe3oXWiyiM1V_NxkW_xuiAPWRD_6HR2Y2GI7bU0pt-WyNsZqwHrEBxWng8sMbBcLGYuI4idXvgFf0YyCA6yiIxFoN6prXZbcwtHztgSisO9hP-XcEM5WK-tlrrni_QaSL6x5zsmkL1Wu65TRY_1czZsn2Lh7nx72IPnldEhXsO-y1ZXCpU7deRJgey2vQSfgBuXeGI8auL4Arj443p2SvV4kt5pKVgQY1kMooAvgkmDmfn_SclHaOSWiQqgc4vLAXfYCEqa_SNbfJ3JVEjLoAUPDoWqNr-qK8wrsrAK9jCuX0JAJhmNaLQhtuhco5pLwrrKXWe8xYyb69V2-u4vjhzPZOZNiYsrwBFGieHfZ1R8IHc9Ro7NraDCEgDpjBIesCJ8478GJK03SDsTVPKmU_zY-p0VFCy50W40V1fyOqES4T7Xwn5fQCZdJnM9BQ3k0ggqN6Yk-LxPLdhf58IrpMKgFj0y69tibeqlnyJqiEN0wJtHrRXWyZcuI-4E_s2MaNdshqtBafR4-BOsCvDm2IzDP7-e2ucAIDyin0ySqrIrCXgoSEmbESHq_ZHAoONy1F3XgXAEEiCNEH2ZLneUDTwAKr3CC2P3_LY4a2DdpluX5VxzPygZGYGzdvJl2cjlCpiksq4zresWF9wh6jojPEiKVfnjCpmErru_vK5hKRlv8FQMJtFoVPh4u79TwRGBw4qR11kZULQ4ex8BhhZxHtiaUw55MjrCrMdTa1Uqp4TDDR-Obr9FSRTipDqRkMMe7L7chRo97T-jVnGbM0k9gBa1fsj4whLH0jsP-xOOjMwFVM5hvXWB258k6U70n0BiaKaNX0X0NU_KDSCxA0KaoY0Mc4NohJKcsLqSp-PgUtA8T-qjjGtp88SOpwG7IPseWssUq6arCJ0T8L-VXAtrgcVFolYPOrUwsTd-qcTFfQ3AO59CfeUG9SNP-1IfD9py24N0UlaMKbo-0s4L_FCAIvDMb6ThEwHDh25R8k814nLacsWYedhZu1ZeB8dfPrx516RNx80vVu0dv8IgGNLqhg_Ow4lsX9CHlFqMFGpLFfyyZFwzwpETSRFemNx_GCUiHSgkuMRFsa65bG84TLHRV0df6DqT7Y1i0nxTyZAlKAMRYqQOKLqqqw_9nzBivNaYuwolpkG3ug1mCLBv6f23W3QTplusFuj7PfZlndPryqzSeCyW78sByphBSkshQI9vcCfKQfmDrtKhLXiZkU4B7r0IYcFypN4IzEefvMqxVvCaon6Cu-kkgnVRD74_lHfZDxwP4L_6AnKK2EfHQC5UAYisPcB-USKnBjXbMt1yMVzsk0EeV6Dmkw8z3phOP7CuUdcpKg1rKOF6-Mhr4IzXs4Ojt1AzbdR-P3UvujJpo2CMfPspzt4h8-dD7dRnF_dzHcDrOAfAWGwAVZx8fHgU20OM6J-VmOleonNJAmDHWIElHPSqlsnRAQrBTF6QjhwIZaz-Xfsxbr7knWTXZ77JlYrpU7WxXsOMp_GmK9X0m93RBZN3H78bBaiIFFuzWqIYsAeHApzulNM4cTtDdZtvYUk9XSb2msRFMIpfJYyjAX3pQPG77pQYygoXTfC3V_2IjImkFAsZ806dl8PfLD99bYkdIDUluN1UqvHOEKRinZJohArKKh5Flm-uCm8fwnsq4vJskmyOLPFmi6IMmjHFUkdNsf8NB745Tak4kEqZq9QBn9M8uHd7p-KnC-U8UuWlTEeSZMhDQV6dNfTP3z3VvfZyoyfyAsirU7gPJXU3C6QgijZji_GfNU6idipKFxGwR0TwHPO_L1Z-vrUrPrKTUq2uK_Ts_9WDoS642R831HPPPDavGcDeJJcHYqhPN7uTBrj63h-vI9x6l25OcX2L8MsNYLZaJDGNf3pDuuT4RgTDz5kta1pMtWcqTZ4LB2DkHmrat_gnjDc5x19iLmuUF_eqRc3rHnbdzQzfmMZO5jt7zp1oT2ONczHDdoJAQqqg71xWvYWk1VC_KpCSXMWN363uECK_6645QTdocVM3pL-eovMTor0mHglNJz-TrXKWmGlLZpNdnldwgonm2OIorqXJO8lKJmhy8v6k6lB94fEE_o32-39JpsK1EKJ-2DzZYacMNV72jXDZ5FkqrvySwuSZB0YCodR44SXhE-0Dy29_RkAxsUf-PCwqSKcmWRsbht_3-G9DJ4dT0lCfV2vJbz7pJkaiD8dDCVt1Gg2kdiykVH-NanqIsEQeuORSgseV_Ik0ajYlRDbznOTXfDN7cxsxxZ1iqsVzkdTT7sRaZelHsi65QP-aBIIGTPKaX6B_9h4mZJ7gdDj8XUIYyhWVm3SdOBF0ucQh81YtONMcWtggyci3vgTBcLaDS6Sb4y_AVF_luMc5Jl9CQnKXwz9XDImzs5Si6PuGLAG81dFd7EW3qTGYCWGCoWinLhUPhs7du5VtxMFiXdmH04yQYy3DIV3o1hboqkIdDBqF6s3Gss7_A3nx6eY7T_wTvTtFlekn1pXELFag9b7eGnW3ACD5JIT70htv-f_3_juTkG5e8OW4F2lYV1aJKtHwjCTEsZofYGnK2VF-zpA_jt_83e76POby9vvTbw_TSw5EL4Z4w3xzxCOvYVD4wKzk6UbPxL5EkU80nzpKAw0wa-Dlx_vG4TQPO0oBdscYJY_-tdcrbrwBpQvLEvwcs6PuEI6k4M3df6ULwwelJ5bWOtOvUe89wwx4sImVFBwVjAO3l1kNkIM-SWEMTY4y7KUEQG3Do=",
+    "status": null
+   },
+   {
+    "id": "msg_0fa1bbea8b42c0b1006b0d5375e25887d2acd471a61441a378",
+    "content": [
+     {
+      "annotations": [],
+      "text": "{\n  \"Document title\": \"Health Intake Questionnaire\",\n  \"FIRST NAME\": \"Daniel\",\n  \"LAST NAME\": \"Brown\",\n  \"MARITAL STATUS — Single\": false,\n  \"MARITAL STATUS — Married\": false,\n  \"MARITAL STATUS — Divorced\": false,\n  \"MARITAL STATUS — Separated\": false,\n  \"MARITAL STATUS — Widowed\": true,\n  \"ADDRESS\": \"8574 Aspen Ave\",\n  \"CITY\": \"Waimanalo\",\n  \"STATE\": \"HI\",\n  \"ZIP\": \"96795\",\n  \"PHONE\": \"(493) 716-1180\",\n  \"DOB\": \"10-06-1961\",\n  \"SPOUSE NAME\": null,\n  \"SPOUSE PHONE\": null,\n  \"Is the requested medication NEW\": false,\n  \"Is the requested medication a CONTINUATION of THERAPY?\": true,\n  \"If so, start date\": null,\n  \"Have you been hospitalized in the past year? — Yes\": true,\n  \"Have you been hospitalized in the past year? — No\": false,\n  \"Review of Symptoms — Allergies\": true,\n  \"Review of Symptoms — Blurred Vision\": false,\n  \"Review of Symptoms — Chest Pain\": true,\n  \"Review of Symptoms — Coughing\": true,\n  \"Review of Symptoms — Dental Problems\": false,\n  \"Review of Symptoms — Double Vision\": false,\n  \"Review of Symptoms — Excessive Bruising\": true,\n  \"Review of Symptoms — Excessive Thirst\": false,\n  \"Review of Symptoms — Fatigue\": false,\n  \"Review of Symptoms — Headaches\": false,\n  \"Review of Symptoms — Irregular Heart Rate\": false,\n  \"Review of Symptoms — Muscle Pain\": false,\n  \"Review of Symptoms — Shortness Of Breath\": false,\n  \"Review of Symptoms — Tuberculosis Exposure\": true,\n  \"Review of Symptoms — Black Outs\": true,\n  \"Review of Symptoms — Calf Pain\": false,\n  \"Review of Symptoms — Chills\": true,\n  \"Review of Symptoms — Coughing Up Blood\": false,\n  \"Review of Symptoms — Difficulty Emptying Bowel Or Bladder\": true,\n  \"Review of Symptoms — Enlarged Glands\": true,\n  \"Review of Symptoms — Excessive Stress\": true,\n  \"Review of Symptoms — Eye Pain\": false,\n  \"Review of Symptoms — Fever\": false,\n  \"Review of Symptoms — Hearing Loss\": false,\n  \"Review of Symptoms — Joint Swelling\": false,\n  \"Review of Symptoms — Seizures\": false,\n  \"Review of Symptoms — Stomach Trouble Or Ulcers\": true,\n  \"Review of Symptoms — Weight Gain Or Loss Greater Than10 Lbs\": true,\n  \"Family Health History — Father — Age If Living\": \"55\",\n  \"Family Health History — Father — Age At Death\": null,\n  \"Family Health History — Father — Chronic Health Problems\": \"diabetes, dementia\",\n  \"Family Health History — Sister — Age If Living\": \"27\",\n  \"Family Health History — Sister — Age At Death\": null,\n  \"Family Health History — Sister — Chronic Health Problems\": \"adhd\",\n  \"Family Health History — Row 3 — Relation\": null,\n  \"Family Health History — Row 3 — Age If Living\": null,\n  \"Family Health History — Row 3 — Age At Death\": null,\n  \"Family Health History — Row 3 — Chronic Health Problems\": null,\n  \"Family Health History — Row 4 — Relation\": null,\n  \"Family Health History — Row 4 — Age If Living\": null,\n  \"Family Health History — Row 4 — Age At Death\": null,\n  \"Family Health History — Row 4 — Chronic Health Problems\": null\n}",
+      "type": "output_text",
+      "logprobs": []
+     }
+    ],
+    "role": "assistant",
+    "status": "completed",
+    "type": "message",
+    "phase": "final_answer"
+   }
+  ],
+  "parallel_tool_calls": true,
+  "temperature": 1.0,
+  "tool_choice": "auto",
+  "tools": [],
+  "top_p": 0.98,
+  "background": false,
+  "completed_at": 1796035450.0,
+  "conversation": null,
+  "image": {
+   "context_compression": "disabled"
+  },
+  "input_transformations": [],
+  "max_output_tokens": 32768,
+  "max_tool_calls": null,
+  "moderation": null,
+  "previous_response_id": null,
+  "prompt": null,
+  "prompt_cache_diagnostics": null,
+  "prompt_cache_key": null,
+  "prompt_cache_options": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+   "context": "all_turns",
+   "effort": "low",
+   "generate_summary": null,
+   "mode": "standard",
+   "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "status": "completed",
+  "text": {
+   "format": {
+    "type": "json_object"
+   },
+   "verbosity": "medium"
+  },
+  "tool_usage": {
+   "image_gen": {
+    "input_tokens": 0,
+    "input_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cached_tokens": null,
+    "cached_tokens_details": null,
+    "output_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    }
+   },
+   "web_search": {
+    "num_requests": 0
+   }
+  },
+  "top_logprobs": 0,
+  "truncation": "disabled",
+  "usage": {
+   "input_tokens": 6306,
+   "input_tokens_details": {
+    "cache_write_tokens": 6303,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 6303
+    }
+   },
+   "output_tokens": 879,
+   "output_tokens_details": {
+    "reasoning_tokens": 80
+   },
+   "total_tokens": 7185
+  },
+  "user": null,
+  "billing": {
+   "payer": "openai"
+  },
+  "frequency_penalty": 0.0,
+  "presence_penalty": 0.0,
+  "store": true
+ }
+}

@@ -1,0 +1,752 @@
+{
+ "engine": "gpt_6_luna_low",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/medium/bank_statement/bank_003.png",
+ "pass_name": "schema",
+ "legs_fed": [
+  "schema"
+ ],
+ "prompt_sent": "Extract the values from this document as JSON conforming exactly to this schema. Use null for fields not present on the page. Output only JSON.\n\nSchema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"PORTFOLIO OVERVIEW — STARTING VALUE — Current\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"PORTFOLIO OVERVIEW — STARTING VALUE — YTD\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"PORTFOLIO OVERVIEW — Tactical Rebalancing — Current\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"PORTFOLIO OVERVIEW — Tactical Rebalancing — YTD\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"PORTFOLIO OVERVIEW — Interest Earnings — YTD\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"PORTFOLIO OVERVIEW — Automatic Transfers In — Current\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"PORTFOLIO OVERVIEW — Automatic Transfers In — YTD\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"PORTFOLIO OVERVIEW — Unlabeled total — YTD\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"PORTFOLIO OVERVIEW — Footnote\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"SPY — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"SPY — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"QQQ — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"QQQ — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"QQQ — Price Change (YTD)\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"QQQ — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VEA — Symbol\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VEA — Closing Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VEA — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VEA — Price Change (YTD)\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VEA — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VTI — Symbol\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VTI — E.T.F.\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VOO — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VOO — Price Change (YTD)\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VXUS — Symbol\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VXUS — E.T.F.\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VXUS — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IJR — Symbol\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IJR — Closing Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IJR — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IJR — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IJR — Price Change (YTD)\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IJR — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IEMG — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IEMG — Price Change (YTD)\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VGT — E.T.F.\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VGT — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VGT — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VWO — Symbol\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VWO — Closing Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VWO — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VWO — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VWO — Price Change (YTD)\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IVV — Symbol\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IVV — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IVV — Price Change (YTD)\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"XLK — Symbol\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"XLK — E.T.F.\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"XLK — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IJH — Symbol\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IJH — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IEFA — Closing Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IEFA — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IEFA — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IEFA — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VUG — Symbol\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VUG — E.T.F.\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VUG — Price Change (YTD)\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VUG — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VIG — Closing Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VIG — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VIG — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Your Financial Consultant\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Contact Information — Business\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Preferred tax-lot approach for open-ended and mutual funds — AVERAGE\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Preferred tax-lot approach for open-ended and mutual funds — FIFO\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Preferred tax-lot approach for open-ended and mutual funds — Specific\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Standard tax-lot method for stocks in DRIPs\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Primary disposal method for non-fund, non-DRIP securities — LIFO\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Default strategy for incrementally capturing market discount on varied bonds\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DAILY BALANCES — 2023-12-29 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DAILY BALANCES — 2023-12-28 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DAILY BALANCES — 2023-12-26 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DAILY BALANCES — 2023-12-22 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DAILY BALANCES — 2023-12-19 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DAILY BALANCES — 2023-12-16 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DAILY BALANCES — 2023-12-13 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DAILY BALANCES — 2023-12-12 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DAILY BALANCES — 2023-12-09 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DAILY BALANCES — 2023-12-06 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DAILY BALANCES — 2023-12-05 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DAILY BALANCES — 2023-12-02 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DAILY BALANCES — 2023-12-01 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Page\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    }\n  },\n  \"required\": [\n    \"PORTFOLIO OVERVIEW — STARTING VALUE — Current\",\n    \"PORTFOLIO OVERVIEW — STARTING VALUE — YTD\",\n    \"PORTFOLIO OVERVIEW — Tactical Rebalancing — Current\",\n    \"PORTFOLIO OVERVIEW — Tactical Rebalancing — YTD\",\n    \"PORTFOLIO OVERVIEW — Interest Earnings — YTD\",\n    \"PORTFOLIO OVERVIEW — Automatic Transfers In — Current\",\n    \"PORTFOLIO OVERVIEW — Automatic Transfers In — YTD\",\n    \"PORTFOLIO OVERVIEW — Unlabeled total — YTD\",\n    \"PORTFOLIO OVERVIEW — Footnote\",\n    \"SPY — One Day Change\",\n    \"SPY — Classification\",\n    \"QQQ — One Day Change\",\n    \"QQQ — Avg. Daily Volume\",\n    \"QQQ — Price Change (YTD)\",\n    \"QQQ — Classification\",\n    \"VEA — Symbol\",\n    \"VEA — Closing Price\",\n    \"VEA — Avg. Daily Volume\",\n    \"VEA — Price Change (YTD)\",\n    \"VEA — Classification\",\n    \"VTI — Symbol\",\n    \"VTI — E.T.F.\",\n    \"VOO — One Day Change\",\n    \"VOO — Price Change (YTD)\",\n    \"VXUS — Symbol\",\n    \"VXUS — E.T.F.\",\n    \"VXUS — Avg. Daily Volume\",\n    \"IJR — Symbol\",\n    \"IJR — Closing Price\",\n    \"IJR — One Day Change\",\n    \"IJR — Avg. Daily Volume\",\n    \"IJR — Price Change (YTD)\",\n    \"IJR — Classification\",\n    \"IEMG — Avg. Daily Volume\",\n    \"IEMG — Price Change (YTD)\",\n    \"VGT — E.T.F.\",\n    \"VGT — Avg. Daily Volume\",\n    \"VGT — Classification\",\n    \"VWO — Symbol\",\n    \"VWO — Closing Price\",\n    \"VWO — One Day Change\",\n    \"VWO — Avg. Daily Volume\",\n    \"VWO — Price Change (YTD)\",\n    \"IVV — Symbol\",\n    \"IVV — Avg. Daily Volume\",\n    \"IVV — Price Change (YTD)\",\n    \"XLK — Symbol\",\n    \"XLK — E.T.F.\",\n    \"XLK — Avg. Daily Volume\",\n    \"IJH — Symbol\",\n    \"IJH — Avg. Daily Volume\",\n    \"IEFA — Closing Price\",\n    \"IEFA — One Day Change\",\n    \"IEFA — Avg. Daily Volume\",\n    \"IEFA — Classification\",\n    \"VUG — Symbol\",\n    \"VUG — E.T.F.\",\n    \"VUG — Price Change (YTD)\",\n    \"VUG — Classification\",\n    \"VIG — Closing Price\",\n    \"VIG — One Day Change\",\n    \"VIG — Avg. Daily Volume\",\n    \"Your Financial Consultant\",\n    \"Contact Information — Business\",\n    \"Preferred tax-lot approach for open-ended and mutual funds — AVERAGE\",\n    \"Preferred tax-lot approach for open-ended and mutual funds — FIFO\",\n    \"Preferred tax-lot approach for open-ended and mutual funds — Specific\",\n    \"Standard tax-lot method for stocks in DRIPs\",\n    \"Primary disposal method for non-fund, non-DRIP securities — LIFO\",\n    \"Default strategy for incrementally capturing market discount on varied bonds\",\n    \"DAILY BALANCES — 2023-12-29 — Amount\",\n    \"DAILY BALANCES — 2023-12-28 — Amount\",\n    \"DAILY BALANCES — 2023-12-26 — Amount\",\n    \"DAILY BALANCES — 2023-12-22 — Amount\",\n    \"DAILY BALANCES — 2023-12-19 — Amount\",\n    \"DAILY BALANCES — 2023-12-16 — Amount\",\n    \"DAILY BALANCES — 2023-12-13 — Amount\",\n    \"DAILY BALANCES — 2023-12-12 — Amount\",\n    \"DAILY BALANCES — 2023-12-09 — Amount\",\n    \"DAILY BALANCES — 2023-12-06 — Amount\",\n    \"DAILY BALANCES — 2023-12-05 — Amount\",\n    \"DAILY BALANCES — 2023-12-02 — Amount\",\n    \"DAILY BALANCES — 2023-12-01 — Amount\",\n    \"Page\"\n  ],\n  \"additionalProperties\": false\n}",
+ "sent": {
+  "source": "task prompt",
+  "constraint": "JSON mode (json_object; schema stays in the prompt - strict json_schema cannot express the ask)",
+  "schema_separately": false
+ },
+ "response_format": "json",
+ "json_schema_sent": true,
+ "json_schema": {
+  "type": "object",
+  "properties": {
+   "PORTFOLIO OVERVIEW — STARTING VALUE — Current": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "PORTFOLIO OVERVIEW — STARTING VALUE — YTD": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "PORTFOLIO OVERVIEW — Tactical Rebalancing — Current": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "PORTFOLIO OVERVIEW — Tactical Rebalancing — YTD": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "PORTFOLIO OVERVIEW — Interest Earnings — YTD": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "PORTFOLIO OVERVIEW — Automatic Transfers In — Current": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "PORTFOLIO OVERVIEW — Automatic Transfers In — YTD": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "PORTFOLIO OVERVIEW — Unlabeled total — YTD": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "PORTFOLIO OVERVIEW — Footnote": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "SPY — One Day Change": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "SPY — Classification": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "QQQ — One Day Change": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "QQQ — Avg. Daily Volume": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "QQQ — Price Change (YTD)": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "QQQ — Classification": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VEA — Symbol": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VEA — Closing Price": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VEA — Avg. Daily Volume": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VEA — Price Change (YTD)": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VEA — Classification": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VTI — Symbol": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VTI — E.T.F.": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VOO — One Day Change": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VOO — Price Change (YTD)": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VXUS — Symbol": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VXUS — E.T.F.": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VXUS — Avg. Daily Volume": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IJR — Symbol": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IJR — Closing Price": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IJR — One Day Change": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IJR — Avg. Daily Volume": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IJR — Price Change (YTD)": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IJR — Classification": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IEMG — Avg. Daily Volume": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IEMG — Price Change (YTD)": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VGT — E.T.F.": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VGT — Avg. Daily Volume": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VGT — Classification": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VWO — Symbol": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VWO — Closing Price": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VWO — One Day Change": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VWO — Avg. Daily Volume": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VWO — Price Change (YTD)": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IVV — Symbol": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IVV — Avg. Daily Volume": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IVV — Price Change (YTD)": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "XLK — Symbol": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "XLK — E.T.F.": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "XLK — Avg. Daily Volume": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IJH — Symbol": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IJH — Avg. Daily Volume": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IEFA — Closing Price": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IEFA — One Day Change": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IEFA — Avg. Daily Volume": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "IEFA — Classification": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VUG — Symbol": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VUG — E.T.F.": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VUG — Price Change (YTD)": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VUG — Classification": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VIG — Closing Price": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VIG — One Day Change": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "VIG — Avg. Daily Volume": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Your Financial Consultant": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Contact Information — Business": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Preferred tax-lot approach for open-ended and mutual funds — AVERAGE": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Preferred tax-lot approach for open-ended and mutual funds — FIFO": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Preferred tax-lot approach for open-ended and mutual funds — Specific": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Standard tax-lot method for stocks in DRIPs": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Primary disposal method for non-fund, non-DRIP securities — LIFO": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Default strategy for incrementally capturing market discount on varied bonds": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "DAILY BALANCES — 2023-12-29 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "DAILY BALANCES — 2023-12-28 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "DAILY BALANCES — 2023-12-26 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "DAILY BALANCES — 2023-12-22 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "DAILY BALANCES — 2023-12-19 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "DAILY BALANCES — 2023-12-16 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "DAILY BALANCES — 2023-12-13 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "DAILY BALANCES — 2023-12-12 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "DAILY BALANCES — 2023-12-09 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "DAILY BALANCES — 2023-12-06 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "DAILY BALANCES — 2023-12-05 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "DAILY BALANCES — 2023-12-02 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "DAILY BALANCES — 2023-12-01 — Amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Page": {
+    "type": [
+     "string",
+     "null"
+    ]
+   }
+  },
+  "required": [
+   "PORTFOLIO OVERVIEW — STARTING VALUE — Current",
+   "PORTFOLIO OVERVIEW — STARTING VALUE — YTD",
+   "PORTFOLIO OVERVIEW — Tactical Rebalancing — Current",
+   "PORTFOLIO OVERVIEW — Tactical Rebalancing — YTD",
+   "PORTFOLIO OVERVIEW — Interest Earnings — YTD",
+   "PORTFOLIO OVERVIEW — Automatic Transfers In — Current",
+   "PORTFOLIO OVERVIEW — Automatic Transfers In — YTD",
+   "PORTFOLIO OVERVIEW — Unlabeled total — YTD",
+   "PORTFOLIO OVERVIEW — Footnote",
+   "SPY — One Day Change",
+   "SPY — Classification",
+   "QQQ — One Day Change",
+   "QQQ — Avg. Daily Volume",
+   "QQQ — Price Change (YTD)",
+   "QQQ — Classification",
+   "VEA — Symbol",
+   "VEA — Closing Price",
+   "VEA — Avg. Daily Volume",
+   "VEA — Price Change (YTD)",
+   "VEA — Classification",
+   "VTI — Symbol",
+   "VTI — E.T.F.",
+   "VOO — One Day Change",
+   "VOO — Price Change (YTD)",
+   "VXUS — Symbol",
+   "VXUS — E.T.F.",
+   "VXUS — Avg. Daily Volume",
+   "IJR — Symbol",
+   "IJR — Closing Price",
+   "IJR — One Day Change",
+   "IJR — Avg. Daily Volume",
+   "IJR — Price Change (YTD)",
+   "IJR — Classification",
+   "IEMG — Avg. Daily Volume",
+   "IEMG — Price Change (YTD)",
+   "VGT — E.T.F.",
+   "VGT — Avg. Daily Volume",
+   "VGT — Classification",
+   "VWO — Symbol",
+   "VWO — Closing Price",
+   "VWO — One Day Change",
+   "VWO — Avg. Daily Volume",
+   "VWO — Price Change (YTD)",
+   "IVV — Symbol",
+   "IVV — Avg. Daily Volume",
+   "IVV — Price Change (YTD)",
+   "XLK — Symbol",
+   "XLK — E.T.F.",
+   "XLK — Avg. Daily Volume",
+   "IJH — Symbol",
+   "IJH — Avg. Daily Volume",
+   "IEFA — Closing Price",
+   "IEFA — One Day Change",
+   "IEFA — Avg. Daily Volume",
+   "IEFA — Classification",
+   "VUG — Symbol",
+   "VUG — E.T.F.",
+   "VUG — Price Change (YTD)",
+   "VUG — Classification",
+   "VIG — Closing Price",
+   "VIG — One Day Change",
+   "VIG — Avg. Daily Volume",
+   "Your Financial Consultant",
+   "Contact Information — Business",
+   "Preferred tax-lot approach for open-ended and mutual funds — AVERAGE",
+   "Preferred tax-lot approach for open-ended and mutual funds — FIFO",
+   "Preferred tax-lot approach for open-ended and mutual funds — Specific",
+   "Standard tax-lot method for stocks in DRIPs",
+   "Primary disposal method for non-fund, non-DRIP securities — LIFO",
+   "Default strategy for incrementally capturing market discount on varied bonds",
+   "DAILY BALANCES — 2023-12-29 — Amount",
+   "DAILY BALANCES — 2023-12-28 — Amount",
+   "DAILY BALANCES — 2023-12-26 — Amount",
+   "DAILY BALANCES — 2023-12-22 — Amount",
+   "DAILY BALANCES — 2023-12-19 — Amount",
+   "DAILY BALANCES — 2023-12-16 — Amount",
+   "DAILY BALANCES — 2023-12-13 — Amount",
+   "DAILY BALANCES — 2023-12-12 — Amount",
+   "DAILY BALANCES — 2023-12-09 — Amount",
+   "DAILY BALANCES — 2023-12-06 — Amount",
+   "DAILY BALANCES — 2023-12-05 — Amount",
+   "DAILY BALANCES — 2023-12-02 — Amount",
+   "DAILY BALANCES — 2023-12-01 — Amount",
+   "Page"
+  ],
+  "additionalProperties": false
+ },
+ "model_version": "gpt-6-luna effort=low (no dated snapshot exists; returned id recorded per call)",
+ "latency_seconds": 33.68531799991615,
+ "cost_per_page": 0.0024247,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "{\n  \"PORTFOLIO OVERVIEW — STARTING VALUE — Current\": \"$370,320.00\",\n  \"PORTFOLIO OVERVIEW — STARTING VALUE — YTD\": \"$559,307.00\",\n  \"PORTFOLIO OVERVIEW — Tactical Rebalancing — Current\": \"$0.00\",\n  \"PORTFOLIO OVERVIEW — Tactical Rebalancing — YTD\": \"$80,653.09\",\n  \"PORTFOLIO OVERVIEW — Interest Earnings — YTD\": \"$15,728.45\",\n  \"PORTFOLIO OVERVIEW — Automatic Transfers In — Current\": \"$51,066.05\",\n  \"PORTFOLIO OVERVIEW — Automatic Transfers In — YTD\": \"$121,350.40\",\n  \"PORTFOLIO OVERVIEW — Unlabeled total — YTD\": \"$730,693.84\",\n  \"PORTFOLIO OVERVIEW — Footnote\": \"Net Change in Portfolio is the difference between the ending account value and beginning account value after activity.\",\n  \"SPY — One Day Change\": \"-0.0114\",\n  \"SPY — Classification\": \"Equity\",\n  \"QQQ — One Day Change\": \"-0.0133\",\n  \"QQQ — Avg. Daily Volume\": \"29009270\",\n  \"QQQ — Price Change (YTD)\": \"0.2665\",\n  \"QQQ — Classification\": \"Equity\",\n  \"VEA — Symbol\": \"VEA\",\n  \"VEA — Closing Price\": \"47.81\",\n  \"VEA — Avg. Daily Volume\": \"10714970\",\n  \"VEA — Price Change (YTD)\": \"0.0312\",\n  \"VEA — Classification\": \"Equity\",\n  \"VTI — Symbol\": \"VTI\",\n  \"VTI — E.T.F.\": \"Vanguard Total Stock Market ETF\",\n  \"VOO — One Day Change\": \"-0.0111\",\n  \"VOO — Price Change (YTD)\": \"0.2548\",\n  \"VXUS — Symbol\": \"VXUS\",\n  \"VXUS — E.T.F.\": \"Vanguard Total International Stock ETF\",\n  \"VXUS — Avg. Daily Volume\": \"3544059\",\n  \"IJR — Symbol\": \"IJR\",\n  \"IJR — Closing Price\": \"114.97\",\n  \"IJR — One Day Change\": \"-0.0072\",\n  \"IJR — Avg. Daily Volume\": \"3509577\",\n  \"IJR — Price Change (YTD)\": \"0.0839\",\n  \"IJR — Classification\": \"Equity\",\n  \"IEMG — Avg. Daily Volume\": \"9449047\",\n  \"IEMG — Price Change (YTD)\": \"0.0667\",\n  \"VGT — E.T.F.\": \"Vanguard Information Technology ETF\",\n  \"VGT — Avg. Daily Volume\": \"453405\",\n  \"VGT — Classification\": \"Equity\",\n  \"VWO — Symbol\": \"VWO\",\n  \"VWO — Closing Price\": \"44.11\",\n  \"VWO — One Day Change\": \"-0.0088\",\n  \"VWO — Avg. Daily Volume\": \"8214263\",\n  \"VWO — Price Change (YTD)\": \"0.1076\",\n  \"IVV — Symbol\": \"IVV\",\n  \"IVV — Avg. Daily Volume\": \"5875330\",\n  \"IVV — Price Change (YTD)\": \"0.2542\",\n  \"XLK — Symbol\": \"XLK\",\n  \"XLK — E.T.F.\": \"Technology Select Sector SPDR Fund\",\n  \"XLK — Avg. Daily Volume\": \"4015302\",\n  \"IJH — Symbol\": \"IJH\",\n  \"IJH — Avg. Daily Volume\": \"7659450\",\n  \"IEFA — Closing Price\": \"70.32\",\n  \"IEFA — One Day Change\": \"-0.0066\",\n  \"IEFA — Avg. Daily Volume\": \"8199248\",\n  \"IEFA — Classification\": \"Equity\",\n  \"VUG — Symbol\": \"VUG\",\n  \"VUG — E.T.F.\": \"Vanguard Growth ETF\",\n  \"VUG — Price Change (YTD)\": \"0.339\",\n  \"VUG — Classification\": \"Equity\",\n  \"VIG — Closing Price\": \"195.8\",\n  \"VIG — One Day Change\": \"-0.0125\",\n  \"VIG — Avg. Daily Volume\": \"965248\",\n  \"Your Financial Consultant\": \"Calvin Boyle\",\n  \"Contact Information — Business\": \"302-492-7693\",\n  \"Preferred tax-lot approach for open-ended and mutual funds — AVERAGE\": false,\n  \"Preferred tax-lot approach for open-ended and mutual funds — FIFO\": true,\n  \"Preferred tax-lot approach for open-ended and mutual funds — Specific\": false,\n  \"Standard tax-lot method for stocks in DRIPs\": \"Specific\",\n  \"Primary disposal method for non-fund, non-DRIP securities — LIFO\": false,\n  \"Default strategy for incrementally capturing market discount on varied bonds\": \"Straight\",\n  \"DAILY BALANCES — 2023-12-29 — Amount\": \"$463,968.00\",\n  \"DAILY BALANCES — 2023-12-28 — Amount\": \"$461,409.00\",\n  \"DAILY BALANCES — 2023-12-26 — Amount\": \"$461,492.00\",\n  \"DAILY BALANCES — 2023-12-22 — Amount\": \"$461,769.00\",\n  \"DAILY BALANCES — 2023-12-19 — Amount\": \"$461,970.00\",\n  \"DAILY BALANCES — 2023-12-16 — Amount\": \"$462,225.00\",\n  \"DAILY BALANCES — 2023-12-13 — Amount\": \"$457,688.00\",\n  \"DAILY BALANCES — 2023-12-12 — Amount\": \"$457,313.00\",\n  \"DAILY BALANCES — 2023-12-09 — Amount\": \"$457,308.00\",\n  \"DAILY BALANCES — 2023-12-06 — Amount\": \"$456,813.00\",\n  \"DAILY BALANCES — 2023-12-05 — Amount\": \"$456,993.00\",\n  \"DAILY BALANCES — 2023-12-02 — Amount\": \"$456,690.00\",\n  \"DAILY BALANCES — 2023-12-01 — Amount\": \"$452,113.00\",\n  \"Page\": \"38 / 65\"\n}",
+ "structured_output": {},
+ "metadata": {
+  "prompt_used": "Extract the values from this document as JSON conforming exactly to this schema. Use null for fields not present on the page. Output only JSON.\n\nSchema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"PORTFOLIO OVERVIEW — STARTING VALUE — Current\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"PORTFOLIO OVERVIEW — STARTING VALUE — YTD\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"PORTFOLIO OVERVIEW — Tactical Rebalancing — Current\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"PORTFOLIO OVERVIEW — Tactical Rebalancing — YTD\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"PORTFOLIO OVERVIEW — Interest Earnings — YTD\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"PORTFOLIO OVERVIEW — Automatic Transfers In — Current\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"PORTFOLIO OVERVIEW — Automatic Transfers In — YTD\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"PORTFOLIO OVERVIEW — Unlabeled total — YTD\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"PORTFOLIO OVERVIEW — Footnote\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"SPY — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"SPY — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"QQQ — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"QQQ — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"QQQ — Price Change (YTD)\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"QQQ — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VEA — Symbol\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VEA — Closing Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VEA — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VEA — Price Change (YTD)\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VEA — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VTI — Symbol\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VTI — E.T.F.\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VOO — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VOO — Price Change (YTD)\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VXUS — Symbol\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VXUS — E.T.F.\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VXUS — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IJR — Symbol\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IJR — Closing Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IJR — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IJR — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IJR — Price Change (YTD)\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IJR — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IEMG — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IEMG — Price Change (YTD)\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VGT — E.T.F.\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VGT — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VGT — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VWO — Symbol\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VWO — Closing Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VWO — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VWO — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VWO — Price Change (YTD)\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IVV — Symbol\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IVV — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IVV — Price Change (YTD)\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"XLK — Symbol\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"XLK — E.T.F.\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"XLK — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IJH — Symbol\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IJH — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IEFA — Closing Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IEFA — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IEFA — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"IEFA — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VUG — Symbol\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VUG — E.T.F.\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VUG — Price Change (YTD)\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VUG — Classification\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VIG — Closing Price\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VIG — One Day Change\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"VIG — Avg. Daily Volume\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Your Financial Consultant\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Contact Information — Business\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Preferred tax-lot approach for open-ended and mutual funds — AVERAGE\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Preferred tax-lot approach for open-ended and mutual funds — FIFO\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Preferred tax-lot approach for open-ended and mutual funds — Specific\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Standard tax-lot method for stocks in DRIPs\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Primary disposal method for non-fund, non-DRIP securities — LIFO\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Default strategy for incrementally capturing market discount on varied bonds\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DAILY BALANCES — 2023-12-29 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DAILY BALANCES — 2023-12-28 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DAILY BALANCES — 2023-12-26 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DAILY BALANCES — 2023-12-22 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DAILY BALANCES — 2023-12-19 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DAILY BALANCES — 2023-12-16 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DAILY BALANCES — 2023-12-13 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DAILY BALANCES — 2023-12-12 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DAILY BALANCES — 2023-12-09 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DAILY BALANCES — 2023-12-06 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DAILY BALANCES — 2023-12-05 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DAILY BALANCES — 2023-12-02 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DAILY BALANCES — 2023-12-01 — Amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Page\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    }\n  },\n  \"required\": [\n    \"PORTFOLIO OVERVIEW — STARTING VALUE — Current\",\n    \"PORTFOLIO OVERVIEW — STARTING VALUE — YTD\",\n    \"PORTFOLIO OVERVIEW — Tactical Rebalancing — Current\",\n    \"PORTFOLIO OVERVIEW — Tactical Rebalancing — YTD\",\n    \"PORTFOLIO OVERVIEW — Interest Earnings — YTD\",\n    \"PORTFOLIO OVERVIEW — Automatic Transfers In — Current\",\n    \"PORTFOLIO OVERVIEW — Automatic Transfers In — YTD\",\n    \"PORTFOLIO OVERVIEW — Unlabeled total — YTD\",\n    \"PORTFOLIO OVERVIEW — Footnote\",\n    \"SPY — One Day Change\",\n    \"SPY — Classification\",\n    \"QQQ — One Day Change\",\n    \"QQQ — Avg. Daily Volume\",\n    \"QQQ — Price Change (YTD)\",\n    \"QQQ — Classification\",\n    \"VEA — Symbol\",\n    \"VEA — Closing Price\",\n    \"VEA — Avg. Daily Volume\",\n    \"VEA — Price Change (YTD)\",\n    \"VEA — Classification\",\n    \"VTI — Symbol\",\n    \"VTI — E.T.F.\",\n    \"VOO — One Day Change\",\n    \"VOO — Price Change (YTD)\",\n    \"VXUS — Symbol\",\n    \"VXUS — E.T.F.\",\n    \"VXUS — Avg. Daily Volume\",\n    \"IJR — Symbol\",\n    \"IJR — Closing Price\",\n    \"IJR — One Day Change\",\n    \"IJR — Avg. Daily Volume\",\n    \"IJR — Price Change (YTD)\",\n    \"IJR — Classification\",\n    \"IEMG — Avg. Daily Volume\",\n    \"IEMG — Price Change (YTD)\",\n    \"VGT — E.T.F.\",\n    \"VGT — Avg. Daily Volume\",\n    \"VGT — Classification\",\n    \"VWO — Symbol\",\n    \"VWO — Closing Price\",\n    \"VWO — One Day Change\",\n    \"VWO — Avg. Daily Volume\",\n    \"VWO — Price Change (YTD)\",\n    \"IVV — Symbol\",\n    \"IVV — Avg. Daily Volume\",\n    \"IVV — Price Change (YTD)\",\n    \"XLK — Symbol\",\n    \"XLK — E.T.F.\",\n    \"XLK — Avg. Daily Volume\",\n    \"IJH — Symbol\",\n    \"IJH — Avg. Daily Volume\",\n    \"IEFA — Closing Price\",\n    \"IEFA — One Day Change\",\n    \"IEFA — Avg. Daily Volume\",\n    \"IEFA — Classification\",\n    \"VUG — Symbol\",\n    \"VUG — E.T.F.\",\n    \"VUG — Price Change (YTD)\",\n    \"VUG — Classification\",\n    \"VIG — Closing Price\",\n    \"VIG — One Day Change\",\n    \"VIG — Avg. Daily Volume\",\n    \"Your Financial Consultant\",\n    \"Contact Information — Business\",\n    \"Preferred tax-lot approach for open-ended and mutual funds — AVERAGE\",\n    \"Preferred tax-lot approach for open-ended and mutual funds — FIFO\",\n    \"Preferred tax-lot approach for open-ended and mutual funds — Specific\",\n    \"Standard tax-lot method for stocks in DRIPs\",\n    \"Primary disposal method for non-fund, non-DRIP securities — LIFO\",\n    \"Default strategy for incrementally capturing market discount on varied bonds\",\n    \"DAILY BALANCES — 2023-12-29 — Amount\",\n    \"DAILY BALANCES — 2023-12-28 — Amount\",\n    \"DAILY BALANCES — 2023-12-26 — Amount\",\n    \"DAILY BALANCES — 2023-12-22 — Amount\",\n    \"DAILY BALANCES — 2023-12-19 — Amount\",\n    \"DAILY BALANCES — 2023-12-16 — Amount\",\n    \"DAILY BALANCES — 2023-12-13 — Amount\",\n    \"DAILY BALANCES — 2023-12-12 — Amount\",\n    \"DAILY BALANCES — 2023-12-09 — Amount\",\n    \"DAILY BALANCES — 2023-12-06 — Amount\",\n    \"DAILY BALANCES — 2023-12-05 — Amount\",\n    \"DAILY BALANCES — 2023-12-02 — Amount\",\n    \"DAILY BALANCES — 2023-12-01 — Amount\",\n    \"Page\"\n  ],\n  \"additionalProperties\": false\n}",
+  "returned_model": "gpt-6-luna",
+  "reasoning_effort": "low",
+  "input_tokens": 16577,
+  "cached_input_tokens": 0,
+  "output_tokens": 1534,
+  "reasoning_tokens": 104,
+  "leg": "schema",
+  "max_output_tokens": 32768,
+  "temperature": "not_supported_omitted",
+  "image_detail": "auto",
+  "status": "completed",
+  "incomplete_details": null,
+  "sdk_max_retries": 0
+ },
+ "raw_response": {
+  "id": "resp_05926614985ac1e9006b0d5309247887d29f576fa34d017ca6",
+  "access_programs": null,
+  "created_at": 1796035337.0,
+  "incomplete_details": null,
+  "instructions": null,
+  "metadata": {},
+  "model": "gpt-6-luna",
+  "object": "response",
+  "output": [
+   {
+    "id": "rs_05926614985ac1e9006b0d531fad8087d2bb1b984b1ea669a6",
+    "summary": [],
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrDVMfyhlplQUTp-seEBymZRnkoXP8WnuGUJL2KYW_Kj60auWkY_wTgxOxZutkAMuiTVPrLzyMHiQ0QNB-VDgxcGmlegMoJwqDcN94Bqx5Oci4RiiKLRnErTSZ6YolxeunPzzmCo9rV_KzmMMehYDqHxMaexcCKDPnT36LV4dWc8-7TRcFEmolkzGjRc_rkQphUue7BUZYNxDWIkV6DuATD5eiEtReeCDBkRIRqvXhMsYNQdS7ngaZDDlboRTb6-FPubMhWd88M8qgYuw-h9rgxIXA1OOoYM6rEUybsMADf123mSwNUSTd81PBCX5CeRpNze6x4fk56S2Mh2h4W707sl67lMfDCv2CeCFuu3tBtsaGdKdJV-WnyoA1rruO9qS7HIQfgCYt5AGxK2cFl0Prtv5gPFX-4-oWCvzwbn5SI0WT-8rfXsIjZ7TdM90IUkWxIqEbs1vdNE9gtA7OTEKO2j4Fx678ma9-WTGAzyLC8uN6qZbhanEJjEgmTpIdbTaxHQvp019m_0Ma1i1gQf71Uiq-xzC9mIfH0tJbAk4tI8WI-nyIxtVTJyTejd3vQVKINDFgLH58OFR16otuuge8IrXiX5V0aMSmySsM1B6V0iIGy_DwHsjZSqDO_Bg_KzexIfsMVuNvp8aRF0ZH86d0oS7JKEG3fduiGcgvZHQ8J8jyFzMhjzbTUtqf22wIiWQsH1aEzIJZ_46R-wuvNkdGK9sjoz6CYTxdpbmkZQkJmnhQm33vT0dAzwVCbdge8ZeID_vJSFBiTbkcmbcCRqB7y7jUH0FCEdY-ti1VEYQNWvB8Da7oCjI5NFCov_unPhSmyy37LbsWa87emAVz-DvNFOughlnQjxgfoK-9ktckhhZ0RKlT_anzXQN7KPPHc-EglI5wC2CJ5b8hdkDiaEaxo2D--yhLXaG3QPD-g7knpzLgLmMk39rA0B7nKT77idhe40hcmiQVZcZ-cOWj2dZviyYmHEYbUQsCt0BqI2Jajfs9kTR0tO2TSssJhhoYs7Dqcwgv0veX0QNj3UylyMRMSdk1XNGKwlwGSazbTbVIaj_jEBOI3NRI_BokAlQoqrnLmNtalUFEdyJfp64U2rKBqobfPYK0Anqk9ROdRpt3chw8pGx0EjcAk6S_j_vOefDfc4mEzAFx83G4rX6rLs_IMVREjaYBS3osiOspqcFaojc1xYUKI4VUX0Tp2jyfUEwVXLvgWzYwFQzfSHbAJulQMuivIuSX5v7vB3ioXcfnU5t3-6QN9OaeGtB22Eg2-Ddc33OG4PgwTwYu0jYywFom2MEV2LKBfEHckJWWqbeLYyOEtuExtBCusgtFUCoCPY39P9ksRdBCXIXFFnYpBZGOaieA1-cyNXtddGS00ajXLPo-5hMLiXxz8hrgBmyiOiSNxv-B_r4HHm8PhjNC-slpqQ6VdW4k8xUbqSINYBauvS3voLLum_rU1eBZGUQ8-lAkC3aFOIiNau8Kj-ctitiHeLeYtawK4vnA4wK5JvDrhljRfu-2RO1-PgGqjvUzBP7e34Gls5EyR_JuSxd91qhyOww9hjcv1sOI-m-xySzrO3m4KN9hLtatL-HB4jCDW1LCnHpHJF4x9eadhOmzg97YSc3ccy2HtBThU624fC5HOjThg3Ei8XFKH4lXJ1oA9Cjl5iIb7rwoN_F3czjPzbbZd-izkeWZ5hQgg2j38FFL7ibkWY1h13LkSAp262SkmxmIVocyF4jEsR1Y7bj6qddGBYouLTOHBtCcEKINyxUx9Kty4HOOutIEcpry27xPIsF526UXBY3_iunI-wXPe3NOjvZRZR9AeSkvQDJLV8NYuwbLfRkyGuBzl4uIWKJirjmOrmOHNXEbOQvGb5o5cq37VEmUmZDBDd6n9bk7nfitJzE6dnP0JICE2yciA-kdttI8InWs2hnunWWmvAoTX8cXVN8MX5chmHfGqqlwlKBJtf4PhUaLB9evV-FB-6G7kfPzGpWJaIWm-UZyALIlr2zR3XRsdj6RAOV-Qm5h1fATYjUYC-5XT-qXugrjMKG882RIR_YDSb2fCsCJpIhRAKFcwhJ_pyX3H1dlI02UphxEVxd-kazybiy_thrXSFCNRly5lwM2zOC_SqE-41wegAMGwGTIvV0n-7n8y_o9e9kvxAK2VTM870r9mOjt35_e0WeADIGtBKRnPbKxtmA8GNpvW0lACwvPwAbLkdp_B5mARgQdm5L8WaEpsJP4OTjqfAcyQQ_2D70q3KI_JGKYKKjXLT4ep8gBbTLsBjEs9Xj2XV-Wz1LdAscVIX50m8aCaOohNNrlx_1bLizYpsRBJIhqo_aF-Y98heWdWCp7xNk9ehvylMT3EX4zPNsiIN_fR0guxwkRVuIcQwQmP5MZghfsOu8OYWIGu3i-QDOnq3CyGOovY7Ma_b7cnEBklVZSmPyoMRF516sMKrSbzUhvcZTcv8016pG7bFpr2TCkvnwrArLZXVtSkzhKmJh5FBI2wOoyuWmRip1VtrkpVocntd0aeWdyx599UF5OUVQ6jydi8wjDSMh50jX7tiTqNPpmxKVq5gOf_7i2lb9mzPHWq5hLnO9NyVPU0CKAHOisVOM5IL9M-RyXw0aEADnIcM2tJPtmqM8uPxkvzYJUy6BY41E_GtKkbaPECxQzylNStC5BJ8ce9p_3nL-YhixWl8WoooVR1gVAWN9o8inKkOnhiQ5smceSvM6za2oosj7A3KIJOU455jFvF5Dli461HgSknplr9bo4TB2ljqe6M9Lapp6XfOiAfYYDN9ycj7dgpIHhrA-wsE3UTOVCt9ouIKDCskT5TEaTW7OjUgqgA57EMFE1ItoCim26jPaMHoG4mmqjsRFvZJuUAGZwmFn2GdIghwUFbaa_7C3dfbyicvPBp2o0yDxelfC5-wFOjO-dQzYlLMuTBQKrajUPzBzZ3a5nC08bPVDrmEJxOE-qWQfKjbLtceD-8EO-cSvXHw45Aa3KMP5YcmUPAbjyoA_D1gTlmd8zTDCzfsBSkhzfOUJOJdA07JdNdDeimWUYY5Xm8esE0VdN7Sv05jQbSKp4jouxS_36EJIXzxoEYxQ6PMBP3Sv9UUbykmGT3G7q9pGd3p0UTo-MRSM5XNQLIjvhD6avZW-GjRvKP70ZRxj0TNNTdrhSjoqdYx4O8D0y3h7pJqGKwwzR2NmjOY3lNIwX-qc_4l3cjqKHacb2dfd7tMn3uTKMJsKi6x5hJNeh3gIgJmTQhBnlSfv7Km4qLiTuEZFsxWAgcUdTJr03eRrD75kAHOx-QjD1kMzmuDncEazeI0CSkV3BRXokDMb27Yq7G1ErmSxadg4phVczV1ju9EDBJpIDdqYoRyR9A4M1gQlvpZXyFZkJr7fMttF-NLwjcaeLcO_-jpQrU9xFYkW-qj6i9m_B_GMTja-CJUJ2_PR7v_8cNkqru8NqiF4_zLqaAlxt_FveZhUXiZz6YupxG-Hl7Co6XRzLLnVy6EsD5YcJqe6IAXFzngDksfM4gnoWSRH3fbVrkEF-f-Sg7zUASyL9iwGbIBHcYCs-GLiByMc4aV8JwfwGN6B8SS1hikmU7NHV0Kujvx9xLjr3oNf8bo1mdYurMytoNgfKfl0eubAWixfowX4EhHA=",
+    "status": null
+   },
+   {
+    "id": "msg_05926614985ac1e9006b0d531fcb1487d2a645790030818151",
+    "content": [
+     {
+      "annotations": [],
+      "text": "{\n  \"PORTFOLIO OVERVIEW — STARTING VALUE — Current\": \"$370,320.00\",\n  \"PORTFOLIO OVERVIEW — STARTING VALUE — YTD\": \"$559,307.00\",\n  \"PORTFOLIO OVERVIEW — Tactical Rebalancing — Current\": \"$0.00\",\n  \"PORTFOLIO OVERVIEW — Tactical Rebalancing — YTD\": \"$80,653.09\",\n  \"PORTFOLIO OVERVIEW — Interest Earnings — YTD\": \"$15,728.45\",\n  \"PORTFOLIO OVERVIEW — Automatic Transfers In — Current\": \"$51,066.05\",\n  \"PORTFOLIO OVERVIEW — Automatic Transfers In — YTD\": \"$121,350.40\",\n  \"PORTFOLIO OVERVIEW — Unlabeled total — YTD\": \"$730,693.84\",\n  \"PORTFOLIO OVERVIEW — Footnote\": \"Net Change in Portfolio is the difference between the ending account value and beginning account value after activity.\",\n  \"SPY — One Day Change\": \"-0.0114\",\n  \"SPY — Classification\": \"Equity\",\n  \"QQQ — One Day Change\": \"-0.0133\",\n  \"QQQ — Avg. Daily Volume\": \"29009270\",\n  \"QQQ — Price Change (YTD)\": \"0.2665\",\n  \"QQQ — Classification\": \"Equity\",\n  \"VEA — Symbol\": \"VEA\",\n  \"VEA — Closing Price\": \"47.81\",\n  \"VEA — Avg. Daily Volume\": \"10714970\",\n  \"VEA — Price Change (YTD)\": \"0.0312\",\n  \"VEA — Classification\": \"Equity\",\n  \"VTI — Symbol\": \"VTI\",\n  \"VTI — E.T.F.\": \"Vanguard Total Stock Market ETF\",\n  \"VOO — One Day Change\": \"-0.0111\",\n  \"VOO — Price Change (YTD)\": \"0.2548\",\n  \"VXUS — Symbol\": \"VXUS\",\n  \"VXUS — E.T.F.\": \"Vanguard Total International Stock ETF\",\n  \"VXUS — Avg. Daily Volume\": \"3544059\",\n  \"IJR — Symbol\": \"IJR\",\n  \"IJR — Closing Price\": \"114.97\",\n  \"IJR — One Day Change\": \"-0.0072\",\n  \"IJR — Avg. Daily Volume\": \"3509577\",\n  \"IJR — Price Change (YTD)\": \"0.0839\",\n  \"IJR — Classification\": \"Equity\",\n  \"IEMG — Avg. Daily Volume\": \"9449047\",\n  \"IEMG — Price Change (YTD)\": \"0.0667\",\n  \"VGT — E.T.F.\": \"Vanguard Information Technology ETF\",\n  \"VGT — Avg. Daily Volume\": \"453405\",\n  \"VGT — Classification\": \"Equity\",\n  \"VWO — Symbol\": \"VWO\",\n  \"VWO — Closing Price\": \"44.11\",\n  \"VWO — One Day Change\": \"-0.0088\",\n  \"VWO — Avg. Daily Volume\": \"8214263\",\n  \"VWO — Price Change (YTD)\": \"0.1076\",\n  \"IVV — Symbol\": \"IVV\",\n  \"IVV — Avg. Daily Volume\": \"5875330\",\n  \"IVV — Price Change (YTD)\": \"0.2542\",\n  \"XLK — Symbol\": \"XLK\",\n  \"XLK — E.T.F.\": \"Technology Select Sector SPDR Fund\",\n  \"XLK — Avg. Daily Volume\": \"4015302\",\n  \"IJH — Symbol\": \"IJH\",\n  \"IJH — Avg. Daily Volume\": \"7659450\",\n  \"IEFA — Closing Price\": \"70.32\",\n  \"IEFA — One Day Change\": \"-0.0066\",\n  \"IEFA — Avg. Daily Volume\": \"8199248\",\n  \"IEFA — Classification\": \"Equity\",\n  \"VUG — Symbol\": \"VUG\",\n  \"VUG — E.T.F.\": \"Vanguard Growth ETF\",\n  \"VUG — Price Change (YTD)\": \"0.339\",\n  \"VUG — Classification\": \"Equity\",\n  \"VIG — Closing Price\": \"195.8\",\n  \"VIG — One Day Change\": \"-0.0125\",\n  \"VIG — Avg. Daily Volume\": \"965248\",\n  \"Your Financial Consultant\": \"Calvin Boyle\",\n  \"Contact Information — Business\": \"302-492-7693\",\n  \"Preferred tax-lot approach for open-ended and mutual funds — AVERAGE\": false,\n  \"Preferred tax-lot approach for open-ended and mutual funds — FIFO\": true,\n  \"Preferred tax-lot approach for open-ended and mutual funds — Specific\": false,\n  \"Standard tax-lot method for stocks in DRIPs\": \"Specific\",\n  \"Primary disposal method for non-fund, non-DRIP securities — LIFO\": false,\n  \"Default strategy for incrementally capturing market discount on varied bonds\": \"Straight\",\n  \"DAILY BALANCES — 2023-12-29 — Amount\": \"$463,968.00\",\n  \"DAILY BALANCES — 2023-12-28 — Amount\": \"$461,409.00\",\n  \"DAILY BALANCES — 2023-12-26 — Amount\": \"$461,492.00\",\n  \"DAILY BALANCES — 2023-12-22 — Amount\": \"$461,769.00\",\n  \"DAILY BALANCES — 2023-12-19 — Amount\": \"$461,970.00\",\n  \"DAILY BALANCES — 2023-12-16 — Amount\": \"$462,225.00\",\n  \"DAILY BALANCES — 2023-12-13 — Amount\": \"$457,688.00\",\n  \"DAILY BALANCES — 2023-12-12 — Amount\": \"$457,313.00\",\n  \"DAILY BALANCES — 2023-12-09 — Amount\": \"$457,308.00\",\n  \"DAILY BALANCES — 2023-12-06 — Amount\": \"$456,813.00\",\n  \"DAILY BALANCES — 2023-12-05 — Amount\": \"$456,993.00\",\n  \"DAILY BALANCES — 2023-12-02 — Amount\": \"$456,690.00\",\n  \"DAILY BALANCES — 2023-12-01 — Amount\": \"$452,113.00\",\n  \"Page\": \"38 / 65\"\n}",
+      "type": "output_text",
+      "logprobs": []
+     }
+    ],
+    "role": "assistant",
+    "status": "completed",
+    "type": "message",
+    "phase": "final_answer"
+   }
+  ],
+  "parallel_tool_calls": true,
+  "temperature": 1.0,
+  "tool_choice": "auto",
+  "tools": [],
+  "top_p": 0.98,
+  "background": false,
+  "completed_at": 1796035369.0,
+  "conversation": null,
+  "image": {
+   "context_compression": "disabled"
+  },
+  "input_transformations": [],
+  "max_output_tokens": 32768,
+  "max_tool_calls": null,
+  "moderation": null,
+  "previous_response_id": null,
+  "prompt": null,
+  "prompt_cache_diagnostics": null,
+  "prompt_cache_key": null,
+  "prompt_cache_options": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+   "context": "all_turns",
+   "effort": "low",
+   "generate_summary": null,
+   "mode": "standard",
+   "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "status": "completed",
+  "text": {
+   "format": {
+    "type": "json_object"
+   },
+   "verbosity": "medium"
+  },
+  "tool_usage": {
+   "image_gen": {
+    "input_tokens": 0,
+    "input_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cached_tokens": null,
+    "cached_tokens_details": null,
+    "output_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    }
+   },
+   "web_search": {
+    "num_requests": 0
+   }
+  },
+  "top_logprobs": 0,
+  "truncation": "disabled",
+  "usage": {
+   "input_tokens": 16577,
+   "input_tokens_details": {
+    "cache_write_tokens": 16574,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 16574
+    }
+   },
+   "output_tokens": 1534,
+   "output_tokens_details": {
+    "reasoning_tokens": 104
+   },
+   "total_tokens": 18111
+  },
+  "user": null,
+  "billing": {
+   "payer": "openai"
+  },
+  "frequency_penalty": 0.0,
+  "presence_penalty": 0.0,
+  "store": true
+ }
+}

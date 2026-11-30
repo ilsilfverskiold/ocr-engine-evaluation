@@ -1,0 +1,549 @@
+{
+ "engine": "gpt_6_luna_low",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/medium/medical/medical_000.png",
+ "pass_name": "schema",
+ "legs_fed": [
+  "schema"
+ ],
+ "prompt_sent": "Extract the values from this document as JSON conforming exactly to this schema. Use null for fields not present on the page. Output only JSON.\n\nSchema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"Document title\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"First Name\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Last Name\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Marital Status — Single\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Marital Status — Married\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Marital Status — Divorced\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Marital Status — Separated\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Marital Status — Widowed\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Address\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"City\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"State\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Zip\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Phone\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DOB\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Spouse Name\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Spouse Phone\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Is the requested medication NEW\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Is the requested medication a CONTINUATION of THERAPY?\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"If so, start date\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Have you been hospitalized in the past year? — Yes\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Have you been hospitalized in the past year? — No\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Previous Health History — Primary Care Physician\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Previous Health History — Last Seen Date\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Have you received chiropractic care? — Yes\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Have you received chiropractic care? — No\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Have you received acupuncture care? — Yes\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Have you received acupuncture care? — No\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Prescription Drugs — Antidepressants\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Prescription Drugs — Birth Control Pills\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Prescription Drugs — Diet Pills\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Prescription Drugs — Muscle Relaxers\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Prescription Drugs — Pain Pills\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Prescription Drugs — Other\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Prescription Drugs — Anti Inflammatory\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Prescription Drugs — Blood Pressure Medication\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Prescription Drugs — Blood Sugar Medication\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Prescription Drugs — Insulin\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Prescription Drugs — Sleeping Pills\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Over-The-Counter Drugs\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Accidents Or Injuries\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Vitamins Or Supplements\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Financial Responsibility — Responsible Party\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Financial Responsibility — Type Of Insurance\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Financial Responsibility — Insurance Company\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Financial Responsibility — Insurance Address\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Financial Responsibility — Insurance Phone\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Financial Responsibility — Group #\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Financial Responsibility — Member ID\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Financial Responsibility — Patient Signature\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Financial Responsibility — Social Security #\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Financial Responsibility — Patient Signature — Date\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Financial Responsibility — Guardian Signature\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Financial Responsibility — Guardian Social Security #\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Financial Responsibility — Guardian Signature — Date\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    }\n  },\n  \"required\": [\n    \"Document title\",\n    \"First Name\",\n    \"Last Name\",\n    \"Marital Status — Single\",\n    \"Marital Status — Married\",\n    \"Marital Status — Divorced\",\n    \"Marital Status — Separated\",\n    \"Marital Status — Widowed\",\n    \"Address\",\n    \"City\",\n    \"State\",\n    \"Zip\",\n    \"Phone\",\n    \"DOB\",\n    \"Spouse Name\",\n    \"Spouse Phone\",\n    \"Is the requested medication NEW\",\n    \"Is the requested medication a CONTINUATION of THERAPY?\",\n    \"If so, start date\",\n    \"Have you been hospitalized in the past year? — Yes\",\n    \"Have you been hospitalized in the past year? — No\",\n    \"Previous Health History — Primary Care Physician\",\n    \"Previous Health History — Last Seen Date\",\n    \"Have you received chiropractic care? — Yes\",\n    \"Have you received chiropractic care? — No\",\n    \"Have you received acupuncture care? — Yes\",\n    \"Have you received acupuncture care? — No\",\n    \"Prescription Drugs — Antidepressants\",\n    \"Prescription Drugs — Birth Control Pills\",\n    \"Prescription Drugs — Diet Pills\",\n    \"Prescription Drugs — Muscle Relaxers\",\n    \"Prescription Drugs — Pain Pills\",\n    \"Prescription Drugs — Other\",\n    \"Prescription Drugs — Anti Inflammatory\",\n    \"Prescription Drugs — Blood Pressure Medication\",\n    \"Prescription Drugs — Blood Sugar Medication\",\n    \"Prescription Drugs — Insulin\",\n    \"Prescription Drugs — Sleeping Pills\",\n    \"Over-The-Counter Drugs\",\n    \"Accidents Or Injuries\",\n    \"Vitamins Or Supplements\",\n    \"Financial Responsibility — Responsible Party\",\n    \"Financial Responsibility — Type Of Insurance\",\n    \"Financial Responsibility — Insurance Company\",\n    \"Financial Responsibility — Insurance Address\",\n    \"Financial Responsibility — Insurance Phone\",\n    \"Financial Responsibility — Group #\",\n    \"Financial Responsibility — Member ID\",\n    \"Financial Responsibility — Patient Signature\",\n    \"Financial Responsibility — Social Security #\",\n    \"Financial Responsibility — Patient Signature — Date\",\n    \"Financial Responsibility — Guardian Signature\",\n    \"Financial Responsibility — Guardian Social Security #\",\n    \"Financial Responsibility — Guardian Signature — Date\"\n  ],\n  \"additionalProperties\": false\n}",
+ "sent": {
+  "source": "task prompt",
+  "constraint": "JSON mode (json_object; schema stays in the prompt - strict json_schema cannot express the ask)",
+  "schema_separately": false
+ },
+ "response_format": "json",
+ "json_schema_sent": true,
+ "json_schema": {
+  "type": "object",
+  "properties": {
+   "Document title": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "First Name": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Last Name": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Marital Status — Single": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Marital Status — Married": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Marital Status — Divorced": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Marital Status — Separated": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Marital Status — Widowed": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Address": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "City": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "State": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Zip": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Phone": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "DOB": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Spouse Name": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "Spouse Phone": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "Is the requested medication NEW": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Is the requested medication a CONTINUATION of THERAPY?": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "If so, start date": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "Have you been hospitalized in the past year? — Yes": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Have you been hospitalized in the past year? — No": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Previous Health History — Primary Care Physician": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Previous Health History — Last Seen Date": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Have you received chiropractic care? — Yes": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Have you received chiropractic care? — No": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Have you received acupuncture care? — Yes": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Have you received acupuncture care? — No": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Prescription Drugs — Antidepressants": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Prescription Drugs — Birth Control Pills": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Prescription Drugs — Diet Pills": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Prescription Drugs — Muscle Relaxers": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Prescription Drugs — Pain Pills": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Prescription Drugs — Other": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "Prescription Drugs — Anti Inflammatory": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Prescription Drugs — Blood Pressure Medication": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Prescription Drugs — Blood Sugar Medication": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Prescription Drugs — Insulin": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Prescription Drugs — Sleeping Pills": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Over-The-Counter Drugs": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Accidents Or Injuries": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Vitamins Or Supplements": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Financial Responsibility — Responsible Party": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Financial Responsibility — Type Of Insurance": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Financial Responsibility — Insurance Company": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Financial Responsibility — Insurance Address": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Financial Responsibility — Insurance Phone": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Financial Responsibility — Group #": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Financial Responsibility — Member ID": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Financial Responsibility — Patient Signature": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Financial Responsibility — Social Security #": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Financial Responsibility — Patient Signature — Date": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Financial Responsibility — Guardian Signature": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "Financial Responsibility — Guardian Social Security #": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "Financial Responsibility — Guardian Signature — Date": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   }
+  },
+  "required": [
+   "Document title",
+   "First Name",
+   "Last Name",
+   "Marital Status — Single",
+   "Marital Status — Married",
+   "Marital Status — Divorced",
+   "Marital Status — Separated",
+   "Marital Status — Widowed",
+   "Address",
+   "City",
+   "State",
+   "Zip",
+   "Phone",
+   "DOB",
+   "Spouse Name",
+   "Spouse Phone",
+   "Is the requested medication NEW",
+   "Is the requested medication a CONTINUATION of THERAPY?",
+   "If so, start date",
+   "Have you been hospitalized in the past year? — Yes",
+   "Have you been hospitalized in the past year? — No",
+   "Previous Health History — Primary Care Physician",
+   "Previous Health History — Last Seen Date",
+   "Have you received chiropractic care? — Yes",
+   "Have you received chiropractic care? — No",
+   "Have you received acupuncture care? — Yes",
+   "Have you received acupuncture care? — No",
+   "Prescription Drugs — Antidepressants",
+   "Prescription Drugs — Birth Control Pills",
+   "Prescription Drugs — Diet Pills",
+   "Prescription Drugs — Muscle Relaxers",
+   "Prescription Drugs — Pain Pills",
+   "Prescription Drugs — Other",
+   "Prescription Drugs — Anti Inflammatory",
+   "Prescription Drugs — Blood Pressure Medication",
+   "Prescription Drugs — Blood Sugar Medication",
+   "Prescription Drugs — Insulin",
+   "Prescription Drugs — Sleeping Pills",
+   "Over-The-Counter Drugs",
+   "Accidents Or Injuries",
+   "Vitamins Or Supplements",
+   "Financial Responsibility — Responsible Party",
+   "Financial Responsibility — Type Of Insurance",
+   "Financial Responsibility — Insurance Company",
+   "Financial Responsibility — Insurance Address",
+   "Financial Responsibility — Insurance Phone",
+   "Financial Responsibility — Group #",
+   "Financial Responsibility — Member ID",
+   "Financial Responsibility — Patient Signature",
+   "Financial Responsibility — Social Security #",
+   "Financial Responsibility — Patient Signature — Date",
+   "Financial Responsibility — Guardian Signature",
+   "Financial Responsibility — Guardian Social Security #",
+   "Financial Responsibility — Guardian Signature — Date"
+  ],
+  "additionalProperties": false
+ },
+ "model_version": "gpt-6-luna effort=low (no dated snapshot exists; returned id recorded per call)",
+ "latency_seconds": 20.503600374911912,
+ "cost_per_page": 0.0035838000000000003,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "{\n  \"Document title\": \"Patient Information Form\",\n  \"First Name\": \"Jessica\",\n  \"Last Name\": \"Smith\",\n  \"Marital Status — Single\": false,\n  \"Marital Status — Married\": false,\n  \"Marital Status — Divorced\": false,\n  \"Marital Status — Separated\": false,\n  \"Marital Status — Widowed\": true,\n  \"Address\": \"9005A Otter Dr\",\n  \"City\": \"Waldport\",\n  \"State\": \"Oregon\",\n  \"Zip\": \"97394\",\n  \"Phone\": \"2719832850\",\n  \"DOB\": \"November 2, 1997\",\n  \"Spouse Name\": null,\n  \"Spouse Phone\": null,\n  \"Is the requested medication NEW\": false,\n  \"Is the requested medication a CONTINUATION of THERAPY?\": true,\n  \"If so, start date\": null,\n  \"Have you been hospitalized in the past year? — Yes\": false,\n  \"Have you been hospitalized in the past year? — No\": true,\n  \"Previous Health History — Primary Care Physician\": \"Dr. Emily Brown\",\n  \"Previous Health History — Last Seen Date\": \"03/29/1959\",\n  \"Have you received chiropractic care? — Yes\": false,\n  \"Have you received chiropractic care? — No\": true,\n  \"Have you received acupuncture care? — Yes\": false,\n  \"Have you received acupuncture care? — No\": true,\n  \"Prescription Drugs — Antidepressants\": false,\n  \"Prescription Drugs — Birth Control Pills\": false,\n  \"Prescription Drugs — Diet Pills\": true,\n  \"Prescription Drugs — Muscle Relaxers\": false,\n  \"Prescription Drugs — Pain Pills\": false,\n  \"Prescription Drugs — Other\": null,\n  \"Prescription Drugs — Anti Inflammatory\": true,\n  \"Prescription Drugs — Blood Pressure Medication\": false,\n  \"Prescription Drugs — Blood Sugar Medication\": true,\n  \"Prescription Drugs — Insulin\": true,\n  \"Prescription Drugs — Sleeping Pills\": false,\n  \"Over-The-Counter Drugs\": \"monistat, motrin\",\n  \"Accidents Or Injuries\": \"dog bite\",\n  \"Vitamins Or Supplements\": \"vitamin D3\",\n  \"Financial Responsibility — Responsible Party\": \"Other\",\n  \"Financial Responsibility — Type Of Insurance\": \"Automobile\",\n  \"Financial Responsibility — Insurance Company\": \"Priority Health\",\n  \"Financial Responsibility — Insurance Address\": \"5339 Sequoia Square\",\n  \"Financial Responsibility — Insurance Phone\": \"785 188-7583\",\n  \"Financial Responsibility — Group #\": \"LNS9C\",\n  \"Financial Responsibility — Member ID\": \"1Q08XU056G\",\n  \"Financial Responsibility — Patient Signature\": \"Jessica Smith\",\n  \"Financial Responsibility — Social Security #\": \"811476374\",\n  \"Financial Responsibility — Patient Signature — Date\": \"10/30/1957\",\n  \"Financial Responsibility — Guardian Signature\": null,\n  \"Financial Responsibility — Guardian Social Security #\": null,\n  \"Financial Responsibility — Guardian Signature — Date\": null\n}",
+ "structured_output": {},
+ "metadata": {
+  "prompt_used": "Extract the values from this document as JSON conforming exactly to this schema. Use null for fields not present on the page. Output only JSON.\n\nSchema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"Document title\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"First Name\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Last Name\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Marital Status — Single\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Marital Status — Married\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Marital Status — Divorced\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Marital Status — Separated\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Marital Status — Widowed\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Address\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"City\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"State\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Zip\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Phone\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"DOB\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Spouse Name\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Spouse Phone\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Is the requested medication NEW\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Is the requested medication a CONTINUATION of THERAPY?\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"If so, start date\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Have you been hospitalized in the past year? — Yes\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Have you been hospitalized in the past year? — No\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Previous Health History — Primary Care Physician\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Previous Health History — Last Seen Date\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Have you received chiropractic care? — Yes\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Have you received chiropractic care? — No\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Have you received acupuncture care? — Yes\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Have you received acupuncture care? — No\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Prescription Drugs — Antidepressants\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Prescription Drugs — Birth Control Pills\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Prescription Drugs — Diet Pills\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Prescription Drugs — Muscle Relaxers\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Prescription Drugs — Pain Pills\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Prescription Drugs — Other\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Prescription Drugs — Anti Inflammatory\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Prescription Drugs — Blood Pressure Medication\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Prescription Drugs — Blood Sugar Medication\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Prescription Drugs — Insulin\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Prescription Drugs — Sleeping Pills\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Over-The-Counter Drugs\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Accidents Or Injuries\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Vitamins Or Supplements\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Financial Responsibility — Responsible Party\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Financial Responsibility — Type Of Insurance\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Financial Responsibility — Insurance Company\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Financial Responsibility — Insurance Address\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Financial Responsibility — Insurance Phone\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Financial Responsibility — Group #\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Financial Responsibility — Member ID\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Financial Responsibility — Patient Signature\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Financial Responsibility — Social Security #\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Financial Responsibility — Patient Signature — Date\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Financial Responsibility — Guardian Signature\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Financial Responsibility — Guardian Social Security #\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Financial Responsibility — Guardian Signature — Date\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    }\n  },\n  \"required\": [\n    \"Document title\",\n    \"First Name\",\n    \"Last Name\",\n    \"Marital Status — Single\",\n    \"Marital Status — Married\",\n    \"Marital Status — Divorced\",\n    \"Marital Status — Separated\",\n    \"Marital Status — Widowed\",\n    \"Address\",\n    \"City\",\n    \"State\",\n    \"Zip\",\n    \"Phone\",\n    \"DOB\",\n    \"Spouse Name\",\n    \"Spouse Phone\",\n    \"Is the requested medication NEW\",\n    \"Is the requested medication a CONTINUATION of THERAPY?\",\n    \"If so, start date\",\n    \"Have you been hospitalized in the past year? — Yes\",\n    \"Have you been hospitalized in the past year? — No\",\n    \"Previous Health History — Primary Care Physician\",\n    \"Previous Health History — Last Seen Date\",\n    \"Have you received chiropractic care? — Yes\",\n    \"Have you received chiropractic care? — No\",\n    \"Have you received acupuncture care? — Yes\",\n    \"Have you received acupuncture care? — No\",\n    \"Prescription Drugs — Antidepressants\",\n    \"Prescription Drugs — Birth Control Pills\",\n    \"Prescription Drugs — Diet Pills\",\n    \"Prescription Drugs — Muscle Relaxers\",\n    \"Prescription Drugs — Pain Pills\",\n    \"Prescription Drugs — Other\",\n    \"Prescription Drugs — Anti Inflammatory\",\n    \"Prescription Drugs — Blood Pressure Medication\",\n    \"Prescription Drugs — Blood Sugar Medication\",\n    \"Prescription Drugs — Insulin\",\n    \"Prescription Drugs — Sleeping Pills\",\n    \"Over-The-Counter Drugs\",\n    \"Accidents Or Injuries\",\n    \"Vitamins Or Supplements\",\n    \"Financial Responsibility — Responsible Party\",\n    \"Financial Responsibility — Type Of Insurance\",\n    \"Financial Responsibility — Insurance Company\",\n    \"Financial Responsibility — Insurance Address\",\n    \"Financial Responsibility — Insurance Phone\",\n    \"Financial Responsibility — Group #\",\n    \"Financial Responsibility — Member ID\",\n    \"Financial Responsibility — Patient Signature\",\n    \"Financial Responsibility — Social Security #\",\n    \"Financial Responsibility — Patient Signature — Date\",\n    \"Financial Responsibility — Guardian Signature\",\n    \"Financial Responsibility — Guardian Social Security #\",\n    \"Financial Responsibility — Guardian Signature — Date\"\n  ],\n  \"additionalProperties\": false\n}",
+  "returned_model": "gpt-6-luna",
+  "reasoning_effort": "low",
+  "input_tokens": 30748,
+  "cached_input_tokens": 0,
+  "output_tokens": 1018,
+  "reasoning_tokens": 361,
+  "leg": "schema",
+  "max_output_tokens": 32768,
+  "temperature": "not_supported_omitted",
+  "image_detail": "auto",
+  "status": "completed",
+  "incomplete_details": null,
+  "sdk_max_retries": 0
+ },
+ "raw_response": {
+  "id": "resp_088d0991b8e6fe13006b0d5365abc487d2be9e94fe88aaff99",
+  "access_programs": null,
+  "created_at": 1796035431.0,
+  "incomplete_details": null,
+  "instructions": null,
+  "metadata": {},
+  "model": "gpt-6-luna",
+  "object": "response",
+  "output": [
+   {
+    "id": "rs_088d0991b8e6fe13006b0d536e143887d2aeec3b00c14364fc",
+    "summary": [],
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrDVNuVwBCAMb7dKAi_4c03KA713IF49WMjSC0SJWtlS3lNzOf4WmBEp7IAl7Ot3LLzDO8jF2IkgUWf1ayuAouefs3XVq2mtmNdLbC0pDtWx0namN9FikiilHsocu3PE5jzObzo6nyH6PRXN4UqxsrdW0n-i9XFCybRuO12OyCZax1Aiyn1ELdxndvqMLOGZA93ve1SsHTiKIEAQ2xmkt8AeIj71FYuCgANtxKJ3LSaoG6IzJfBHBQM8Cj51AmvANKJZ8x640yPf4w_r2mRrlUcAuorrHJyz0BMTyWnE6vpRuc2NqBaC48HXrUpN8C_t9blRpJN_LhRppbs3MfmY-yfoTB-1S9Hf6hOo7vLjPmbgYEj0Uu-rtaD62Ct4FujrTiW-c6pSxFnNbOqdyvWxsSMhic7z4wbBPnoM74Z23VebG89Av_PQDkLUEYhuSaGX0H3RWqlU23sXgnRLMYes95Rmr2fw2XsimMXSHmBlt-lHojmcRLm7sxwkfCNgQxVX8lWvCmdaMRIMOZDQhundu5etw9Cj3va2hWLGiBhVUjwxqxLcGr0IgJq1ST5VebMTmgmL-emYrE-0T2UlQs45KCK-1-Y440KwjAI9LD26VP7fwshFN6UgRp0MEpm1wpRj7S5qq4OZau2VRgrqYr9D43nJKPr5X-LMTclV02v1YbutlZzlEn2TyHxn8pu43qhwMl1iowULdTct3EGw0Z_ZPgP04wo-d1mKsGR6wO9VCLM07twjUccA__hzKNgDihYoDksjNCulYMNYbu_OuQ1kawLsBPhCBBecrbTvkWUb4wc-66Haevh2VscrVBPUmCZVPTS69i0i7Ur7fBcR5mQHl5dvnLRgACfixeFduPwanqis5F6m0vssR7Z2qBS5GxycClyxuE6_JE06LOlYfSop70pvtqqA83ljUoISgUlU3EA_ZJegWsoX5Fs36XHKZVGsDc5vcAWkaZM1lYgLhVxOx8wVwL6vZDtwOfX0c2df-GmH3F28msfat2kSrC2uO7SmYfJHykTyibauLCHjuqut0Io3iujduKHQ9zUbdxYfASBTD939QYkzHDKy64VJRCzEXeMDVGu1pgq5KwpL_vVtowmABANtyFKD8NUvznC-GQiVwdTD4Itvo_IbelnrQT9O4UMERyU6YfBW8VeTQlLt1qBqY3ERVStgzwbCAM47EiZhZ86IEaRKrgcGTE7qY4JWHkDM4WZuHW7Vn-S3f8cpFBgi5c94UrV9k_PUXkrI4d8Lu5EDYYWSyWApKQypZQR45diYt3OVP0t6piFlzvzFlAQc_K3ziSVNLLgpRJ0vTozqj4RD1EPmSlQVY_8xvEyoy8jGL2i5rBXXootEuAcVXz-GTvEfba7Rhxq-nf3lexYSgQ9zl3JkZz2WL1yztASfk6REF03vKpxMGJfmJ9dsRH5pQoTZrkO2GOcZVM8r1FVQQMzI8QM37ZB5-kaB6ZDBknpGT5WkfjBAAxOQ9Tt7equjxVGqRrP8Wmu_bdpeS-fYBelDe_L69tF1L6tZzjDdi4q2Xd5-h0neK55xYfx_crWRP4S-HOsYadmZir5NjRBmlCKyGGtlfDBWXonn9E_IYa8pMDsSfjMyH1GoUYrD4XMXvtcmvWvuD6fr3NXZ0o1mkBVCilQl7sOMI-DlrgHbkwpuIYPVZD_ah6ydmYMw99qnNvxBr44T26gjlzUJAToJW58cXVpTfCVckM86l6kvty_r_poPfOy_jkBQfuMwM6i5R3PVdYzadKcjHasVEBpHQ1M7iNwLVQUkKjkVMMJ_pcfBB7Z_3zaj95yx8y_SJ51Vss0tzPqbgXA178McGgATuKdW6EQTszknLWeEW4sOcwuU_5QYD-Ucrq4FFqNifwm4DxscKMWeTVpCdROK36I0JcqytJFGOwWCRS43xdsSqXq7qN7A5kU7f5t6KcoVvcZMWjnl5I4UTtuYAysOX20-xOJR5dxx7eyyO0ykWSyz-JGD4SFC4wQCjlOrQOtYqe5E_gTsN_VzpP_zZq-bymSB3ZVbt1Q9Ra9Eg8av5Jl5BEgjwsYuriHktDVNtPgzB9ydAlDZR0NvL48N_c1V3E8qKRXdn35NET3JrsfsMcmJGzM8JfmEIH40u4STEyNVUW9Ex-hyCGysHaLfwsXiNH1j3Q9sH_pNu_SIz9W0YrIMUfJKj52j7asE7ivY8yCNae4RtJ7a7xxuRN2KWEo52vujsFSyv39bERBLbdLFbV7nSM2GbMXIPKhfsFDR1JaiVT7gRGKRuK0TTPZc_bSkMCVTkRkXWeqQsPicKz-mCBA6aUUW3UqqZ5SIEehTTpTcpgpr6wcvyS183guNtZdH3pYqcJUMMRK9lnJaC7aUbqPMM33r_jLCwZCszUZnLaxMEmGz1vRqVcDC7oqAZlqHo4LyMVcn-vUeVCYPVHmFV_ld2Exwvu5dSc2EV1RqmL3R0F6bEf1V1f2YelEmqNxseeSahhuFK1ND1TXCxtEfBUY7MiiXesu-51KO_rtn8n6Hu2lPLcfDol3p7oqftQ-lW6TiyrVepdObYfI17oPCM4VVF67YGZccaoMaPSf8Qj5ebYIHEyBRDr-h1AbsJlm_mK-ndPMfFg6VmKm9XjCmPL-bI8p0avuG2V9fvjtsJlr1hFR6MDYU_GmnL4rI2iKW6bXhIobkMPpWHqtKLxAepc67_VMroBg7U0qY4VAg0P5CMYM2Ra5EeKLMXrmWWkn3wz6W7O5qY6JXrcKrexvBd3pypKC4YUsA86aTkHwPSdV9mh1oY2Vy_cv3ZlMT-FV3QksH1q2NkojK-y3pao6CQS7HdL0MS840XMuZD04bGm62LVn9IBtJRgpuxpWmFbIUMwJ_5K_6I3bi4cbIanVNs2GA3LcOoxfjX4favlSUtzcyjoXgCca-Z-s65WlQEkEuEwsY9787p0OzsGWh9tz6N1yk2bZgXEuw5_vQxVy-NjYkbWsfCuT_SESTQz1fWnfZRL917PYhRurgdOtkMhE5GRymixRR3GLJL6ARRh5NXZkeMWoamdQaP2VJXGw8ryMHlxjrEr45diaLVD3mh3kqfTYfgtkX7eH_i8T43ZBYNw8salDwdpJS314pg0mZ3hRzo4wmDtS59TLGwBAUZCBd-fP055Y3Lf_D8zw_NoKGta8S2YuwzGkSYPhFcJ317kn_I4kA-AmjFwlnyP41_E_8F0f2wRHtwoDYIlJibBpIoUh11FlDEJx__FRR4zQObp505cMjvgd5JTH4EeMO-2LAeKyqaUS9FmmN2Cj__2SPEpXpZlhwRKU3o27PC2q2mZucCXWZr28uO5Dgkru2h-DByR7p5F7uD94pnI7pIl2HAF4wjY-JMPLpG4jOSS6Dtfk1VowuE8IqKILCgo2I3V5kXBr19ioN9tE2oI1wfqoYPJOrtvYz-Tl5wB4uFBTjzFPbmT0Ub3iivRSbnGDoXSYRhFogYQBgY9zwGu0U8yawiV4cHjmauemdGqMh6XdIM5wVjRAAlJDrGSoUI5F70rDYqDQKA3yX-_2JGTfDHR4zPXFQ_MddGWDH3d9DCro7vry7eRQP0xtgmrBpwPGuufsT6fsdmjv2ozROS8iNqFVXFDG0izJMj73T2Z_ufG8_tJUMMlZH4h_F2HjOTdsEudYqFsWcy4_bXLs_uPXnjaXqFCdzSTiM0dwNmXd1g8eS89KFeQp09ZsMNxKbz_PUcLQVudQfmY9rEaobEO2wllte6xu-X3vycDMYdvnHPltYjpzjkvumQCWPackzeq3U3MvoBdrbpY22g51VOa7crLzH0JhUmLzcsXUOV8ruCRKBIz8MjNosVZnA6RziSdaZNyFuPwTj6QqM0w5nLsrwMPIDq_IrwRnKZ9w0HEnqw-pdwC6f6PjtX_i0jPclkXs_hDF1MMyQ08pu9P-WRK9tZYalSChIrobQttr7U9XJAV4Qvh3nPJ9EYiF1SUlHjjJESf9eBgOnBRc-Sjtxtxy9W2fhhnXIBc0P3uA3o0Nr6MdJ9UiDv0qLGycGr9OF7brkyp-WChOQk6UaDUqAagwj_c03t0u5HHXs41ObCJI7RXmmChgPTTy8XnuYiLHXnhNVGSDCvYSLD8ZrhdCBmxLL6VQaln6RxK5uzu2LK93NA1BCmlF897qxI_3f-XXCrsLGe4AkCEBHcTWtaadenqKHxRrao73c5Ig7dmQpZ5NPvxF6URwdn3Z_rEeLTXoGcax3bIBC64XGbimSQ8lg43NvPBtImwies5nTR4Y2WtnoPmHHGr5fz7GBtGsE1xbEKdVhWcpoeTIXs3TTrfI83jIQG4o6wK1zAy7ZKh-oIjdI8cz50ZWUOLMbObsiJ4x2mVwfJllPGEQDianUqcb9FeG8vRa4gJyuPC7noqgnUea2Qbb8wmlxNQPb3SM-6V-aIPZf_yQDdH59EqNGFOBvbay1kUbFxFBzirXcKSTec4ARLWYCVbqmQAkMSuLalyKDalAzxqvq7HR4eQ4wLDGHVauprB1RiIs_o1-J2j2RRU8PW2kilrTxjRi8uIduusMi-5eUGgaFWRXivUcQK6126VpZUKxrkMyaZoOw4cQ-2TeDoosb01JPHOf9_kod7Gm4OZ-eFIFwkiuasqwZRddsW9iEtRcJa-EjCVn5UL00RdQjIJRu1i1-eKWX7FVjF5x9Mqv8IfhrMmJ3qG-zpy2K5GQX2e5n0o929yiiS8txU69M-4QNFMvq-Pn3ffqing1DZOET8xQlczW7qG8zqQRwGtGKhbXqzAwOqR0knhIX1U77JFKs3byXmQFZ4BRHBGD-kKxjuOymQOp-XoPpgeDPz6B9JlT_MB-mKRxU8zS5iFEpVVdeahhBYyLXTdXU3NZtqqiYDSKSP3hYDx1dsKHuJfE0T-Dx_dj9M8Bx_cJq3g-BiJRVzU3CRtli3Ug-hUfo0J9vEWW1l_tCaKk7bdR7xmXuLruo0SMzVFaGsljaKuX2AazURIQ-4QDIbqsURiGGURNHK6OUUqfnfssEXFi8Wo-btuaxTSvmBkpHbd4tU_ajkUUP_v--oxLzWkZPG8QE89r35u-zqEhKgYptwasau-n50Qu_RssbdVxTy4Ii04gRCRGao-F5tsmd7YoP7QlI7ItsvmktoYT6VPsfsgIjkL9Zi6fNw2LQPQRfHs_jxc5Sgh91Q0i36rmqCxpZZItwqg6U-M3J2XYBmUSKszWP29e6McIpXLiv9FQikU3K3BYuJy_jliRrPfZudpbvTIjEy79e_0rvaemfaICcVmSpy7lYO2g4KhEFkuZjuyU_0iIxxTq8X_xIqoW7ULjnVT4DrWAO7kTY9PckkBBhueS9QerEo__z6-D7o3fTej2zAOTFiTo33563uJ68rbZczj1XAmd1A3eCGYEXZZkr7crIyoxJ4lMKzREwmYw1hbfgIX7YWBZ1hCHyp9pkbtDJcwX0wl7HLTHDcruasiyj-XDgtMSt6kzo_-w1bgx_1gci70KdEbV6RysSlabD_uFaSE_AgtCJrwvlB156lTH8AR8yGWRP5_0bWDtQYhLwm6uHCNpzLZP5a8yi6wxE_MHnsW9jQEtXbcfqrwps35gV1KZG7fw8d1YBrcz89SuLtHHpBatBefng62Uv-rcfCythVWTl6lLjKbqAjvT4FHxmbW3UBzAY9e9cksszInYKf9zPxyEk6dh0iXa80v8ndMnhXPz3hPQVRmNBABHlcGsINnw2u3b4YZnJR-YLTgnrmYy9oKFPeMApr33sgexf03RMhvejxS4V7r3Aro2Fc7caImSuRP4oejIfYhZKkWU2uSeXhnRVXIY36Njrex2Y1PzXrSCsEzW4PsHFmDa6RXLQ1S6v7BisJuotDj7Om2XQf-AfjW_ejGfZOQNYUKjkhtClRKFqBUx5wlXEksc4VX8Tk5hRzu4CZ6D-6lH-ARNnmju7v1n7F94TSquAq8B0BguqMWdGMaJEi2ZKR5xzllQfVAkA2fSa9M_1cB82k6X1hq2v6EBHmNcj1fAYEqcd__hBUC8yXnM5TALUDbYKEgwigVE2vSzsrS5btB262iBQ8wmrVrrv_80FKhvEY79Ph0EzXobnslwshtHxgLpghWGife8QTP2oeXaDNSuIpAC_kmLQWjDSudCB9y4C3gIbze4EzKV-451GKVDAP_YWbnFCn21-1wqQiGzncdxiUj6j0Q2lDbA6pVQwcYt2rSn5JVOlRFC8_UGn6oKccmtESYeDsG1VUoCtQmzrzLiX7kmzFc5ap-ZIIQrh8zFJMACn6iWmJ02ZcPVJT4tOlWjFzJLQ-ZUe16AMIGjzXKEYdobGtZhrmG1nKQLhv86nJ2TxGX3T4oxjdbStjHFi5J4gcCALWsKy_AG_D1PyKvF_MG-xL8R_3eEPCPLAZ74dRlYnOdI1uKz3EfIYW8c1eAMNh3qQ1WEoC3845V6H_P2ErLePvT-I66cZL735aQSeUKvjvngcE=",
+    "status": null
+   },
+   {
+    "id": "msg_088d0991b8e6fe13006b0d536e276887d2a47eae9cf57f0490",
+    "content": [
+     {
+      "annotations": [],
+      "text": "{\n  \"Document title\": \"Patient Information Form\",\n  \"First Name\": \"Jessica\",\n  \"Last Name\": \"Smith\",\n  \"Marital Status — Single\": false,\n  \"Marital Status — Married\": false,\n  \"Marital Status — Divorced\": false,\n  \"Marital Status — Separated\": false,\n  \"Marital Status — Widowed\": true,\n  \"Address\": \"9005A Otter Dr\",\n  \"City\": \"Waldport\",\n  \"State\": \"Oregon\",\n  \"Zip\": \"97394\",\n  \"Phone\": \"2719832850\",\n  \"DOB\": \"November 2, 1997\",\n  \"Spouse Name\": null,\n  \"Spouse Phone\": null,\n  \"Is the requested medication NEW\": false,\n  \"Is the requested medication a CONTINUATION of THERAPY?\": true,\n  \"If so, start date\": null,\n  \"Have you been hospitalized in the past year? — Yes\": false,\n  \"Have you been hospitalized in the past year? — No\": true,\n  \"Previous Health History — Primary Care Physician\": \"Dr. Emily Brown\",\n  \"Previous Health History — Last Seen Date\": \"03/29/1959\",\n  \"Have you received chiropractic care? — Yes\": false,\n  \"Have you received chiropractic care? — No\": true,\n  \"Have you received acupuncture care? — Yes\": false,\n  \"Have you received acupuncture care? — No\": true,\n  \"Prescription Drugs — Antidepressants\": false,\n  \"Prescription Drugs — Birth Control Pills\": false,\n  \"Prescription Drugs — Diet Pills\": true,\n  \"Prescription Drugs — Muscle Relaxers\": false,\n  \"Prescription Drugs — Pain Pills\": false,\n  \"Prescription Drugs — Other\": null,\n  \"Prescription Drugs — Anti Inflammatory\": true,\n  \"Prescription Drugs — Blood Pressure Medication\": false,\n  \"Prescription Drugs — Blood Sugar Medication\": true,\n  \"Prescription Drugs — Insulin\": true,\n  \"Prescription Drugs — Sleeping Pills\": false,\n  \"Over-The-Counter Drugs\": \"monistat, motrin\",\n  \"Accidents Or Injuries\": \"dog bite\",\n  \"Vitamins Or Supplements\": \"vitamin D3\",\n  \"Financial Responsibility — Responsible Party\": \"Other\",\n  \"Financial Responsibility — Type Of Insurance\": \"Automobile\",\n  \"Financial Responsibility — Insurance Company\": \"Priority Health\",\n  \"Financial Responsibility — Insurance Address\": \"5339 Sequoia Square\",\n  \"Financial Responsibility — Insurance Phone\": \"785 188-7583\",\n  \"Financial Responsibility — Group #\": \"LNS9C\",\n  \"Financial Responsibility — Member ID\": \"1Q08XU056G\",\n  \"Financial Responsibility — Patient Signature\": \"Jessica Smith\",\n  \"Financial Responsibility — Social Security #\": \"811476374\",\n  \"Financial Responsibility — Patient Signature — Date\": \"10/30/1957\",\n  \"Financial Responsibility — Guardian Signature\": null,\n  \"Financial Responsibility — Guardian Social Security #\": null,\n  \"Financial Responsibility — Guardian Signature — Date\": null\n}",
+      "type": "output_text",
+      "logprobs": []
+     }
+    ],
+    "role": "assistant",
+    "status": "completed",
+    "type": "message",
+    "phase": "final_answer"
+   }
+  ],
+  "parallel_tool_calls": true,
+  "temperature": 1.0,
+  "tool_choice": "auto",
+  "tools": [],
+  "top_p": 0.98,
+  "background": false,
+  "completed_at": 1796035441.0,
+  "conversation": null,
+  "image": {
+   "context_compression": "disabled"
+  },
+  "input_transformations": [],
+  "max_output_tokens": 32768,
+  "max_tool_calls": null,
+  "moderation": null,
+  "previous_response_id": null,
+  "prompt": null,
+  "prompt_cache_diagnostics": null,
+  "prompt_cache_key": null,
+  "prompt_cache_options": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+   "context": "all_turns",
+   "effort": "low",
+   "generate_summary": null,
+   "mode": "standard",
+   "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "status": "completed",
+  "text": {
+   "format": {
+    "type": "json_object"
+   },
+   "verbosity": "medium"
+  },
+  "tool_usage": {
+   "image_gen": {
+    "input_tokens": 0,
+    "input_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cached_tokens": null,
+    "cached_tokens_details": null,
+    "output_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    }
+   },
+   "web_search": {
+    "num_requests": 0
+   }
+  },
+  "top_logprobs": 0,
+  "truncation": "disabled",
+  "usage": {
+   "input_tokens": 30748,
+   "input_tokens_details": {
+    "cache_write_tokens": 30745,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 30745
+    }
+   },
+   "output_tokens": 1018,
+   "output_tokens_details": {
+    "reasoning_tokens": 361
+   },
+   "total_tokens": 31766
+  },
+  "user": null,
+  "billing": {
+   "payer": "openai"
+  },
+  "frequency_penalty": 0.0,
+  "presence_penalty": 0.0,
+  "store": true
+ }
+}

@@ -1,0 +1,749 @@
+{
+ "engine": "gpt_6_luna_low",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/medium/tax_form/tax_000.png",
+ "pass_name": "schema",
+ "legs_fed": [
+  "schema"
+ ],
+ "prompt_sent": "Extract the values from this document as JSON conforming exactly to this schema. Use null for fields not present on the page. Output only JSON.\n\nSchema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"Form\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Department\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Title\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Tax year\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"OMB No.\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Other tax year beginning — year\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Other tax year ending\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Other tax year ending — year\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Your first name and middle initial\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Last name\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"If joint return, spouse’s first name and middle initial\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Spouse — Last name\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Spouse’s social security number\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Home address (number and street)\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Apt. no.\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"City, town, or post office\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"State\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Foreign country name\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Foreign province/state/county\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Foreign postal code\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Presidential Election Campaign — You\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Presidential Election Campaign — Spouse\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Filing Status — Single\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Filing Status — Married filing separately (MFS)\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Filing Status — Head of household (HOH)\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Filing Status — Qualifying surviving spouse (QSS)\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Filing Status — Name of spouse if MFS, or child if HOH or QSS and qualifying person is a child but not your dependent\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Filing Status — Treating a nonresident alien or dual-status alien spouse as a U.S. resident for the entire tax year\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Filing Status — Nonresident alien or dual-status alien spouse name\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Digital Assets — Yes\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Standard Deduction — Someone can claim you as a dependent\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Standard Deduction — Someone can claim your spouse as a dependent\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Age/Blindness — You — Were born before January 2, 1960\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Age/Blindness — You — Are blind\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Age/Blindness — Spouse — Was born before January 2, 1960\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Dependents — If more than four dependents, see instructions and check here\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Dependent 1 — Last name\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Dependent 1 — Social security number\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Dependent 1 — Relationship to you\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Dependent 1 — Child tax credit\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Dependent 2 — First name\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Dependent 2 — Last name\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Dependent 2 — Relationship to you\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Dependent 2 — Credit for other dependents\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Dependent 3 — First name\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Dependent 3 — Last name\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Dependent 3 — Social security number\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Dependent 3 — Relationship to you\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Dependent 3 — Credit for other dependents\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Dependent 4 — First name\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Dependent 4 — Social security number\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Dependent 4 — Child tax credit\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Dependent 4 — Credit for other dependents\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"1a — Total amount from Form(s) W-2, box 1\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"1b — Household employee wages not reported on Form(s) W-2\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"1c — Tip income not reported on line 1a\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"1d — Medicaid waiver payments not reported on Form(s) W-2\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"1e — Taxable dependent care benefits from Form 2441, line 26\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"1g — Wages from Form 8919, line 6\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"1h — Other earned income\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"1i — Nontaxable combat pay election\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"2a — Tax-exempt interest\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"3a — Qualified dividends\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"3b — Ordinary dividends\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"4b — Taxable amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"5b — Taxable amount\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"6a — Social security benefits\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"6b — Taxable amount\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"6c — If you elect to use the lump-sum election method, check here\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"7 — Schedule D not required\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"9 — Add lines 1z, 2b, 3b, 4b, 5b, 6b, 7, and 8. This is your total income\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"10 — Adjustments to income from Schedule 1, line 26\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"11 — Subtract line 10 from line 9. This is your adjusted gross income\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"12 — Standard deduction or itemized deductions (from Schedule A)\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"14 — Add lines 12 and 13\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"15 — Subtract line 14 from line 11. If zero or less, enter -0-. This is your taxable income\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Standard Deduction for — Single or Married filing separately\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Standard Deduction for — Married filing jointly or Qualifying surviving spouse\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Cat. No.\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Footer form\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    }\n  },\n  \"required\": [\n    \"Form\",\n    \"Department\",\n    \"Title\",\n    \"Tax year\",\n    \"OMB No.\",\n    \"Other tax year beginning — year\",\n    \"Other tax year ending\",\n    \"Other tax year ending — year\",\n    \"Your first name and middle initial\",\n    \"Last name\",\n    \"If joint return, spouse’s first name and middle initial\",\n    \"Spouse — Last name\",\n    \"Spouse’s social security number\",\n    \"Home address (number and street)\",\n    \"Apt. no.\",\n    \"City, town, or post office\",\n    \"State\",\n    \"Foreign country name\",\n    \"Foreign province/state/county\",\n    \"Foreign postal code\",\n    \"Presidential Election Campaign — You\",\n    \"Presidential Election Campaign — Spouse\",\n    \"Filing Status — Single\",\n    \"Filing Status — Married filing separately (MFS)\",\n    \"Filing Status — Head of household (HOH)\",\n    \"Filing Status — Qualifying surviving spouse (QSS)\",\n    \"Filing Status — Name of spouse if MFS, or child if HOH or QSS and qualifying person is a child but not your dependent\",\n    \"Filing Status — Treating a nonresident alien or dual-status alien spouse as a U.S. resident for the entire tax year\",\n    \"Filing Status — Nonresident alien or dual-status alien spouse name\",\n    \"Digital Assets — Yes\",\n    \"Standard Deduction — Someone can claim you as a dependent\",\n    \"Standard Deduction — Someone can claim your spouse as a dependent\",\n    \"Age/Blindness — You — Were born before January 2, 1960\",\n    \"Age/Blindness — You — Are blind\",\n    \"Age/Blindness — Spouse — Was born before January 2, 1960\",\n    \"Dependents — If more than four dependents, see instructions and check here\",\n    \"Dependent 1 — Last name\",\n    \"Dependent 1 — Social security number\",\n    \"Dependent 1 — Relationship to you\",\n    \"Dependent 1 — Child tax credit\",\n    \"Dependent 2 — First name\",\n    \"Dependent 2 — Last name\",\n    \"Dependent 2 — Relationship to you\",\n    \"Dependent 2 — Credit for other dependents\",\n    \"Dependent 3 — First name\",\n    \"Dependent 3 — Last name\",\n    \"Dependent 3 — Social security number\",\n    \"Dependent 3 — Relationship to you\",\n    \"Dependent 3 — Credit for other dependents\",\n    \"Dependent 4 — First name\",\n    \"Dependent 4 — Social security number\",\n    \"Dependent 4 — Child tax credit\",\n    \"Dependent 4 — Credit for other dependents\",\n    \"1a — Total amount from Form(s) W-2, box 1\",\n    \"1b — Household employee wages not reported on Form(s) W-2\",\n    \"1c — Tip income not reported on line 1a\",\n    \"1d — Medicaid waiver payments not reported on Form(s) W-2\",\n    \"1e — Taxable dependent care benefits from Form 2441, line 26\",\n    \"1g — Wages from Form 8919, line 6\",\n    \"1h — Other earned income\",\n    \"1i — Nontaxable combat pay election\",\n    \"2a — Tax-exempt interest\",\n    \"3a — Qualified dividends\",\n    \"3b — Ordinary dividends\",\n    \"4b — Taxable amount\",\n    \"5b — Taxable amount\",\n    \"6a — Social security benefits\",\n    \"6b — Taxable amount\",\n    \"6c — If you elect to use the lump-sum election method, check here\",\n    \"7 — Schedule D not required\",\n    \"9 — Add lines 1z, 2b, 3b, 4b, 5b, 6b, 7, and 8. This is your total income\",\n    \"10 — Adjustments to income from Schedule 1, line 26\",\n    \"11 — Subtract line 10 from line 9. This is your adjusted gross income\",\n    \"12 — Standard deduction or itemized deductions (from Schedule A)\",\n    \"14 — Add lines 12 and 13\",\n    \"15 — Subtract line 14 from line 11. If zero or less, enter -0-. This is your taxable income\",\n    \"Standard Deduction for — Single or Married filing separately\",\n    \"Standard Deduction for — Married filing jointly or Qualifying surviving spouse\",\n    \"Cat. No.\",\n    \"Footer form\"\n  ],\n  \"additionalProperties\": false\n}",
+ "sent": {
+  "source": "task prompt",
+  "constraint": "JSON mode (json_object; schema stays in the prompt - strict json_schema cannot express the ask)",
+  "schema_separately": false
+ },
+ "response_format": "json",
+ "json_schema_sent": true,
+ "json_schema": {
+  "type": "object",
+  "properties": {
+   "Form": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Department": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Title": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Tax year": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "OMB No.": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Other tax year beginning — year": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Other tax year ending": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Other tax year ending — year": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Your first name and middle initial": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Last name": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "If joint return, spouse’s first name and middle initial": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "Spouse — Last name": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "Spouse’s social security number": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "Home address (number and street)": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Apt. no.": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "City, town, or post office": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "State": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Foreign country name": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "Foreign province/state/county": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "Foreign postal code": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "Presidential Election Campaign — You": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Presidential Election Campaign — Spouse": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Filing Status — Single": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Filing Status — Married filing separately (MFS)": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Filing Status — Head of household (HOH)": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Filing Status — Qualifying surviving spouse (QSS)": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Filing Status — Name of spouse if MFS, or child if HOH or QSS and qualifying person is a child but not your dependent": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "Filing Status — Treating a nonresident alien or dual-status alien spouse as a U.S. resident for the entire tax year": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Filing Status — Nonresident alien or dual-status alien spouse name": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "Digital Assets — Yes": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Standard Deduction — Someone can claim you as a dependent": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Standard Deduction — Someone can claim your spouse as a dependent": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Age/Blindness — You — Were born before January 2, 1960": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Age/Blindness — You — Are blind": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Age/Blindness — Spouse — Was born before January 2, 1960": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Dependents — If more than four dependents, see instructions and check here": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Dependent 1 — Last name": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Dependent 1 — Social security number": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Dependent 1 — Relationship to you": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Dependent 1 — Child tax credit": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Dependent 2 — First name": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Dependent 2 — Last name": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Dependent 2 — Relationship to you": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Dependent 2 — Credit for other dependents": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Dependent 3 — First name": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Dependent 3 — Last name": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Dependent 3 — Social security number": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Dependent 3 — Relationship to you": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Dependent 3 — Credit for other dependents": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Dependent 4 — First name": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "Dependent 4 — Social security number": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "Dependent 4 — Child tax credit": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "Dependent 4 — Credit for other dependents": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "1a — Total amount from Form(s) W-2, box 1": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "1b — Household employee wages not reported on Form(s) W-2": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "1c — Tip income not reported on line 1a": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "1d — Medicaid waiver payments not reported on Form(s) W-2": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "1e — Taxable dependent care benefits from Form 2441, line 26": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "1g — Wages from Form 8919, line 6": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "1h — Other earned income": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "1i — Nontaxable combat pay election": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "2a — Tax-exempt interest": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "3a — Qualified dividends": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "3b — Ordinary dividends": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "4b — Taxable amount": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "5b — Taxable amount": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "6a — Social security benefits": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "6b — Taxable amount": {
+    "type": [
+     "string",
+     "boolean",
+     "null"
+    ]
+   },
+   "6c — If you elect to use the lump-sum election method, check here": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "7 — Schedule D not required": {
+    "type": [
+     "boolean",
+     "null"
+    ]
+   },
+   "9 — Add lines 1z, 2b, 3b, 4b, 5b, 6b, 7, and 8. This is your total income": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "10 — Adjustments to income from Schedule 1, line 26": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "11 — Subtract line 10 from line 9. This is your adjusted gross income": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "12 — Standard deduction or itemized deductions (from Schedule A)": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "14 — Add lines 12 and 13": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "15 — Subtract line 14 from line 11. If zero or less, enter -0-. This is your taxable income": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Standard Deduction for — Single or Married filing separately": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Standard Deduction for — Married filing jointly or Qualifying surviving spouse": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Cat. No.": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Footer form": {
+    "type": [
+     "string",
+     "null"
+    ]
+   }
+  },
+  "required": [
+   "Form",
+   "Department",
+   "Title",
+   "Tax year",
+   "OMB No.",
+   "Other tax year beginning — year",
+   "Other tax year ending",
+   "Other tax year ending — year",
+   "Your first name and middle initial",
+   "Last name",
+   "If joint return, spouse’s first name and middle initial",
+   "Spouse — Last name",
+   "Spouse’s social security number",
+   "Home address (number and street)",
+   "Apt. no.",
+   "City, town, or post office",
+   "State",
+   "Foreign country name",
+   "Foreign province/state/county",
+   "Foreign postal code",
+   "Presidential Election Campaign — You",
+   "Presidential Election Campaign — Spouse",
+   "Filing Status — Single",
+   "Filing Status — Married filing separately (MFS)",
+   "Filing Status — Head of household (HOH)",
+   "Filing Status — Qualifying surviving spouse (QSS)",
+   "Filing Status — Name of spouse if MFS, or child if HOH or QSS and qualifying person is a child but not your dependent",
+   "Filing Status — Treating a nonresident alien or dual-status alien spouse as a U.S. resident for the entire tax year",
+   "Filing Status — Nonresident alien or dual-status alien spouse name",
+   "Digital Assets — Yes",
+   "Standard Deduction — Someone can claim you as a dependent",
+   "Standard Deduction — Someone can claim your spouse as a dependent",
+   "Age/Blindness — You — Were born before January 2, 1960",
+   "Age/Blindness — You — Are blind",
+   "Age/Blindness — Spouse — Was born before January 2, 1960",
+   "Dependents — If more than four dependents, see instructions and check here",
+   "Dependent 1 — Last name",
+   "Dependent 1 — Social security number",
+   "Dependent 1 — Relationship to you",
+   "Dependent 1 — Child tax credit",
+   "Dependent 2 — First name",
+   "Dependent 2 — Last name",
+   "Dependent 2 — Relationship to you",
+   "Dependent 2 — Credit for other dependents",
+   "Dependent 3 — First name",
+   "Dependent 3 — Last name",
+   "Dependent 3 — Social security number",
+   "Dependent 3 — Relationship to you",
+   "Dependent 3 — Credit for other dependents",
+   "Dependent 4 — First name",
+   "Dependent 4 — Social security number",
+   "Dependent 4 — Child tax credit",
+   "Dependent 4 — Credit for other dependents",
+   "1a — Total amount from Form(s) W-2, box 1",
+   "1b — Household employee wages not reported on Form(s) W-2",
+   "1c — Tip income not reported on line 1a",
+   "1d — Medicaid waiver payments not reported on Form(s) W-2",
+   "1e — Taxable dependent care benefits from Form 2441, line 26",
+   "1g — Wages from Form 8919, line 6",
+   "1h — Other earned income",
+   "1i — Nontaxable combat pay election",
+   "2a — Tax-exempt interest",
+   "3a — Qualified dividends",
+   "3b — Ordinary dividends",
+   "4b — Taxable amount",
+   "5b — Taxable amount",
+   "6a — Social security benefits",
+   "6b — Taxable amount",
+   "6c — If you elect to use the lump-sum election method, check here",
+   "7 — Schedule D not required",
+   "9 — Add lines 1z, 2b, 3b, 4b, 5b, 6b, 7, and 8. This is your total income",
+   "10 — Adjustments to income from Schedule 1, line 26",
+   "11 — Subtract line 10 from line 9. This is your adjusted gross income",
+   "12 — Standard deduction or itemized deductions (from Schedule A)",
+   "14 — Add lines 12 and 13",
+   "15 — Subtract line 14 from line 11. If zero or less, enter -0-. This is your taxable income",
+   "Standard Deduction for — Single or Married filing separately",
+   "Standard Deduction for — Married filing jointly or Qualifying surviving spouse",
+   "Cat. No.",
+   "Footer form"
+  ],
+  "additionalProperties": false
+ },
+ "model_version": "gpt-6-luna effort=low (no dated snapshot exists; returned id recorded per call)",
+ "latency_seconds": 12.204758791951463,
+ "cost_per_page": 0.0013618,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "{\"Form\":\"1040\",\"Department\":\"Department of the Treasury—Internal Revenue Service\",\"Title\":\"U.S. Individual Income Tax Return\",\"Tax year\":\"2024\",\"OMB No.\":\"1545-0074\",\"Other tax year beginning — year\":null,\"Other tax year ending\":null,\"Other tax year ending — year\":null,\"Your first name and middle initial\":null,\"Last name\":null,\"If joint return, spouse’s first name and middle initial\":null,\"Spouse — Last name\":null,\"Spouse’s social security number\":null,\"Home address (number and street)\":null,\"Apt. no.\":null,\"City, town, or post office\":null,\"State\":null,\"Foreign country name\":null,\"Foreign province/state/county\":null,\"Foreign postal code\":null,\"Presidential Election Campaign — You\":false,\"Presidential Election Campaign — Spouse\":false,\"Filing Status — Single\":false,\"Filing Status — Married filing separately (MFS)\":false,\"Filing Status — Head of household (HOH)\":false,\"Filing Status — Qualifying surviving spouse (QSS)\":false,\"Filing Status — Name of spouse if MFS, or child if HOH or QSS and qualifying person is a child but not your dependent\":null,\"Filing Status — Treating a nonresident alien or dual-status alien spouse as a U.S. resident for the entire tax year\":false,\"Filing Status — Nonresident alien or dual-status alien spouse name\":null,\"Digital Assets — Yes\":false,\"Standard Deduction — Someone can claim you as a dependent\":false,\"Standard Deduction — Someone can claim your spouse as a dependent\":false,\"Age/Blindness — You — Were born before January 2, 1960\":false,\"Age/Blindness — You — Are blind\":false,\"Age/Blindness — Spouse — Was born before January 2, 1960\":false,\"Dependents — If more than four dependents, see instructions and check here\":false,\"Dependent 1 — Last name\":\"O'Corner\",\"Dependent 1 — Social security number\":\"495 68 3179\",\"Dependent 1 — Relationship to you\":\"parent\",\"Dependent 1 — Child tax credit\":true,\"Dependent 2 — First name\":\"Gabe\",\"Dependent 2 — Last name\":\"O'Corner\",\"Dependent 2 — Relationship to you\":\"parent\",\"Dependent 2 — Credit for other dependents\":true,\"Dependent 3 — First name\":null,\"Dependent 3 — Last name\":null,\"Dependent 3 — Social security number\":null,\"Dependent 3 — Relationship to you\":null,\"Dependent 3 — Credit for other dependents\":false,\"Dependent 4 — First name\":null,\"Dependent 4 — Social security number\":null,\"Dependent 4 — Child tax credit\":false,\"Dependent 4 — Credit for other dependents\":false,\"1a — Total amount from Form(s) W-2, box 1\":\"86603\",\"1b — Household employee wages not reported on Form(s) W-2\":\"8078\",\"1c — Tip income not reported on line 1a\":\"1353\",\"1d — Medicaid waiver payments not reported on Form(s) W-2\":null,\"1e — Taxable dependent care benefits from Form 2441, line 26\":\"4907\",\"1g — Wages from Form 8919, line 6\":\"8822\",\"1h — Other earned income\":null,\"1i — Nontaxable combat pay election\":null,\"2a — Tax-exempt interest\":null,\"3a — Qualified dividends\":null,\"3b — Ordinary dividends\":\"6312\",\"4b — Taxable amount\":\"3479\",\"5b — Taxable amount\":null,\"6a — Social security benefits\":null,\"6b — Taxable amount\":null,\"6c — If you elect to use the lump-sum election method, check here\":false,\"7 — Schedule D not required\":true,\"9 — Add lines 1z, 2b, 3b, 4b, 5b, 6b, 7, and 8. This is your total income\":\"132858\",\"10 — Adjustments to income from Schedule 1, line 26\":null,\"11 — Subtract line 10 from line 9. This is your adjusted gross income\":\"117439\",\"12 — Standard deduction or itemized deductions (from Schedule A)\":\"80049\",\"14 — Add lines 12 and 13\":\"14662\",\"15 — Subtract line 14 from line 11. If zero or less, enter -0-. This is your taxable income\":\"107777\",\"Standard Deduction for — Single or Married filing separately\":\"15000\",\"Standard Deduction for — Married filing jointly or Qualifying surviving spouse\":\"30000\",\"Cat. No.\":\"11320B\",\"Footer form\":\"1040 (2024)\"}",
+ "structured_output": {},
+ "metadata": {
+  "prompt_used": "Extract the values from this document as JSON conforming exactly to this schema. Use null for fields not present on the page. Output only JSON.\n\nSchema:\n{\n  \"type\": \"object\",\n  \"properties\": {\n    \"Form\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Department\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Title\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Tax year\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"OMB No.\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Other tax year beginning — year\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Other tax year ending\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Other tax year ending — year\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Your first name and middle initial\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Last name\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"If joint return, spouse’s first name and middle initial\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Spouse — Last name\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Spouse’s social security number\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Home address (number and street)\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Apt. no.\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"City, town, or post office\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"State\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Foreign country name\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Foreign province/state/county\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Foreign postal code\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Presidential Election Campaign — You\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Presidential Election Campaign — Spouse\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Filing Status — Single\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Filing Status — Married filing separately (MFS)\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Filing Status — Head of household (HOH)\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Filing Status — Qualifying surviving spouse (QSS)\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Filing Status — Name of spouse if MFS, or child if HOH or QSS and qualifying person is a child but not your dependent\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Filing Status — Treating a nonresident alien or dual-status alien spouse as a U.S. resident for the entire tax year\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Filing Status — Nonresident alien or dual-status alien spouse name\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Digital Assets — Yes\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Standard Deduction — Someone can claim you as a dependent\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Standard Deduction — Someone can claim your spouse as a dependent\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Age/Blindness — You — Were born before January 2, 1960\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Age/Blindness — You — Are blind\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Age/Blindness — Spouse — Was born before January 2, 1960\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Dependents — If more than four dependents, see instructions and check here\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Dependent 1 — Last name\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Dependent 1 — Social security number\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Dependent 1 — Relationship to you\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Dependent 1 — Child tax credit\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Dependent 2 — First name\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Dependent 2 — Last name\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Dependent 2 — Relationship to you\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Dependent 2 — Credit for other dependents\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Dependent 3 — First name\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Dependent 3 — Last name\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Dependent 3 — Social security number\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Dependent 3 — Relationship to you\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Dependent 3 — Credit for other dependents\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Dependent 4 — First name\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Dependent 4 — Social security number\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Dependent 4 — Child tax credit\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"Dependent 4 — Credit for other dependents\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"1a — Total amount from Form(s) W-2, box 1\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"1b — Household employee wages not reported on Form(s) W-2\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"1c — Tip income not reported on line 1a\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"1d — Medicaid waiver payments not reported on Form(s) W-2\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"1e — Taxable dependent care benefits from Form 2441, line 26\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"1g — Wages from Form 8919, line 6\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"1h — Other earned income\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"1i — Nontaxable combat pay election\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"2a — Tax-exempt interest\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"3a — Qualified dividends\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"3b — Ordinary dividends\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"4b — Taxable amount\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"5b — Taxable amount\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"6a — Social security benefits\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"6b — Taxable amount\": {\n      \"type\": [\n        \"string\",\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"6c — If you elect to use the lump-sum election method, check here\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"7 — Schedule D not required\": {\n      \"type\": [\n        \"boolean\",\n        \"null\"\n      ]\n    },\n    \"9 — Add lines 1z, 2b, 3b, 4b, 5b, 6b, 7, and 8. This is your total income\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"10 — Adjustments to income from Schedule 1, line 26\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"11 — Subtract line 10 from line 9. This is your adjusted gross income\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"12 — Standard deduction or itemized deductions (from Schedule A)\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"14 — Add lines 12 and 13\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"15 — Subtract line 14 from line 11. If zero or less, enter -0-. This is your taxable income\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Standard Deduction for — Single or Married filing separately\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Standard Deduction for — Married filing jointly or Qualifying surviving spouse\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Cat. No.\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    },\n    \"Footer form\": {\n      \"type\": [\n        \"string\",\n        \"null\"\n      ]\n    }\n  },\n  \"required\": [\n    \"Form\",\n    \"Department\",\n    \"Title\",\n    \"Tax year\",\n    \"OMB No.\",\n    \"Other tax year beginning — year\",\n    \"Other tax year ending\",\n    \"Other tax year ending — year\",\n    \"Your first name and middle initial\",\n    \"Last name\",\n    \"If joint return, spouse’s first name and middle initial\",\n    \"Spouse — Last name\",\n    \"Spouse’s social security number\",\n    \"Home address (number and street)\",\n    \"Apt. no.\",\n    \"City, town, or post office\",\n    \"State\",\n    \"Foreign country name\",\n    \"Foreign province/state/county\",\n    \"Foreign postal code\",\n    \"Presidential Election Campaign — You\",\n    \"Presidential Election Campaign — Spouse\",\n    \"Filing Status — Single\",\n    \"Filing Status — Married filing separately (MFS)\",\n    \"Filing Status — Head of household (HOH)\",\n    \"Filing Status — Qualifying surviving spouse (QSS)\",\n    \"Filing Status — Name of spouse if MFS, or child if HOH or QSS and qualifying person is a child but not your dependent\",\n    \"Filing Status — Treating a nonresident alien or dual-status alien spouse as a U.S. resident for the entire tax year\",\n    \"Filing Status — Nonresident alien or dual-status alien spouse name\",\n    \"Digital Assets — Yes\",\n    \"Standard Deduction — Someone can claim you as a dependent\",\n    \"Standard Deduction — Someone can claim your spouse as a dependent\",\n    \"Age/Blindness — You — Were born before January 2, 1960\",\n    \"Age/Blindness — You — Are blind\",\n    \"Age/Blindness — Spouse — Was born before January 2, 1960\",\n    \"Dependents — If more than four dependents, see instructions and check here\",\n    \"Dependent 1 — Last name\",\n    \"Dependent 1 — Social security number\",\n    \"Dependent 1 — Relationship to you\",\n    \"Dependent 1 — Child tax credit\",\n    \"Dependent 2 — First name\",\n    \"Dependent 2 — Last name\",\n    \"Dependent 2 — Relationship to you\",\n    \"Dependent 2 — Credit for other dependents\",\n    \"Dependent 3 — First name\",\n    \"Dependent 3 — Last name\",\n    \"Dependent 3 — Social security number\",\n    \"Dependent 3 — Relationship to you\",\n    \"Dependent 3 — Credit for other dependents\",\n    \"Dependent 4 — First name\",\n    \"Dependent 4 — Social security number\",\n    \"Dependent 4 — Child tax credit\",\n    \"Dependent 4 — Credit for other dependents\",\n    \"1a — Total amount from Form(s) W-2, box 1\",\n    \"1b — Household employee wages not reported on Form(s) W-2\",\n    \"1c — Tip income not reported on line 1a\",\n    \"1d — Medicaid waiver payments not reported on Form(s) W-2\",\n    \"1e — Taxable dependent care benefits from Form 2441, line 26\",\n    \"1g — Wages from Form 8919, line 6\",\n    \"1h — Other earned income\",\n    \"1i — Nontaxable combat pay election\",\n    \"2a — Tax-exempt interest\",\n    \"3a — Qualified dividends\",\n    \"3b — Ordinary dividends\",\n    \"4b — Taxable amount\",\n    \"5b — Taxable amount\",\n    \"6a — Social security benefits\",\n    \"6b — Taxable amount\",\n    \"6c — If you elect to use the lump-sum election method, check here\",\n    \"7 — Schedule D not required\",\n    \"9 — Add lines 1z, 2b, 3b, 4b, 5b, 6b, 7, and 8. This is your total income\",\n    \"10 — Adjustments to income from Schedule 1, line 26\",\n    \"11 — Subtract line 10 from line 9. This is your adjusted gross income\",\n    \"12 — Standard deduction or itemized deductions (from Schedule A)\",\n    \"14 — Add lines 12 and 13\",\n    \"15 — Subtract line 14 from line 11. If zero or less, enter -0-. This is your taxable income\",\n    \"Standard Deduction for — Single or Married filing separately\",\n    \"Standard Deduction for — Married filing jointly or Qualifying surviving spouse\",\n    \"Cat. No.\",\n    \"Footer form\"\n  ],\n  \"additionalProperties\": false\n}",
+  "returned_model": "gpt-6-luna",
+  "reasoning_effort": "low",
+  "input_tokens": 4633,
+  "cached_input_tokens": 0,
+  "output_tokens": 1797,
+  "reasoning_tokens": 773,
+  "leg": "schema",
+  "max_output_tokens": 32768,
+  "temperature": "not_supported_omitted",
+  "image_detail": "auto",
+  "status": "completed",
+  "incomplete_details": null,
+  "sdk_max_retries": 0
+ },
+ "raw_response": {
+  "id": "resp_0a0652283662d11a006b0d542fed0487d2a8e5330de61db6a2",
+  "access_programs": null,
+  "created_at": 1796035632.0,
+  "incomplete_details": null,
+  "instructions": null,
+  "metadata": {},
+  "model": "gpt-6-luna",
+  "object": "response",
+  "output": [
+   {
+    "id": "rs_0a0652283662d11a006b0d543438dc87d2a3730b2f5d9d955f",
+    "summary": [],
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrDVQ0TgJKiOYtvYUTebOCvx2J5IP2XooNjmRCTpSNWB10NenRHGseN-kNraLhzNFRXO6kifEj5YtIkkK0gVyZ9q2P6juF5wBXnc9yNJKmKtSFZ1DkBZFKGc5SIlFldJaWJcMXtQGrJaXHmGJSTujmvAYK52lTfGRJFIPt98Vs_HTTf7QY61LT-VWJCy_2QBfwuJTCt52c-6FnemXa39AYvW0udVWvOjBlCwbJKnSwlJ5HXPy8fialTqbkouhuNg2wBjt5reH7Kktp72Sl2JKuOnpPrqV9N9SRi3MVOTpr0M8agxecgLjttAFzgHYBGcHROuFoRBEpndfrArDVWUO2g7Y9dNYGlB3ofT28ctmZy4xGMxMaQ-rITLE0RByCgP2XjwhEMTiaVMvlUhKBup9VqTpUJR-RHWZbQ7bqokaYWDKdlYOH27BFhmr49bagvvWn4ZEgk5fQdGMNbS724haCp7xvOn-Y_lclSsTzYWgE0MZldnnlcnW9nL2v2NnuBpAVQmwIeb8espONdUIaS0AZHV9q2HtUvrdWX4Cio2gKoKM5DJJNrNOC-Dip5HCKRSgYuaiLsCUeAMdKZsiwRznZncWj2Ac8Z4NnZAeyBEVslEoy3vhKkJQnqRDAr9jia1GI6y7vjYGhhmsnEeTjr3ajY8dkbOvZ_Tn4Uv2TAEc1onGxpyOIWSFpDE6fxXUvVzh_369t_d9SoBsvQEYgNKzj_k1-SxhEG5MxxOVLuvPHd8SUULdVEwuGB_djXM33NMnVeLk7Ch8DQGQEHoNc0WDtouV57pEo5KeCApj7WR3Nsi85QKPRLo8K24KvkwY43exghuysu-o5tgGrFjLWY3bj9I6NoZonfB9bNyym3-RfSDcQm8_rMUx4ePy2Q7Vhg3kTnR47hte0fh6BY023YSVVL7JYuoxv3SbS2fNQdCEVtPTAaXQFWoD6ujRB8ARTg3yAmLzVFfVcN5Fvttf7hMoVhAhhkmXYBmAn1TV6I3IWkMSCuKvu0s2WSa_vte8KUlR_5pb2uE4N4q7DJOTyALnj_y_iigRviOhNG0sxXWAMJUVEZIHBn_D5yr6TqmcbVadk6_5WN3lGpZWNvp03em9wNTtO9xE90SeOV-tjXFVIM07uKzDPoUoGnwwbM4DYWKoIZhYnOVArzJqxH1iRHd62Nbnhg4Kz_XgXGrowQI_Kf3lLDfUxHJf9uOuSWAp7y6rBlzgB4m_UkQW_Uo20BdnwvirMrIDUSk3Bul1zphWDFPeejSxIaN2Qaznektbeyg1j0MBVOb9Qksz0EsCkGje8WBDBFc-alDHnnfZHebwtZLkwfQc4Ft2TJpSRzu52NJMTSsps7yZfWgeAKjs2UMtFG4u9LpO6feEr5URDB_ryb7wchirVOMCae5NRo3tpBRnsWSyK_8mdg9eXUvTu7jW2MvHcA1G_AmAVD2sxtl9BvvM6X7tw8bkbp-t4EGs1Dzrt_AXlH2HWadbtq1hPtzgHPF3pRIqoVVGGo0giWCD0AM5tjU-3dPD5PSSyyaSQlRbRoQug_YjeNOyPuXVE8sE7tdIH7zSw_V4QWCybL_tV_-XMHg8kfXuc62CnPiwIYO68sU7UQE-6S7Dpq3TjAtq5U_ELeD-8KAYKw23_dhNl32EzVXe0mFx_afsWJGS7JfRRttGkrPYuQDWKk0zcD4cnTVjxii7Tb_vUU9wFzwSgNASDFfk5wkj6Kw5lvM0W20VWWKGBgEIBO91R5y634KfOzj_eORct3acfMm9z0dVEI0Q4QGj1QRNNCSTQ_WVHv1gxmlnxyvP5nC_xVJwlfBRlMbTSCN2nM98veh1z4Dc_v_UjTFzcAUuMLwz37uDKNSSTFrqHd_M20E7MFoYgrH68hrc98sY_5mLxHR_nyB5AIgItoEljCAGxH0ph5-2T4noTKWYh4agYy4D1LuU9uxCucrzIQ7VJen-sxSlefvzZ1kvPHIbagELSHpN0mTVgz5awkfAx7C-qYmjOfSUipaw0gqKulqnvwgX3SPf0dL0Mev95q43-3X5g0a1g0B04Yz-gyrq24OvA1BlOVM5OYPm79QA1uGJmjD3JAzKnmYWZ7-O7B7Fwl6L3jnAwsn6HRCd1w4mN8wejcSvkDUqgBOMm0ji6w5lozEDMfca7ULDZwP3_t-jq1QIhMBbQDXfMZBr5ikJAWHyLVhBlf2FZTJ4Tg5jMmSC4LaW1hErIiVfvgb5mCNoBK2qcT1to-67WzGdSph3b3iV-Uz4aQYLwUrTxEj7CzBszC2uaLQZO2NPXDva1d2F1WbE9PksW2XCZul77xrLZFoP8QUiiCUj14gQrSMfm1uS5fpfwdPtQC0Yo-NGDlpqUGRvfU0HeRPu3dVBR2AC36F4ohckUKI3EI3_2-j05WwZWFULj1UEKaj2Ih-Y-qcsDXYGiREKwjS3FVLWAnHZBvxc48zs_GK_DYRTVjAoL7h0yNaQaEIwX9jwoJWk1k17WEyxLRCXsZvkV-QznUpVP1-km8FOiHgTAqJRzvUax067VemOayysSOmOxQc8SFNO0B-hQ1t2-eQ6BNxtsm5dyCeOFw9IZDEWkegTDNWQjkfLqljWOQaq9wMbTEHRkIXH62lRR19zAdKmjUoGxX8sVMgsPEhek0uT97xLBp-j7BySGPbC7nC7hfHYyenzD9miRZBQVeV1c1tWoijukKakdV1ax_7KBFOnWqb-FwLOA9sBfUkcxicQeBPTOXkzbJ_7QLmIi7B_ZtG4KiAHIp0OT09HHPs3kiiy4PRTikExZQBQeY2vThUvdxEK0VVVSdKj-XKjV9mIgvCYb8AIdCS71EPkyM2tAM4Vr8zK6aPA-jvfSfLyFrqUhaQVQ-mci4FaqdRESzVbB9wWWadeLHAmfwaNQg74hOry-_w3zGVJkZd-iLGCsGegxFFpE7iujBRTWRVcvl5I1QiD4myIDiRzVs2yD3xTdZZonNjQfsThSC1qUgcq6OQGWc7E7_SxdHvJVm-xjFZzMHEgazhHgYjZaqX3CXT3xekt5SfKdlk7OTSfbwLoaJlZrnfTaOu-VrZRVnNWP_246Z8Kf6ZVBVQeAr8s7WHECS3Q6BkydhF35cJWItrxTT_V4GVYAnULbBCEQCrmM4fDLxWFUb02TPJUgCVDXw3--ZY-aJwH4uzZqaWzU9Yan8qKPtsE441mRhcjyPInfkuBa7ZgnyF50ZwMaMKJn31C1Tc5M06_F2wy_kk2TOIXUd7tgzYMEuUqAZB-0U8_1DoEfGik0OEkaY1YqisFpvmIkEKnOzXMwbJJ_Vj5rZgY3zlgOBy7Bf5wflF-JiH8TQ39uT-7ESV-fowXFngAGK36CGHSD50kElfnQaVO4QtHDAdQRToaUioVnZmMkytstWjhiIhOlhbjvXkYymWNyDcONNQF64xBhnVHBUw7vXp0DiHexGEFZXhVIOhHHblj0P4XNWdpFkyddQaYFTSE4q3sDTltm6ISi19FxqKs4WouKAUZPUzhTXC08-Umb1bUvGvgfHrlW4VaybbSPDZOEmzpkALoljy_ZN97Vlec-Bo8BXlJpMwqHC9CHNgvrg7cR0JLD8qZCfgBECHwU_t8gz6td6oZnvQPekHKQs_hG82lkHrLIbLiJsOou3EeCIsMRGuKAgvlEpcTfugG94oveOYOjohVbsVIYrnZ-NQYDafIv3hAa1INzKnCJEBXY5Z2rmrfchgVy43J94BLQQUAxZjekJESJmFvO_sQczVFt_WKQ8LF1sV4fnpNPvmqabuCDuE3bhOaJwRnGQU9gkpDC-QQzR8yRL572As1xij-fv0K_z_XY-UvqcGZQ9OIT0njbQY8O4Yd-YSCE2tP_y4Afk7NzTYloFL5j0_9nTZGYj5s-tCrV-8hTmJVpib7DW3q-wM7y75sKiWyifwGl5B3LQ-9GKxn9OP6wTqsYWGqTuLcD8BJgtyH77KDytjDixDzAqZODhL3VvgPgfvQ_9z1IrZ2HtPfZ7FCeNYNCRETdsz59a58Vh5MddFoKD7QeUXXs3dbqAwf64nSX12TjrQAdQwUXzfLYu1lLao0IHNVUn-ZPNR1828Y0uHQOHFQSn1ZOuao-EVu9tIWP9s7_0wGRgzmRBjNP5wABkKfcFdPWkWnYzKa1KD0JWfmW1L5LyIA2b4SQEHFjMweitp920yLuAGOsXA8Q3rz6kJSQqW08d_Sj83KTNIrkfeLFgHGUVpZum6JP3Sq-82QwZ35w4ibwCwm8ekMXbe3nCVm4ySgCqYyihyXuPtM1s3mlF9wAyVi4_Hl59lgOCHG1_NqcuFBr8sQgX3a320YqhdZ9vG2jN0Y4nFmKzATxHIovK5ZwFUzbmlMas76ODlxoAOeZpABSgruyE6HHciOkK72aBGhjuFot_XAxWV8bdTCN4ITWThwIpgoQAZa9jbZqPv37Ur0zG3fqrLM_BRXZk3bNli6GyQWJ3apOzM3oFqb5uafSVNpHvjlLzhfvqx_sbOw8_gUE6esxDSlHdbpsX_y76jZ3z_1MJ5dqyqKxaElTVdW5DMQhgFnMBWxZljxDVXsTbGKuqIF1MNfGpID2o0sG6neqbQtjM12jd41Jk_Y4pQUdOIkOjTkYC72LdrJD4q4lVS7FNd9I5zSMpnIQC8nIRFzKC_2I3sSUyp4m59cBBYqoEG7_i1cw-iiEl6qXn8K_Za5GnS_2TogxWOad8T5wLuOf3Rz6Y86mp2QOqRA400CXQ2s70bP7EEdyG5iiZ5z2_uOySb6nwygegv4XDqASIqPiGZOcWZXvm_ERPpbvLpyV87RxyLIrweVm8SRi0K2aWOgsKGQ9C_XWA1W5S8TrxDJs2Ial5DOZZs2dpoDnlNOIYM_uShJ7pDjiVk9nGYsyzvNvhLh5Z6j0EoCGQdkmnifA7JZD-X96nUfMWZq59_mAQl7cvzfwpMhwLSgaREuxON5usbyXpBIN0RGstQk4WHghE0v8Ydy9Wu0dITTawrAvdCfk9IcK85uhm86N-aR36eStjHyRGS_jxOKkt8UPJpzovGBhrdIdZp0ofunBPTc2muaSA-sCJGkqN1O05rgZQ0jnwtBlznL53GfHVWeNk3bVDe7Des1K7eGnDU4weukxAqjJg__9gcacDoXLm5yeqrB6ikWI9Nh6T7oVZbwB5BelbSEDCSXq8V9jkp7hA_7LYD-d0XY2qeb2w2raHSB2Vc2ceXH_4_bqVbOPjIvq48xUUeaey2HNlesU-WeEyMaJkEfdxVaiCfsHn4WqY0fXbT08Krl52w2jwxgBSuPvB33H_-w4NYndC2SLmAz0QNFtpojQYiMZswEp7K6szjiwPMcmha7n8R2eJqOmghoO6uwj5F4T0CeUZZaqxnsc47qXzf5IJsRe8ynVwYe2YVMKXXgp1q8tyBdVaclUxZWxil2eLU0VKYndYeG4MAqNzMxj7LSu5iQ3Z3rcIZ45K75RJjd4L4duTgqDA9dZMxRaK6jZMrPRvr7DhHVRJAqbX-9QPsudT6M7QqVI7ZMbibnj2Q3CZeWW9iizekN7brGzNgFtUrRCz6UtZO5KZZfzKqC_RiPzYKpLNSuMEEy61EwwPk8PTNV5YRXRKmnU3wU0ILB4pjBOGcTkIqvKQ4k8VWgWwtBvFKbc6-vWWyu_iuJ5v0gj1vVT9GXcKN0DLZsVBPUPmKMndic9mAOwdm6gYFPrsQFccwAqkwYAH1wK4c9nTfwMoIVJs8hlQZiLVlC-TxxlvdtBHe7aLZelZ_wGcxkjX0vsS09-lcLpxePz3lDp0EOuCvadWi4DVK0Q-QORQxZ5lmd_UxZjwHP242ZtOVjf7GSAV5V65x8T4NRRn9aF1xlSNGQkdpNcsN7JjSUQPJ4vl0mWPnAD7O6l979B6-JixV0AiJclEXXbZ0aSupKLXMMLJUprsHqBLGih2RH9kHWmsiPdb-Ej92uvj5HHEGFkc5mFwIa5No-BIDlxH7Ht8NYErX_-E_K79jviJwq23prHsRES60oAGfMGuAHTAQyqTHRRpVWBlMTQrhIAEbSBY_elWiUMcS7btYqa1hR2Vk8ExOY6OUkmywWLv_GExRQdxHpVowp7909CcskLKJV9raoxs2b9kgzmAQ9k_W35w9PX3M-VHbSTLH6bQX-ghtXwFgjy8uJ8Vq55mpwZ98pYrEn1_U72JRKEnr96JDleUmW6jsQp9Y4coubGMBj5OHB6cD2q1-T9Lne2GF-vtZo487hEYisJAaO89pOHqY9zf2SZFsrYR-8JzfSQYbHLV_hsWqHh-3oDkeB_0mJQwHjrOAioljP_voggcvbdJ0Yu-0irdny8abfwECqLcyC56vw6MONlcXF_hcXyGKDKNGUYvWSRA8GSi_ap1l7tLd67YhUoXuPhcB18CxcEH1Mpl4CWALSr1dCUqyicWGt5Uc-CZ1aJHgtOPmxGXNrq5iHWM0hlmb0CmerdI5Y-2OPqa-udi6nX4-KapfMQTIfSC_0rBAdw81XhZetUU5vbdrxDvLWXKi1u5hqf8c-f4Xh2VPKiZ04cr6F2LHo_eqJJiz8bnUNWz0-I5B2rK6nH4irxG2b_eq1UWxLkMZmTQZNlpN3c6wDFU6Gse25TIpVRioUoqvX2lTw6G7WNjj-WanFN1hh3rQu5VmPzgIueyIjjW9rkAw5nWGnbewG0z82RHzLhnoxf8lU4Ye_qMWYamhbDKC3QMkAhQ-r6rSJHAeokqM01PXmHtQhlHNn4ZXlbzqd--kekt9PP7J1V3NCY3nNVyWZW0c0OVqCGka7_hIFM7pk--eXSzd_gY6603zrvsW3JYT5b_WYP3-b5Nn8UpmyCefNhgMpMlJdOrDnrUTUGjIHAqME52kleiJdTyy_8cqcwTi6ep7f1MCqE-MIpU2JcuHUfskL9rq52XicOcryuRiUpKQayniKzkjOhZ4GwzoHTD4E73Fh0h0ra01HvuzzRr09EbVNT_gA73aI1RHB89AGPwLP13xTnKT2aHtv0CrwHFYfPNaZAM9KhLaiU6h9Ipb_wxWcHRYyypQSvOTzatV9hftTYJ-NSTQGYFevmFPmuHD5icRCs4RQ3-KRdA4o5y5_w7JqWNI_u17x6AizxRPk3vVB7P1nuKLhx7H6NKxJTNyDLruiG5dsLiB5dFnKPtKwFljRsGMeLo1USJnFTMaIeBE5gRrP-kC45uT9F_kI6Z1BL2CSWd282-udNpkkSEEkRj_hvvJBWPfNooCeRkpwfkUTeKfYtvscyufZDCDMn_eU7UTazG6G7TGKuGffHfcILrFK3IabuZLo9S8_f-YjMlSrHEos8L9BctBIKjUXTc_c7efg1gWhkLdXe-bCZBY7rZQqC1mNw4raA7DLbqXRSDmSVQ-xEJ5xftaeJdEP0ZyV3O8v-pq-O507iZklgZwTHjVT1KGL8Gby_vE8op16QHQuJ7AUnEgKaZFTVNn3kttTRHLNMNHdP6ktUZcaPOE9WBWEc_gUj-cmfG6nSDqRB6ZW7HN_WtYDCZTi6_T4fG3suIhyKKTuSLXAyrk8NU5LxTETB2uW9iqBz1q-6iw5oP-l3UD2GaG0YB4XwCuCPkpN7cWxgM3i6SBsmkPto_kaE5d1CqkbARV1XmTmbE2dHN66QCrxa_MKLU0W-KrSX12MtnUJPsmjkvwsGRER8ND-PpGBzJOeeqhdcSupB2Tsjf8pyvx4J8dPVDzPLUjqbiz7QoXUmc68z1klYQ9WGtlZlhsjadHgHDjuoSiszqiPLWb0O138FQqK8u-Kh1Sk-qQZA3q4bf73irCd5JY2ebt51yJP_EJiPlnUk1qCzbVQ_NfDmzTD_Iv5Jl0HsU_rLnSEKgAspAlT6SFdjdvQelG3UVfpBigQx6AHzcZ7XlVLKPvv5_Oeb5b4vzjYDL453pKdQBFcRyN1WH_qxcKP-USkh_WwrCc5wvKzFlVgow7ODlCTzsKQlT54jw8-QChTKU9CeUEaN15OQ8ztRMSlO4lKPz8tlfkCZpguR3waAvk3EBORd_f31cvw5oVzIwzpn5MgQ0cBayrKA30J2KIlSB01fYV4wuzzHOYwukJMPkKxn-TqQf7kkNX2xZ1cSjallF4qF7ik06oeBpUN3y-STfNLfWYIjP9dN6Z_HCZP_uwiEfLa1_uvN4FJl5fh-SKFPD6X42X2uxvqJoAd7uDrKJbORQMBx4IXmQW8uqIoE8oI=",
+    "status": null
+   },
+   {
+    "id": "rs_0a0652283662d11a006b0d5435dc2887d29e6657a9b8454e72",
+    "summary": [],
+    "type": "reasoning",
+    "content": [],
+    "encrypted_content": "gAAAAABrDVQ1uChPfeoBdn93N0tCSMZUO0pUHJjhq8gMRPNsbzQGapdouY_poy8xTqnxJAe7tlAW4N1-XGxOXmvysRteJeNP6eLKIUxK1L7RZUZoHAt8eFqaVBqmL8ZA9dSF2XJGL5aFw7pk2rfRRR6RwY5zcFPsBgj40BnfE7jiaYFa3_DZSJA3AQvN3FwYbOlXwttIORwcNMN1MhwKJ_OF4BIUtdtvJlu89T3CK6m5vaByCYQOjFSRA8NpL96mwIbHm6zuLGQvvVxMCZAaZKHoiKxhmqh-F7FA-biLA8-cZQhLNo3IZoxz5rzHRb2HlZ6wO1QOWZRi8QvFcE5DSbvcZDiWSX2_QstO2FMvN1RY9tR-26SBrL1jDXCu-aEK7Zwah4wbmDyN-jAvsanGStPg3XnrSU4QRxhQtaCGmPgLm0DqhKWiLdkOzL7etZVAm2rHr4GER6-FfF9A8P6Lm2DX26ywO8_cGG-UcHXXQPeXPvT966V9xdKdiIQt69MoVIvvTTFWIyznZPELnkDzKQfsaMXQX-kcbhvQO3DC3UORETDeacx-Iar9Y506jVuaxtSSlj2rfIJDYfOSDek6q8arX4Itmgu0-s5TlQkL2adr7ZSGVg0OZX_Pwti-a1yWHsH-nMe4pJRq9USsicotab3ggKDaKoY4VVKHdNUWI3BA4X2MWIgm4Nm_xEVtchfjWly_reI5N7-Y00HydWVwneHnXNkKMDjG5-9U5WhCCQZTrVWnak62hsVO3w8ANI_VztgQSSmYg8NbMhc4jhHpTF-uSRYWLC1YsGn7kPgFasDbUoFlTsvxsY7HpMU1c_k3EjIZMMi5fiWyJy5qzyM4iBTYiZAv_txIFRSfg6JbFaNjzqIwUsjRsLU7q88ZQR9GOObMTkAlQYzqSkodz6Vszm_zxHFYZ8_mjsQ-gnGa29ka6nRAR23aN3Un07m33D9vwMv1mO8buDacDul9UqbcpjFCn0j8nO6PDqMovEiitCPRN9KdceCok7HMXaXTwuHk9Qo8jO21SWT-Amo_V4MkUruVwK4Qa9Vfxb9DVX0JT33AQsUmRA8Y6CNKaWc4IMUQX0Vu57SaTAhEpcjL3WW3SEyfyvuOsBPT_qstWNh81XrD31xjtifGuJFn97Tx4Fjx_GBo-wn2oHymRicZotlhHeAOgitnGsudjyvoLn5qFcQ5u7O2mvVhMK9h2U0Jox0GixB8WmxKy8uzcSck5A4njECnyl3ElmRgRyOMRklbh7CvtOYEu2GRro7S96J_uAoMzpEDNzsCBWjZuLwDlDfZgpLyiLxVqEhBKTDF6yAktI9QbP4HbnRvUxvp1KdXTRKdzJ_7bgvc0XhHL4tKCOR2w344gAzW24a42YHtVYr7zTbIkNkpMHrQFOVOjGg7E8Yt3Fc_-MdMbXyh5EK8fMWoavN2gO13S2d3ygLrUQW6XY2mSsPn-2nVDRCS_zYhCoccHqWZoBXzRg2_BmmrJ9iajWOS8jRoqoWdzPpRCisnQi-hzqDgEDahrVkkfvdJNg3KLSc8KsSlqBplvU4onwNbx2dbynqHTo55Kscz1x52CRYmDXWvmxn5qgmgtpo8AwkBjCs1L3SD4bY5HF-_G6qGci7clVXd2JDEgW93gh8Jv4rfTcSmB8VsJ_yLMOTd_i5F9krDIBOsVoOdAgx0keHmRHXHKkHz0m52CzkQxhaAbT3IkSYDAvS2_6uWjDx2qo1A-FYHWPkG-99cqxIBGC5frPS2Q7iEPUG399YkiwaMyU_5EGsNFseG-onUabDlAN5ihsY1WEIrJKvUGUQlfrO3kr7XPRxXP3cq04JitOH0C7aAzZyB9AyQlewTO86dp_4WbtFFwQTIT0L-w8v-bBXFxNH-N1tdncVr0Zp5IJ8WewQLGLS1SwAcUNEgmz8YcOEhBSIPQ-xxfE4BMcQ61PJuSlRQPVp7XmKOwQTnl3NHhvUofC0WuHWoSoQ9CAn2Vo0Rpfu4gb8BEh8p170CKmlV_SmbTpDQILVfCFxqCeVcVN6kMtvwq9b2hVZxwfg7w_Lfm5uvHbA1B3USIPku0Waq91haNs4dLqIBdQMnkmtU_EAryATQTZvZBsEy2KgdbHCeZGI_GtrHWztPaIQWz-tiTklORMXhRccWPEAOICTfJUg-r-vvCqMvqBnh6XWX_ScK6I5G-Jv1C-Dz-64x4w9x3DEyFKAjWrPPjBgHmj2A232Mm_LKa7ATX-NkfYAzNitlYdhyKeZYrOeCvbffGVJorN_A_odFhyigE1fltswft2BIil6ghM8Xjkoik91IjKNtIcngiYFUpXOn22NVP3XwducVEMsxJdO72LmdesBMN6hhqg-pKOhoEuUSZqfrOPXhk1l2Ll8VZIAqMt-kWOPEQA9IfU6jbWO-d_ixlus9mh45JNnuJkDRWpoP2kPUbRoy4aX2J39-p1nNnW0SyrgPVf9TuuFLciWk_3AgA630zArqN85MVs5WUit1-9W_hdgZY49M9ZJy3BhEW5OZO23KkWa05oIuWQk03Hn3uTkIo6GY6UtqnrE-6lg85tXxvPQQCU9xTr41jjUzyFGhbUBdf44vtFJ_2CvoIS61Wa-DrRy7yxNdrKBkegjZyyWrJ5B4I2WAXrux7r71KxwcLPUw3ZX6laqBATGNQmIMgXXvzS02aJ85yemTF_ctW1WxcKkImrTTYAGt2DcMFhpuhlyZxuVTij6IeeE3IGygx0wtZhwl2QgBetjxCGIN5Xg3vPpD0laegOEXJDbS_F3vlSlXoiY8pYkqf61PHaZyrQ1LVNYkN0INbD-GezXrT3unFfotbTa0VKaojJqyiL0RkW5pmzzgZX5inp-UYnXUBOvjlCUhFWX3NXPzdrQBhLDyBiqa7jWja8JOJX6jYaPBeuQ1BzzFi-9xuxq8VW4aov5fC1UX3A4VLXg72j7w0CSl7K54Z-31NUjVELB8VdzK1a7caBqzBT-Rl79CCV3_dhR9oON6BJMye7u3bgdc_mRd-RdRGmbL2ii7HbiJj3N_1tIY6J_RLxwirMXEVn718-kEqasEohOhmvzbWW_WhAA-7jWR1ZySOuFHamWr_VpW_W5S07ZyUsnWGnQ7sx36L4NNmBwGq_1FLmtNeiGh1ffMlIIjlT13zAPLySMGR8552WGy5q0GhGLdlG_SAZ7TXuSTwwvxR0NIyqMTSbNR75MNPE38r476eGvpGmLSZjwFW7nmDRZ3TRSUemBqsQJzRWgErMx9G5S7nxMPtQuuq0hOec-L5Iq480olr9CC9SOxyMzWN_MIBjtFYRpBcX_p7iTsEr_IYCR8AOvwhMX2VjPmQ4EgaJTXlXDvWrb9Z677p7uZw-u6f0_gE4MhKZK8oOPGzqLLNA_J9nhKontYJWgCsXt1h9pBnejsvWlbu6GjWRJSOR8EeyBwm6e5w8jNlb4bHAg6Q-aV20pFz75sNfbmVk6emcVb5hF76CwVUA6rVi_8k0-Ppqj9HglTVOCmcqpUJqgC1VJxEVQwdBqXYvxJF0n33w3cbtWzCUP8bGIHky2Yv1DFQ4PwSTkvi3u9fFtY-3JZ5VQ-aj4na9dKEEAwTs3WoYWaAPKTOeLhck2pRmGfPvg18WhYyA2UmvE2Mck7od3jEHx__laEULOD_fAxAGWcWSzg5j8IZ3cGFOvV96iyXSPAAD9MWT9BEny06Iw5EkwHjVn1ipx5U8-TwSiQpZhMaz-3t_GYBXhVrinO4peivgnegFg6H21EWr-6nocJonAS4UfhJtoDAE8u_6nSMi-Zmaa-Ifc7UVMsuRI6dyzypGm4HSYxtPMY32MkGaaXyaTEVrnB4bpifhH_7KiSBQGg-ryvzxyFsEChSqwfO4sb1ONVjuD2_mdv1Rw0BvrB72Mqmq8zMWjAeRFywF227A2KujgNWiRt3O-bAGl8QtygY1ZRa8rEp370k7Kk_TMmyJXFyMce35QOyt241vfMymLX_uIpY8u7t8kT74qlvalEE8r8u_F3tYq6J6FFwoYipNrpuCPQzd92W99Jxq1QghqR8YszuJWHjtKDhHCZo3inVcnVY3Snn1RltM7Ad4UiRmjwuEuYyHbGwNodfjtYgXPnRewxp--3EYYZBG1iqG8XfOVGwCSHGkt9u7Z6RYaOqNj5NjkHAVYnLzAXOoLtPG0Dcs1W0KZYdNlYrvLEYGPZz8oz8KsHUMmq-a-oD3lodikra5QsxOmojfVaS7-oap6qanxRJXGntUnCU7IK-RAYI1yg2Ik53AKHr7Gcn07jk0qg6xYpIzSYNQgPoMYgOZLnM0phqIjmrR-lDuk8WPd7jiU49kphhScACoeX5aCU5bZOt2U8mzx_3jFDCsX7y6Q8d_KPxhFqoWvqF5GDZ2qQrdjiFEqBn4fDPOziIELjtAxDP_xOJuK5MeicPAxtZsK0mZ7MwrRlNt0SclEjbi6EyyGA2Jm7_dEd27QlDni1OlOr6PXnZp7FMi72O90BhRX2zGCKyNLALP7bekrmLuVJ3v9mNSKG2DNohdMrJJDTSuPnmitw-JGYNsOeoEF5zCHnpGb8Z_cE15kQI68qhj3_gHdmDFCeDk4WZre2VwQzxiW_IMLzwejQ35wBnCEoSvBkd7SQefaWZC1MJXwvVfkbcRutJJqHUe6jwSXqKWHP2cfxoBkLuRBYaFQ=",
+    "status": null
+   },
+   {
+    "id": "msg_0a0652283662d11a006b0d5435e9f887d2a1a79ec25a522ed6",
+    "content": [
+     {
+      "annotations": [],
+      "text": "{\"Form\":\"1040\",\"Department\":\"Department of the Treasury—Internal Revenue Service\",\"Title\":\"U.S. Individual Income Tax Return\",\"Tax year\":\"2024\",\"OMB No.\":\"1545-0074\",\"Other tax year beginning — year\":null,\"Other tax year ending\":null,\"Other tax year ending — year\":null,\"Your first name and middle initial\":null,\"Last name\":null,\"If joint return, spouse’s first name and middle initial\":null,\"Spouse — Last name\":null,\"Spouse’s social security number\":null,\"Home address (number and street)\":null,\"Apt. no.\":null,\"City, town, or post office\":null,\"State\":null,\"Foreign country name\":null,\"Foreign province/state/county\":null,\"Foreign postal code\":null,\"Presidential Election Campaign — You\":false,\"Presidential Election Campaign — Spouse\":false,\"Filing Status — Single\":false,\"Filing Status — Married filing separately (MFS)\":false,\"Filing Status — Head of household (HOH)\":false,\"Filing Status — Qualifying surviving spouse (QSS)\":false,\"Filing Status — Name of spouse if MFS, or child if HOH or QSS and qualifying person is a child but not your dependent\":null,\"Filing Status — Treating a nonresident alien or dual-status alien spouse as a U.S. resident for the entire tax year\":false,\"Filing Status — Nonresident alien or dual-status alien spouse name\":null,\"Digital Assets — Yes\":false,\"Standard Deduction — Someone can claim you as a dependent\":false,\"Standard Deduction — Someone can claim your spouse as a dependent\":false,\"Age/Blindness — You — Were born before January 2, 1960\":false,\"Age/Blindness — You — Are blind\":false,\"Age/Blindness — Spouse — Was born before January 2, 1960\":false,\"Dependents — If more than four dependents, see instructions and check here\":false,\"Dependent 1 — Last name\":\"O'Corner\",\"Dependent 1 — Social security number\":\"495 68 3179\",\"Dependent 1 — Relationship to you\":\"parent\",\"Dependent 1 — Child tax credit\":true,\"Dependent 2 — First name\":\"Gabe\",\"Dependent 2 — Last name\":\"O'Corner\",\"Dependent 2 — Relationship to you\":\"parent\",\"Dependent 2 — Credit for other dependents\":true,\"Dependent 3 — First name\":null,\"Dependent 3 — Last name\":null,\"Dependent 3 — Social security number\":null,\"Dependent 3 — Relationship to you\":null,\"Dependent 3 — Credit for other dependents\":false,\"Dependent 4 — First name\":null,\"Dependent 4 — Social security number\":null,\"Dependent 4 — Child tax credit\":false,\"Dependent 4 — Credit for other dependents\":false,\"1a — Total amount from Form(s) W-2, box 1\":\"86603\",\"1b — Household employee wages not reported on Form(s) W-2\":\"8078\",\"1c — Tip income not reported on line 1a\":\"1353\",\"1d — Medicaid waiver payments not reported on Form(s) W-2\":null,\"1e — Taxable dependent care benefits from Form 2441, line 26\":\"4907\",\"1g — Wages from Form 8919, line 6\":\"8822\",\"1h — Other earned income\":null,\"1i — Nontaxable combat pay election\":null,\"2a — Tax-exempt interest\":null,\"3a — Qualified dividends\":null,\"3b — Ordinary dividends\":\"6312\",\"4b — Taxable amount\":\"3479\",\"5b — Taxable amount\":null,\"6a — Social security benefits\":null,\"6b — Taxable amount\":null,\"6c — If you elect to use the lump-sum election method, check here\":false,\"7 — Schedule D not required\":true,\"9 — Add lines 1z, 2b, 3b, 4b, 5b, 6b, 7, and 8. This is your total income\":\"132858\",\"10 — Adjustments to income from Schedule 1, line 26\":null,\"11 — Subtract line 10 from line 9. This is your adjusted gross income\":\"117439\",\"12 — Standard deduction or itemized deductions (from Schedule A)\":\"80049\",\"14 — Add lines 12 and 13\":\"14662\",\"15 — Subtract line 14 from line 11. If zero or less, enter -0-. This is your taxable income\":\"107777\",\"Standard Deduction for — Single or Married filing separately\":\"15000\",\"Standard Deduction for — Married filing jointly or Qualifying surviving spouse\":\"30000\",\"Cat. No.\":\"11320B\",\"Footer form\":\"1040 (2024)\"}",
+      "type": "output_text",
+      "logprobs": []
+     }
+    ],
+    "role": "assistant",
+    "status": "completed",
+    "type": "message",
+    "phase": "final_answer"
+   }
+  ],
+  "parallel_tool_calls": true,
+  "temperature": 1.0,
+  "tool_choice": "auto",
+  "tools": [],
+  "top_p": 0.98,
+  "background": false,
+  "completed_at": 1796035642.0,
+  "conversation": null,
+  "image": {
+   "context_compression": "disabled"
+  },
+  "input_transformations": [],
+  "max_output_tokens": 32768,
+  "max_tool_calls": null,
+  "moderation": null,
+  "previous_response_id": null,
+  "prompt": null,
+  "prompt_cache_diagnostics": null,
+  "prompt_cache_key": null,
+  "prompt_cache_options": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+   "context": "all_turns",
+   "effort": "low",
+   "generate_summary": null,
+   "mode": "standard",
+   "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "status": "completed",
+  "text": {
+   "format": {
+    "type": "json_object"
+   },
+   "verbosity": "medium"
+  },
+  "tool_usage": {
+   "image_gen": {
+    "input_tokens": 0,
+    "input_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    },
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "cached_tokens": null,
+    "cached_tokens_details": null,
+    "output_tokens_details": {
+     "image_tokens": 0,
+     "text_tokens": 0
+    }
+   },
+   "web_search": {
+    "num_requests": 0
+   }
+  },
+  "top_logprobs": 0,
+  "truncation": "disabled",
+  "usage": {
+   "input_tokens": 4633,
+   "input_tokens_details": {
+    "cache_write_tokens": 4630,
+    "cached_tokens": 0,
+    "cache_write_tokens_details": {
+     "ttl_12h_tokens": 0,
+     "ttl_30m_tokens": 4630
+    }
+   },
+   "output_tokens": 1797,
+   "output_tokens_details": {
+    "reasoning_tokens": 773
+   },
+   "total_tokens": 6430
+  },
+  "user": null,
+  "billing": {
+   "payer": "openai"
+  },
+  "frequency_penalty": 0.0,
+  "presence_penalty": 0.0,
+  "store": true
+ }
+}
