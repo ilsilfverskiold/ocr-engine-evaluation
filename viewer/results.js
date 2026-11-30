@@ -36,7 +36,7 @@ const Results = (() => {
     rec: {label: "s/page", title: "recorded seconds per page: steady_latency_seconds, else latency_seconds. For a Modal batch this is the warm batch's seconds divided by its items (throughput basis, startup excluded), not request latency. † = the primary pass shared its batch with other passes, so this share includes their generation time", fmt: v => f(v, 2)},
   };
   const YMIN = [["0", "0 (full axis)"], ["auto", "lowest point"], ["0.5", "0.5"], ["0.8", "0.8"], ["0.9", "0.9"]];
-  const DEFAULTS = {leg: "all", tier: "all", type: "all", etype: "all", capture: "all", year: "all", sort: "score", dir: "desc",
+  const DEFAULTS = {leg: "all", tier: "all", type: "all", etype: "all", capture: "all", year: "all", ym: "score", sort: "score", dir: "desc",
     x: "cost", xlog: "1", labels: "auto", strip: "score", color: "type", ymin: "0", vol: "1000000", near: "0.1", top: "10", sleg: "all",
     ftypes: "all", fm: "score", flegs: "all", fx: "", fflip: "0", feng: "all", fbelow: "0.5", fshare: "half"};
   // Without OCR fails: page/leg cases where the specialised OCR models (engine_type ocr_model) break while
@@ -560,19 +560,21 @@ const Results = (() => {
 
   // Score (y) against one recorded measure (x), one point per engine. Points under the axis start sit on
   // the baseline as hollow triangles, so nothing is silently dropped.
-  function scatterSVG(pts, {xm, log, labels, w = 680, h = 380, small = false}) {
+  function scatterSVG(pts, {xm, log, labels, w = 680, h = 380, small = false, ym = null}) {
     const L = small ? 34 : 48, R = 14, T = 10, B = small ? 28 : 38, pw = w - L - R, ph = h - T - B;
     const xv = pts.filter(p => !p.zero).map(p => p.x);
     const xs = !xv.length ? linearScale(0, 1) : log ? logScale(Math.min(...xv), Math.max(...xv)) : linearScale(Math.min(0, ...xv), Math.max(...xv));
-    const ys = scoreScale(pts.map(p => p.y));
-    const X = scaler(xs, L, L + pw), Y = v => T + (1 - (v - ys.lo) / (1 - ys.lo)) * ph;
+    // ym = a leg metric on the y axis (its own linear scale); null = the leg score on the score scale.
+    const yv = pts.map(p => p.y);
+    const ys = ym ? linearScale(Math.min(0, ...yv), Math.max(...yv, 0)) : scoreScale(yv);
+    const X = scaler(xs, L, L + pw), Y = v => T + (1 - (v - ys.lo) / ((ym ? ys.hi : 1) - ys.lo || 1)) * ph;
     let g = "";
     for (const v of ys.ticks) g += `<line class="grid" x1="${L}" x2="${L + pw}" y1="${Y(v)}" y2="${Y(v)}"/><text class="tick" x="${L - 6}" y="${Y(v) + 3.5}" text-anchor="end">${tickText(v)}</text>`;
     for (const v of xs.ticks) g += `<line class="grid" y1="${T}" y2="${T + ph}" x1="${X(v)}" x2="${X(v)}"/><text class="tick" x="${X(v)}" y="${T + ph + 14}" text-anchor="middle">${tickText(v * (xm.mult || 1))}</text>`;
     for (const v of xs.minor) g += `<line class="grid minor" y1="${T}" y2="${T + ph}" x1="${X(v)}" x2="${X(v)}"/>`;
     g += `<line class="axis" x1="${L}" x2="${L + pw}" y1="${T + ph}" y2="${T + ph}"/><line class="axis" x1="${L}" x2="${L}" y1="${T}" y2="${T + ph}"/>`;
     g += `<text class="tick" x="${L + pw / 2}" y="${h - 4}" text-anchor="middle">${esc(xm.label)}${log ? " (log)" : ""}</text>`;
-    if (!small) g += `<text class="tick" transform="translate(12 ${T + ph / 2}) rotate(-90)" text-anchor="middle">score${ys.lo > 0 ? ` from ${ys.lo}` : ""}</text>`;
+    if (!small) g += `<text class="tick" transform="translate(12 ${T + ph / 2}) rotate(-90)" text-anchor="middle">${ym ? esc(ym.label) : `score${ys.lo > 0 ? ` from ${ys.lo}` : ""}`}</text>`;
     const show = labels === "on" || (labels === "auto" && pts.length <= 40 && !small);
     const order = pts.map((p, i) => i).sort((a, b) => pts[b].y - pts[a].y);
     const pos = pts.map(p => { const below = p.y < ys.lo; return {cx: p.zero ? L : X(p.x), cy: below ? T + ph : Y(p.y), below}; });
@@ -690,11 +692,15 @@ const Results = (() => {
 
   function scatterPanel(L, {small = false, id} = {}) {
     const xm = {...XM[rf.x] || XM.cost, key: rf.x in XM ? rf.x : "cost"}, log = rf.xlog === "1";
-    const pts = L.data.filter(r => r.score != null).map(r => ({engine: r.engine, y: r.score, x: r[xm.key], n: r.pages, xn: r[xm.key + "_n"]}));
+    // The y axis is the leg score, or (big chart only) any of the leg's own metrics via the y select.
+    const mdef = !small && rf.ym !== "score" ? (METRICS[L.leg] || []).find(([, k]) => k === rf.ym) : null;
+    const ym = mdef ? {label: `${mdef[0]} (${mdef[2] ? "higher" : "lower"} is better)`, key: mdef[1]} : null;
+    const yOf = r => ym ? r["m:" + ym.key] : r.score;
+    const pts = L.data.filter(r => yOf(r) != null && isNum(yOf(r))).map(r => ({engine: r.engine, y: yOf(r), x: r[xm.key], n: r.pages, xn: r[xm.key + "_n"]}));
     for (const p of pts) p.zero = log && p.x === 0;   // unpriced local engine: drawn at the axis start
     const plotted = pts.filter(p => isNum(p.x) && (!log || p.x >= 0)), left = pts.filter(p => !plotted.includes(p));
-    const drawn = plotted.length ? scatterSVG(plotted, {xm, log, labels: rf.labels, small, w: small ? 300 : 680, h: small ? 210 : 380}) : null;
-    const below = drawn ? plotted.filter(p => p.y < drawn.lo) : [];
+    const drawn = plotted.length ? scatterSVG(plotted, {xm, log, labels: rf.labels, small, ym, w: small ? 300 : 680, h: small ? 210 : 380}) : null;
+    const below = drawn && !ym ? plotted.filter(p => p.y < drawn.lo) : [];
     const notes = [];
     if (left.length) notes.push(`Not plotted: ${left.map(p => `${esc(p.engine)} (${p.x == null ? "not recorded" : xm.fmt(p.x)})`).join(", ")}`);
     const zero = plotted.filter(p => p.zero);
@@ -875,8 +881,8 @@ const Results = (() => {
       ${typesPanel([{label: "all document types", entries: L.data}, ...docKinds.filter(k => pagesOf(k) >= 5).map(k => ({label: `${k.type} · ${k.tier}`,
         entries: L.data.map(d => ({engine: d.engine, cost: d.cost, rec: d.rec, score: meanMetric(L.buckets[d.engine].filter(x => x.doc_type === k.type))}))}))], L,
         docKinds.filter(k => pagesOf(k) < 5).map(k => `${k.type} · ${k.tier} (${pagesOf(k)})`))}
-      <div class="panel"><h3>Score against ${esc((XM[rf.x] || XM.cost).label)} · one point per engine</h3>
-        <div class="chart-controls">${xControls()}${selectHTML("labels", [["auto", "auto"], ["on", "on"], ["off", "off"]], "labels")}</div>${scatterLegend(scatter.engines, "scatter-legend")}${scatter.html}</div>
+      <div class="panel"><h3>${rf.ym !== "score" && (METRICS[L.leg] || []).some(([, k]) => k === rf.ym) ? esc((METRICS[L.leg].find(([, k]) => k === rf.ym))[0]) : "Score"} against ${esc((XM[rf.x] || XM.cost).label)} · one point per engine</h3>
+        <div class="chart-controls">${selectHTML("ym", [["score", "score"], ...(METRICS[L.leg] || []).map(([label, key]) => [key, label])], "y")}${xControls()}${selectHTML("labels", [["auto", "auto"], ["on", "on"], ["off", "off"]], "labels")}</div>${scatterLegend(scatter.engines, "scatter-legend")}${scatter.html}</div>
       <div class="panel"><h3>Every page · one mark per scored page, ✕ = error</h3>
         <div class="chart-controls">${stripSel}</div>${stripLegend(strip.types, strip.engines)}<div id="strip">${strip.html}</div>
         ${pagesTable(L)}</div>
@@ -1150,6 +1156,7 @@ const Results = (() => {
     if (rf.etype !== "all" && !ENGINE_TYPES.some(([k]) => k === rf.etype)) rf.etype = "all";
     if (rf.capture !== "all" && !["captured", "digital"].includes(rf.capture)) rf.capture = "all";
     if (rf.year !== "all" && !/^\d{4}$/.test(rf.year)) rf.year = "all";
+    if (rf.ym !== "score" && !Object.values(METRICS).flat().some(m => m[1] === rf.ym)) rf.ym = "score";
   }
   // Machine-readable copy of what is on screen, for checks/verify_results.py.
   function dump() {
