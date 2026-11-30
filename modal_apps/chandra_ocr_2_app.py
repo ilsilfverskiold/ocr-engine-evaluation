@@ -35,7 +35,7 @@ MM_PROCESSOR_KWARGS = {"min_pixels": 3136, "max_pixels": 6291456}
 # Active requests fed to vLLM (generate_vllm max_workers). The initial
 # single-request fit probe succeeded on A10; feed four concurrent requests
 # so the server can continuously batch the document/pass items.
-BATCH_CONCURRENCY = 4
+BATCH_CONCURRENCY = 24  # saturation rev 2026-11-30 (was 4): 9B on A100-80GB; the old 4 came from an A10 fit probe
 
 # settings.MAX_OUTPUT_TOKENS = 12384 (chandra/settings.py, README). Passing
 # max_output_tokens=None lets the manager apply it; recorded per item.

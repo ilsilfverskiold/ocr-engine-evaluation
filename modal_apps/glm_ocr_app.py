@@ -32,7 +32,7 @@ SERVED_MODEL_NAME = "glm-ocr"
 SERVER_HOST = "127.0.0.1"
 SERVER_PORT = 8001
 SERVER_URL = f"http://{SERVER_HOST}:{SERVER_PORT}/v1"
-BATCH_CONCURRENCY = 4
+BATCH_CONCURRENCY = 64  # saturation rev 2026-11-30 (was 4): 0.9B-class on A10, KV-light
 
 
 def _sdk_kwargs() -> dict:

@@ -69,7 +69,7 @@ GPU_MEMORY_UTILIZATION = 0.90
 # ~52 MB/sequence -> 1.25 GiB. Weights 9.1 GB. A100-80GB budget (72 GB at 0.90)
 # holds all of it with large headroom; L40S also fit (~11 GB headroom) but the
 # sweep measured A100 faster and cheaper per page.
-BATCH_CONCURRENCY = 24
+BATCH_CONCURRENCY = 96  # saturation rev 2026-11-30 (was 24): A100-80GB: 72GB budget, worst seq 768MiB -> 90+ worst-case fit
 
 app = modal.App("ocr-bench-lighton-ocr-3-4b")
 
@@ -195,6 +195,7 @@ class LightOnOCR3_4BInference:
                 "--structured-outputs-config", STRUCTURED_OUTPUTS_CONFIG,
                 # --- deployment bounds (see arithmetic above) ---
                 "--max-model-len", str(MAX_MODEL_LEN),
+                "--max-num-batched-tokens", "16384",  # saturation rev: prefill must not block queue decode
                 "--gpu-memory-utilization", f"{GPU_MEMORY_UTILIZATION:.2f}",
             ],
             env={**os.environ, "VLLM_USE_FLASHINFER_SAMPLER": "0"},
@@ -235,7 +236,8 @@ class LightOnOCR3_4BInference:
 
     @modal.method()
     def run_ocr_batch(self, files: list[dict], prompt: str | None = None,
-                      response_format: dict | None = None) -> dict:
+                      response_format: dict | None = None,
+                      in_flight: int | None = None) -> dict:
         """One measured batch on one GPU; vLLM continuous batching over
         BATCH_CONCURRENCY in-flight requests."""
         import time
@@ -243,7 +245,7 @@ class LightOnOCR3_4BInference:
 
         started = time.perf_counter()
         try:
-            with ThreadPoolExecutor(max_workers=BATCH_CONCURRENCY) as pool:
+            with ThreadPoolExecutor(max_workers=in_flight or BATCH_CONCURRENCY) as pool:
                 results = list(pool.map(
                     lambda item: self._run_item(item, prompt, response_format), files))
         except Exception as exc:  # whole-batch failure: one error item per input

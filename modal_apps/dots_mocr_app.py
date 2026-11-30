@@ -32,7 +32,7 @@ SERVER_HOST = "127.0.0.1"
 SERVER_PORT = 8004
 SERVER_URL = f"http://{SERVER_HOST}:{SERVER_PORT}/v1"
 HEALTH_URL = f"http://{SERVER_HOST}:{SERVER_PORT}/health"
-BATCH_CONCURRENCY = 16
+BATCH_CONCURRENCY = 32  # saturation rev 2026-11-30 (was 16): 3B on A10, KV-heavy; 2x the old 16, inside the app's own worst-case margin
 
 # Prompts (verbatim, dots_mocr/utils/prompts.py @ 23f3e561)
 LAYOUT_PROMPT = """Please output the layout information from the PDF image, including each layout element's bbox, its category, and the corresponding text content within the bbox.
@@ -509,7 +509,8 @@ class DotsMOCRInference:
 
     @modal.method()
     def run_ocr_batch(self, files: list[dict], prompt: str | None = None,
-                      response_format: dict | None = None) -> dict:
+                      response_format: dict | None = None,
+                      in_flight: int | None = None) -> dict:
         """One measured batch on one GPU. Per-item "prompt"/"response_format"
         keys override the call arguments."""
         import time
@@ -517,7 +518,7 @@ class DotsMOCRInference:
 
         started = time.perf_counter()
         try:
-            with ThreadPoolExecutor(max_workers=BATCH_CONCURRENCY) as pool:
+            with ThreadPoolExecutor(max_workers=in_flight or BATCH_CONCURRENCY) as pool:
                 results = list(pool.map(
                     lambda item: self._run_item(item, prompt, response_format), files))
         except Exception as exc:  # never raise out of a batch

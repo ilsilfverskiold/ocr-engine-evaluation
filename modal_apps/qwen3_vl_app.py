@@ -14,7 +14,7 @@ SERVED_MODEL_NAME = "qwen3-vl"
 SERVER_HOST = "127.0.0.1"
 SERVER_PORT = 8000
 SERVER_URL = f"http://{SERVER_HOST}:{SERVER_PORT}/v1"
-BATCH_CONCURRENCY = 3
+BATCH_CONCURRENCY = 24  # saturation rev 2026-11-30 (was 3): 8B-class on A100-80GB was fed 3 requests - the most starved engine in the fleet; 80GB KV holds far more
 
 
 def _write_normalized_image(image_bytes: bytes, output_path: str, max_side: int | None = None) -> None:

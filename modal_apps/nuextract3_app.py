@@ -52,7 +52,7 @@ GPU_MEMORY_UTILIZATION = 0.90
 # sequence 36,864 tokens = 1.15 GiB; typical (3.6k visual + 1.8k output) is
 # ~0.22 GiB. Weights 9.08 GB + 0.24 GB MTP draft. L40S 48*0.90 = 43.2 GB
 # budget: 24 worst-case sequences (27.7 GiB) + weights + activations fit.
-BATCH_CONCURRENCY = 24
+BATCH_CONCURRENCY = 64  # saturation rev 2026-11-30 (was 24): L40S 43GB: worst seq 1.15GiB -> ~26 worst-case; typical 0.22GiB -> 64 typical
 
 # Card serve flags (README @ MODEL_REVISION): chat-template-content-format
 # openai, generation-config vllm, MTP speculative decoding. Note: chandra's
@@ -204,7 +204,8 @@ class NuExtract3Inference:
 
     @modal.method()
     def run_ocr_batch(self, files: list[dict], prompt: str | None = None,
-                      response_format: dict | None = None) -> dict:
+                      response_format: dict | None = None,
+                      in_flight: int | None = None) -> dict:
         """One measured batch on one GPU; vLLM continuous batching over
         BATCH_CONCURRENCY in-flight requests."""
         import time
@@ -212,7 +213,7 @@ class NuExtract3Inference:
 
         started = time.perf_counter()
         try:
-            with ThreadPoolExecutor(max_workers=BATCH_CONCURRENCY) as pool:
+            with ThreadPoolExecutor(max_workers=in_flight or BATCH_CONCURRENCY) as pool:
                 results = list(pool.map(
                     lambda item: self._run_item(item, prompt, response_format), files))
         except Exception as exc:

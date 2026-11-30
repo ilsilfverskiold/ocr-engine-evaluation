@@ -25,7 +25,7 @@ SERVER_HOST = "127.0.0.1"
 SERVER_PORT = 8003
 SERVER_URL = f"http://{SERVER_HOST}:{SERVER_PORT}/v1"
 HEALTH_URL = f"http://{SERVER_HOST}:{SERVER_PORT}/health"
-BATCH_CONCURRENCY = 4
+BATCH_CONCURRENCY = 24  # saturation rev 2026-11-30 (was 4): was 4 - severely starved; 24 fits its KV arithmetic with margin
 
 # Prompts — the only two the v2 card/README/config.py document:
 #   "# document: <image>\n<|grounding|>Convert the document to markdown."
@@ -324,6 +324,7 @@ class DeepSeekOCR2Inference:
                 "--dtype", "bfloat16",
                 # Hard limit from config.json; vLLM refuses a larger value.
                 "--max-model-len", str(MAX_MODEL_LEN),
+                "--max-num-batched-tokens", "16384",  # saturation rev: prefill must not block queue decode
                 "--gpu-memory-utilization", "0.90",
                 # The active-sequence bound is the thread pool; this makes it
                 # explicit in the engine as well.
@@ -368,7 +369,8 @@ class DeepSeekOCR2Inference:
 
     @modal.method()
     def run_ocr_batch(self, files: list[dict], prompt: str | None = None,
-                      response_format: dict | None = None) -> dict:
+                      response_format: dict | None = None,
+                      in_flight: int | None = None) -> dict:
         """One measured batch on one GPU. Per-item "prompt"/"response_format"
         keys override the call arguments (the harness sends one tagged batch
         mixing passes)."""
@@ -377,7 +379,7 @@ class DeepSeekOCR2Inference:
 
         started = time.perf_counter()
         try:
-            with ThreadPoolExecutor(max_workers=BATCH_CONCURRENCY) as pool:
+            with ThreadPoolExecutor(max_workers=in_flight or BATCH_CONCURRENCY) as pool:
                 results = list(pool.map(
                     lambda item: self._run_item(item, prompt, response_format), files))
         except Exception as exc:  # never raise out of a batch

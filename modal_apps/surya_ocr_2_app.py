@@ -49,7 +49,7 @@ MTP_TOKENS = 2
 # max_num_seqs (32 on L4) when unset. 8 is set explicitly so the active
 # concurrency is a recorded constant. Sweep 4/8/16/32 on one warm L4 before
 # publishing throughput.
-BATCH_CONCURRENCY = 8
+BATCH_CONCURRENCY = 32  # saturation rev 2026-11-30 (was 8): the app's own comment prescribed this sweep; 32 = the engine's max_num_seqs
 
 # settings.SURYA_MAX_TOKENS_FULL_PAGE = 12288 in 0.22.1 (the research handoff's
 # "8,192" is stale). Read back from surya.settings at runtime and recorded.

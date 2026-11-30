@@ -60,7 +60,7 @@ GPU_MEMORY_UTILIZATION = 0.90  # vLLM default; the card sets none.
 # requests fit without preemption. Outer queue (EngineSpec.batch_size) 24.
 # Next GPU to probe: L4 (same 24 GB, lower rate); L40S only if a larger active
 # batch measurably lowers GPU-seconds per page.
-BATCH_CONCURRENCY = 16
+BATCH_CONCURRENCY = 96  # saturation rev 2026-11-30 (was 16): 1B Pixtral, KV 112KiB/tok, worst seq 781MiB: 16GB KV holds ~20 worst-case; typical seqs ~10x lighter -> 96 typical with preemption guard
 
 app = modal.App("ocr-bench-lighton-ocr-2")
 
@@ -152,6 +152,7 @@ class LightOnOCR2Inference:
                 "--no-enable-prefix-caching",
                 # --- deployment bounds (see arithmetic above) ---
                 "--max-model-len", str(MAX_MODEL_LEN),
+                "--max-num-batched-tokens", "8192",  # saturation rev: prefill must not block queue decode
                 "--gpu-memory-utilization", f"{GPU_MEMORY_UTILIZATION:.2f}",
             ],
             env={**os.environ, "VLLM_USE_FLASHINFER_SAMPLER": "0"},
@@ -192,7 +193,8 @@ class LightOnOCR2Inference:
 
     @modal.method()
     def run_ocr_batch(self, files: list[dict], prompt: str | None = None,
-                      response_format: dict | None = None) -> dict:
+                      response_format: dict | None = None,
+                      in_flight: int | None = None) -> dict:
         """One measured batch on one GPU; vLLM continuous batching over
         BATCH_CONCURRENCY in-flight requests."""
         import time
@@ -200,7 +202,7 @@ class LightOnOCR2Inference:
 
         started = time.perf_counter()
         try:
-            with ThreadPoolExecutor(max_workers=BATCH_CONCURRENCY) as pool:
+            with ThreadPoolExecutor(max_workers=in_flight or BATCH_CONCURRENCY) as pool:
                 results = list(pool.map(
                     lambda item: self._run_item(item, prompt, response_format), files))
         except Exception as exc:  # whole-batch failure: one error item per input

@@ -302,7 +302,7 @@ ENGINES: dict[str, EngineSpec] = {
         cost_per_page=0.000922, cost_notes="Modal A100-80GB; measured batch estimate",
         modal_app="ocr-bench-mineru", modal_class="MinerUInference",
         modal_app_file="modal_apps/mineru_app.py",
-        gpu_type="A100-80GB", batch_size=8,
+        gpu_type="A100-80GB", batch_size=24,
         # geometry added 2026-08-10: every ContentBlock carries a bbox already
         # normalised 0-1 plus type, angle and reading order. Same single
         # two_step_extract call — nothing extra is asked for.
@@ -325,7 +325,7 @@ ENGINES: dict[str, EngineSpec] = {
         cost_per_page=0.000617, cost_notes="Modal A10; measured batch estimate",
         modal_app="ocr-bench-glm-ocr", modal_class="GLMOCRInference",
         modal_app_file="modal_apps/glm_ocr_app.py",
-        gpu_type="A10", batch_size=24,
+        gpu_type="A10", batch_size=96,
         accepts_task=True,
         # GLM Markdown uses a dedicated generic prompt; its card documents no Markdown task.
         native_legs=("text",),
@@ -412,7 +412,7 @@ ENGINES: dict[str, EngineSpec] = {
         cost_per_page=0.000975, cost_notes="Modal A100-80GB; measured batch estimate",
         modal_app="ocr-bench-deepseek-ocr", modal_class="DeepSeekOCRInference",
         modal_app_file="modal_apps/deepseek_ocr_app.py",
-        gpu_type="A100-80GB", batch_size=24,
+        gpu_type="A100-80GB", batch_size=96,
         accepts_task=True,
         native_legs=("text",),
         # No documented extraction recipe; retain prompted participation rather than excluding poor results.
@@ -450,7 +450,7 @@ ENGINES: dict[str, EngineSpec] = {
         cost_per_page=0.004113, cost_notes="Modal A100-80GB; measured batch estimate",
         modal_app="ocr-bench-qwen3-vl", modal_class="Qwen3VLInference",
         modal_app_file="modal_apps/qwen3_vl_app.py",
-        gpu_type="A100-80GB", batch_size=24,
+        gpu_type="A100-80GB", batch_size=96,
         accepts_task=True,
         # No native pass: reading the text and formatting the document are two
         # different documented Qwen tasks, so they get separate calls. Sharing
@@ -775,7 +775,7 @@ ENGINES: dict[str, EngineSpec] = {
         cost_notes="unmeasured; Modal L4 GPU-seconds, 4 active requests",
         modal_app="ocr-bench-deepseek-ocr-2", modal_class="DeepSeekOCR2Inference",
         modal_app_file="modal_apps/deepseek_ocr_2_app.py",
-        gpu_type="A10", batch_size=24,
+        gpu_type="A10", batch_size=96,
         model_size="3.39B params, 6.78 GB BF16 (safetensors @aaa02f38)",
         default=False,
         accepts_task=True,
@@ -817,7 +817,7 @@ ENGINES: dict[str, EngineSpec] = {
         cost_notes="unmeasured; Modal L4 GPU-seconds, 4 active requests",
         modal_app="ocr-bench-dots-mocr", modal_class="DotsMOCRInference",
         modal_app_file="modal_apps/dots_mocr_app.py",
-        gpu_type="A10", batch_size=24,
+        gpu_type="A10", batch_size=96,
         model_size="3.04B params, 6.08 GB BF16 (safetensors @23f3e561)",
         default=False,
         accepts_task=True,
@@ -848,7 +848,7 @@ ENGINES: dict[str, EngineSpec] = {
                    "(SURYA_INFERENCE_PARALLEL=8) feeds vLLM",
         modal_app="ocr-bench-surya-ocr-2", modal_class="SuryaOCR2Inference",
         modal_app_file="modal_apps/surya_ocr_2_app.py",
-        gpu_type="A10", batch_size=24,
+        gpu_type="A10", batch_size=96,
         model_size="~686M params BF16 (model card)",
         default=False,
         accepts_task=True,
@@ -878,7 +878,7 @@ ENGINES: dict[str, EngineSpec] = {
         modal_app="ocr-bench-chandra-ocr-2", modal_class="ChandraOCR2Inference",
         modal_app_file="modal_apps/chandra_ocr_2_app.py",
         # Eight tagged items per call, four internal workers after the fit probe.
-        gpu_type="A100-80GB", batch_size=8,
+        gpu_type="A100-80GB", batch_size=96,
         model_size="5.30B params, 10.59 GB BF16 (HF safetensors @af93b47d, checked 2026-10-19)",
         default=False,
         accepts_task=True,
@@ -983,7 +983,7 @@ ENGINES: dict[str, EngineSpec] = {
                    "LLM.generate per call",
         modal_app="ocr-bench-ovisocr2", modal_class="OvisOCR2Inference",
         modal_app_file="modal_apps/ovisocr2_app.py",
-        gpu_type="A10", batch_size=24,
+        gpu_type="A10", batch_size=96,
         model_size="0.8B (model card)",
         default=False,
         # The app forwards a caller prompt through the general Qwen3.5 chat
@@ -1021,7 +1021,7 @@ ENGINES: dict[str, EngineSpec] = {
                    "requests",
         modal_app="ocr-bench-lighton-ocr-2", modal_class="LightOnOCR2Inference",
         modal_app_file="modal_apps/lighton_ocr_2_app.py",
-        gpu_type="A10", batch_size=24,
+        gpu_type="A10", batch_size=96,
         model_size="~1B params, ~2 GB BF16 (model card)",
         default=False,
         # Image-only by design ("OCR without task prompts at inference time",
@@ -1100,7 +1100,7 @@ ENGINES: dict[str, EngineSpec] = {
                    "key_value / ~$0.0017 schema per page",
         modal_app="ocr-bench-ovisocr3", modal_class="OvisOCR3Inference",
         modal_app_file="modal_apps/ovisocr3_app.py",
-        gpu_type="A10", batch_size=24,
+        gpu_type="A10", batch_size=96,
         model_size="853M params, ~1.7 GB BF16 (Qwen3.5-0.8B base; HF "
                    "@5b252386)",
         default=False,
@@ -1149,7 +1149,7 @@ ENGINES: dict[str, EngineSpec] = {
         modal_app="ocr-bench-lighton-ocr-3-0-8b",
         modal_class="LightOnOCR3_0_8BInference",
         modal_app_file="modal_apps/lighton_ocr_3_0_8b_app.py",
-        gpu_type="A10", batch_size=24,
+        gpu_type="A10", batch_size=96,
         model_size="853M params, 1.71 GB BF16 (Qwen3.5 architecture; HF "
                    "safetensors @36d86369)",
         default=False,
@@ -1182,7 +1182,7 @@ ENGINES: dict[str, EngineSpec] = {
         modal_app="ocr-bench-lighton-ocr-3-4b",
         modal_class="LightOnOCR3_4BInference",
         modal_app_file="modal_apps/lighton_ocr_3_4b_app.py",
-        gpu_type="A100-80GB", batch_size=24,
+        gpu_type="A100-80GB", batch_size=96,
         model_size="4.54B params, 9.08 GB BF16 (Qwen3.5 architecture; HF "
                    "safetensors @b71010f0)",
         default=False,
@@ -1210,7 +1210,7 @@ ENGINES: dict[str, EngineSpec] = {
                    "$0.0037 5.4s; L40S chosen for latency at near-A10 cost",
         modal_app="ocr-bench-nuextract3", modal_class="NuExtract3Inference",
         modal_app_file="modal_apps/nuextract3_app.py",
-        gpu_type="L40S", batch_size=24,
+        gpu_type="L40S", batch_size=96,
         model_size="4.54B params, 9.08 GB BF16 + 0.24 GB MTP draft (Qwen3.5 "
                    "architecture; HF safetensors @c99dc8f5)",
         default=False,

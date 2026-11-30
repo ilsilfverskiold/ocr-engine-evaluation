@@ -40,7 +40,7 @@ FIGURE_PROMPT = "Parse the figure."
 FIGURE_LABELS = frozenset({"image", "figure", "chart", "picture", "diagram", "graph"})
 # A page of figures should not turn into a dozen extra GPU calls.
 MAX_FIGURE_CALLS = 3
-BATCH_CONCURRENCY = 3
+BATCH_CONCURRENCY = 24  # saturation rev 2026-11-30 (was 3): A100-80GB; was 3
 
 
 def _write_normalized_image(image_bytes: bytes, output_path: str) -> None:
