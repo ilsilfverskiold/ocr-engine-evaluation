@@ -60,7 +60,11 @@ GPU_MEMORY_UTILIZATION = 0.90  # vLLM default; the card sets none.
 # requests fit without preemption. Outer queue (EngineSpec.batch_size) 24.
 # Next GPU to probe: L4 (same 24 GB, lower rate); L40S only if a larger active
 # batch measurably lowers GPU-seconds per page.
-BATCH_CONCURRENCY = 96  # saturation rev 2026-11-30 (was 16): 1B Pixtral, KV 112KiB/tok, worst seq 781MiB: 16GB KV holds ~20 worst-case; typical seqs ~10x lighter -> 96 typical with preemption guard
+BATCH_CONCURRENCY = 96  # client-side queue depth (saturation rev 2026-11-30); the server bounds
+# its ACTIVE set with --max-num-seqs below. The first 96-deep run without that bound OOMed in the
+# vision encoder (encoder activations are outside vLLM's KV accounting; SDPA asked 1.79GiB with
+# 1.33GiB free on A10) and killed the EngineCore - queue depth and active concurrency are
+# separate controls.
 
 app = modal.App("ocr-bench-lighton-ocr-2")
 
@@ -153,6 +157,9 @@ class LightOnOCR2Inference:
                 # --- deployment bounds (see arithmetic above) ---
                 "--max-model-len", str(MAX_MODEL_LEN),
                 "--max-num-batched-tokens", "8192",  # saturation rev: prefill must not block queue decode
+                "--max-num-seqs", "32",  # cap ACTIVE sequences: vision-encoder activations are not
+                # KV-managed; 96 concurrent mm prefills OOMed the A10 (2026-11-30). Deep client
+                # queue + bounded active set is the knee pattern.
                 "--gpu-memory-utilization", f"{GPU_MEMORY_UTILIZATION:.2f}",
             ],
             env={**os.environ, "VLLM_USE_FLASHINFER_SAMPLER": "0"},
