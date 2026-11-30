@@ -32,7 +32,12 @@ SERVED_MODEL_NAME = "glm-ocr"
 SERVER_HOST = "127.0.0.1"
 SERVER_PORT = 8001
 SERVER_URL = f"http://{SERVER_HOST}:{SERVER_PORT}/v1"
-BATCH_CONCURRENCY = 64  # saturation rev 2026-11-30 (was 4): 0.9B-class on A10, KV-light
+BATCH_CONCURRENCY = 4  # ROLLED BACK from the 2026-11-30 saturation rev's 64: at 64 concurrent
+# requests Glm46VProcessor's template application races (an image expands into thousands of
+# <|video|> grid tokens, a second validation pass then raises "Found N <|video|> tokens ... no
+# videos were passed" and the APIServer process EXITS), so the container crash-loops and the
+# batch never returns. 4 is the proven value from every stored run. Do not raise it again
+# without a bounded-concurrency probe on this exact app.
 
 
 def _sdk_kwargs() -> dict:
