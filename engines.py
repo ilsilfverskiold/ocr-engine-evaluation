@@ -632,7 +632,10 @@ ENGINES: dict[str, EngineSpec] = {
         cost_per_page=0.03,
         cost_notes="Form Parser $30/1K pages for the first 1M "
                    "(cloud.google.com/document-ai/pricing, 2026-11-29); one "
-                   "process call covers all four legs",
+                   "process call covers all four legs. That is the price of "
+                   "Google's KV product; for text/geometry alone Google sells "
+                   "the Document OCR processor at $1.50/1K, measured "
+                   "separately as google_ocr_text",
         default=False, supports_pdf=True,
         # Textract_structured's leg profile exactly: untargeted form fields
         # (native key_value, scored through the registry-derived native-forms
@@ -649,6 +652,30 @@ ENGINES: dict[str, EngineSpec] = {
                   "form fields; schema not applicable (extraction requires a "
                   "trained/configured processor); geometry is word tokens "
                   "with normalised polys",
+    ),
+    "google_ocr_text": EngineSpec(
+        name="google_ocr_text", kind="cloud", engine_type="document_api",
+        released="2021-04",  # Document AI GA (incl. Document OCR processor) 2021-04-21; the runner pins and records the processor version per run
+        runner="runners.google_docai_runner:GoogleOcrTextRunner",
+        default_limits={"requests_per_minute": 120, "basis": "estimate: same Document AI online-processing quota pool as the Form Parser", "source": "https://cloud.google.com/document-ai/quotas"},
+        # Same service account and project as google_form_parser; only the
+        # processor differs - an Enterprise Document OCR processor the user
+        # creates once in the console.
+        required_env=("GOOGLE_APPLICATION_CREDENTIALS", "DOCAI_PROJECT_ID",
+                      "DOCAI_LOCATION", "DOCAI_OCR_PROCESSOR_ID"),
+        cost_per_page=0.0015,
+        cost_notes="Enterprise Document OCR $1.50/1K pages for the first 5M "
+                   "(cloud.google.com/document-ai/pricing, 2026-11-30); one "
+                   "process call serves text + geometry. A separate Google "
+                   "product from the Form Parser: its accuracy is measured, "
+                   "never copied from google_form_parser",
+        default=False, supports_pdf=True,
+        # Document OCR returns full text and word tokens with normalised
+        # polys; no form fields, no tables, no markdown view, no schema path.
+        accepts_task=False,
+        native_legs=("text", "geometry"),
+        leg_notes="no prompt; text + word-token geometry only - the Document "
+                  "OCR processor returns no form fields or tables",
     ),
     "azure_di": EngineSpec(
         name="azure_di", kind="cloud", engine_type="document_api",

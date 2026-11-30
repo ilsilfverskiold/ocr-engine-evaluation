@@ -96,6 +96,14 @@ class GoogleFormParserRunner(OCRRunner):
     name = "google_form_parser"
     supports_pdf = True
     accepts_task = False   # fixed service: no prompt, no untrained schema path
+    # Which processor this engine calls, and how its price is recorded. The
+    # Document OCR subclass below overrides these four; the parse is shared
+    # (a processor that returns no formFields/tables simply yields none).
+    PROCESSOR_ENV = "DOCAI_PROCESSOR_ID"
+    MODEL_LABEL = "form-parser"
+    USD = USD_PER_PAGE
+    COST_SOURCE = ("list rate $30/1K pages, first 1M "
+                   "(cloud.google.com/document-ai/pricing, 2026-11-29)")
 
     def __init__(self) -> None:
         import google.auth
@@ -105,7 +113,7 @@ class GoogleFormParserRunner(OCRRunner):
         self._session = AuthorizedSession(credentials)
         self._project = os.environ["DOCAI_PROJECT_ID"]
         self._location = os.environ["DOCAI_LOCATION"]
-        self._processor = os.environ["DOCAI_PROCESSOR_ID"]
+        self._processor = os.environ[self.PROCESSOR_ENV]
         self._base = (f"https://{self._location}-documentai.googleapis.com/v1/"
                       f"projects/{self._project}/locations/{self._location}/"
                       f"processors/{self._processor}")
@@ -116,7 +124,7 @@ class GoogleFormParserRunner(OCRRunner):
     def run(self, document_path: Path, task: OCRTask | None = None) -> OCRResult:
         if task is not None:
             raise ValueError(
-                f"google_form_parser is a fixed document service and cannot "
+                f"{self.name} is a fixed document service and cannot "
                 f"be given a task (leg {task.leg!r}); engines.py declares "
                 f"accepts_task=False")
         t0 = self._timer()
@@ -172,19 +180,17 @@ class GoogleFormParserRunner(OCRRunner):
             raw_text=text,
             structured_output=structured,
             latency_seconds=latency,
-            cost_per_page=USD_PER_PAGE,
+            cost_per_page=self.USD,
             page_count=page_count,
-            model_version=f"form-parser {version or 'default (version fetch failed)'}",
+            model_version=f"{self.MODEL_LABEL} {version or 'default (version fetch failed)'}",
             metadata={
                 "sent": sent_record(None, "none: fixed document service, no "
                                           "prompt interface"),
                 "processor_version": version,
                 "processor_version_error": getattr(self, "_version_error", None),
                 "page_count": page_count,
-                "cost_usd_per_page": USD_PER_PAGE,
-                "cost_source": "list rate $30/1K pages, first 1M "
-                               "(cloud.google.com/document-ai/pricing, "
-                               "2026-11-29)",
+                "cost_usd_per_page": self.USD,
+                "cost_source": self.COST_SOURCE,
             },
             raw_response=provider_payload(body),
             error=error,
@@ -249,3 +255,16 @@ class GoogleFormParserRunner(OCRRunner):
                     {"http_status": resp.status_code})
             return body
         raise RuntimeError("DocAI: rate limited after retries")
+
+
+class GoogleOcrTextRunner(GoogleFormParserRunner):
+    """Google's Enterprise Document OCR processor: the same words + boxes the
+    Form Parser returns, without form fields or tables, at $1.50/1K pages.
+    A separate engine because it is a separate Google product - its accuracy
+    is measured, never copied from the Form Parser."""
+    name = "google_ocr_text"
+    PROCESSOR_ENV = "DOCAI_OCR_PROCESSOR_ID"
+    MODEL_LABEL = "document-ocr"
+    USD = 0.0015
+    COST_SOURCE = ("list rate $1.50/1K pages, first 5M "
+                   "(cloud.google.com/document-ai/pricing, 2026-11-30)")

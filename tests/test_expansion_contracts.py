@@ -27,6 +27,7 @@ CONTRACTS = {
     "datalab_ocr": ("text markdown tables", "schema"),
     "paddleocr_vl_1_6": ("text markdown tables", "geometry"),
     "opendoc": ("text markdown tables geometry", ""),
+    "google_ocr_text": ("text geometry", ""),
     "deepseek_ocr_2": ("text", "markdown tables key_value schema geometry"),
     "dots_mocr": ("text markdown tables geometry", "key_value schema"),
     "surya_ocr_2": ("text markdown tables geometry", "key_value schema"),
