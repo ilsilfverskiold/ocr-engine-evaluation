@@ -21,21 +21,27 @@ VLLM_PORT = 8000
 VLLM_BASE = f"http://127.0.0.1:{VLLM_PORT}"
 VENV = "/opt/vllmenv"
 
-# --- server flags: chandra/scripts/vllm.py (v0.2.0). get_gpu_settings("a10"):
-# ratio 24/80 = 0.3 -> max_batched_tokens 2**floor(log2(2457.6)) = 2048,
-# max_num_seqs max(8, (int(64*0.3)//8)*8) = 16. MTP is off by default there
-# ("unstable with vLLM").
+# --- server flags: chandra/scripts/vllm.py (v0.2.0) get_gpu_settings("a100-80"):
+# ratio 80/80 = 1.0 -> max_num_seqs (int(64*1.0)//8)*8 = 64,
+# max_batched_tokens 2**floor(log2(8192)) = 8192. MTP stays off ("unstable
+# with vLLM"). Until 2026-11-30 this app ran get_gpu_settings("a10") values
+# (16 seqs / 2048 tokens) on the A100-80GB - a leftover from the original A10
+# fit probe that capped the card at ~290 tok/s; the vendor's own launcher
+# prescribes these values for this GPU.
 VLLM_MAX_MODEL_LEN = 18000
 VLLM_GPU_MEMORY_UTILIZATION = 0.85
-VLLM_MAX_NUM_SEQS = 16
-VLLM_MAX_NUM_BATCHED_TOKENS = 2048
+VLLM_MAX_NUM_SEQS = 64
+VLLM_MAX_NUM_BATCHED_TOKENS = 8192
 VLLM_DTYPE = "bfloat16"            # original precision (config dtype bfloat16)
 MM_PROCESSOR_KWARGS = {"min_pixels": 3136, "max_pixels": 6291456}
 
 # Active requests fed to vLLM (generate_vllm max_workers). The initial
 # single-request fit probe succeeded on A10; feed four concurrent requests
 # so the server can continuously batch the document/pass items.
-BATCH_CONCURRENCY = 24  # saturation rev 2026-11-30 (was 4): 9B on A100-80GB; the old 4 came from an A10 fit probe
+BATCH_CONCURRENCY = 96  # 2026-11-30 second pass: with the vendor's a100-80 server values
+# (64 active sequences) the client queue must exceed the active set so completions are
+# replaced immediately; 96 matches the vendor's published benchmark depth. The earlier 24
+# was capped by the old 16-seq server limit anyway (8 requests just waited in queue).
 
 # settings.MAX_OUTPUT_TOKENS = 12384 (chandra/settings.py, README). Passing
 # max_output_tokens=None lets the manager apply it; recorded per item.
