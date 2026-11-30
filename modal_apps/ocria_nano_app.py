@@ -29,7 +29,9 @@ NUM_WORKERS = 4
 
 image = (
     modal.Image.debian_slim(python_version="3.12")
-    .pip_install(f"liteparse=={LITEPARSE_VERSION}")
+    # Pillow is only for the warm-up page render: liteparse itself does not
+    # depend on it (first deploy crash-looped on `from PIL import Image`).
+    .pip_install(f"liteparse=={LITEPARSE_VERSION}", "Pillow==12.3.0")
     # Pull the sha256-pinned model package (plus its ONNX Runtime) at build
     # time so containers start offline.
     .env({"LITEPARSE_MODEL_DIR": MODEL_DIR})
