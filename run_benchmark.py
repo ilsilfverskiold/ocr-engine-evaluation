@@ -1064,10 +1064,6 @@ def rescore_runs(sources: list[str], target: str, log: logging.Logger,
     new KV rulings only; CLI rescoring uses cached rulings by default.
     """
     from evaluation.ground_truth import GroundTruthLoader
-    from evaluation.shared_fields import VERSION as SCHEMA_VERSION, KV_VERSION
-    from evaluation.table_cells import VERSION as TABLE_VERSION
-    from evaluation.geometry_leg import SCORER_VERSION as GEOMETRY_VERSION
-    from evaluation.markdown_structure import VERSION as MARKDOWN_VERSION
     from runners.textract_structured_runner import TABLE_ADAPTER_VERSION
 
     loader = GroundTruthLoader()
@@ -1245,10 +1241,7 @@ def rescore_runs(sources: list[str], target: str, log: logging.Logger,
         "document_judge_policy": "preserve_saved_verdicts",
         "kv_judge_policy": "cached_only" if skip_judge else "allow_new_rulings",
         "adapters": {"textract_tables": TABLE_ADAPTER_VERSION},
-        "scorers": {"markdown": MARKDOWN_VERSION, "tables": TABLE_VERSION,
-                    "key_value": KV_VERSION, "schema": SCHEMA_VERSION,
-                    "geometry": GEOMETRY_VERSION,
-                    "text": "gt coverage (unchanged)"},
+        "scorers": _current_scorer_versions(),
         "scored_at": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"),
     }
     (RUNS_DIR / f"{target}_run.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
@@ -1257,6 +1250,162 @@ def rescore_runs(sources: list[str], target: str, log: logging.Logger,
              f"{copied_judge} document-judge row(s) copied from the source run(s)")
     if judge_spend:
         log.info(f"Document-judge spend: ${judge_spend:.4f}")
+    _warn_pending(target, log)
+
+
+def _current_scorer_versions() -> dict:
+    """The scorer-version stamp a run manifest carries, from one place."""
+    from evaluation.shared_fields import VERSION as SCHEMA_VERSION, KV_VERSION
+    from evaluation.table_cells import VERSION as TABLE_VERSION
+    from evaluation.geometry_leg import SCORER_VERSION as GEOMETRY_VERSION
+    from evaluation.markdown_structure import VERSION as MARKDOWN_VERSION
+    return {"markdown": MARKDOWN_VERSION, "tables": TABLE_VERSION,
+            "key_value": KV_VERSION, "schema": SCHEMA_VERSION,
+            "geometry": GEOMETRY_VERSION, "text": "gt coverage (unchanged)"}
+
+
+def _is_pending(row: dict) -> bool:
+    return (row.get("score") is None and not row.get("error")
+            and "judgment pending" in (row.get("reason") or ""))
+
+
+def _warn_pending(target: str, log: logging.Logger) -> int:
+    """A run with unsettled rows is NOT publishable; say so loudly, with the
+    command that resumes settlement - never leave it to be discovered in the
+    means (2026-11-30: 27 silently pending rows surfaced as a fake 1.000)."""
+    pending = [r for r in read_jsonl(RUNS_DIR / f"{target}_results.jsonl")
+               if _is_pending(r)]
+    if not pending:
+        return 0
+    by_engine = defaultdict(int)
+    for r in pending:
+        by_engine[r["engine_name"]] += 1
+    log.error("=" * 66)
+    log.error(f"{len(pending)} KV row(s) remain UNSETTLED (judge budget cap or "
+              f"interruption): " + ", ".join(f"{e} x{n}" for e, n in sorted(by_engine.items())))
+    log.error(f"This run is NOT publishable until they are settled. Resume with:")
+    log.error(f"  python run_benchmark.py --settle-pending {target}")
+    log.error("Each invocation gets a fresh judge budget "
+              "(OCR_KV_JUDGE_BUDGET_USD, default $2) and stored rulings keep "
+              "all progress, so repeats only pay for what is still missing.")
+    log.error("=" * 66)
+    return len(pending)
+
+
+def settle_pending_run(source_ts: str, target: str, log: logging.Logger) -> None:
+    """Settle a run's 'judgment pending' KV rows into a new derived run.
+
+    Only the pending rows are re-scored (with new KV rulings allowed); every
+    other result row and every inference record is copied unchanged apart
+    from the run timestamp. Stored rulings and the calls/ journal mean a
+    repeat of this command resumes exactly where the budget stopped. The
+    source run is never modified. Refuses to run across a scorer change:
+    mixing scorer versions inside one run is what full --rescore exists for.
+    """
+    from evaluation.ground_truth import GroundTruthLoader
+
+    src_results = RUNS_DIR / f"{source_ts}_results.jsonl"
+    rows = read_jsonl(src_results)
+    if not rows:
+        log.error(f"No results for run {source_ts}")
+        sys.exit(1)
+    manifest = read_run_manifest(source_ts) or {}
+    current = _current_scorer_versions()
+    recorded = manifest.get("scorers") or {}
+    drifted = {k: (recorded.get(k), v) for k, v in current.items()
+               if recorded.get(k) != v}
+    if drifted:
+        log.error(f"Scorer version(s) changed since {source_ts} was scored: "
+                  f"{drifted}. Settling would mix scorer versions in one run; "
+                  f"use a full --rescore instead.")
+        sys.exit(1)
+
+    pending = [r for r in rows if _is_pending(r)]
+    if not pending:
+        log.info(f"Run {source_ts} has no pending rows; nothing to settle.")
+        return
+    non_kv = [r for r in pending if r.get("leg") != "key_value"]
+    if non_kv:
+        log.error(f"{len(non_kv)} pending row(s) are not key_value legs; "
+                  f"this mode only settles KV judgments. Use --rescore.")
+        sys.exit(1)
+
+    results_jsonl = RUNS_DIR / f"{target}_results.jsonl"
+    inference_jsonl = RUNS_DIR / f"{target}_inference.jsonl"
+    if results_jsonl.exists() or inference_jsonl.exists():
+        log.error(f"run {target} already exists; refusing to overwrite")
+        sys.exit(1)
+
+    inference = read_jsonl(RUNS_DIR / f"{source_ts}_inference.jsonl")
+    if not inference:
+        log.error(f"No inference records for run {source_ts}")
+        sys.exit(1)
+    by_pass = {(r["engine_name"], r["document_path"], r.get("pass_name") or DEFAULT_PASS): r
+               for r in inference}
+    for rec in inference:
+        copied = {**rec, "timestamp": target}
+        copied.setdefault("source_timestamp", source_ts)
+        if copied.get("source_document_path") == copied.get("document_path"):
+            copied.pop("source_document_path", None)
+        log_record(copied, inference_jsonl)
+
+    pend_keys = sorted({(r["engine_name"], r["document_path"],
+                         r.get("pass_name") or DEFAULT_PASS) for r in pending})
+    log.info(f"Settling {len(pending)} pending KV row(s) across "
+             f"{len(pend_keys)} engine/page pair(s) from {source_ts} "
+             f"into new run {target} (new KV rulings allowed)")
+    loader = GroundTruthLoader()
+    settled_rows = 0
+    for engine, doc, pass_name in pend_keys:
+        rec = by_pass.get((engine, doc, pass_name))
+        if rec is None:
+            raise FileNotFoundError(
+                f"{engine}/{pass_name}/{doc}: pending row has no inference "
+                f"record in {source_ts}; the run is inconsistent")
+        doc_path = Path(doc)
+        gt = loader.load(doc_path)
+        base = _base_record(engine, doc_path, gt, target)
+        call_source = rec.get("source_timestamp") or source_ts
+        call = _read_stored_call(call_source, engine, doc_path, gt,
+                                 rec.get("source_pass_name") or pass_name)
+        if call is None:
+            raise FileNotFoundError(
+                f"{engine}/{pass_name}/{doc_path.name}: no stored .call.json "
+                f"in {call_source}; cannot settle")
+        parts = _score_pass_legs(
+            engine, doc_path, gt, base, pass_name, ["key_value"],
+            call.get("raw_text") or "", call.get("structured_output") or {},
+            float(rec.get("steady_latency_seconds") or 0.0),
+            float(rec.get("steady_cost_per_page") or 0.0),
+            rec.get("model_version") or "unknown",
+            None, results_jsonl,
+            supplied_schema=call.get("json_schema"))
+        settled_rows += 1
+        if parts:
+            log.info(f"  [{engine}/{pass_name}] {doc_path.name}  " + "  ".join(parts))
+
+    pend_set = {(r["engine_name"], r["document_path"], r["leg"]) for r in pending}
+    copied_rows = 0
+    for r in rows:
+        if _is_pending(r) and (r["engine_name"], r["document_path"], r["leg"]) in pend_set:
+            continue
+        copied = {**r, "timestamp": target}
+        copied.setdefault("source_timestamp", source_ts)
+        if copied.get("source_document_path") == copied.get("document_path"):
+            copied.pop("source_document_path", None)
+        log_record(copied, results_jsonl)
+        copied_rows += 1
+
+    new_manifest = {**manifest, "timestamp": target, "settle_of": source_ts,
+                    "settled_rows": settled_rows, "scored": True,
+                    "kv_judge_policy": "allow_new_rulings",
+                    "scorers": current,
+                    "scored_at": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")}
+    (RUNS_DIR / f"{target}_run.json").write_text(
+        json.dumps(new_manifest, indent=2), encoding="utf-8")
+    log.info(f"\nSettled {settled_rows} engine/page pair(s); copied "
+             f"{copied_rows} unchanged row(s) from {source_ts}")
+    _warn_pending(target, log)
 
 
 # Aggregation
@@ -2110,6 +2259,15 @@ def parse_args():
                         "rescore_of=...). Source runs are never modified. It "
                         "uses cached judgments only by default and always preserves "
                         "saved document verdicts. New KV rulings require --allow-kv-judge.")
+    p.add_argument("--settle-pending", metavar="TIMESTAMP",
+                   help="Settle ONLY the KV rows a previous run left 'judgment "
+                        "pending' (judge budget cap or interruption) into a new "
+                        "derived run. Every other row is copied unchanged, stored "
+                        "rulings are reused, and repeated invocations resume "
+                        "exactly where settlement stopped - each ruling is cached "
+                        "the moment it is made. Requires the same scorer versions "
+                        "as the source run; after a scorer change use a full "
+                        "--rescore instead.")
     p.add_argument("--allow-kv-judge", action="store_true",
                    help="With --rescore, allow paid KV judge calls for unresolved pairs. "
                         "Does not rerun document judgments or OCR engines.")
@@ -2321,6 +2479,17 @@ def main() -> None:
         log = setup_logging("+".join(run_ts_list), file_log=False)
         log.info(f"Regenerating report from run(s) {', '.join(run_ts_list)}")
         report(run_ts_list, log, legs=parse_legs(args.legs), detailed=args.report_details, sort_by=args.report_sort)
+        return
+
+    if args.settle_pending:
+        source_ts = _resolve_timestamp(args.settle_pending)
+        run_ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        log = setup_logging(run_ts)
+        if not os.environ.get("GOOGLE_API_KEY"):
+            log.error("GOOGLE_API_KEY is needed to settle pending KV judgments")
+            sys.exit(1)
+        settle_pending_run(source_ts, run_ts, log)
+        report(run_ts, log)
         return
 
     if args.rescore:

@@ -301,6 +301,78 @@ class ExpansionContractsTest(unittest.TestCase):
                 if name in ("rapidocr", "indra_ocr", "ocria_nano_1"):
                     self.assertEqual((module.CPU_CORES, module.MEMORY_MB), (4.0, 8192))
 
+    def test_settle_pending_settles_only_pending_rows_and_guards_scorer_drift(self):
+        import run_benchmark as rb
+
+        with tempfile.TemporaryDirectory() as td:
+            runs = Path(td)
+            src, target = "20300101T000000Z", "20300101T010000Z"
+            doc = "documents/easy/receipt/sroie_001.jpg"
+            inference = {"engine_name": "nanonets_ocr_3", "document_path": doc,
+                         "pass_name": "key_value", "model_version": "m",
+                         "steady_latency_seconds": 1.0,
+                         "steady_cost_per_page": 0.01, "timestamp": src}
+            rows = [
+                {"engine_name": "nanonets_ocr_3", "document_path": doc,
+                 "leg": "key_value", "pass_name": "key_value",
+                 "applicable": False, "score": None,
+                 "reason": "KV value-group judgment pending; provisional "
+                           "calculation is not a benchmark score",
+                 "tier": "easy", "doc_type": "receipt", "timestamp": src},
+                {"engine_name": "gemini_flash", "document_path": doc,
+                 "leg": "key_value", "pass_name": "key_value",
+                 "applicable": True, "score": 0.5,
+                 "tier": "easy", "doc_type": "receipt", "timestamp": src},
+            ]
+            (runs / f"{src}_results.jsonl").write_text(
+                "\n".join(json.dumps(r) for r in rows) + "\n")
+            (runs / f"{src}_inference.jsonl").write_text(json.dumps(inference) + "\n")
+            (runs / f"{src}_run.json").write_text(json.dumps(
+                {"timestamp": src, "scorers": rb._current_scorer_versions()}))
+
+            settled = []
+
+            def fake_score(engine, doc_path, gt, base, pass_name, legs, text,
+                           so, lat, cost, mv, use_judge, results_jsonl,
+                           supplied_schema=None):
+                rb.log_record({**base, "leg": "key_value", "pass_name": pass_name,
+                               "applicable": True, "score": 0.9,
+                               "metrics": {}, "detail": {}}, results_jsonl)
+                settled.append((engine, doc_path.name, legs, use_judge))
+                return ["key_value=0.900"]
+
+            base_row = {"engine_name": "nanonets_ocr_3", "document_path": doc,
+                        "tier": "easy", "doc_type": "receipt", "timestamp": target}
+            with patch.object(rb, "RUNS_DIR", runs), \
+                    patch.object(rb, "_read_stored_call",
+                                 return_value={"raw_text": "{}",
+                                               "structured_output": {}}), \
+                    patch.object(rb, "_score_pass_legs", side_effect=fake_score), \
+                    patch.object(rb, "_base_record", return_value=base_row), \
+                    patch("evaluation.ground_truth.GroundTruthLoader") as loader:
+                loader.return_value.load.return_value = SimpleNamespace()
+                rb.settle_pending_run(src, target, Mock())
+
+            out = [json.loads(l) for l in
+                   (runs / f"{target}_results.jsonl").read_text().splitlines()]
+            # The pending row is REPLACED by the settled score, with new KV
+            # rulings allowed (use_judge None); nothing else is re-scored.
+            self.assertEqual(settled,
+                             [("nanonets_ocr_3", "sroie_001.jpg", ["key_value"], None)])
+            kv = [r for r in out if r["engine_name"] == "nanonets_ocr_3"]
+            self.assertEqual([r["score"] for r in kv], [0.9])
+            copied = next(r for r in out if r["engine_name"] == "gemini_flash")
+            self.assertEqual((copied["score"], copied["timestamp"],
+                              copied["source_timestamp"]), (0.5, target, src))
+            manifest = json.loads((runs / f"{target}_run.json").read_text())
+            self.assertEqual((manifest["settle_of"], manifest["settled_rows"]),
+                             (src, 1))
+            # A scorer change refuses: settling must not mix scorer versions.
+            (runs / f"{src}_run.json").write_text(json.dumps(
+                {"timestamp": src, "scorers": {"key_value": "older-version"}}))
+            with patch.object(rb, "RUNS_DIR", runs), self.assertRaises(SystemExit):
+                rb.settle_pending_run(src, "20300101T020000Z", Mock())
+
     def test_modal_audit_counts_failed_work_and_actual_gpu_without_hiding_nan(self):
         import run_benchmark as rb
         from evaluation.modal_metrics import audit_modal_records
