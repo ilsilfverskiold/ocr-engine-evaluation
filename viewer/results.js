@@ -758,7 +758,7 @@ const Results = (() => {
       rf.capture !== "all" && (rf.capture === "captured" ? "photo/scan pages" : "digital pages"),
       rf.year !== "all" && `released ${rf.year}+`].filter(Boolean);
     el("doc-tabs").innerHTML = `<details class="panel filters" data-k="filterpanel"${active.length ? " open" : ""}>
-      <summary>Filters${active.length ? " · " + esc(active.join(" · ")) : ""} <span class="muted">${rows.length} rows · ${stems.size} page${stems.size === 1 ? "" : "s"} · ${eng.size} engine${eng.size === 1 ? "" : "s"}</span></summary>
+      <summary>Filters${active.length ? " · " + esc(active.join(" · ")) : ""} <span class="muted">${rows.length} rows · ${stems.size} page${stems.size === 1 ? "" : "s"} · ${eng.size} engine${eng.size === 1 ? "" : "s"} · run ${esc(D.baseline)} (loaded when this tab opened; reload for a newer run)</span></summary>
       <div class="filter-controls">`
       + sel("Tier", [["all", "all tiers"], ...TIERS.map(t => [t, t])], "difficulty tier")
       + sel("Type", [["all", "all document types"], ...docTypes().map(t => [t.type, `${t.type} · ${t.tier}`])], "document family")
