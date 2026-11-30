@@ -6,16 +6,6 @@ import modal
 GPU_TYPE = "CPU"  # measured 2026-10-20 (3 audit pages, warm batch): CPU 4 cores 11.48 s/page $0.00081 beats T4 29.36 s/page $0.00481 (CUDA provider active on all three ONNX sessions via _preload_cuda_libs; same output as CPU) — the per-token decoder loop is latency-bound, not compute-bound. L4 not measured (its call was answered by the still-warm T4 container); at ~2x T4 it could not beat CPU on cost.
 ON_GPU = GPU_TYPE != "CPU"
 
-# Page-level saturation for a CPU pipeline (2026-11-30): the 0.1B UniRec decoder's token loop
-# cannot fill 4 cores on its own (crop concurrency tops out at 4 small matmuls with long
-# sequential stretches), so a second OpenOCR instance processes another page in the same
-# container. Outputs are unchanged - each page runs on its own instance exactly as before;
-# only idle-core time is removed. Knee probed 2026-11-30 on 24 mixed pages, warm:
-# 1 worker 19-23 s/page, 2 workers 14.1 s/page $0.00099 (raw_text byte-identical),
-# 3 workers 16.4 s/page (4 cores oversubscribed by 3x crop-concurrency-4) -> 2 is the knee.
-POOL_SIZE = 2
-PAGE_WORKERS = 2
-
 OPENOCR_VERSION = "0.1.5"
 # ORT/numpy/opencv versions current at the 0.1.5 release (2026-02-12); the
 # package leaves them unpinned. Reproducibility pins, not upstream-prescribed.
@@ -54,8 +44,7 @@ def _observe_crop_generation(doc):
 
     openocr-python 0.1.5 discards the recognizer's token IDs and catches crop
     exceptions. Observe these without changing inference or repairing output.
-    The list is cleared before each page; each pool instance processes one
-    page at a time (pages run concurrently only across instances).
+    The list is cleared before each page; pages execute sequentially.
     """
     import threading
 
@@ -333,30 +322,26 @@ class OpenDocInference:
             self._preloaded_cuda = _preload_cuda_libs()
         from openocr import OpenOCR
 
-        self._pool = []
-        for _ in range(POOL_SIZE):
-            ocr = OpenOCR(
-                task="doc",
-                use_layout_detection=True,
-                # OpenDocONNX tests `use_gpu is True/False`; a bool, not the
-                # wrapper's 'true'/'false' strings, is what selects the provider.
-                use_gpu=True if ON_GPU else False,
-                layout_model_path=f"{LAYOUT_DIR}/{LAYOUT_FILE}",
-                unirec_encoder_path=f"{UNIREC_DIR}/unirec_encoder.onnx",
-                unirec_decoder_path=f"{UNIREC_DIR}/unirec_decoder.onnx",
-                tokenizer_mapping_path=f"{UNIREC_DIR}/unirec_tokenizer_mapping.json",
-                auto_download=False,  # pinned, baked assets only
-            )
-            inst_doc = ocr.model
-            _patch_layout_resize(type(inst_doc.layout_detector))  # idempotent replacement
-            # The package's reading view drops recognized headers, footers,
-            # footnotes, page numbers and charts. Export every recognized block
-            # for this benchmark's complete-page text and Markdown legs.
-            inst_doc.markdown_ignore_labels = []
-            self._pool.append((ocr, _observe_crop_generation(inst_doc)))
-        self._ocr, self._crop_generation = self._pool[0]
+        self._ocr = OpenOCR(
+            task="doc",
+            use_layout_detection=True,
+            # OpenDocONNX tests `use_gpu is True/False`; a bool, not the
+            # wrapper's 'true'/'false' strings, is what selects the provider.
+            use_gpu=True if ON_GPU else False,
+            layout_model_path=f"{LAYOUT_DIR}/{LAYOUT_FILE}",
+            unirec_encoder_path=f"{UNIREC_DIR}/unirec_encoder.onnx",
+            unirec_decoder_path=f"{UNIREC_DIR}/unirec_decoder.onnx",
+            tokenizer_mapping_path=f"{UNIREC_DIR}/unirec_tokenizer_mapping.json",
+            auto_download=False,  # pinned, baked assets only
+        )
 
         doc = self._ocr.model
+        _patch_layout_resize(type(doc.layout_detector))
+        self._crop_generation = _observe_crop_generation(doc)
+        # The package's reading view drops recognized headers, footers,
+        # footnotes, page numbers and charts. Export every recognized block
+        # for this benchmark's complete-page text and Markdown legs.
+        doc.markdown_ignore_labels = []
         self._providers = {
             "cuda_preload": getattr(self, "_preloaded_cuda", None),
             "layout": list(doc.layout_detector.session.get_providers()),
@@ -378,9 +363,8 @@ class OpenDocInference:
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "warm.png"
             _warmup_page(p)
-            for ocr, _obs in self._pool:
-                warm = ocr(image_path=str(p))
-                self._warmup_blocks = len(warm.get("recognition_results") or [])
+            warm = self._ocr(image_path=str(p))
+            self._warmup_blocks = len(warm.get("recognition_results") or [])
 
         self._startup_seconds = time.perf_counter() - t0
         self._startup_reported = False
@@ -405,54 +389,37 @@ class OpenDocInference:
 
     @modal.method()
     def run_ocr_batch(self, files: list[dict], prompt: str | None = None,
-                      response_format: dict | None = None,
-                      page_workers: int | None = None) -> dict:
-        return self._run_batch(files, prompt, response_format, page_workers)
+                      response_format: dict | None = None) -> dict:
+        return self._run_batch(files, prompt, response_format)
 
     # ------------------------------------------------------------------ #
-    def _run_batch(self, files, prompt=None, response_format=None,
-                   page_workers=None) -> dict:
-        import queue
+    def _run_batch(self, files, prompt=None, response_format=None) -> dict:
         import tempfile
         import time
-        from concurrent.futures import ThreadPoolExecutor
         from pathlib import Path
 
-        workers = max(1, min(page_workers or PAGE_WORKERS, len(self._pool)))
         started = time.perf_counter()
-        results: list = [None] * len(files)
+        results = []
         try:
             with tempfile.TemporaryDirectory() as td:
-                idle = queue.Queue()
-                for entry in self._pool[:workers]:
-                    idle.put(entry)
-
-                def one_page(index: int, item: dict) -> None:
+                for index, item in enumerate(files):
                     doc_path = item.get("document_path")
                     if item.get("prompt", prompt) is not None or \
                             item.get("response_format", response_format) is not None:
-                        results[index] = self._error_response(
+                        results.append(self._error_response(
                             ValueError("opendoc is a fixed pipeline; it accepts no prompt "
-                                       "or response_format"), doc_path)
-                        return
-                    ocr, observations = idle.get()
+                                       "or response_format"), doc_path))
+                        continue
                     try:
                         page = Path(td) / f"{index:04d}.png"
                         size = _write_page(item["bytes"], page)
-                        observations.clear()
-                        result = ocr(image_path=str(page))
-                        response = self._result_to_response(
-                            result, size, Path(td) / f"out_{index}",
-                            ocr=ocr, observations=observations)
+                        self._crop_generation.clear()
+                        result = self._ocr(image_path=str(page))
+                        response = self._result_to_response(result, size, Path(td) / "out")
                         response["document_path"] = doc_path
                     except Exception as exc:
                         response = self._error_response(exc, doc_path)
-                    finally:
-                        idle.put((ocr, observations))
-                    results[index] = response
-
-                with ThreadPoolExecutor(max_workers=workers) as pool:
-                    list(pool.map(lambda args: one_page(*args), enumerate(files)))
+                    results.append(response)
         except Exception as exc:
             results = [self._error_response(exc, item.get("document_path")) for item in files]
 
@@ -469,7 +436,6 @@ class OpenDocInference:
             "gpu_type": GPU_TYPE,
             "startup_gpu_seconds": startup,
             "is_cold_start": cold,
-            "page_workers": workers,
         }
 
     def _model_version(self) -> str:
@@ -491,20 +457,16 @@ class OpenDocInference:
         }
 
     # ------------------------------------------------------------------ #
-    def _result_to_response(self, result: dict, image_size, out_dir,
-                            ocr=None, observations=None) -> dict:
+    def _result_to_response(self, result: dict, image_size, out_dir) -> dict:
         """Native JSON + Markdown via the package's own writers, then adapters."""
         import json
         import os
 
-        ocr = ocr if ocr is not None else self._ocr
-        if observations is None:
-            observations = getattr(self, "_crop_generation", [])
         out_dir = str(out_dir)
         os.makedirs(out_dir, exist_ok=True)
         # Package writers: <out>/<name>/<name>.json and .md (name = input stem).
-        ocr.save_to_json(result, out_dir)
-        ocr.save_to_markdown(result, out_dir)
+        self._ocr.save_to_json(result, out_dir)
+        self._ocr.save_to_markdown(result, out_dir)
         stem = os.path.basename(result["input_path"]).rsplit(".", 1)[0]
         with open(os.path.join(out_dir, stem, f"{stem}.json"), encoding="utf-8") as f:
             native_json = json.load(f)
@@ -533,7 +495,7 @@ class OpenDocInference:
                 "runtime": getattr(self, "_runtime", None),
             },
             "generation": {"max_length_per_region": MAX_LENGTH,
-                           "regions": sorted(observations,
+                           "regions": sorted(getattr(self, "_crop_generation", []),
                                              key=lambda x: x.get("index", -1))},
         }
         region_errors = [r["error"] for r in structured["generation"]["regions"]
