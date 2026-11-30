@@ -102,12 +102,19 @@ image = (
         # wins, and asserted below so a bad resolve fails the BUILD instead of
         # crash-looping every container at run time.
         f"{VENV}/bin/pip install --no-cache-dir vllm=={VLLM_VERSION}",
-        f"{VENV}/bin/pip install --no-cache-dir 'transformers>=5.3.0'",
+        # EXACT pin (2026-11-30). This line used to be '>=5.3.0'; when Modal's
+        # layer cache expired, today's rebuild resolved a newer transformers
+        # whose GLM processor routes images through the video-frame path and
+        # every request (including the enter() warm-up) died with "Found N
+        # <|video|> tokens in the text but no videos were passed", crash-looping
+        # the container. A library version is benchmark state exactly like
+        # MODEL_REVISION: floors are not pins.
+        f"{VENV}/bin/pip install --no-cache-dir transformers==5.3.0",
         f"{VENV}/bin/python -c 'import vllm, transformers; "
         f"print(\"vllm\", vllm.__version__, \"transformers\", transformers.__version__); "
         f"from transformers import AutoConfig; "
-        f"assert tuple(int(p) for p in transformers.__version__.split(\".\")[:2]) >= (5, 3), "
-        f"\"transformers too old for glm_ocr\"'",
+        f"assert transformers.__version__ == \"5.3.0\", "
+        f"\"transformers must be the pinned 5.3.0 for glm_ocr\"'",
     )
     .env({
         # Modal slim images include CUDA runtime libraries, not nvcc. FlashInfer's
