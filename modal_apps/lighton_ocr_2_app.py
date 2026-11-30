@@ -49,7 +49,10 @@ TOP_P = 0.9           # card: "top_p": 0.9        (also generation_config.json)
 # completions longer than 3,100 tokens; the card's 4,096 output cap is kept as
 # published. Dense pages can end with finish_reason "length" — recorded per item.
 MAX_MODEL_LEN = 8192
-GPU_MEMORY_UTILIZATION = 0.90  # vLLM default; the card sets none.
+GPU_MEMORY_UTILIZATION = 0.80  # lowered from vLLM's 0.90 default (2026-11-30): the vision
+# encoder's SDPA buffer (1.6-1.8GiB observed) lives OUTSIDE vLLM's KV accounting, and at 0.90
+# only ~1.3GiB was free, so any deep in-flight queue OOMed the EngineCore. 0.80 leaves ~3.5GiB
+# of measured headroom for encoder activations; the knee sweep below picks the concurrency.
 
 # --- Memory / concurrency ---------------------------------------------------------
 # KV per token (bf16): 28 layers * 2 (K,V) * 8 KV heads * 128 head_dim * 2 B
@@ -60,14 +63,14 @@ GPU_MEMORY_UTILIZATION = 0.90  # vLLM default; the card sets none.
 # requests fit without preemption. Outer queue (EngineSpec.batch_size) 24.
 # Next GPU to probe: L4 (same 24 GB, lower rate); L40S only if a larger active
 # batch measurably lowers GPU-seconds per page.
-BATCH_CONCURRENCY = 16  # RESTORED pre-saturation-rev proven config (2026-11-30, second rollback
-# of the day). The rev's 96 + --max-num-batched-tokens 8192 OOMed the vision encoder (SDPA asked
-# 1.79GiB with 1.33GiB free; encoder activations sit OUTSIDE vLLM's KV accounting). Adding
-# --max-num-seqs 32 did NOT fix it: vLLM still pre-allocates its full 0.90-utilization KV budget
-# (19.86GiB of 22.08), so no headroom exists for even one encoder pass once the larger prefill
-# budget batches several images' encodes together. 16 with vLLM's default prefill budget is the
-# config every stored run used. Raising it again requires lowering GPU_MEMORY_UTILIZATION to
-# leave measured encoder headroom, then a knee probe on this exact app.
+BATCH_CONCURRENCY = 64  # knee, swept 2026-11-30 at GPU_MEMORY_UTILIZATION 0.80 (79-page pool,
+# warm, A10): 24 in flight 1.47 s/page $0.00045; 64 -> 1.37 s/page $0.00042 (best); 128/192
+# degrade to 1.64-1.66 s/page (KV preemption thrash - 1B Pixtral KV is 112KiB/token and 0.80
+# shrank the pool), zero OOMs at any depth. History of the day: the saturation rev's 96 +
+# --max-num-batched-tokens 8192 at 0.90 utilization OOMed the vision encoder (activations sit
+# outside vLLM's KV accounting; only 1.33GiB was free); --max-num-seqs 32 did not help because
+# the KV pre-allocation does not shrink with the active-set bound. Headroom had to come from
+# the utilization cut; the sweep then found the knee.
 
 app = modal.App("ocr-bench-lighton-ocr-2")
 
