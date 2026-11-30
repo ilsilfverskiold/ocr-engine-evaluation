@@ -634,8 +634,9 @@ ENGINES: dict[str, EngineSpec] = {
                    "(cloud.google.com/document-ai/pricing, 2026-11-29); one "
                    "process call covers all four legs. That is the price of "
                    "Google's KV product; for text/geometry alone Google sells "
-                   "the Document OCR processor at $1.50/1K, measured "
-                   "separately as google_ocr_text",
+                   "the Document OCR processor at $1.50/1K (built as the "
+                   "google_ocr_text engine, never run - its accuracy is "
+                   "unmeasured and not assumed equal)",
         default=False, supports_pdf=True,
         # Textract_structured's leg profile exactly: untargeted form fields
         # (native key_value, scored through the registry-derived native-forms
@@ -667,8 +668,8 @@ ENGINES: dict[str, EngineSpec] = {
         cost_notes="Enterprise Document OCR $1.50/1K pages for the first 5M "
                    "(cloud.google.com/document-ai/pricing, 2026-11-30); one "
                    "process call serves text + geometry. A separate Google "
-                   "product from the Form Parser: its accuracy is measured, "
-                   "never copied from google_form_parser",
+                   "product from the Form Parser: never run, so its accuracy "
+                   "is unmeasured and never copied from google_form_parser",
         default=False, supports_pdf=True,
         # Document OCR returns full text and word tokens with normalised
         # polys; no form fields, no tables, no markdown view, no schema path.
