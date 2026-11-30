@@ -1043,7 +1043,7 @@ const Results = (() => {
       ${typesPanel(D.legs.map(l => ({label: LEG_TITLES[l], entries: Ls[l].data})), null)}
       ${familiesPanel(null, Ls, rows, ops)}
       <div class="panel"><h3>Cost and time per engine — recorded calls in this selection</h3>
-        <p class="muted">Primary pass = one call per page ("default", else the text pass). All-passes figures add every pass the benchmark asked of the engine, so they depend on how many legs it was prompted for.</p>
+        <p class="muted">Primary pass = one call per page ("default", else the text pass). All-passes figures add every pass the benchmark asked of the engine, so they depend on how many legs it was prompted for. † on a time: that engine's primary pass ran inside a batch that also ran other passes, so its per-page share includes their generation time — hover the † for which passes.</p>
         ${table("ops", opsCols, opsData)}</div>
       ${scalePanel(Ls)}
       ${costScalePanel(ops, engines)}
