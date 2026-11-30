@@ -773,11 +773,25 @@ function whyPanel(row, engine, name) {
           ["ref cell", r => pos(r.reference)], ["reference", r => cell(r.reference)], ["engine", r => (r.output_components || []).map(cell).join(" + ") || cell(r.output)],
           ["credit", r => r.credit], ["verdict", r => r.verdict === "extra" && r.invented ? "extra (invented number)" : r.verdict], ["how", r => r.how]])}</div>`;
     case "key_value":
-    case "schema":
-      return `<div class="panel"><h3>${tag}Why: field verdicts (as recorded by the scorer)</h3>${verdictTable(d.verdicts || [], [
-          ["reference field", r => r.path], ["expected", r => r.expected], ["engine key", r => r.key], ["engine value", r => r.value],
-          ["verdict", r => r.verdict], ["how", r => r.how]])}
+    case "schema": {
+      // A verdict's "key" is the matched pair's key string, which for a table cell is often just
+      // the bare column header. judge_reviews joins the verdict (reference_key) to the pair index,
+      // and pair_context holds that pair's cell identity - show "row × column" instead.
+      const ctx = d.pair_context || [], byRef = {};
+      for (const jr of d.judge_reviews || []) if (jr.reference_key != null && (jr.indices || []).length) byRef[jr.reference_key] = jr;
+      const matchedCell = r => {
+        const jr = byRef[r.path], c = jr && ctx[jr.indices[0]];
+        if (c && c.kind === "native_table")
+          return `table ${c.table} · ${c.row_key || c.row_header || `row ${c.row}`} × ${c.column_header || `col ${c.column}`}`;
+        return "";
+      };
+      const howText = r => { const jr = byRef[r.path]; return jr && jr.reason ? `${r.how} — judge: ${jr.reason}` : r.how; };
+      return `<div class="panel"><h3>${tag}Why: field verdicts (as recorded by the scorer)</h3>
+          ${sub("engine key and value are the matched pair exactly as recorded; matched cell adds that pair's recorded table coordinates (pair_context) when it came from a table; how appends the judge's recorded reason where one exists")}${verdictTable(d.verdicts || [], [
+          ["reference field", r => r.path], ["expected", r => r.expected], ["engine key", r => r.key], ["matched cell", matchedCell], ["engine value", r => r.value],
+          ["verdict", r => r.verdict], ["how", howText]])}
           ${(d.unresolved_keys || []).length ? `<details><summary>unmatched engine pairs (${d.unresolved_keys.length})</summary><table class="v"><tr><th>key</th><th>value</th><th>decision</th></tr>${d.unresolved_keys.map(u => `<tr><td>${esc(u.key)}</td><td>${esc(u.value)}</td><td>${esc(u.decision)}</td></tr>`).join("")}</table></details>` : ""}</div>`;
+    }
     case "geometry":
       return geoWhy(row, d, tag);
   }
