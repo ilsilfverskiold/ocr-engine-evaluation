@@ -638,9 +638,10 @@ const Results = (() => {
     return `<div class="legend types" id="${id}" data-key="type">${groups}<span class="muted">hover a type to light it up across every row, click to pin; hover a dot to follow that page down the rows</span></div>`;
   }
   function stripLegend(typesShown, enginesShown) {
-    if (rf.color === "engine") return engineLegend(enginesShown, "strip-legend", "hover an engine to light its row up, click to pin; hover a dot to follow that page down the rows");
-    if (rf.color === "tier") return legendHTML(TIERS.map(t => ["tier-" + t, t + " tier"]));
-    return typeLegend(typesShown, "strip-legend");
+    const xNote = `<div class="muted lgnote">✕ at the left edge of a row = an error row: the call failed or the scorer recorded a refusal for that page (hover the ✕ for which page); error rows are in no average.</div>`;
+    if (rf.color === "engine") return engineLegend(enginesShown, "strip-legend", "hover an engine to light its row up, click to pin; hover a dot to follow that page down the rows") + xNote;
+    if (rf.color === "tier") return legendHTML(TIERS.map(t => ["tier-" + t, t + " tier"])) + xNote;
+    return typeLegend(typesShown, "strip-legend") + xNote;
   }
   const scatterLegend = (enginesShown, id) => engineLegend(enginesShown, id, "hover an engine here or in the table to light its point up, click to pin");
 
