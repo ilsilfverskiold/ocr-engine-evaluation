@@ -1175,13 +1175,14 @@ ENGINES: dict[str, EngineSpec] = {
         name="lighton_ocr_3_4b", kind="modal", engine_type="ocr_model",
         runner="runners.modal_runner:ModalRunner",
         default_limits=_MODAL_STARTER,
-        cost_per_page=0.0024,
-        cost_notes="unmeasured; scaled from the 0.8B estimate by weight bytes "
-                   "on L40S; the probe sweeps A10/L40S/A100-80GB",
+        cost_per_page=0.0049,
+        cost_notes="probe-batch mean (2 items, 2026-11-30 sweep): A100-80GB "
+                   "$0.0049/item 7.1s beat L40S $0.0070 12.8s and A10 $0.0060 "
+                   "19.6s; real runs compute exact GPU-seconds",
         modal_app="ocr-bench-lighton-ocr-3-4b",
         modal_class="LightOnOCR3_4BInference",
         modal_app_file="modal_apps/lighton_ocr_3_4b_app.py",
-        gpu_type="L40S", batch_size=24,
+        gpu_type="A100-80GB", batch_size=24,
         model_size="4.54B params, 9.08 GB BF16 (Qwen3.5 architecture; HF "
                    "safetensors @b71010f0)",
         default=False,
@@ -1203,9 +1204,10 @@ ENGINES: dict[str, EngineSpec] = {
         name="nuextract3", kind="modal", engine_type="ocr_model",
         runner="runners.modal_runner:ModalRunner",
         default_limits=_MODAL_STARTER,
-        cost_per_page=0.0016,
-        cost_notes="unmeasured; decode-bound estimate 2-4 s/page on L40S "
-                   "($0.0011-0.0022); schema passes are shorter",
+        cost_per_page=0.0035,
+        cost_notes="probe-batch mean (4 items, 2026-11-30 sweep): L40S "
+                   "$0.0035/item 6.4s vs A10 $0.0031 10.1s and A100-80GB "
+                   "$0.0037 5.4s; L40S chosen for latency at near-A10 cost",
         modal_app="ocr-bench-nuextract3", modal_class="NuExtract3Inference",
         modal_app_file="modal_apps/nuextract3_app.py",
         gpu_type="L40S", batch_size=24,

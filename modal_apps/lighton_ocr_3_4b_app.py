@@ -5,7 +5,7 @@ blocks), and free-text asks. GPU: A10 (initial)."""
 
 import modal
 
-GPU_TYPE = "L40S"  # 4B needs KV room for 24 active worst-case sequences (see arithmetic below); an A10 holds only ~10. chandra (same-size base) found A100 close - the probe sweeps A10/L40S/A100-80GB. Unmeasured.
+GPU_TYPE = "A100-80GB"  # measured 2026-11-30 (2-item probe batch, conversion+grounding): A100-80GB 14.1s $0.0098 beats L40S 25.6s $0.0139 and A10 39.2s $0.0120 - fastest AND cheapest for this 4B
 # Vendor-tested vLLM: the GitHub README pins 0.30.0 and warns "vLLM 0.27.1
 # makes every model loop". 0.30.0 registers Qwen3_5ForConditionalGeneration.
 VLLM_VERSION = "0.30.0"
@@ -66,8 +66,9 @@ GPU_MEMORY_UTILIZATION = 0.90
 # KV per token (bf16): 8 full-attention layers (of 32; rest Gated DeltaNet)
 # * 2 (K,V) * 4 KV heads * 256 head_dim * 2 B = 32 KiB/token.
 # Worst-case sequence 24,576 tokens = 768 MiB; 24 active = 18.4 GiB. GDN state
-# ~52 MB/sequence -> 1.25 GiB. Weights 9.1 GB. L40S 43.2 GB budget: fits with
-# ~11 GB headroom, so 24 active requests (an A10 fits only ~10).
+# ~52 MB/sequence -> 1.25 GiB. Weights 9.1 GB. A100-80GB budget (72 GB at 0.90)
+# holds all of it with large headroom; L40S also fit (~11 GB headroom) but the
+# sweep measured A100 faster and cheaper per page.
 BATCH_CONCURRENCY = 24
 
 app = modal.App("ocr-bench-lighton-ocr-3-4b")

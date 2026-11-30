@@ -7,7 +7,7 @@ pass) and template-based structured extraction (the schema leg). GPU: L40S."""
 
 import modal
 
-GPU_TYPE = "L40S"  # 48 GB holds 24 worst-case sequences (see arithmetic); A10 fits typical load only with preemption risk. Unmeasured; the probe compares A10@16.
+GPU_TYPE = "L40S"  # measured 2026-11-30 (4-item probe batch, 2 conversion + 2 schema): L40S 25.6s $0.0139 vs A10 40.3s $0.0123 and A100-80GB 21.6s $0.0150 - L40S takes most of the latency win at near-A10 cost
 VLLM_VERSION = "0.21.0"       # the vendor Space's own pin (Dockerfile @e3bbe068)
 TRANSFORMERS_VERSION = "5.5.3"  # vLLM 0.21.0 CI lock (requirements/test/cuda.txt)
 PILLOW_VERSION = "10.4.0"
