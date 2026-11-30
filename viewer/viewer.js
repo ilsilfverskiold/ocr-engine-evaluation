@@ -779,16 +779,19 @@ function whyPanel(row, engine, name) {
       // and pair_context holds that pair's cell identity - show "row × column" instead.
       const ctx = d.pair_context || [], byRef = {};
       for (const jr of d.judge_reviews || []) if (jr.reference_key != null && (jr.indices || []).length) byRef[jr.reference_key] = jr;
-      const matchedCell = r => {
+      const engineMatch = r => {
+        if (!r.key && !r.value) return "";   // nothing matched: missing / blank_not_returned
         const jr = byRef[r.path], c = jr && ctx[jr.indices[0]];
         if (c && c.kind === "native_table")
-          return `table ${c.table} · ${c.row_key || c.row_header || `row ${c.row}`} × ${c.column_header || `col ${c.column}`}`;
-        return "";
+          // Credited from a table cell: its row × column identity IS the key (the verdict's
+          // stored key string is only the generator's single-axis handle).
+          return `${c.row_key || c.row_header || `row ${c.row}`} × ${c.column_header || r.key || `col ${c.column}`}`;
+        return r.key;
       };
       const howText = r => { const jr = byRef[r.path]; return jr && jr.reason ? `${r.how} — judge: ${jr.reason}` : r.how; };
       return `<div class="panel"><h3>${tag}Why: field verdicts (as recorded by the scorer)</h3>
-          ${sub("engine key and value are the matched pair exactly as recorded; matched cell adds that pair's recorded table coordinates (pair_context) when it came from a table; how appends the judge's recorded reason where one exists")}${verdictTable(d.verdicts || [], [
-          ["reference field", r => r.path], ["expected", r => r.expected], ["engine key", r => r.key], ["matched cell", matchedCell], ["engine value", r => r.value],
+          ${sub("engine match = the pair the scorer credited: for a table cell its recorded row × column identity (pair_context), for a form field its key as returned; how appends the judge's recorded reason where one exists")}${verdictTable(d.verdicts || [], [
+          ["reference field", r => r.path], ["expected", r => r.expected], ["engine match", engineMatch], ["engine value", r => r.value],
           ["verdict", r => r.verdict], ["how", howText]])}
           ${(d.unresolved_keys || []).length ? `<details><summary>unmatched engine pairs (${d.unresolved_keys.length})</summary><table class="v"><tr><th>key</th><th>value</th><th>decision</th></tr>${d.unresolved_keys.map(u => `<tr><td>${esc(u.key)}</td><td>${esc(u.value)}</td><td>${esc(u.decision)}</td></tr>`).join("")}</table></details>` : ""}</div>`;
     }
