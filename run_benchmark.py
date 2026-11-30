@@ -1090,8 +1090,14 @@ def rescore_runs(sources: list[str], target: str, log: logging.Logger,
     scored = failed = missing = 0
     judge_spend = 0.0
     copied_judge = 0
-    kv_pool = ThreadPoolExecutor(max_workers=4) if selected_legs == ["key_value"] else None
-    kv_futures = {}
+    # One pool scores every record: _score_pass_legs and log_record are
+    # thread-safe (log_record takes _write_lock; the KV judge's journals and
+    # caches ran at 4 workers in the old KV-only pool since shared-fields-v10).
+    # Threads overlap the real bottlenecks - .call.json reads and judge HTTP
+    # calls; the budget cap stays advisory under concurrency, as it was.
+    workers = max(1, int(os.environ.get("OCR_RESCORE_WORKERS", "6")))
+    score_pool = ThreadPoolExecutor(max_workers=workers)
+    score_futures: dict = {}
     source_records = [read_jsonl(RUNS_DIR / f"{src}_inference.jsonl") for src in sources]
     for src, records in zip(sources, source_records):
         if not records:
@@ -1188,59 +1194,56 @@ def rescore_runs(sources: list[str], target: str, log: logging.Logger,
                                 "error": rec.get("error")}, results_jsonl)
                 failed += 1
                 continue
-            call = _read_stored_call(call_source, engine, doc_path, gt,
-                                     rec.get("source_pass_name") or pass_name)
-            if call is None:
-                raise FileNotFoundError(
-                    f"{engine}/{pass_name}/{doc_path.name}: no stored .call.json in {call_source}; "
-                    "rescore is incomplete and must not be published")
-            text = call.get("raw_text") or ""
-            structured_output = call.get("structured_output") or {}
-            if kv_pool is not None:
-                future = kv_pool.submit(_score_pass_legs,
-                    engine, doc_path, gt, base, pass_name, legs, text, structured_output,
-                    float(rec.get("steady_latency_seconds") or 0.0),
-                    float(rec.get("steady_cost_per_page") or 0.0),
-                    rec.get("model_version") or "unknown", use_judge, results_jsonl,
-                    supplied_schema=call.get("json_schema"))
-                kv_futures[future] = (engine, doc_path, pass_name)
-                scored += len(legs)
-                continue
-            parts = []
-            # marker's line boxes live in its conversion pass (PdfConverter
-            # JSON text_regions, 50-200 per page); its OCR pass captured 1-30
-            # and crashed on 5 pages. Geometry is scored from the former.
-            alt_pass = GEOMETRY_SOURCE_PASS.get(engine)
-            if alt_pass and "geometry" in legs and alt_pass != pass_name:
-                alt = _read_stored_call(call_source, engine, doc_path, gt, alt_pass)
-                if alt is not None and (alt.get("structured_output") or {}).get("text_regions"):
+            def _score_one(engine=engine, doc_path=doc_path, gt=gt, base=base,
+                           pass_name=pass_name, legs=list(legs), rec=rec,
+                           call_source=call_source):
+                call = _read_stored_call(call_source, engine, doc_path, gt,
+                                         rec.get("source_pass_name") or pass_name)
+                if call is None:
+                    raise FileNotFoundError(
+                        f"{engine}/{pass_name}/{doc_path.name}: no stored .call.json in {call_source}; "
+                        "rescore is incomplete and must not be published")
+                text = call.get("raw_text") or ""
+                structured_output = call.get("structured_output") or {}
+                parts = []
+                # marker's line boxes live in its conversion pass (PdfConverter
+                # JSON text_regions, 50-200 per page); its OCR pass captured 1-30
+                # and crashed on 5 pages. Geometry is scored from the former.
+                alt_pass = GEOMETRY_SOURCE_PASS.get(engine)
+                if alt_pass and "geometry" in legs and alt_pass != pass_name:
+                    alt = _read_stored_call(call_source, engine, doc_path, gt, alt_pass)
+                    if alt is not None and (alt.get("structured_output") or {}).get("text_regions"):
+                        parts += _score_pass_legs(
+                            engine, doc_path, gt, base, alt_pass, ["geometry"],
+                            alt.get("raw_text") or "", alt.get("structured_output") or {},
+                            float(rec.get("steady_latency_seconds") or 0.0),
+                            float(rec.get("steady_cost_per_page") or 0.0),
+                            rec.get("model_version") or "unknown", use_judge, results_jsonl)
+                        legs.remove("geometry")
+                if legs:
                     parts += _score_pass_legs(
-                        engine, doc_path, gt, base, alt_pass, ["geometry"],
-                        alt.get("raw_text") or "", alt.get("structured_output") or {},
+                        engine, doc_path, gt, base, pass_name, legs, text, structured_output,
                         float(rec.get("steady_latency_seconds") or 0.0),
                         float(rec.get("steady_cost_per_page") or 0.0),
-                        rec.get("model_version") or "unknown", use_judge, results_jsonl)
-                    legs = [l for l in legs if l != "geometry"]
-            parts += _score_pass_legs(
-                engine, doc_path, gt, base, pass_name, legs, text, structured_output,
-                float(rec.get("steady_latency_seconds") or 0.0),
-                float(rec.get("steady_cost_per_page") or 0.0),
-                rec.get("model_version") or "unknown",
-                use_judge, results_jsonl,
-                supplied_schema=call.get("json_schema"),
-            ) if legs else parts
+                        rec.get("model_version") or "unknown",
+                        use_judge, results_jsonl,
+                        supplied_schema=call.get("json_schema"),
+                    )
+                return parts
+
+            score_futures[score_pool.submit(_score_one)] = (engine, doc_path, pass_name)
             scored += len(legs)
-            if parts:
-                log.info(f"  [{engine}/{pass_name}] {doc_path.name}  " + "  ".join(parts))
             # A rescore preserves the historical document verdicts copied above.
             # Enabling KV rulings must not refresh document judgments or append
             # a second row for an already judged engine/page.
-    if kv_pool is not None:
-        for future in as_completed(kv_futures):
-            engine, doc_path, pass_name = kv_futures[future]
+    try:
+        for future in as_completed(score_futures):
+            engine, doc_path, pass_name = score_futures[future]
             parts = future.result()
-            log.info(f"  [{engine}/{pass_name}] {doc_path.name}  " + "  ".join(parts))
-        kv_pool.shutdown()
+            if parts:
+                log.info(f"  [{engine}/{pass_name}] {doc_path.name}  " + "  ".join(parts))
+    finally:
+        score_pool.shutdown(wait=False, cancel_futures=True)
     manifest = {
         "timestamp": target, "engines": engines, "legs": legs_seen,
         "rescore_of": sources, "collect_only": False, "scored": True,

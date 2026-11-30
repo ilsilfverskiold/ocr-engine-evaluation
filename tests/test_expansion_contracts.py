@@ -426,6 +426,69 @@ class ExpansionContractsTest(unittest.TestCase):
                 self.assertEqual(parts, ["geometry=1.000"])
                 self.assertEqual(scorer.call_count, 1)
 
+    def test_parallel_rescore_produces_the_serial_row_set(self):
+        import os
+        import random
+        import time
+        import run_benchmark as rb
+
+        engines = ("eng_a", "eng_b")
+        docs = [f"documents/easy/receipt/doc_{i}.png" for i in range(3)]
+        inference = [{"engine_name": e, "document_path": d, "pass_name": "default",
+                      "model_version": "m", "steady_latency_seconds": 1.0,
+                      "steady_cost_per_page": 0.001}
+                     for e in engines for d in docs]
+
+        def fake_score(engine, doc_path, gt, base, pass_name, legs, text,
+                       so, lat, cost, mv, use_judge, results_jsonl,
+                       supplied_schema=None):
+            time.sleep(random.uniform(0, 0.01))  # force interleaving
+            for leg in legs:
+                rb.log_record({**base, "engine_name": engine,
+                               "document_path": str(doc_path), "leg": leg,
+                               "pass_name": pass_name, "applicable": True,
+                               "score": 0.5, "metrics": {}, "detail": {}},
+                              results_jsonl)
+            return [f"{leg}=0.500" for leg in legs]
+
+        def run(workers, target, runs):
+            src = "20300101T000000Z"
+            (runs / f"{src}_inference.jsonl").write_text(
+                "\n".join(json.dumps(r) for r in inference) + "\n")
+            (runs / f"{src}_results.jsonl").write_text("")
+            selection = {(0, i): ["text", "markdown"] for i in range(len(inference))}
+            with patch.object(rb, "RUNS_DIR", runs), \
+                    patch.object(rb, "_rescore_selection", return_value=selection), \
+                    patch.object(rb, "_read_stored_call",
+                                 return_value={"raw_text": "x", "structured_output": {}}), \
+                    patch.object(rb, "_score_pass_legs", side_effect=fake_score), \
+                    patch.object(rb, "_base_record",
+                                 side_effect=lambda e, d, g, t: {"engine_name": e,
+                                                                 "document_path": str(d),
+                                                                 "timestamp": t}), \
+                    patch("evaluation.ground_truth.GroundTruthLoader") as loader, \
+                    patch.dict(os.environ, {"OCR_RESCORE_WORKERS": str(workers)}):
+                loader.return_value.load.return_value = SimpleNamespace()
+                rb.rescore_runs([src], target, Mock(), skip_judge=True)
+            rows = [json.loads(l) for l in
+                    (runs / f"{target}_results.jsonl").read_text().splitlines()]
+            inf = [json.loads(l) for l in
+                   (runs / f"{target}_inference.jsonl").read_text().splitlines()]
+            return rows, inf
+
+        with tempfile.TemporaryDirectory() as td1, \
+                tempfile.TemporaryDirectory() as td2:
+            serial_rows, serial_inf = run(1, "20300101T010000Z", Path(td1))
+            par_rows, par_inf = run(6, "20300101T010000Z", Path(td2))
+
+        key = lambda r: (r["engine_name"], r["document_path"], r["leg"])
+        self.assertEqual(len(serial_rows), len(inference) * 2)
+        self.assertEqual(sorted(map(key, par_rows)), sorted(map(key, serial_rows)))
+        # Inference records stay in source order under both modes.
+        order = [(r["engine_name"], r["document_path"]) for r in inference]
+        for inf in (serial_inf, par_inf):
+            self.assertEqual([(r["engine_name"], r["document_path"]) for r in inf], order)
+
     def test_modal_audit_counts_failed_work_and_actual_gpu_without_hiding_nan(self):
         import run_benchmark as rb
         from evaluation.modal_metrics import audit_modal_records
