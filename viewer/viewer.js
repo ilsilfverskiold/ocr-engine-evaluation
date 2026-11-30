@@ -697,14 +697,21 @@ function outputPanel(row, call, engine, name) {
       // .engine_pairs, "native form pairs + table cells"). Show those pairs first, exactly as saved.
       const forms = (call.structured_output || {}).forms || [], soTables = (call.structured_output || {}).tables || [];
       if (state.leg === "key_value" && (forms.length || soTables.length)) {
-        return `<div class="panel"><h3>${tag}Engine pairs (${forms.length})</h3>${sub("structured_output.forms, as saved — the pairs the scorer evaluates; each verdict below names the key and value it matched")}
-            <div class="vwrap"><table class="v"><tr><th>key</th><th>value</th></tr>
-            ${forms.map(p => `<tr><td>${esc(p.key ?? "")}</td><td>${esc(p.value ?? "")}</td></tr>`).join("") || `<tr><td colspan="2" class="muted">no form pairs in this reply</td></tr>`}</table></div>
-            ${soTables.length ? `<p class="muted">${soTables.length} saved table(s) also feed the scorer row/column pairs (same rule for every form engine); a verdict matched from one shows its table cell in pair_context. The tables are under "Full provider reply".</p>` : ""}
-            <details><summary>raw_text, as recorded (display text — not what the scorer matches for this engine)</summary><pre>${esc(call.raw_text ?? "")}</pre></details></div>`;
+        // Form engines: the results are parsed from the returned FORM FIELDS and TABLES (each
+        // table cell becomes a "row label + column header -> value" pair). Raw text is never
+        // parsed for these engines, so it is not shown here (it stays in the full provider reply).
+        return `<div class="panel"><h3>${tag}What the scorer parses: ${forms.length} form field(s) + ${soTables.length} table(s)</h3>
+            ${sub("each table cell becomes a pair (row label + column header → value), form fields are pairs as returned; the verdicts below match every reference field against these. Raw text is not parsed for form engines.")}
+            ${forms.length ? `<div class="muted">Form fields returned (${forms.length})</div><div class="vwrap"><table class="v"><tr><th>key</th><th>value</th></tr>
+            ${forms.map(p => `<tr><td>${esc(p.key ?? "")}</td><td>${esc(p.value ?? "")}</td></tr>`).join("")}</table></div>` : ""}
+            ${soTables.map((t, i) => `<div class="muted">Table ${i} returned — every cell is offered as a pair</div><div class="tablebox">${clean(t.html || "")}</div>`).join("")}
+            ${!forms.length && !soTables.length ? `<p class="muted">Nothing parseable returned.</p>` : ""}</div>`;
       }
-      return `<div class="panel"><h3>${tag}Engine reply</h3>${sub("raw_text, as recorded")}${extra}
-          ${engine === "textract_structured" ? `<p class="muted">The scorer does not read this text for Textract. It rebuilds the FORMS pairs and tables from the saved Blocks (run_benchmark._read_stored_call); they are not saved separately. The Blocks are under "Full provider reply"; the key and value the scorer matched for each field are in the verdicts below.</p>` : ""}
+      if (state.leg === "key_value" && engine === "textract_structured") {
+        return `<div class="panel"><h3>${tag}What the scorer parses: Textract FORMS pairs + tables</h3>
+            ${sub('rebuilt from the saved Blocks at scoring time (run_benchmark._read_stored_call); the Blocks are under "Full provider reply". Each table cell becomes a pair (row label + column header → value). Raw text is not parsed; the key and value matched for each field are in the verdicts below.')}</div>`;
+      }
+      return `<div class="panel"><h3>${tag}Engine reply</h3>${sub("raw_text, as recorded — for this engine the scorer parses this reply (JSON or pairs) directly")}${extra}
           <pre>${esc(call.raw_text ?? "")}</pre></div>`;
     }
     case "geometry":
