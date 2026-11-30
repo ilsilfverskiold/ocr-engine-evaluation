@@ -851,6 +851,14 @@ class CloudPreflightTest(unittest.TestCase):
         # A prompted-KV engine still parses its JSON answer, never forms.
         pairs, _ = engine_pairs("nanonets_ocr_3", '{"Invoice number": "123"}', so)
         self.assertEqual(pairs, [["Invoice number", "123"]])
+        # A native-KV engine's PROMPTED schema reply carries no forms - it is
+        # ordinary JSON and must parse as such (run 20261130T095852Z scored
+        # every extend schema field "missing" before this guard existed).
+        schema_so = {"extract_metadata": {}, "key_aliases": []}
+        pairs, how = engine_pairs("extend_parse_2_5",
+                                  '{"Invoice no": "97159829"}', schema_so)
+        self.assertEqual(pairs, [["Invoice no", "97159829"]])
+        self.assertNotIn("native form pairs", how)
 
     def test_extend_parse_and_extract_requests_and_outputs(self):
         from runners.base import OCRTask

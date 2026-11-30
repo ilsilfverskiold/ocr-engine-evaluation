@@ -211,7 +211,15 @@ def _answers_key_value_natively(engine: str) -> bool:
 
 def engine_pairs(engine: str, text: str, structured_output: dict | None, pair_context: list | None = None) -> tuple[list[list[str]], str]:
     """(label, value) pairs from what the engine returned, and how."""
-    if _answers_key_value_natively(engine):
+    # The native branch reads the DEFAULT pass's form/table structures. An
+    # engine can also have a prompted schema leg whose reply is ordinary JSON
+    # in `text` with no forms beside it (extend_parse_2_5's extract runs -
+    # first seen scoring run 20261130T095852Z, where every schema field came
+    # back "no matching supplied schema key" although the reply held them
+    # all), so the branch applies only when the reply actually carries the
+    # native structures.
+    if _answers_key_value_natively(engine) and any(
+            (structured_output or {}).get(k) for k in ("forms", "tables")):
         so = structured_output or {}
         pairs = [[str(p.get("key", "")), str(p.get("value", ""))] for p in so.get("forms", [])]
         if pair_context is not None:
