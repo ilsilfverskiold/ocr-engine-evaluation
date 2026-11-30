@@ -307,7 +307,7 @@ ENGINES: dict[str, EngineSpec] = {
         name="mineru", kind="modal", engine_type="ocr_model",
         runner="runners.modal_runner:ModalRunner",
         default_limits=_MODAL_STARTER,
-        cost_per_page=0.000922, cost_notes="Modal A100-80GB; measured batch estimate",
+        cost_per_page=0.000502,  # default-pass mean, corpus run 20261130T193241Z
         modal_app="ocr-bench-mineru", modal_class="MinerUInference",
         modal_app_file="modal_apps/mineru_app.py",
         gpu_type="A100-80GB", batch_size=24,
@@ -330,7 +330,7 @@ ENGINES: dict[str, EngineSpec] = {
         name="glm_ocr", kind="modal", engine_type="ocr_model",
         runner="runners.modal_runner:ModalRunner",
         default_limits=_MODAL_STARTER,
-        cost_per_page=0.000617, cost_notes="Modal A10; measured batch estimate",
+        cost_per_page=0.000493,  # default-pass mean, corpus run 20261130T193241Z
         modal_app="ocr-bench-glm-ocr", modal_class="GLMOCRInference",
         modal_app_file="modal_apps/glm_ocr_app.py",
         gpu_type="A10", batch_size=96,
@@ -368,7 +368,7 @@ ENGINES: dict[str, EngineSpec] = {
         name="paddleocr_vl", kind="modal", engine_type="ocr_model",
         runner="runners.modal_runner:ModalRunner",
         default_limits=_MODAL_STARTER,
-        cost_per_page=0.001411, cost_notes="Modal A100-80GB; measured batch estimate",
+        cost_per_page=0.000541,  # default-pass mean, corpus run 20261130T193241Z
         modal_app="ocr-bench-paddleocr-vl", modal_class="PaddleOCRVLInference",
         modal_app_file="modal_apps/paddleocr_vl_app.py",
         gpu_type="A100-80GB", batch_size=24,
@@ -389,7 +389,7 @@ ENGINES: dict[str, EngineSpec] = {
         name="marker", kind="modal", engine_type="pipeline",
         runner="runners.modal_runner:ModalRunner",
         default_limits=_MODAL_STARTER,
-        cost_per_page=0.001420, cost_notes="Modal A100-80GB; measured batch estimate",
+        cost_per_page=0.001174,  # text+markdown-pass mean, corpus run 20261130T193241Z
         modal_app="ocr-bench-marker", modal_class="MarkerInference",
         modal_app_file="modal_apps/marker_app.py",
         gpu_type="A100-80GB", batch_size=24, supports_pdf=True,
@@ -417,7 +417,7 @@ ENGINES: dict[str, EngineSpec] = {
         name="deepseek_ocr", kind="modal", engine_type="ocr_model",
         runner="runners.modal_runner:ModalRunner",
         default_limits=_MODAL_STARTER,
-        cost_per_page=0.000975, cost_notes="Modal A100-80GB; measured batch estimate",
+        cost_per_page=0.000208,  # default-pass mean, corpus run 20261130T193241Z
         modal_app="ocr-bench-deepseek-ocr", modal_class="DeepSeekOCRInference",
         modal_app_file="modal_apps/deepseek_ocr_app.py",
         gpu_type="A100-80GB", batch_size=96,
@@ -455,7 +455,7 @@ ENGINES: dict[str, EngineSpec] = {
         name="qwen3_vl", kind="modal", engine_type="general_vlm",
         runner="runners.modal_runner:ModalRunner",
         default_limits=_MODAL_STARTER,
-        cost_per_page=0.004113, cost_notes="Modal A100-80GB; measured batch estimate",
+        cost_per_page=0.001353,  # text-pass mean, corpus run 20261130T193241Z
         modal_app="ocr-bench-qwen3-vl", modal_class="Qwen3VLInference",
         modal_app_file="modal_apps/qwen3_vl_app.py",
         gpu_type="A100-80GB", batch_size=96,
@@ -501,7 +501,7 @@ ENGINES: dict[str, EngineSpec] = {
         name="paddleocr_ppocrv5", kind="modal", engine_type="pipeline",
         runner="runners.modal_runner:ModalRunner",
         default_limits=_MODAL_STARTER,
-        cost_per_page=0.000268,  # default-pass mean, corpus run 20261017T065717Z
+        cost_per_page=0.000827,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal A10 GPU-seconds, sequential pages",
         modal_app="ocr-bench-paddleocr-ppocrv5", modal_class="PaddleOCRv5Inference",
         modal_app_file="modal_apps/paddleocr_ppocrv5_app.py",
@@ -521,7 +521,7 @@ ENGINES: dict[str, EngineSpec] = {
         name="mineru_pipeline", kind="modal", engine_type="pipeline",
         runner="runners.modal_runner:ModalRunner",
         default_limits=_MODAL_STARTER,
-        cost_per_page=0.000430,  # default-pass mean, corpus run 20261017T065717Z
+        cost_per_page=0.000542,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal T4 GPU-seconds, one pipeline_doc_analyze "
                    "call per chunk",
         modal_app="ocr-bench-mineru-pipeline", modal_class="MinerUPipelineInference",
@@ -738,7 +738,7 @@ ENGINES: dict[str, EngineSpec] = {
     "paddleocr_vl_1_6": EngineSpec(
         name="paddleocr_vl_1_6", kind="modal", engine_type="ocr_model",
         runner="runners.modal_runner:ModalRunner",
-        cost_per_page=0.000421,  # default-pass mean, corpus run 20261030T094932Z
+        cost_per_page=0.000440,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal A10 GPU-seconds (fit probe; L40S next). "
                    "Cost/page is comparable to paddleocr_vl (billed per actual "
                    "GPU); seconds/page are not (A100 vs A10)",
@@ -765,7 +765,7 @@ ENGINES: dict[str, EngineSpec] = {
     "opendoc": EngineSpec(
         name="opendoc", kind="modal", engine_type="ocr_model",
         runner="runners.modal_runner:ModalRunner",
-        cost_per_page=0.001389,  # default-pass mean, corpus run 20261030T094932Z
+        cost_per_page=0.001302,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal CPU container (4 cores + 8 GiB) per "
                    "occupied second; an L4 probe is a one-line GPU_TYPE change",
         modal_app="ocr-bench-opendoc", modal_class="OpenDocInference",
@@ -787,7 +787,7 @@ ENGINES: dict[str, EngineSpec] = {
     "deepseek_ocr_2": EngineSpec(
         name="deepseek_ocr_2", kind="modal", engine_type="ocr_model",
         runner="runners.modal_runner:ModalRunner",
-        cost_per_page=0.000838,  # default-pass mean, corpus run 20261030T094932Z
+        cost_per_page=0.000451,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal L4 GPU-seconds, 4 active requests",
         modal_app="ocr-bench-deepseek-ocr-2", modal_class="DeepSeekOCR2Inference",
         modal_app_file="modal_apps/deepseek_ocr_2_app.py",
@@ -829,7 +829,7 @@ ENGINES: dict[str, EngineSpec] = {
     "dots_mocr": EngineSpec(
         name="dots_mocr", kind="modal", engine_type="ocr_model",
         runner="runners.modal_runner:ModalRunner",
-        cost_per_page=0.003041,  # default-pass mean, corpus run 20261030T122558Z
+        cost_per_page=0.002903,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal L4 GPU-seconds, 4 active requests",
         modal_app="ocr-bench-dots-mocr", modal_class="DotsMOCRInference",
         modal_app_file="modal_apps/dots_mocr_app.py",
@@ -859,7 +859,7 @@ ENGINES: dict[str, EngineSpec] = {
     "surya_ocr_2": EngineSpec(
         name="surya_ocr_2", kind="modal", engine_type="ocr_model",
         runner="runners.modal_runner:ModalRunner",
-        cost_per_page=0.002730,  # default-pass mean, corpus run 20261030T094932Z
+        cost_per_page=0.001717,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal L4 GPU-seconds; Surya's own client pool "
                    "(SURYA_INFERENCE_PARALLEL=8) feeds vLLM",
         modal_app="ocr-bench-surya-ocr-2", modal_class="SuryaOCR2Inference",
@@ -888,7 +888,7 @@ ENGINES: dict[str, EngineSpec] = {
     "chandra_ocr_2": EngineSpec(
         name="chandra_ocr_2", kind="modal", engine_type="ocr_model",
         runner="runners.modal_runner:ModalRunner",
-        cost_per_page=0.006177,  # default-pass mean, corpus run 20261030T094932Z
+        cost_per_page=0.004397,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="Modal A10 GPU-seconds at active concurrency 4; "
                    "three-document audit only; larger-corpus cost unmeasured",
         modal_app="ocr-bench-chandra-ocr-2", modal_class="ChandraOCR2Inference",
@@ -914,7 +914,7 @@ ENGINES: dict[str, EngineSpec] = {
     "mineru_4_standard": EngineSpec(
         name="mineru_4_standard", kind="modal", engine_type="ocr_model",
         runner="runners.modal_runner:ModalRunner",
-        cost_per_page=0.000406,  # default-pass mean, corpus run 20261030T094932Z
+        cost_per_page=0.000368,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal A10 fit probe, whole Standard pipeline "
                    "(Torch small models + vLLM VLM) on one GPU; L40S next",
         modal_app="ocr-bench-mineru-4-standard", modal_class="MinerU4StandardInference",
@@ -947,7 +947,7 @@ ENGINES: dict[str, EngineSpec] = {
     "teleocr": EngineSpec(
         name="teleocr", kind="modal", engine_type="ocr_model",
         runner="runners.modal_runner:ModalRunner",
-        cost_per_page=0.001415,  # default-pass mean, corpus run 20261030T094932Z
+        cost_per_page=0.001387,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal A10 probe (then L4, L40S); one 1.2B VLM "
                    "does both layout and crop recognition",
         modal_app="ocr-bench-teleocr", modal_class="TeleOCRInference",
@@ -975,7 +975,7 @@ ENGINES: dict[str, EngineSpec] = {
     "rapidocr": EngineSpec(
         name="rapidocr", kind="modal", engine_type="pipeline",
         runner="runners.modal_runner:ModalRunner",
-        cost_per_page=0.000138,  # default-pass mean, corpus run 20261030T094932Z
+        cost_per_page=0.000140,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal CPU container (4 cores + 8 GiB) per "
                    "occupied second — not a GPU rate",
         modal_app="ocr-bench-rapidocr", modal_class="RapidOCRInference",
@@ -994,7 +994,7 @@ ENGINES: dict[str, EngineSpec] = {
     "ovisocr2": EngineSpec(
         name="ovisocr2", kind="modal", engine_type="ocr_model",
         runner="runners.modal_runner:ModalRunner",
-        cost_per_page=0.000785,  # default-pass mean, corpus run 20261030T094932Z
+        cost_per_page=0.000513,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal A10 GPU-seconds from one batched "
                    "LLM.generate per call",
         modal_app="ocr-bench-ovisocr2", modal_class="OvisOCR2Inference",
@@ -1032,7 +1032,7 @@ ENGINES: dict[str, EngineSpec] = {
     "lighton_ocr_2": EngineSpec(
         name="lighton_ocr_2", kind="modal", engine_type="ocr_model",
         runner="runners.modal_runner:ModalRunner",
-        cost_per_page=0.000614,  # default-pass mean, corpus run 20261030T094932Z
+        cost_per_page=0.000522,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal A10 GPU-seconds, vLLM server, 16 active "
                    "requests",
         modal_app="ocr-bench-lighton-ocr-2", modal_class="LightOnOCR2Inference",
@@ -1054,7 +1054,7 @@ ENGINES: dict[str, EngineSpec] = {
         name="indra_ocr", kind="modal", engine_type="pipeline",
         runner="runners.modal_runner:ModalRunner",
         default_limits=_MODAL_STARTER,
-        cost_per_page=0.000035,
+        cost_per_page=0.000037,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal CPU container (cpu=4.0, memory=8192) at "
                    "the _shared.py CPU rate; vendor reports 3.77 pages/s on 4 "
                    "cores with math on (github.com/datalab-to/indra README, "
@@ -1082,7 +1082,7 @@ ENGINES: dict[str, EngineSpec] = {
         name="ocria_nano_1", kind="modal", engine_type="pipeline",
         runner="runners.modal_runner:ModalRunner",
         default_limits=_MODAL_STARTER,
-        cost_per_page=0.000028,
+        cost_per_page=0.000048,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal CPU container (cpu=4.0, memory=8192) at "
                    "the _shared.py CPU rate; vendor reports 426 ms/page on one "
                    "core (OCRia-nano-1 technical report, 2026-11-29)",
@@ -1110,7 +1110,7 @@ ENGINES: dict[str, EngineSpec] = {
         name="ovisocr3", kind="modal", engine_type="ocr_model",
         runner="runners.modal_runner:ModalRunner",
         default_limits=_MODAL_STARTER,
-        cost_per_page=0.000785,
+        cost_per_page=0.000559,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; analog: ovisocr2 (same 0.8B Qwen3.5 base, same "
                    "card settings, A10) measured ~$0.0008 default / ~$0.0012 "
                    "key_value / ~$0.0017 schema per page",
@@ -1159,7 +1159,7 @@ ENGINES: dict[str, EngineSpec] = {
         name="lighton_ocr_3_0_8b", kind="modal", engine_type="ocr_model",
         runner="runners.modal_runner:ModalRunner",
         default_limits=_MODAL_STARTER,
-        cost_per_page=0.0006,
+        cost_per_page=0.000351,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; analogs lighton_ocr_2 ($0.000614) and "
                    "ovisocr2 ($0.000785) default-pass means on A10",
         modal_app="ocr-bench-lighton-ocr-3-0-8b",
@@ -1191,7 +1191,7 @@ ENGINES: dict[str, EngineSpec] = {
         name="lighton_ocr_3_4b", kind="modal", engine_type="ocr_model",
         runner="runners.modal_runner:ModalRunner",
         default_limits=_MODAL_STARTER,
-        cost_per_page=0.0049,
+        cost_per_page=0.000881,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="probe-batch mean (2 items, 2026-11-30 sweep): A100-80GB "
                    "$0.0049/item 7.1s beat L40S $0.0070 12.8s and A10 $0.0060 "
                    "19.6s; real runs compute exact GPU-seconds",
@@ -1220,7 +1220,7 @@ ENGINES: dict[str, EngineSpec] = {
         name="nuextract3", kind="modal", engine_type="ocr_model",
         runner="runners.modal_runner:ModalRunner",
         default_limits=_MODAL_STARTER,
-        cost_per_page=0.0035,
+        cost_per_page=0.001621,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="probe-batch mean (4 items, 2026-11-30 sweep): L40S "
                    "$0.0035/item 6.4s vs A10 $0.0031 10.1s and A100-80GB "
                    "$0.0037 5.4s; L40S chosen for latency at near-A10 cost",

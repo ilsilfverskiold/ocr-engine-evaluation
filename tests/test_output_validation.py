@@ -57,13 +57,15 @@ def test_generated_text_cannot_spoof_metadata():
 
 
 @pytest.mark.parametrize("run,engine,doc,pass_name,code", [
-    # Live pins moved off the deleted 20261018 preflight trees (2026-11-29) to
-    # the published runs' saved calls showing the same failure classes.
-    ("20261030T094932Z", "ovisocr2", "funsd_000", "key_value", "truncated"),
-    ("20261030T094932Z", "ovisocr2", "report_005", "default", "truncated"),
-    ("20261030T094932Z", "ovisocr2", "report_002", "default", "truncated"),
+    # Live pins follow the evidence: moved off the deleted 20261018 preflight
+    # trees (2026-11-29), then off the removed 20261030T094932Z collection
+    # (2026-11-30) to the published saturation run's saved calls showing the
+    # same failure classes.
+    ("20261130T145600Z", "ovisocr3", "invoice_000", "key_value", "truncated"),
+    ("20261130T145600Z", "opendoc", "newspaper_002", "default", "truncated"),
+    ("20261130T145600Z", "deepseek_ocr", "lease_000", "key_value", "truncated"),
     ("reconciled_outputs", "mistral_ocr_4_1", "payslip_002", "schema", "schema_mismatch"),
-    ("20261030T094932Z", "surya_ocr_2", "tax_000", "default", "possible_truncation"),
+    ("20261130T145600Z", "surya_ocr_2", "sroie_004", "key_value", "possible_truncation"),
 ])
 def test_saved_live_failures_remain_visible(run, engine, doc, pass_name, code):
     path, = (ROOT / "results/ocr_outputs" / run).glob(f"*{doc}/{engine}/{pass_name}.call.json")
