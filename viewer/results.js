@@ -36,7 +36,7 @@ const Results = (() => {
     rec: {label: "s/page", title: "recorded seconds per page: steady_latency_seconds, else latency_seconds. For a Modal batch this is the warm batch's seconds divided by its items (throughput basis, startup excluded), not request latency. † = the primary pass shared its batch with other passes, so this share includes their generation time", fmt: v => f(v, 2)},
   };
   const YMIN = [["0", "0 (full axis)"], ["auto", "lowest point"], ["0.5", "0.5"], ["0.8", "0.8"], ["0.9", "0.9"]];
-  const DEFAULTS = {leg: "all", tier: "all", type: "all", etype: "all", sort: "score", dir: "desc",
+  const DEFAULTS = {leg: "all", tier: "all", type: "all", etype: "all", capture: "all", year: "all", sort: "score", dir: "desc",
     x: "cost", xlog: "1", labels: "auto", strip: "score", color: "type", ymin: "0", vol: "1000000", near: "0.1", top: "10", sleg: "all",
     ftypes: "all", fm: "score", flegs: "all", fx: "", fflip: "0", feng: "all", fbelow: "0.5", fshare: "half"};
   // Without OCR fails: page/leg cases where the specialised OCR models (engine_type ocr_model) break while
@@ -207,8 +207,13 @@ const Results = (() => {
     return key in memo.data ? memo.data[key] : (memo.data[key] = make());
   }
   const typeLabel = k => (ENGINE_TYPES.find(t => t[0] === k) || [k, k])[1];
-  const inType = e => rf.etype === "all" || D.engineTypes[e] === rf.etype;
-  const selection = () => D.results.rows.filter(r => (rf.tier === "all" || r.tier === rf.tier) && (rf.type === "all" || r.doc_type === rf.type) && inType(r.engine_name));
+  const relYear = e => { const r = (D.engineReleased || {})[e]; return r ? +r.slice(0, 4) : null; };
+  // A year filter keeps engines whose recorded release year is >= the chosen year;
+  // engines with no release recorded in engines.py are excluded while it is active.
+  const inYear = e => rf.year === "all" || (relYear(e) != null && relYear(e) >= +rf.year);
+  const inType = e => (rf.etype === "all" || D.engineTypes[e] === rf.etype) && inYear(e);
+  const inCapture = stem => rf.capture === "all" || (D.capture || {})[stem] === rf.capture;
+  const selection = () => D.results.rows.filter(r => (rf.tier === "all" || r.tier === rf.tier) && (rf.type === "all" || r.doc_type === rf.type) && inCapture(r.stem) && inType(r.engine_name));
   const selectedCalls = () => { const stems = new Set(selection().map(r => r.stem)); return D.results.ledger.filter(c => stems.has(c.stem) && inType(c.engine_name)); };
   function docTypes() {
     const seen = new Map();
@@ -742,10 +747,27 @@ const Results = (() => {
     const sel = (name, options, title, key = name.toLowerCase()) => `<label title="${esc(title)}">${esc(name)} <select data-f="${key}">${options.map(([v, t]) => `<option value="${v}" ${rf[key] === v ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
     const typed = ENGINE_TYPES.map(([k, label, what]) => [k, label, what, engines.filter(e => D.engineTypes[e] === k).length]).filter(t => t[3]);
     const picked = typed.find(t => t[0] === rf.etype);
-    el("doc-tabs").innerHTML = sel("Tier", [["all", "all tiers"], ...TIERS.map(t => [t, t])], "difficulty tier")
+    // Capture split: documents/capture_quality.json (photo/scan of paper vs born-digital render).
+    const capCount = c => Object.keys(D.docs).filter(stem => (D.capture || {})[stem] === c).length;
+    const nCaptured = capCount("captured"), nDigital = capCount("digital");
+    // Release-year options: every year recorded for a shown engine (released= in engines.py).
+    const years = [...new Set(engines.map(relYear).filter(y => y != null))].sort();
+    const noYear = engines.filter(e => relYear(e) == null).length;
+    const active = [rf.tier !== "all" && `tier: ${rf.tier}`, rf.type !== "all" && `type: ${rf.type}`,
+      rf.etype !== "all" && picked && `engine type: ${picked[1]}`,
+      rf.capture !== "all" && (rf.capture === "captured" ? "photo/scan pages" : "digital pages"),
+      rf.year !== "all" && `released ${rf.year}+`].filter(Boolean);
+    el("doc-tabs").innerHTML = `<details class="panel filters" data-k="filterpanel"${active.length ? " open" : ""}>
+      <summary>Filters${active.length ? " · " + esc(active.join(" · ")) : ""} <span class="muted">${rows.length} rows · ${stems.size} page${stems.size === 1 ? "" : "s"} · ${eng.size} engine${eng.size === 1 ? "" : "s"}</span></summary>
+      <div class="filter-controls">`
+      + sel("Tier", [["all", "all tiers"], ...TIERS.map(t => [t, t])], "difficulty tier")
       + sel("Type", [["all", "all document types"], ...docTypes().map(t => [t.type, `${t.type} · ${t.tier}`])], "document family")
       + sel("Engine type", [["all", "all engine types"], ...typed.map(([k, label, , n]) => [k, `${label} (${n})`])], typed.map(([, label, what]) => `${label}: ${what}`).join("\n"), "etype")
-      + `<span class="sc muted">${rows.length} rows · ${stems.size} page${stems.size === 1 ? "" : "s"} · ${eng.size} engine${eng.size === 1 ? "" : "s"}${picked ? ` · ${esc(picked[1])}: ${esc(picked[2])}` : ""}</span>`;
+      + (nCaptured + nDigital ? sel("Pages", [["all", "all pages"], ["captured", `photo/scan captures (${nCaptured})`], ["digital", `digital renders (${nDigital})`]],
+          "how the page was produced: a photo or scan of physical paper, or a born-digital render (documents/capture_quality.json)", "capture") : "")
+      + (years.length > 1 ? sel("Released", [["all", "any release year"], ...years.slice(1).map(y => [String(y), `${y} or later`])],
+          `engines whose recorded release (released= in engines.py) is in or after the chosen year; the ${noYear} engine(s) without a recorded release are excluded while this filter is active`, "year") : "")
+      + `${picked ? `<span class="sc muted">${esc(picked[1])}: ${esc(picked[2])}</span>` : ""}</div></details>`;
     el("leg-tabs").querySelectorAll(".tab").forEach(n => n.onclick = () => update({leg: n.dataset.v}));
     el("doc-tabs").querySelectorAll("select").forEach(s => s.onchange = () => update({[s.dataset.f]: s.value}));
   }
@@ -1125,6 +1147,8 @@ const Results = (() => {
     if (rf.leg !== "all" && !D.legs.includes(rf.leg)) rf.leg = "all";
     if (rf.tier !== "all" && !TIERS.includes(rf.tier)) rf.tier = "all";
     if (rf.etype !== "all" && !ENGINE_TYPES.some(([k]) => k === rf.etype)) rf.etype = "all";
+    if (rf.capture !== "all" && !["captured", "digital"].includes(rf.capture)) rf.capture = "all";
+    if (rf.year !== "all" && !/^\d{4}$/.test(rf.year)) rf.year = "all";
   }
   // Machine-readable copy of what is on screen, for checks/verify_results.py.
   function dump() {

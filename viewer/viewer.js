@@ -205,6 +205,12 @@ async function load() {
   const registry = (await getText(new URL("engines.py", ROOT))) || "";
   D.limits = parseLimits(registry);
   D.engineTypes = parseEngineTypes(registry);
+  D.engineReleased = parseEngineReleased(registry);
+  // documents/capture_quality.json: per-document photo/scan vs born-digital classification, keyed here by stem.
+  D.capture = {};
+  const cap = await getJSON(new URL("documents/capture_quality.json", ROOT));
+  if (cap?.documents) for (const [p, v] of Object.entries(cap.documents))
+    D.capture[p.split("/").pop().replace(/\.[a-z]+$/i, "")] = v.capture;
   Results.init();
 }
 
@@ -237,6 +243,16 @@ function parseEngineTypes(text) {
   const out = {};
   for (const m of text.matchAll(/^    "([\w.-]+)": EngineSpec\(/gm)) {
     const end = text.indexOf("\n    ),", m.index), t = /engine_type="(\w+)"/.exec(text.slice(m.index, end < 0 ? undefined : end));
+    if (t) out[m[1]] = t[1];
+  }
+  return out;
+}
+
+// Each engine's released="YYYY-MM" (or "YYYY") as written in engines.py; absent entries stay undefined.
+function parseEngineReleased(text) {
+  const out = {};
+  for (const m of text.matchAll(/^    "([\w.-]+)": EngineSpec\(/gm)) {
+    const end = text.indexOf("\n    ),", m.index), t = /released="(\d{4}(?:-\d{2})?)"/.exec(text.slice(m.index, end < 0 ? undefined : end));
     if (t) out[m[1]] = t[1];
   }
   return out;
@@ -676,6 +692,17 @@ function outputPanel(row, call, engine, name) {
       // Recorded only: the engine's reply as saved, the native pairs saved in the call, and the scorer's verdicts.
       const extra = state.leg === "schema" && d.compliance ? `<div class="metrics">valid JSON as returned <b>${d.compliance.valid_json}</b> · schema valid <b>${d.compliance.schema_valid}</b> · extra fields <b>${(d.extra_fields || []).length}</b></div>
           ${(d.compliance.errors || []).length ? `<p class="muted">Recorded validity errors: ${esc(d.compliance.errors.join("; "))}</p>` : ""}` : "";
+      // Native form engines (google_form_parser, extend, azure, nanonets flat mode, …): the scorer never
+      // reads raw_text here — it evaluates structured_output.forms plus table cells (evaluation.kv_schema_code
+      // .engine_pairs, "native form pairs + table cells"). Show those pairs first, exactly as saved.
+      const forms = (call.structured_output || {}).forms || [], soTables = (call.structured_output || {}).tables || [];
+      if (state.leg === "key_value" && (forms.length || soTables.length)) {
+        return `<div class="panel"><h3>${tag}Engine pairs (${forms.length})</h3>${sub("structured_output.forms, as saved — the pairs the scorer evaluates; each verdict below names the key and value it matched")}
+            <div class="vwrap"><table class="v"><tr><th>key</th><th>value</th></tr>
+            ${forms.map(p => `<tr><td>${esc(p.key ?? "")}</td><td>${esc(p.value ?? "")}</td></tr>`).join("") || `<tr><td colspan="2" class="muted">no form pairs in this reply</td></tr>`}</table></div>
+            ${soTables.length ? `<p class="muted">${soTables.length} saved table(s) also feed the scorer row/column pairs (same rule for every form engine); a verdict matched from one shows its table cell in pair_context. The tables are under "Full provider reply".</p>` : ""}
+            <details><summary>raw_text, as recorded (display text — not what the scorer matches for this engine)</summary><pre>${esc(call.raw_text ?? "")}</pre></details></div>`;
+      }
       return `<div class="panel"><h3>${tag}Engine reply</h3>${sub("raw_text, as recorded")}${extra}
           ${engine === "textract_structured" ? `<p class="muted">The scorer does not read this text for Textract. It rebuilds the FORMS pairs and tables from the saved Blocks (run_benchmark._read_stored_call); they are not saved separately. The Blocks are under "Full provider reply"; the key and value the scorer matched for each field are in the verdicts below.</p>` : ""}
           <pre>${esc(call.raw_text ?? "")}</pre></div>`;
