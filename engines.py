@@ -41,6 +41,11 @@ class EngineSpec:
     # Declared model size (params / weight bytes), with its source beside each
     # value. Display only — never used in scoring or cost math.
     model_size: str | None = None
+    # Public release "YYYY-MM" of the exact model/version/service this spec
+    # pins, with its source beside each value (HF first commit, PyPI upload,
+    # vendor announcement). Display only - the viewer's release-year filter
+    # reads it; never used in scoring or cost math.
+    released: str | None = None
     # Documents per run_ocr_batch call. Every Modal engine is measured through
     # one explicit batch on one container; see runners/modal_runner.py for why.
     batch_size: int = 0
@@ -124,6 +129,7 @@ ENGINES: dict[str, EngineSpec] = {
     # --- Local (free, no keys) --------------------------------------------
     "tesseract": EngineSpec(
         name="tesseract", kind="local", engine_type="pipeline",
+        released="2021-11",  # Tesseract 5.0.0 release 2021-11-30
         runner="runners.tesseract_runner:TesseractRunner",
         default_limits=_LOCAL,
         cost_notes="local, free",
@@ -132,6 +138,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "docling": EngineSpec(
         name="docling", kind="local", engine_type="pipeline",
+        released="2026-08",  # pinned 2.118.1 PyPI 2026-08-07
         runner="runners.docling_runner:DoclingRunner",
         default_limits=_LOCAL,
         cost_notes="local, free",
@@ -147,6 +154,7 @@ ENGINES: dict[str, EngineSpec] = {
     # --- Cloud APIs --------------------------------------------------------
     "textract_text": EngineSpec(
         name="textract_text", kind="cloud", engine_type="document_api",
+        released="2019-05",  # AWS service GA 2019-05-29
         runner="runners.textract_text_runner:TextractTextRunner",
         default_limits={"requests_per_second": 25, "basis": "AWS default quota for DetectDocumentText, US East (N. Virginia)", "source": "https://docs.aws.amazon.com/general/latest/gr/textract.html"},
         required_env=("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY"),
@@ -156,6 +164,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "textract_structured": EngineSpec(
         name="textract_structured", kind="cloud", engine_type="document_api",
+        released="2019-05",  # AWS service GA 2019-05-29; no per-version dates published
         runner="runners.textract_structured_runner:TextractStructuredRunner",
         default_limits={"requests_per_second": 10, "basis": "AWS default quota for AnalyzeDocument, US East (N. Virginia)", "source": "https://docs.aws.amazon.com/general/latest/gr/textract.html"},
         required_env=("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY"),
@@ -170,6 +179,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "mistral_ocr_4_1": EngineSpec(
         name="mistral_ocr_4_1", kind="cloud", engine_type="ocr_model",
+        released="2026-07",  # vendor changelog 2026-07-16 (GA 2026-08-31)
         runner="runners.mistral_runner:MistralOCRRunner",
         default_limits={"requests_per_second": 1, "basis": "estimate: Mistral publishes no default; accounts start on the lowest limits and prepaying credits does not raise them, assumed 1 request per second (a third-party guide reports 5)", "source": "https://help.mistral.ai/en/articles/698531-why-am-i-hitting-api-rate-limits-and-how-do-i-increase-them"},
         required_env=("MISTRAL_API_KEY",),
@@ -190,6 +200,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "llamaparse": EngineSpec(
         name="llamaparse", kind="cloud", engine_type="document_api",
+        released="2024-02",  # unpinned hosted service; launch 2024-02-20
         runner="runners.llamaparse_runner:LlamaParseRunner",
         default_limits=_LLAMACLOUD_STARTER,
         required_env=("LLAMA_CLOUD_API_KEY",),
@@ -212,6 +223,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "llamaparse_granular": EngineSpec(
         name="llamaparse_granular", kind="cloud", engine_type="document_api",
+        released="2024-02",  # same hosted service
         runner="runners.llamaparse_runner:LlamaParseGranularRunner",
         default_limits=_LLAMACLOUD_STARTER,
         required_env=("LLAMA_CLOUD_API_KEY",),
@@ -230,6 +242,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "gemini_flash": EngineSpec(
         name="gemini_flash", kind="cloud", engine_type="general_vlm",
+        released="2026-03",  # vendor preview announcement 2026-03-03 (GA 2026-05-07)
         runner="runners.gemini_runner:GeminiRunner",
         default_limits={"requests_per_minute": 4000, "input_tokens_per_minute": 4000000, "requests_per_day": 150000, "basis": "estimate: Tier 1 values for Gemini 3.1 Flash-Lite from an undated third-party table; Google shows each project's limits only in AI Studio", "source": "https://www.scriptbyai.com/gemini-api-rate-limits/"},
         required_env=("GOOGLE_API_KEY",),
@@ -243,6 +256,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "claude_sonnet_4_6": EngineSpec(
         name="claude_sonnet_4_6", kind="cloud", engine_type="general_vlm",
+        released="2026-02",  # vendor announcement 2026-02-17
         runner="runners.claude_runner:ClaudeRunner",
         default_limits={"requests_per_minute": 1000, "input_tokens_per_minute": 2000000, "output_tokens_per_minute": 400000, "basis": "Anthropic Start tier, Sonnet 4.x (spend capped at $500 a month)", "source": "https://platform.claude.com/docs/en/api/rate-limits"},
         required_env=("ANTHROPIC_API_KEY",),
@@ -257,6 +271,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "gpt_6_luna_low": EngineSpec(
         name="gpt_6_luna_low", kind="cloud", engine_type="general_vlm",
+        released="2026-09",  # vendor announcement 2026-09-22
         runner="runners.openai_runner:OpenAILunaLowRunner",
         default_limits={"requests_per_minute": 5000, "input_tokens_per_minute": 2000000, "basis": "OpenAI Build tier ($5 credit purchased, $500/month cap), Standard; one combined input+output TPM, each request counted as max(max_output_tokens, estimate)", "source": "https://developers.openai.com/api/docs/models/gpt-6-luna"},
         required_env=("OPENAI_API_KEY",),
@@ -282,6 +297,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "gpt_6_2_sol_low": EngineSpec(
         name="gpt_6_2_sol_low", kind="cloud", engine_type="general_vlm",
+        released="2026-11",  # vendor launch 2026-11-17
         runner="runners.openai_runner:OpenAISolLowRunner",
         default_limits={"requests_per_minute": 5000, "input_tokens_per_minute": 1000000, "basis": "OpenAI Build tier ($5 credit purchased, $500/month cap), Standard; one combined input+output TPM, each request counted as max(max_output_tokens, estimate)", "source": "https://developers.openai.com/api/docs/models/gpt-6.2-sol"},
         required_env=("OPENAI_API_KEY",),
@@ -305,6 +321,7 @@ ENGINES: dict[str, EngineSpec] = {
     # --- Self-hosted VLMs on Modal -----------------------------------------
     "mineru": EngineSpec(
         name="mineru", kind="modal", engine_type="ocr_model",
+        released="2025-09",  # HF first commit 2025-09-17
         runner="runners.modal_runner:ModalRunner",
         default_limits=_MODAL_STARTER,
         cost_per_page=0.000502,  # default-pass mean, corpus run 20261130T193241Z
@@ -328,6 +345,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "glm_ocr": EngineSpec(
         name="glm_ocr", kind="modal", engine_type="ocr_model",
+        released="2026-01",  # HF first commit 2026-01-30
         runner="runners.modal_runner:ModalRunner",
         default_limits=_MODAL_STARTER,
         cost_per_page=0.000493,  # default-pass mean, corpus run 20261130T193241Z
@@ -366,6 +384,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "paddleocr_vl": EngineSpec(
         name="paddleocr_vl", kind="modal", engine_type="ocr_model",
+        released="2025-10",  # HF first commit 2025-10-16
         runner="runners.modal_runner:ModalRunner",
         default_limits=_MODAL_STARTER,
         cost_per_page=0.000541,  # default-pass mean, corpus run 20261130T193241Z
@@ -387,6 +406,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "marker": EngineSpec(
         name="marker", kind="modal", engine_type="pipeline",
+        released="2025-07",  # pinned marker-pdf 1.8.2 PyPI 2025-07-15
         runner="runners.modal_runner:ModalRunner",
         default_limits=_MODAL_STARTER,
         cost_per_page=0.001174,  # text+markdown-pass mean, corpus run 20261130T193241Z
@@ -415,6 +435,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "deepseek_ocr": EngineSpec(
         name="deepseek_ocr", kind="modal", engine_type="ocr_model",
+        released="2025-10",  # HF first commit 2025-10-17
         runner="runners.modal_runner:ModalRunner",
         default_limits=_MODAL_STARTER,
         cost_per_page=0.000208,  # default-pass mean, corpus run 20261130T193241Z
@@ -453,6 +474,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "qwen3_vl": EngineSpec(
         name="qwen3_vl", kind="modal", engine_type="general_vlm",
+        released="2025-10",  # HF first commit 2025-10-11
         runner="runners.modal_runner:ModalRunner",
         default_limits=_MODAL_STARTER,
         cost_per_page=0.001353,  # text-pass mean, corpus run 20261130T193241Z
@@ -499,6 +521,7 @@ ENGINES: dict[str, EngineSpec] = {
     # Additional measured geometry configurations.
     "paddleocr_ppocrv5": EngineSpec(
         name="paddleocr_ppocrv5", kind="modal", engine_type="pipeline",
+        released="2025-05",  # PaddleOCR 3.0 release 2025-05-20
         runner="runners.modal_runner:ModalRunner",
         default_limits=_MODAL_STARTER,
         cost_per_page=0.000827,  # default-pass mean, corpus run 20261130T193241Z
@@ -519,6 +542,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "mineru_pipeline": EngineSpec(
         name="mineru_pipeline", kind="modal", engine_type="pipeline",
+        released="2025-09",  # pinned mineru 2.5.4 PyPI 2025-09-25
         runner="runners.modal_runner:ModalRunner",
         default_limits=_MODAL_STARTER,
         cost_per_page=0.000542,  # default-pass mean, corpus run 20261130T193241Z
@@ -597,6 +621,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "google_form_parser": EngineSpec(
         name="google_form_parser", kind="cloud", engine_type="document_api",
+        released="2022-11",  # pretrained-form-parser-v2.0-2022-11-10
         runner="runners.google_docai_runner:GoogleFormParserRunner",
         default_limits={"requests_per_minute": 120, "basis": "estimate: Document AI's default online-processing quota is shown per project in the console; 120 requests/min is the commonly documented default", "source": "https://cloud.google.com/document-ai/quotas"},
         # A service account, not an API key: GOOGLE_APPLICATION_CREDENTIALS
@@ -627,6 +652,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "azure_di": EngineSpec(
         name="azure_di", kind="cloud", engine_type="document_api",
+        released="2024-11",  # prebuilt-layout api 2024-11-30 = v4.0 GA
         runner="runners.azure_di_runner:AzureDIRunner",
         default_limits={"requests_per_minute": 15, "basis": "estimate: Azure S0 default transactions-per-second quotas vary by region and are shown per resource in the portal; 15 req/min assumed conservative, raisable on request", "source": "https://learn.microsoft.com/azure/ai-services/document-intelligence/service-limits"},
         required_env=("AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT",
@@ -656,6 +682,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "extend_parse_2_5": EngineSpec(
         name="extend_parse_2_5", kind="cloud", engine_type="document_api",
+        released="2026-11",  # inferred: newest version at pin time 2026-11-29; changelog undated
         runner="runners.extend_runner:ExtendRunner",
         default_limits={"requests_per_minute": 80, "concurrent_jobs": 60, "basis": "Extend Pay As You Go: 80 files/minute processor throughput, 10 requests/s per category, 60 documents / 500 pages in flight", "source": "https://docs.extend.ai/general/rate-limits + extend.ai/pricing, 2026-11-29"},
         required_env=("EXTEND_API_KEY",),
@@ -697,14 +724,16 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "nanonets_ocr_3": EngineSpec(
         name="nanonets_ocr_3", kind="cloud", engine_type="document_api",
+        released="2026-03",  # vendor benchmarking page 2026-03-15; hosted, unpinned
         runner="runners.nanonets_ocr3_runner:NanonetsOCR3Runner",
         default_limits={"concurrent_jobs": 4, "basis": "estimate: no published paid-tier limit; the vendor's own benchmark harness runs max_workers 4", "source": "https://github.com/NanoNets/idp-leaderboard-benchmarks benchmarks/idp/config.yaml"},
         required_env=("NANONETS_API_KEY",),
         cost_per_page=0.01,
-        cost_notes="pay-as-you-go $1 = 100 credits, 1 credit/page, all output "
-                   "formats (docstrange.nanonets.com pricing bundle, "
-                   "2026-11-29); runs record pages_processed; the free tier "
-                   "is personal/non-commercial only - use paid credits",
+        cost_notes="list rate: $0.01/page, read off the docstrange pricing "
+                   "bundle 2026-11-29 (1 credit/page, $1 = 100 credits); the "
+                   "vendor has since restructured its pricing pages and the "
+                   "API returns no per-request charge field, so the rate is "
+                   "priced from that citation.",
         default=False, supports_pdf=True,
         # Hosted document API (35B-MoE hybrid service behind the Docstrange
         # extraction endpoint). Three documented configurations, selected by
@@ -737,6 +766,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "paddleocr_vl_1_6": EngineSpec(
         name="paddleocr_vl_1_6", kind="modal", engine_type="ocr_model",
+        released="2026-05",  # HF first commit 2026-05-27
         runner="runners.modal_runner:ModalRunner",
         cost_per_page=0.000440,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal A10 GPU-seconds (fit probe; L40S next). "
@@ -764,6 +794,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "opendoc": EngineSpec(
         name="opendoc", kind="modal", engine_type="ocr_model",
+        released="2026-01",  # ONNX weights HF first commit 2026-01-07
         runner="runners.modal_runner:ModalRunner",
         cost_per_page=0.001302,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal CPU container (4 cores + 8 GiB) per "
@@ -786,6 +817,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "deepseek_ocr_2": EngineSpec(
         name="deepseek_ocr_2", kind="modal", engine_type="ocr_model",
+        released="2026-01",  # HF first commit 2026-01-27
         runner="runners.modal_runner:ModalRunner",
         cost_per_page=0.000451,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal L4 GPU-seconds, 4 active requests",
@@ -828,6 +860,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "dots_mocr": EngineSpec(
         name="dots_mocr", kind="modal", engine_type="ocr_model",
+        released="2026-03",  # HF first commit 2026-03-19
         runner="runners.modal_runner:ModalRunner",
         cost_per_page=0.002903,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal L4 GPU-seconds, 4 active requests",
@@ -858,6 +891,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "surya_ocr_2": EngineSpec(
         name="surya_ocr_2", kind="modal", engine_type="ocr_model",
+        released="2026-05",  # HF first commit 2026-05-14
         runner="runners.modal_runner:ModalRunner",
         cost_per_page=0.001717,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal L4 GPU-seconds; Surya's own client pool "
@@ -887,6 +921,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "chandra_ocr_2": EngineSpec(
         name="chandra_ocr_2", kind="modal", engine_type="ocr_model",
+        released="2026-03",  # HF first commit 2026-03-16
         runner="runners.modal_runner:ModalRunner",
         cost_per_page=0.004397,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="Modal A10 GPU-seconds at active concurrency 4; "
@@ -913,6 +948,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "mineru_4_standard": EngineSpec(
         name="mineru_4_standard", kind="modal", engine_type="ocr_model",
+        released="2026-05",  # HF first commit 2026-05-20
         runner="runners.modal_runner:ModalRunner",
         cost_per_page=0.000368,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal A10 fit probe, whole Standard pipeline "
@@ -946,6 +982,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "teleocr": EngineSpec(
         name="teleocr", kind="modal", engine_type="ocr_model",
+        released="2026-08",  # HF first commit 2026-08-14
         runner="runners.modal_runner:ModalRunner",
         cost_per_page=0.001387,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal A10 probe (then L4, L40S); one 1.2B VLM "
@@ -974,6 +1011,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "rapidocr": EngineSpec(
         name="rapidocr", kind="modal", engine_type="pipeline",
+        released="2026-07",  # pinned rapidocr 3.9.2 PyPI 2026-07-21 (PP-OCRv6 small ONNX)
         runner="runners.modal_runner:ModalRunner",
         cost_per_page=0.000140,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal CPU container (4 cores + 8 GiB) per "
@@ -993,6 +1031,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "ovisocr2": EngineSpec(
         name="ovisocr2", kind="modal", engine_type="ocr_model",
+        released="2026-07",  # HF first commit 2026-07-13
         runner="runners.modal_runner:ModalRunner",
         cost_per_page=0.000513,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal A10 GPU-seconds from one batched "
@@ -1031,6 +1070,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "lighton_ocr_2": EngineSpec(
         name="lighton_ocr_2", kind="modal", engine_type="ocr_model",
+        released="2026-01",  # HF first commit 2026-01-16
         runner="runners.modal_runner:ModalRunner",
         cost_per_page=0.000522,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal A10 GPU-seconds, vLLM server, 16 active "
@@ -1052,6 +1092,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "indra_ocr": EngineSpec(
         name="indra_ocr", kind="modal", engine_type="pipeline",
+        released="2026-11",  # pinned v1.2.0 PyPI 2026-11-24
         runner="runners.modal_runner:ModalRunner",
         default_limits=_MODAL_STARTER,
         cost_per_page=0.000037,  # default-pass mean, corpus run 20261130T193241Z
@@ -1080,6 +1121,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "ocria_nano_1": EngineSpec(
         name="ocria_nano_1", kind="modal", engine_type="pipeline",
+        released="2026-11",  # HF first commit 2026-11-03, tag v1.0.0
         runner="runners.modal_runner:ModalRunner",
         default_limits=_MODAL_STARTER,
         cost_per_page=0.000048,  # default-pass mean, corpus run 20261130T193241Z
@@ -1108,6 +1150,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "ovisocr3": EngineSpec(
         name="ovisocr3", kind="modal", engine_type="ocr_model",
+        released="2026-10",  # HF first commit 2026-10-21
         runner="runners.modal_runner:ModalRunner",
         default_limits=_MODAL_STARTER,
         cost_per_page=0.000559,  # default-pass mean, corpus run 20261130T193241Z
@@ -1157,6 +1200,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "lighton_ocr_3_0_8b": EngineSpec(
         name="lighton_ocr_3_0_8b", kind="modal", engine_type="ocr_model",
+        released="2026-10",  # HF first commit 2026-10-07
         runner="runners.modal_runner:ModalRunner",
         default_limits=_MODAL_STARTER,
         cost_per_page=0.000351,  # default-pass mean, corpus run 20261130T193241Z
@@ -1189,6 +1233,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "lighton_ocr_3_4b": EngineSpec(
         name="lighton_ocr_3_4b", kind="modal", engine_type="ocr_model",
+        released="2026-10",  # HF first commit 2026-10-06, same release as 0.8B
         runner="runners.modal_runner:ModalRunner",
         default_limits=_MODAL_STARTER,
         cost_per_page=0.000881,  # default-pass mean, corpus run 20261130T193241Z
@@ -1218,6 +1263,7 @@ ENGINES: dict[str, EngineSpec] = {
     ),
     "nuextract3": EngineSpec(
         name="nuextract3", kind="modal", engine_type="ocr_model",
+        released="2026-04",  # HF first commit 2026-04-29
         runner="runners.modal_runner:ModalRunner",
         default_limits=_MODAL_STARTER,
         cost_per_page=0.001621,  # default-pass mean, corpus run 20261130T193241Z
