@@ -283,10 +283,10 @@ const Results = (() => {
     const beforeN = drawn.length;
     for (const [c, v] of activeF) drawn = drawn.filter(r => !isNum(r[c.key]) || (c.higher ? r[c.key] >= v : r[c.key] <= v));
     const fHidden = beforeN - drawn.length;
-    const finput = c => `<label class="rowf">${esc(c.label)} ${c.higher ? "≥" : "≤"} <input type="number" data-rowf="${esc(name)}" data-key="${esc(c.key)}" ${c.tint ? 'min="0" max="1" step="0.05"' : 'step="any"'} value="${rfilt.has(c.key) ? esc(rfilt.get(c.key)) : ""}" placeholder="–"></label>`;
-    const filterRows = withChooser && fcols.length ? `<details class="colpick rowfilter" data-k="rowfilter:${esc(name)}"><summary>Filter rows${activeF.length ? ` · ${activeF.length} filter${activeF.length === 1 ? "" : "s"} · ${fHidden} row${fHidden === 1 ? "" : "s"} hidden` : ""}</summary>
-      <div class="pick"><span class="lbl">Keep rows where</span>${fcols.map(finput).join("")}${activeF.length ? `<button type="button" class="mini" data-rowfclear="${esc(name)}">clear</button>` : ""}</div>
-      <p class="muted">Rows with no value in a filtered column stay; ranks and bold still count every engine.</p></details>` : "";
+    const finput = c => `<label class="rowf" title="${esc(c.higher ? `keep engines whose ${c.label} is at least this` : `keep engines whose ${c.label} is at most this (hides anything higher)`)}">${esc(c.label)} <span class="dirw">${c.higher ? "at least" : "at most"}</span> <input type="number" data-rowf="${esc(name)}" data-key="${esc(c.key)}" ${c.tint ? 'min="0" max="1" step="0.05"' : 'step="any"'} value="${rfilt.has(c.key) ? esc(rfilt.get(c.key)) : ""}" placeholder="–"></label>`;
+    const filterRows = withChooser && fcols.length ? `<details class="colpick rowfilter" data-k="rowfilter:${esc(name)}"><summary>Filter rows${activeF.length ? ` · ${activeF.length} filter${activeF.length === 1 ? "" : "s"} · ${fHidden} engine row${fHidden === 1 ? "" : "s"} hidden` : ""}</summary>
+      <div class="pick"><span class="lbl">Keep engines with</span>${fcols.map(finput).join("")}${activeF.length ? `<button type="button" class="mini" data-rowfclear="${esc(name)}">clear</button>` : ""}</div>
+      <p class="muted">Scores filter as "at least"; cost and time as "at most" (hide anything more expensive or slower). Engines with no value in a filtered column stay; ranks and bold still count every engine.</p></details>` : "";
     const head = cols.map(c => `<th data-key="${c.key}" class="${c.fmt ? "sortable" : ""} ${sc?.key === c.key ? "sorted" : ""} ${c.cls || ""}" title="${esc(c.title || "")}">${esc(c.label)}${c.higher === true ? " ↑" : c.higher === false ? " ↓" : ""}${sc?.key === c.key ? (dir === "asc" ? " ▲" : " ▼") : ""}</th>`).join("");
     const body = drawn.map(r => `<tr data-e="${esc(r.engine)}">` + cols.map(c => {
       if (c.key === "rank") return `<td data-v="${ranks[r.engine]}" class="muted">${ranks[r.engine]}</td>`;
