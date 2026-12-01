@@ -57,6 +57,22 @@ const Analysis = (() => {
   // chart instead of leaving for the page view, and an engine the current pairing does not contain
   // is shown as out of the selection rather than being silently unclickable.
   const inPairing = e => !!visible()?.shown.some(r => r.e === e);
+
+  // Document types. Only PureDocBench publishes per-domain scores, so a type is comparable only
+  // where one of its ten domains covers the same kind of page. The six that nothing covers are
+  // shown as out of the selection rather than hidden: that they have no counterpart anywhere is
+  // the point.
+  const docTypes = () => D?.docTypes || [];
+  const typeDomain = t => (docTypes().find(x => x.t === t) || {}).domain || null;
+  const scopeOf = () => new Set(visible()?.scope || []);
+  function pickType(t) {
+    const dom = typeDomain(t);
+    if (!dom) return;
+    const want = `PureDocBench \u00b7 ${dom}`;
+    const here = D.pairings.filter(p => p.board === want);
+    const p = here.find(x => x.leg === visible()?.leg) || here[0];
+    if (p) update({pair: p.id, focus: null});
+  }
   const focused = () => st.focus;
   function focus(e) { update({focus: st.focus === e ? null : e}); }
   function update(patch) {
@@ -211,6 +227,7 @@ const Analysis = (() => {
   }
 
   return {init, render, toHash, fromHash, update, inPairing, focus, focused,
+    docTypes, typeDomain, scopeOf, pickType,
     get pairings() { return D?.pairings || []; }};
 })();
 

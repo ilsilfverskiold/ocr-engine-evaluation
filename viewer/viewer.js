@@ -356,6 +356,20 @@ function renderSidebar() {
   el("engine-list").querySelectorAll(".eng[data-e]").forEach(n => n.onclick = () =>
     analysis ? (Analysis.inPairing(n.dataset.e) && Analysis.focus(n.dataset.e))
       : go({engine: n.dataset.e, leg: results && Results.rf.leg !== "all" ? Results.rf.leg : state.leg}));
+  // In the Analysis view the engine list is followed by our document types, so the corpus itself
+  // can be compared: a type one of the boards covers is pickable, one that none covers is shown
+  // out of the selection.
+  if (analysis && Analysis.docTypes().length) {
+    const scope = Analysis.scopeOf();
+    const covered = Analysis.docTypes().filter(x => x.domain).length;
+    let dt = `<div class="group-title">Document types · ${covered} of ${Analysis.docTypes().length} have a counterpart</div>`;
+    for (const x of Analysis.docTypes())
+      dt += `<div class="eng dt ${x.domain ? "" : "out"} ${scope.has(x.t) ? "active" : ""}" data-t="${esc(x.t)}"`
+        + ` title="${x.domain ? `compared with their ${esc(x.domain)} domain` : "no board we found covers this kind of page"}">`
+        + `<span>${esc(x.t)}</span><span class="muted" style="font-size:11px">${x.pages}p${x.domain ? "" : " \u2014"}</span></div>`;
+    el("engine-list").insertAdjacentHTML("beforeend", dt);
+    el("engine-list").querySelectorAll(".eng.dt[data-t]").forEach(n => n.onclick = () => Analysis.pickType(n.dataset.t));
+  }
   el("engine-list").querySelector(".eng.results:not(.analysis)").onclick = () => go({view: "results"});
   el("engine-list").querySelector(".eng.analysis").onclick = () => go({view: "analysis"});
 }
