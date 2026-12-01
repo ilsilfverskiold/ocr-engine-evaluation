@@ -101,7 +101,12 @@ async function eachLine(url, fn) {
   if (rest.trim()) fn(rest);
 }
 
-const progress = text => { el("content").innerHTML = `<div class="empty">${esc(text)}</div>`; };
+// The Analysis view needs none of the run's result rows and paints before they arrive; its
+// progress is not this loader's, so do not write over it.
+const progress = text => {
+  if (state.view === "analysis") return;
+  el("content").innerHTML = `<div class="empty">${esc(text)}</div>`;
+};
 
 // Scalars only: the Results view aggregates scores, metrics, cost and time; it never reads detail or replies
 // (key-value's Outside tables value is worked out from a row's field verdicts once, while loading).

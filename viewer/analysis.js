@@ -80,35 +80,42 @@ const Analysis = (() => {
     if (!n) return '<div class="empty">No engines at this strictness.</div>';
     const W = 980, rowH = 30, T = 54, B = 30, LP = 250, RP = 250;
     const H = T + n * rowH + B, xL = LP, xR = W - RP;
-    // Ranks come from the file and are 1..n over the full pairing; re-rank when gaps are hidden so
-    // the axis has no holes in it.
-    const re = (key, lower) => {
+    // Two engines on the same score must not be drawn on the same line. Ranking gives ties the
+    // same rank, so rank cannot double as a row position: each engine gets its own slot in the
+    // sorted order, and the rank it shows is the competition rank (1, 2, 2, 4), which ties share.
+    // The coefficient in the header is unaffected; it is computed from average ranks, as it should
+    // be, before the file is written.
+    const ladder = (key, lower) => {
       const v = rows.map(r => [r.e, key(r)]).sort((a, b) => (lower ? a[1] - b[1] : b[1] - a[1]));
-      const m = {}; let i = 0;
+      const slot = {}, rank = {};
+      v.forEach(([e], i) => { slot[e] = i; });
+      let i = 0;
       while (i < v.length) {
         let j = i;
         while (j + 1 < v.length && v[j + 1][1] === v[i][1]) j++;
-        for (let k = i; k <= j; k++) m[v[k][0]] = (i + j) / 2 + 1;
+        for (let k = i; k <= j; k++) rank[v[k][0]] = i + 1;
         i = j + 1;
       }
-      return m;
+      return {slot, rank};
     };
-    const ro = re(r => r.os, false), rb = re(r => r.bs, p.lowerBetter);
-    const y = r => T + (r - 1) * rowH + rowH / 2;
+    const L = ladder(r => r.os, false), R = ladder(r => r.bs, p.lowerBetter);
+    const ro = L.rank, rb = R.rank;                       // shown, ties shared
+    const y = slot => T + slot * rowH + rowH / 2;         // position, always distinct
     const col = s => (Math.abs(s) <= 1 ? "var(--na)" : s > 0 ? "var(--c6)" : "var(--c4)");
+    shiftOf = e => rb[e] - ro[e];
 
     const order = rows.slice().sort((a, b) =>
-      st.sort === "board" ? rb[a.e] - rb[b.e]
-        : st.sort === "shift" ? (rb[a.e] - ro[a.e]) - (rb[b.e] - ro[b.e])
-          : ro[a.e] - ro[b.e]);
+      st.sort === "board" ? R.slot[a.e] - R.slot[b.e]
+        : st.sort === "shift" ? shiftOf(a.e) - shiftOf(b.e)
+          : L.slot[a.e] - L.slot[b.e]);
 
     let s = `<svg viewBox="0 0 ${W} ${H}" class="slope" role="img" aria-label="Rank shift from our ${esc(p.leg)} leg to ${esc(p.board)} ${esc(p.task)}">`;
     s += `<text x="${xL}" y="30" class="ax" text-anchor="end">our rank — ${esc(p.leg)}</text>`;
-    s += `<text x="${xR}" y="30" class="ax">${esc(p.board)} — ${esc(p.task)}</text>`;
+    s += `<text x="${W - 4}" y="30" class="ax" text-anchor="end">${esc(p.board)} — ${esc(p.task)}</text>`;
     s += `<line x1="${xL}" y1="${T - 14}" x2="${xL}" y2="${H - B + 6}" class="axl"/>`;
     s += `<line x1="${xR}" y1="${T - 14}" x2="${xR}" y2="${H - B + 6}" class="axl"/>`;
     for (const r of order) {
-      const y1 = y(ro[r.e]), y2 = y(rb[r.e]), sh = rb[r.e] - ro[r.e], c = col(sh);
+      const y1 = y(L.slot[r.e]), y2 = y(R.slot[r.e]), sh = shiftOf(r.e), c = col(sh);
       const gap = r.match === "version_gap";
       const dim = st.focus && st.focus !== r.e ? " dim" : "";
       const on = st.focus === r.e ? " on" : "";
@@ -124,13 +131,16 @@ const Analysis = (() => {
     return s;
   }
 
+  let shiftOf = e => 0;   // set by slope() so the table shows the ranks the chart drew
+
   function table(p) {
     const rows = p.shown.slice().sort((a, b) =>
-      st.sort === "board" ? a.brank - b.brank : st.sort === "shift" ? a.shift - b.shift : a.orank - b.orank);
+      st.sort === "board" ? a.brank - b.brank : st.sort === "shift" ? shiftOf(a.e) - shiftOf(b.e) : a.orank - b.orank);
     return `<table class="an"><thead><tr><th>engine</th><th>their row</th><th>version match</th>`
       + `<th class="n">our ${esc(p.leg)}</th><th class="n">their ${esc(p.task)}</th><th class="n">shift</th></tr></thead><tbody>`
       + rows.map(r => {
-        const c = Math.abs(r.shift) <= 1 ? "" : r.shift > 0 ? "up" : "down";
+        const sh = shiftOf(r.e);
+        const c = Math.abs(sh) <= 1 ? "" : sh > 0 ? "up" : "down";
         // Both sides are named the same way: our engine key with the version the run pinned,
         // their board row with the version they ranked.
         return `<tr data-e="${esc(r.e)}" class="${st.focus === r.e ? "on" : ""}">`
@@ -138,7 +148,7 @@ const Analysis = (() => {
           + `<td class="mut">${esc(r.their || "")}${r.gap ? `<span class="vn">${esc(r.gap)}</span>` : ""}</td>`
           + `<td><span class="chip ${r.match === "version_gap" ? "gap" : ""}">${esc(r.match.replace("_", " "))}</span></td>`
           + `<td class="n">${f3(r.os)}</td><td class="n">${fb(r.bs)}</td>`
-          + `<td class="n sh ${c}">${r.shift > 0 ? "+" : ""}${r.shift}</td></tr>`;
+          + `<td class="n sh ${c}">${sh > 0 ? "+" : ""}${sh}</td></tr>`;
       }).join("") + `</tbody></table>`;
   }
 
@@ -161,6 +171,7 @@ const Analysis = (() => {
       `<optgroup label="${esc(leg)}">` + xs.map(x =>
         `<option value="${esc(x.id)}" ${x.id === p.id ? "selected" : ""}>${esc(x.board)} · ${esc(x.task)} (n=${x.n}, rho ${sgn(x.rho)})</option>`).join("") + `</optgroup>`).join("");
     const nGap = p.engines.filter(e => e.match === "version_gap").length;
+    const chart = slope(p);        // also sets shiftOf, which the table reads
 
     c.innerHTML = `<div class="an-wrap">
       <div class="an-bar">
@@ -179,7 +190,7 @@ const Analysis = (() => {
           ${st.focus ? `<button type="button" class="mini" id="an-clear">showing ${esc(st.focus)} &times;</button>` : ""}
           <div class="mut">${esc(p.note)}${p.lowerBetter ? " · lower is better on their column, so their ranks are inverted before comparing" : ""}</div></div>
       </div>
-      <div class="an-scroll">${slope(p)}</div>
+      <div class="an-scroll">${chart}</div>
       <div class="an-key">
         <span><i style="background:var(--c6)"></i>we rank it higher</span>
         <span><i style="background:var(--c4)"></i>they rank it higher</span>
