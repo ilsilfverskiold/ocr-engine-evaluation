@@ -1,0 +1,176 @@
+// Analysis view: rank shifts, engine by engine, against the public OCR boards.
+//
+// Every number here is read from viewer/analysis.json, which is generated from the published run
+// and the boards' own published tables. Nothing is recomputed in the browser. Our side is the same
+// per-leg mean the Results view shows; their side is the board column named on each row.
+//
+// A pairing is one of our legs against one board column, over the engines that appear on both
+// sides. Each engine row carries how closely the two versions match:
+//   same model / same model family  — the version we run is the version they ranked
+//   version gap                     — the same product at another version, tier or size
+// Rows whose system identity is unresolved are not in the file at all.
+const Analysis = (() => {
+  let D = null;                       // {run, generated, pairings[]}
+  const st = {pair: null, sort: "our", gaps: true};
+
+  const el = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+  const f3 = v => (v == null ? "—" : Number(v).toFixed(3));
+  // Board columns are on their own scales: edit distances run 0–1, pass rates 0–100.
+  const fb = v => (v == null ? "—" : Math.abs(v) < 1.001 ? Number(v).toFixed(3) : Number(v).toFixed(1));
+  const sgn = v => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(2);
+
+  let loading = null;
+  async function init() {
+    if (D) return D;                  // one fetch per page load, whoever asks first
+    if (loading) return loading;
+    loading = fetchData();
+    return loading;
+  }
+  async function fetchData() {
+    const res = await fetch(new URL("analysis.json", document.baseURI) + "?t=" + Date.now());
+    if (!res.ok) throw new Error("analysis.json did not load (" + res.status + ")");
+    D = await res.json();
+    st.pair = D.pairings[0]?.id || null;
+    return D;
+  }
+
+  const visible = () => {
+    const p = D.pairings.find(x => x.id === st.pair) || D.pairings[0];
+    if (!p) return null;
+    const engines = st.gaps ? p.engines : p.engines.filter(e => e.match !== "version_gap");
+    return {...p, shown: engines};
+  };
+
+  function toHash() { return ["analysis", st.pair, st.sort, st.gaps ? "gaps" : "nogaps"].join("/"); }
+  function fromHash(parts) {
+    const [pair, sort, gaps] = parts;
+    if (pair && D?.pairings.some(p => p.id === pair)) st.pair = pair;
+    if (["our", "board", "shift"].includes(sort)) st.sort = sort;
+    if (gaps === "gaps" || gaps === "nogaps") st.gaps = gaps === "gaps";
+  }
+  function update(patch) { Object.assign(st, patch); location.hash = toHash(); render(); }
+
+  // ---------- slope chart ----------
+  // Left column = our rank on this leg, right column = the board's rank on its column, over the
+  // engines shown. Ranks are within this set, never the board's full table: engines we do not run
+  // are not on either side.
+  function slope(p) {
+    const rows = p.shown.slice();
+    const n = rows.length;
+    if (!n) return '<div class="empty">No engines at this strictness.</div>';
+    const W = 980, rowH = 30, T = 54, B = 30, LP = 250, RP = 250;
+    const H = T + n * rowH + B, xL = LP, xR = W - RP;
+    // Ranks come from the file and are 1..n over the full pairing; re-rank when gaps are hidden so
+    // the axis has no holes in it.
+    const re = (key, lower) => {
+      const v = rows.map(r => [r.e, key(r)]).sort((a, b) => (lower ? a[1] - b[1] : b[1] - a[1]));
+      const m = {}; let i = 0;
+      while (i < v.length) {
+        let j = i;
+        while (j + 1 < v.length && v[j + 1][1] === v[i][1]) j++;
+        for (let k = i; k <= j; k++) m[v[k][0]] = (i + j) / 2 + 1;
+        i = j + 1;
+      }
+      return m;
+    };
+    const ro = re(r => r.os, false), rb = re(r => r.bs, p.lowerBetter);
+    const y = r => T + (r - 1) * rowH + rowH / 2;
+    const col = s => (Math.abs(s) <= 1 ? "var(--na)" : s > 0 ? "var(--accent)" : "var(--bad)");
+
+    const order = rows.slice().sort((a, b) =>
+      st.sort === "board" ? rb[a.e] - rb[b.e]
+        : st.sort === "shift" ? (rb[a.e] - ro[a.e]) - (rb[b.e] - ro[b.e])
+          : ro[a.e] - ro[b.e]);
+
+    let s = `<svg viewBox="0 0 ${W} ${H}" class="slope" role="img" aria-label="Rank shift from our ${esc(p.leg)} leg to ${esc(p.board)} ${esc(p.task)}">`;
+    s += `<text x="${xL}" y="30" class="ax" text-anchor="end">our rank — ${esc(p.leg)}</text>`;
+    s += `<text x="${xR}" y="30" class="ax">${esc(p.board)} — ${esc(p.task)}</text>`;
+    s += `<line x1="${xL}" y1="${T - 14}" x2="${xL}" y2="${H - B + 6}" class="axl"/>`;
+    s += `<line x1="${xR}" y1="${T - 14}" x2="${xR}" y2="${H - B + 6}" class="axl"/>`;
+    for (const r of order) {
+      const y1 = y(ro[r.e]), y2 = y(rb[r.e]), sh = rb[r.e] - ro[r.e], c = col(sh);
+      const gap = r.match === "version_gap";
+      s += `<line x1="${xL}" y1="${y1}" x2="${xR}" y2="${y2}" stroke="${c}" stroke-width="3"`
+        + `${gap ? ' stroke-dasharray="7 5"' : ""} stroke-linecap="round" class="sl"><title>${esc(r.e)}`
+        + ` — ours ${f3(r.os)} (rank ${ro[r.e]}), theirs ${fb(r.bs)} (rank ${rb[r.e]})`
+        + `${r.gap ? " — " + esc(r.gap) : ""}</title></line>`;
+      s += `<circle cx="${xL}" cy="${y1}" r="5" fill="${c}" class="pt"/><circle cx="${xR}" cy="${y2}" r="5" fill="${c}" class="pt"/>`;
+      s += `<text x="${xL - 14}" y="${y1 + 4}" class="lab" text-anchor="end"><tspan class="rk">${ro[r.e]}.</tspan> ${esc(r.e)} <tspan class="num">${f3(r.os)}</tspan></text>`;
+      s += `<text x="${xR + 14}" y="${y2 + 4}" class="lab"><tspan class="rk">${rb[r.e]}.</tspan> ${esc(r.e)} <tspan class="num">${fb(r.bs)}</tspan></text>`;
+    }
+    s += `</svg>`;
+    return s;
+  }
+
+  function table(p) {
+    const rows = p.shown.slice().sort((a, b) =>
+      st.sort === "board" ? a.brank - b.brank : st.sort === "shift" ? a.shift - b.shift : a.orank - b.orank);
+    return `<table class="an"><thead><tr><th>engine</th><th>their row</th><th>version match</th>`
+      + `<th class="n">our ${esc(p.leg)}</th><th class="n">their ${esc(p.task)}</th><th class="n">shift</th></tr></thead><tbody>`
+      + rows.map(r => {
+        const c = Math.abs(r.shift) <= 1 ? "" : r.shift > 0 ? "up" : "down";
+        return `<tr><td>${esc(r.e)}</td><td class="mut">${esc(r.their || "")}${r.gap ? ` <span class="gapnote">${esc(r.gap)}</span>` : ""}</td>`
+          + `<td><span class="chip ${r.match === "version_gap" ? "gap" : ""}">${esc(r.match.replace("_", " "))}</span></td>`
+          + `<td class="n">${f3(r.os)}</td><td class="n">${fb(r.bs)}</td>`
+          + `<td class="n sh ${c}">${r.shift > 0 ? "+" : ""}${r.shift}</td></tr>`;
+      }).join("") + `</tbody></table>`;
+  }
+
+  function render() {
+    const p = visible();
+    const c = el("content");
+    if (!p) { c.innerHTML = '<div class="empty">No analysis data.</div>'; return; }
+    const byLeg = {};
+    for (const x of D.pairings) (byLeg[x.leg] ||= []).push(x);
+    const opts = Object.entries(byLeg).map(([leg, xs]) =>
+      `<optgroup label="${esc(leg)}">` + xs.map(x =>
+        `<option value="${esc(x.id)}" ${x.id === p.id ? "selected" : ""}>${esc(x.board)} · ${esc(x.task)} (n=${x.n}, rho ${sgn(x.rho)})</option>`).join("") + `</optgroup>`).join("");
+    const nGap = p.engines.filter(e => e.match === "version_gap").length;
+
+    c.innerHTML = `<div class="an-wrap">
+      <div class="an-bar">
+        <label>Pairing <select id="an-pair">${opts}</select></label>
+        <label>Order by <select id="an-sort">
+          <option value="our" ${st.sort === "our" ? "selected" : ""}>our rank</option>
+          <option value="board" ${st.sort === "board" ? "selected" : ""}>their rank</option>
+          <option value="shift" ${st.sort === "shift" ? "selected" : ""}>size of shift</option></select></label>
+        ${nGap ? `<label class="chk"><input type="checkbox" id="an-gaps" ${st.gaps ? "checked" : ""}> include ${nGap} version-gap row${nGap === 1 ? "" : "s"}</label>` : ""}
+      </div>
+      <div class="an-head">
+        <span class="rho ${p.rho >= 0.5 ? "hi" : p.rho < 0 ? "neg" : ""}">${sgn(p.rho)}</span>
+        <div class="an-meta"><b>${esc(p.leg)}</b> against <b>${esc(p.board)}</b> &ldquo;${esc(p.task)}&rdquo;
+          &middot; ${p.shown.length} of ${p.engines.length} engines shown
+          ${p.strength === "weak" ? '<span class="chip warn">weak pairing</span>' : ""}
+          <div class="mut">${esc(p.note)}${p.lowerBetter ? " · lower is better on their column, so their ranks are inverted before comparing" : ""}</div></div>
+      </div>
+      <div class="an-scroll">${slope(p)}</div>
+      <div class="an-key">
+        <span><i style="background:var(--accent)"></i>we rank it higher</span>
+        <span><i style="background:var(--bad)"></i>they rank it higher</span>
+        <span><i style="background:var(--na)"></i>within one rank</span>
+        <span><i class="dash"></i>version-gap row</span>
+      </div>
+      <div class="an-scroll">${table(p)}</div>
+      <p class="an-src">${esc(p.source)}${p.date ? " · " + esc(p.date) : ""}${p.caveat ? " · " + esc(p.caveat) : ""}</p>
+      <p class="an-src">Our side: run ${esc(D.run)}, the same per-leg means the Results view shows. Ranks are within the engines on both sides, not the board's full table.</p>
+    </div>`;
+
+    el("an-pair").onchange = e => update({pair: e.target.value});
+    el("an-sort").onchange = e => update({sort: e.target.value});
+    const g = el("an-gaps");
+    if (g) g.onchange = e => update({gaps: e.target.checked});
+  }
+
+  return {init, render, toHash, fromHash, update, get pairings() { return D?.pairings || []; }};
+})();
+
+// This view reads only analysis.json, so it paints straight away instead of waiting for the run's
+// 24 MB of result rows. The main boot re-renders the sidebar once the rest has loaded.
+Analysis.init().then(() => {
+  if (decodeURIComponent(location.hash.slice(1)).split("/")[0] !== "analysis") return;
+  state.view = "analysis";
+  Analysis.fromHash(decodeURIComponent(location.hash.slice(1)).split("/").slice(1));
+  Analysis.render();
+  try { renderSidebar(); } catch { /* the engine list needs the run; the boot draws it when ready */ }
+}).catch(err => console.warn("analysis unavailable:", err.message));

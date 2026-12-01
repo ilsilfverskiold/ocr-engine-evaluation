@@ -212,6 +212,8 @@ async function load() {
   if (cap?.documents) for (const [p, v] of Object.entries(cap.documents))
     D.capture[p.split("/").pop().replace(/\.[a-z]+$/i, "")] = v.capture;
   Results.init();
+  // The Analysis view reads its own generated file; a failure there must not take the viewer down.
+  await Analysis.init().catch(err => console.warn("analysis unavailable:", err.message));
 }
 
 // Each engine's default_limits as written in engines.py: a JSON-style dict, or the name of a shared one.
@@ -331,6 +333,7 @@ function scoreColor(s) {
 function renderSidebar() {
   const results = state.view === "results";
   let html = `<div class="eng results ${results ? "active" : ""}"><span>Results</span><span class="muted" style="font-size:11px">tables · charts</span></div>`;
+  html += `<div class="eng results analysis ${state.view === "analysis" ? "active" : ""}"><span>Analysis</span><span class="muted" style="font-size:11px">rank shifts vs public boards</span></div>`;
   html += `<div class="group-title">Published run ${esc(D.baseline)}</div>`;
   for (const e of engines) {
     // In the Results view each dot is the engine's mean for that leg under the current filter; on a page it is that page's score.
@@ -345,7 +348,8 @@ function renderSidebar() {
   el("engine-list").innerHTML = html;
   el("engine-list").querySelectorAll(".eng[data-e]").forEach(n => n.onclick = () =>
     go({engine: n.dataset.e, leg: results && Results.rf.leg !== "all" ? Results.rf.leg : state.leg}));
-  el("engine-list").querySelector(".eng.results").onclick = () => go({view: "results"});
+  el("engine-list").querySelector(".eng.results:not(.analysis)").onclick = () => go({view: "results"});
+  el("engine-list").querySelector(".eng.analysis").onclick = () => go({view: "analysis"});
 }
 // The documents the engine actually has rows for.
 const availableDocs = engine => docs.filter(d => D.docs[d].engines[engine]);
@@ -910,18 +914,21 @@ function go(patch) {
   if (avail.length && !avail.includes(state.doc)) state.doc = avail[0];
   if (state.vs === state.engine || !engines.includes(state.vs)) state.vs = null;
   location.hash = state.view === "results" ? Results.toHash()
-    : [state.engine, state.doc, state.leg, state.howOpen ? "how" : "view", ...(state.vs ? ["vs=" + state.vs] : [])].join("/");
+    : state.view === "analysis" ? Analysis.toHash()
+      : [state.engine, state.doc, state.leg, state.howOpen ? "how" : "view", ...(state.vs ? ["vs=" + state.vs] : [])].join("/");
   return render();
 }
 function render() {
   renderSidebar();
   if (state.view === "results") { Results.render(); return Promise.resolve(); }
+  if (state.view === "analysis") { Analysis.render(); return Promise.resolve(); }
   renderTabs();
   return Promise.all([renderHead(), renderContent()]);
 }
 function fromHash() {
   const parts = decodeURIComponent(location.hash.slice(1)).split("/");
   if (parts[0] === "results") { state.view = "results"; Results.fromHash(parts.slice(1)); return; }
+  if (parts[0] === "analysis") { state.view = "analysis"; Analysis.fromHash(parts.slice(1)); return; }
   const [e, d, l, how, vs] = parts;
   state.howOpen = how === "how";
   state.vs = vs?.startsWith("vs=") && engines.includes(vs.slice(3)) && vs.slice(3) !== e ? vs.slice(3) : null;
