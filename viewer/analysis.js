@@ -11,7 +11,7 @@
 // Rows whose system identity is unresolved are not in the file at all.
 const Analysis = (() => {
   let D = null;                       // {run, generated, pairings[]}
-  const st = {pair: null, sort: "our", gaps: true};
+  const st = {pair: null, sort: "our", gaps: true, focus: null};
 
   const el = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
@@ -42,13 +42,23 @@ const Analysis = (() => {
     return {...p, shown: engines};
   };
 
-  function toHash() { return ["analysis", st.pair, st.sort, st.gaps ? "gaps" : "nogaps"].join("/"); }
+  function toHash() {
+    return ["analysis", st.pair, st.sort, st.gaps ? "gaps" : "nogaps", ...(st.focus ? [st.focus] : [])].join("/");
+  }
   function fromHash(parts) {
-    const [pair, sort, gaps] = parts;
+    const [pair, sort, gaps, focus] = parts;
     if (pair && D?.pairings.some(p => p.id === pair)) st.pair = pair;
     if (["our", "board", "shift"].includes(sort)) st.sort = sort;
     if (gaps === "gaps" || gaps === "nogaps") st.gaps = gaps === "gaps";
+    st.focus = focus || null;
   }
+
+  // The sidebar stays the engine list in every view. In this one, picking an engine marks it in the
+  // chart instead of leaving for the page view, and an engine the current pairing does not contain
+  // is shown as out of the selection rather than being silently unclickable.
+  const inPairing = e => !!visible()?.shown.some(r => r.e === e);
+  const focused = () => st.focus;
+  function focus(e) { update({focus: st.focus === e ? null : e}); }
   function update(patch) { Object.assign(st, patch); location.hash = toHash(); render(); }
 
   // ---------- slope chart ----------
@@ -76,7 +86,7 @@ const Analysis = (() => {
     };
     const ro = re(r => r.os, false), rb = re(r => r.bs, p.lowerBetter);
     const y = r => T + (r - 1) * rowH + rowH / 2;
-    const col = s => (Math.abs(s) <= 1 ? "var(--na)" : s > 0 ? "var(--accent)" : "var(--bad)");
+    const col = s => (Math.abs(s) <= 1 ? "var(--na)" : s > 0 ? "var(--c0)" : "var(--c7)");
 
     const order = rows.slice().sort((a, b) =>
       st.sort === "board" ? rb[a.e] - rb[b.e]
@@ -91,13 +101,15 @@ const Analysis = (() => {
     for (const r of order) {
       const y1 = y(ro[r.e]), y2 = y(rb[r.e]), sh = rb[r.e] - ro[r.e], c = col(sh);
       const gap = r.match === "version_gap";
-      s += `<line x1="${xL}" y1="${y1}" x2="${xR}" y2="${y2}" stroke="${c}" stroke-width="3"`
-        + `${gap ? ' stroke-dasharray="7 5"' : ""} stroke-linecap="round" class="sl"><title>${esc(r.e)}`
+      const dim = st.focus && st.focus !== r.e ? " dim" : "";
+      const on = st.focus === r.e ? " on" : "";
+      s += `<line class="sl${dim}${on}" x1="${xL}" y1="${y1}" x2="${xR}" y2="${y2}" stroke="${c}" stroke-width="${on ? 5 : 3}"`
+        + `${gap ? ' stroke-dasharray="7 5"' : ""} stroke-linecap="round"><title>${esc(r.e)}`
         + ` — ours ${f3(r.os)} (rank ${ro[r.e]}), theirs ${fb(r.bs)} (rank ${rb[r.e]})`
         + `${r.gap ? " — " + esc(r.gap) : ""}</title></line>`;
-      s += `<circle cx="${xL}" cy="${y1}" r="5" fill="${c}" class="pt"/><circle cx="${xR}" cy="${y2}" r="5" fill="${c}" class="pt"/>`;
-      s += `<text x="${xL - 14}" y="${y1 + 4}" class="lab" text-anchor="end"><tspan class="rk">${ro[r.e]}.</tspan> ${esc(r.e)} <tspan class="num">${f3(r.os)}</tspan></text>`;
-      s += `<text x="${xR + 14}" y="${y2 + 4}" class="lab"><tspan class="rk">${rb[r.e]}.</tspan> ${esc(r.e)} <tspan class="num">${fb(r.bs)}</tspan></text>`;
+      s += `<circle cx="${xL}" cy="${y1}" r="5" fill="${c}" class="pt${dim}"/><circle cx="${xR}" cy="${y2}" r="5" fill="${c}" class="pt${dim}"/>`;
+      s += `<text x="${xL - 14}" y="${y1 + 4}" class="lab${dim}${on}" text-anchor="end"><tspan class="rk">${ro[r.e]}.</tspan> ${esc(r.e)} <tspan class="num">${f3(r.os)}</tspan></text>`;
+      s += `<text x="${xR + 14}" y="${y2 + 4}" class="lab${dim}${on}"><tspan class="rk">${rb[r.e]}.</tspan> ${esc(r.e)} <tspan class="num">${fb(r.bs)}</tspan></text>`;
     }
     s += `</svg>`;
     return s;
@@ -110,7 +122,7 @@ const Analysis = (() => {
       + `<th class="n">our ${esc(p.leg)}</th><th class="n">their ${esc(p.task)}</th><th class="n">shift</th></tr></thead><tbody>`
       + rows.map(r => {
         const c = Math.abs(r.shift) <= 1 ? "" : r.shift > 0 ? "up" : "down";
-        return `<tr><td>${esc(r.e)}</td><td class="mut">${esc(r.their || "")}${r.gap ? ` <span class="gapnote">${esc(r.gap)}</span>` : ""}</td>`
+        return `<tr class="${st.focus === r.e ? "on" : ""}"><td>${esc(r.e)}</td><td class="mut">${esc(r.their || "")}${r.gap ? ` <span class="gapnote">${esc(r.gap)}</span>` : ""}</td>`
           + `<td><span class="chip ${r.match === "version_gap" ? "gap" : ""}">${esc(r.match.replace("_", " "))}</span></td>`
           + `<td class="n">${f3(r.os)}</td><td class="n">${fb(r.bs)}</td>`
           + `<td class="n sh ${c}">${r.shift > 0 ? "+" : ""}${r.shift}</td></tr>`;
@@ -130,24 +142,25 @@ const Analysis = (() => {
 
     c.innerHTML = `<div class="an-wrap">
       <div class="an-bar">
-        <label>Pairing <select id="an-pair">${opts}</select></label>
-        <label>Order by <select id="an-sort">
+        <label class="fld">Pairing <select id="an-pair">${opts}</select></label>
+        <label class="fld">Order by <select id="an-sort">
           <option value="our" ${st.sort === "our" ? "selected" : ""}>our rank</option>
           <option value="board" ${st.sort === "board" ? "selected" : ""}>their rank</option>
           <option value="shift" ${st.sort === "shift" ? "selected" : ""}>size of shift</option></select></label>
         ${nGap ? `<label class="chk"><input type="checkbox" id="an-gaps" ${st.gaps ? "checked" : ""}> include ${nGap} version-gap row${nGap === 1 ? "" : "s"}</label>` : ""}
       </div>
       <div class="an-head">
-        <span class="rho ${p.rho >= 0.5 ? "hi" : p.rho < 0 ? "neg" : ""}">${sgn(p.rho)}</span>
+        <span class="rho ${p.rho < 0 ? "neg" : ""}">${sgn(p.rho)}</span>
         <div class="an-meta"><b>${esc(p.leg)}</b> against <b>${esc(p.board)}</b> &ldquo;${esc(p.task)}&rdquo;
           &middot; ${p.shown.length} of ${p.engines.length} engines shown
           ${p.strength === "weak" ? '<span class="chip warn">weak pairing</span>' : ""}
+          ${st.focus ? `<button type="button" class="mini" id="an-clear">showing ${esc(st.focus)} &times;</button>` : ""}
           <div class="mut">${esc(p.note)}${p.lowerBetter ? " · lower is better on their column, so their ranks are inverted before comparing" : ""}</div></div>
       </div>
       <div class="an-scroll">${slope(p)}</div>
       <div class="an-key">
-        <span><i style="background:var(--accent)"></i>we rank it higher</span>
-        <span><i style="background:var(--bad)"></i>they rank it higher</span>
+        <span><i style="background:var(--c0)"></i>we rank it higher</span>
+        <span><i style="background:var(--c7)"></i>they rank it higher</span>
         <span><i style="background:var(--na)"></i>within one rank</span>
         <span><i class="dash"></i>version-gap row</span>
       </div>
@@ -160,9 +173,12 @@ const Analysis = (() => {
     el("an-sort").onchange = e => update({sort: e.target.value});
     const g = el("an-gaps");
     if (g) g.onchange = e => update({gaps: e.target.checked});
+    const clr = el("an-clear");
+    if (clr) clr.onclick = () => update({focus: null});
   }
 
-  return {init, render, toHash, fromHash, update, get pairings() { return D?.pairings || []; }};
+  return {init, render, toHash, fromHash, update, inPairing, focus, focused,
+    get pairings() { return D?.pairings || []; }};
 })();
 
 // This view reads only analysis.json, so it paints straight away instead of waiting for the run's

@@ -332,22 +332,25 @@ function scoreColor(s) {
 // ---------- sidebar / tabs ----------
 function renderSidebar() {
   const results = state.view === "results";
+  const analysis = state.view === "analysis";
   let html = `<div class="eng results ${results ? "active" : ""}"><span>Results</span><span class="muted" style="font-size:11px">tables · charts</span></div>`;
-  html += `<div class="eng results analysis ${state.view === "analysis" ? "active" : ""}"><span>Analysis</span><span class="muted" style="font-size:11px">rank shifts vs public boards</span></div>`;
+  html += `<div class="eng results analysis ${state.view === "analysis" ? "active" : ""}"><span>Analysis</span><span class="muted" style="font-size:11px">rank shifts</span></div>`;
   html += `<div class="group-title">Published run ${esc(D.baseline)}</div>`;
   for (const e of engines) {
     // In the Results view each dot is the engine's mean for that leg under the current filter; on a page it is that page's score.
-    const dots = results ? Results.dots(e).map(d => `<span class="dot ${d.score == null ? "none" : "s"} ${d.dim ? "dim" : ""}" ${d.score == null ? "" : `style="background:${scoreColor(d.score)}"`} data-v="${d.score ?? ""}" title="${LEG_TITLES[d.leg]}: ${d.score == null ? "no scored page in this selection" : `${Results.f4(d.score)} · ${d.n} page${d.n === 1 ? "" : "s"}`}${d.errors ? ` · ${d.errors} error${d.errors === 1 ? "" : "s"}` : ""}"></span>`).join("")
+    const dots = results || analysis ? Results.dots(e).map(d => `<span class="dot ${d.score == null ? "none" : "s"} ${d.dim ? "dim" : ""}" ${d.score == null ? "" : `style="background:${scoreColor(d.score)}"`} data-v="${d.score ?? ""}" title="${LEG_TITLES[d.leg]}: ${d.score == null ? "no scored page in this selection" : `${Results.f4(d.score)} · ${d.n} page${d.n === 1 ? "" : "s"}`}${d.errors ? ` · ${d.errors} error${d.errors === 1 ? "" : "s"}` : ""}"></span>`).join("")
       : D.legs.map(l => {
         const st = legStatus(e, state.doc, l), row = legRow(e, state.doc, l);
         const bg = st === "s" ? `style="background:${scoreColor(row.score)}"` : "";
         return `<span class="dot ${st}" ${bg} title="${LEG_TITLES[l]}: ${st === "s" ? fmt(row.score) : STATUS_TEXT[st]}"></span>`;
       }).join("");
-    html += `<div class="eng ${!results && e === state.engine ? "active" : ""} ${results && !Results.inType(e) ? "out" : ""}" data-e="${e}"><span>${esc(e)}</span><span class="dots">${dots}</span></div>`;
+    const out = results ? !Results.inType(e) : analysis ? !Analysis.inPairing(e) : false;
+    html += `<div class="eng ${analysis ? (Analysis.focused() === e ? "active" : "") : !results && e === state.engine ? "active" : ""} ${out ? "out" : ""}" data-e="${e}"><span>${esc(e)}</span><span class="dots">${dots}</span></div>`;
   }
   el("engine-list").innerHTML = html;
   el("engine-list").querySelectorAll(".eng[data-e]").forEach(n => n.onclick = () =>
-    go({engine: n.dataset.e, leg: results && Results.rf.leg !== "all" ? Results.rf.leg : state.leg}));
+    analysis ? (Analysis.inPairing(n.dataset.e) && Analysis.focus(n.dataset.e))
+      : go({engine: n.dataset.e, leg: results && Results.rf.leg !== "all" ? Results.rf.leg : state.leg}));
   el("engine-list").querySelector(".eng.results:not(.analysis)").onclick = () => go({view: "results"});
   el("engine-list").querySelector(".eng.analysis").onclick = () => go({view: "analysis"});
 }
