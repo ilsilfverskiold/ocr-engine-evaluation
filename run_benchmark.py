@@ -1357,7 +1357,8 @@ def settle_pending_run(source_ts: str, target: str, log: logging.Logger) -> None
     by_pass = {(r["engine_name"], r["document_path"], r.get("pass_name") or DEFAULT_PASS): r
                for r in inference}
     for rec in inference:
-        copied = {**rec, "timestamp": target}
+        copied = {**rec, "timestamp": target,
+                  "document_path": _repo_path(rec["document_path"])}
         copied.setdefault("source_timestamp", source_ts)
         if copied.get("source_document_path") == copied.get("document_path"):
             copied.pop("source_document_path", None)
@@ -1403,7 +1404,8 @@ def settle_pending_run(source_ts: str, target: str, log: logging.Logger) -> None
     for r in rows:
         if _is_pending(r) and (r["engine_name"], r["document_path"], r["leg"]) in pend_set:
             continue
-        copied = {**r, "timestamp": target}
+        copied = {**r, "timestamp": target,
+                  "document_path": _repo_path(r["document_path"])}
         copied.setdefault("source_timestamp", source_ts)
         if copied.get("source_document_path") == copied.get("document_path"):
             copied.pop("source_document_path", None)
