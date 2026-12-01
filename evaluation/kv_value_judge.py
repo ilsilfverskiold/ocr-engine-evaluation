@@ -23,6 +23,14 @@ from evaluation.structured_metrics import normalize_label
 MODEL = "gemini-2.5-flash"
 PRICES = {"input_per_million": .30, "output_per_million": 2.50,
           "source": "https://ai.google.dev/gemini-api/docs/pricing", "checked": "2026-10-06"}
+
+
+def current_model() -> str:
+    """The KV judge obeys --judge-model / OCR_JUDGE_MODEL like every other
+    judge; the default stays the model every stored ruling was made with.
+    The model is part of request identity, so a different model never reuses
+    another model's cached calls (PRICES still assume the default)."""
+    return os.environ.get("OCR_JUDGE_MODEL") or MODEL
 CONTROL_CONFIG = {"temperature": 0, "max_output_tokens": 4096, "thinking_budget": 1024}
 
 
@@ -163,7 +171,7 @@ def _ask(request):
                          http_options=types.HttpOptions(retry_options=types.HttpRetryOptions(attempts=1),
                                                         timeout=REQUEST_TIMEOUT_MS))
     try:
-        response = client.models.generate_content(model=MODEL, contents=request["prompt"],
+        response = client.models.generate_content(model=request.get("model") or MODEL, contents=request["prompt"],
             config=types.GenerateContentConfig(temperature=0, max_output_tokens=CONTROL_CONFIG["max_output_tokens"],
                 thinking_config=types.ThinkingConfig(thinking_budget=CONTROL_CONFIG["thinking_budget"]),
                 response_mime_type="application/json", response_schema=request["response_schema"]))
