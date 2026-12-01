@@ -270,21 +270,23 @@ const Results = (() => {
     for (const c of cols) if (c.fmt && c.higher != null) { const vs = rows.map(r => r[c.key]).filter(isNum); if (vs.length) best[c.key] = c.higher ? Math.max(...vs) : Math.min(...vs); }
     const h = hiddenOf(name, cols), allCols = cols;
     cols = cols.filter(c => c.key === "engine" || !h?.cols.has(c.key));
-    // Minimum-score row filter, aimed at one score column: the column it was
-    // set on (the sorted column if that is a score, else the table's first
-    // score column). Display-only like Show / hide: ranks and bold still
-    // count every engine, and rows with no value in the aimed column stay.
-    const scoreCols = allCols.filter(c => c.fmt && c.higher === true && c.tint);
-    const mm = minScore.get(name);
-    const aimCol = (mm && allCols.find(c => c.key === mm.key)) || scoreCols.find(c => c.key === sc?.key) || scoreCols[0];
-    const minVal = mm && mm.value !== "" && isNum(+mm.value) ? +mm.value : null;
+    // Row filters: a collapsible panel below Show / hide where ANY numeric
+    // column takes a threshold (>= for higher-is-better columns, <= for
+    // lower-is-better ones). Display-only like Show / hide: ranks and bold
+    // still count every engine, and rows with no value in a filtered column
+    // stay. The summary always states active filters and hidden rows, so
+    // nothing is filtered by an unseen rule while the panel is collapsed.
+    const fcols = allCols.filter(c => c.fmt && (c.higher === true || c.higher === false));
+    const rfilt = rowFilters.get(name) || new Map();
+    const activeF = [...rfilt].map(([k, v]) => [allCols.find(c => c.key === k), +v]).filter(([c, v]) => c && isNum(v));
     let drawn = ordered.filter(r => !h?.engines.has(r.engine));
-    const minHidden = minVal == null || !aimCol ? 0 : drawn.filter(r => isNum(r[aimCol.key]) && r[aimCol.key] < minVal).length;
-    if (minHidden) drawn = drawn.filter(r => !(isNum(r[aimCol.key]) && r[aimCol.key] < minVal));
-    const minrow = withChooser && aimCol ? `<div class="minrow">Minimum ${esc(aimCol.label)} ↑ <input type="number" data-min="${esc(name)}" data-key="${esc(aimCol.key)}" min="0" max="1" step="0.05" value="${mm ? esc(mm.value) : ""}" placeholder="–">`
-      + (minVal != null ? `<span class="muted">${minHidden} engine row${minHidden === 1 ? "" : "s"} with ${esc(aimCol.label)} below ${esc(mm.value)} hidden; rows without a value stay</span><button type="button" class="mini" data-minclear="${esc(name)}">clear</button>`
-                        : `<span class="muted">hides rows whose ${esc(aimCol.label)} is below the value${scoreCols.length > 1 ? " — sorting another score column aims it there" : ""}</span>`)
-      + `</div>` : "";
+    const beforeN = drawn.length;
+    for (const [c, v] of activeF) drawn = drawn.filter(r => !isNum(r[c.key]) || (c.higher ? r[c.key] >= v : r[c.key] <= v));
+    const fHidden = beforeN - drawn.length;
+    const finput = c => `<label class="rowf">${esc(c.label)} ${c.higher ? "≥" : "≤"} <input type="number" data-rowf="${esc(name)}" data-key="${esc(c.key)}" ${c.tint ? 'min="0" max="1" step="0.05"' : 'step="any"'} value="${rfilt.has(c.key) ? esc(rfilt.get(c.key)) : ""}" placeholder="–"></label>`;
+    const filterRows = withChooser && fcols.length ? `<details class="colpick rowfilter" data-k="rowfilter:${esc(name)}"><summary>Filter rows${activeF.length ? ` · ${activeF.length} filter${activeF.length === 1 ? "" : "s"} · ${fHidden} row${fHidden === 1 ? "" : "s"} hidden` : ""}</summary>
+      <div class="pick"><span class="lbl">Keep rows where</span>${fcols.map(finput).join("")}${activeF.length ? `<button type="button" class="mini" data-rowfclear="${esc(name)}">clear</button>` : ""}</div>
+      <p class="muted">Rows with no value in a filtered column stay; ranks and bold still count every engine.</p></details>` : "";
     const head = cols.map(c => `<th data-key="${c.key}" class="${c.fmt ? "sortable" : ""} ${sc?.key === c.key ? "sorted" : ""} ${c.cls || ""}" title="${esc(c.title || "")}">${esc(c.label)}${c.higher === true ? " ↑" : c.higher === false ? " ↓" : ""}${sc?.key === c.key ? (dir === "asc" ? " ▲" : " ▼") : ""}</th>`).join("");
     const body = drawn.map(r => `<tr data-e="${esc(r.engine)}">` + cols.map(c => {
       if (c.key === "rank") return `<td data-v="${ranks[r.engine]}" class="muted">${ranks[r.engine]}</td>`;
@@ -296,15 +298,15 @@ const Results = (() => {
       return `<td data-v="${v == null ? "" : v}" class="${c.tint ? tint(v) : ""} ${isBest ? "best" : ""} ${c.cls || ""}">${isBest ? `<b>${text}</b>` : text}${suffix}</td>`;
     }).join("") + "</tr>").join("");
     const top = groups ? `<tr class="grp">${groups.map(g => `<th colspan="${g.span}" class="${g.label ? "gs" : ""}">${esc(g.label)}</th>`).join("")}</tr>` : "";
-    return `${withChooser ? chooser(name, allCols, rows, pickCols, extra) : ""}${minrow}<div class="twrap"><table class="v r${groups ? " grouped" : ""}" data-table="${esc(name)}"><thead>${top}<tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+    return `${withChooser ? chooser(name, allCols, rows, pickCols, extra) : ""}${filterRows}<div class="twrap"><table class="v r${groups ? " grouped" : ""}" data-table="${esc(name)}"><thead>${top}<tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
   }
 
   // Show / hide per table, for screenshots. Hidden columns and engines are only not drawn: ranks and bold still count
   // every engine in the selection. Kept per table for the session.
   const hidden = new Map();
-  // Minimum-score filter per table: {key: aimed column, value: the typed minimum}. Kept per table for the session,
-  // like Show / hide; never set under ?sweep, so the audit still reads every row.
-  const minScore = new Map();
+  // Row filters per table: column key -> typed threshold (>= on higher-is-better columns, <= on lower-is-better).
+  // Kept per table for the session, like Show / hide; never set under ?sweep, so the audit still reads every row.
+  const rowFilters = new Map();
   // Columns a leg table starts with unticked; the reader ticks them back in under Show / hide. Not under ?sweep, so
   // the audit (checks/verify_results.py) still reads every column.
   const START_HIDDEN = ["nofail", "pages", "errors", "m:numeric_accuracy", "m:numeric_found_rate", "m:cell_precision", "m:cell_recall"];
@@ -1111,12 +1113,14 @@ const Results = (() => {
       render();
     });
     c.querySelectorAll("[data-unhide]").forEach(n => n.onclick = () => { hidden.set(n.dataset.unhide, {cols: new Set(), engines: new Set()}); render(); });
-    c.querySelectorAll("input[data-min]").forEach(n => n.onchange = () => {
+    c.querySelectorAll("input[data-rowf]").forEach(n => n.onchange = () => {
+      const m = rowFilters.get(n.dataset.rowf) || new Map();
       const v = n.value.trim();
-      if (v === "") minScore.delete(n.dataset.min); else minScore.set(n.dataset.min, {key: n.dataset.key, value: v});
+      if (v === "") m.delete(n.dataset.key); else m.set(n.dataset.key, v);
+      rowFilters.set(n.dataset.rowf, m);
       render();
     });
-    c.querySelectorAll("[data-minclear]").forEach(n => n.onclick = () => { minScore.delete(n.dataset.minclear); render(); });
+    c.querySelectorAll("[data-rowfclear]").forEach(n => n.onclick = () => { rowFilters.delete(n.dataset.rowfclear); render(); });
     c.querySelectorAll("[data-pick-set]").forEach(n => n.onclick = () => update({[n.dataset.pickSet]: n.dataset.v}));
     wireResize(c);
     c.querySelectorAll("[data-o]").forEach(n => n.onchange = () => update({[n.dataset.o]: n.type === "checkbox" ? (n.checked ? "1" : "0") : n.value}));
