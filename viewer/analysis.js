@@ -86,6 +86,19 @@ const Analysis = (() => {
     try { renderSidebar(); } catch { /* the engine list needs the run; the boot draws it when ready */ }
   }
 
+  // Sample size, stated on every pairing. Our corpus is 93 pages, 1-6 per document type; every
+  // board here is an order of magnitude larger, and a coefficient computed over our side moves
+  // easily. The ratio is shown rather than left to be worked out from two numbers.
+  function sample(p) {
+    const g = p.pages;
+    if (!g) return "";
+    if (!g.theirs) return `<span class="chip size" title="${esc(g.note || "")}">`
+      + `${g.ours} of our pages &middot; theirs not published</span>`;
+    const ratio = Math.round(g.theirs / g.ours);
+    return `<span class="chip size ${ratio >= 10 ? "wide" : ""}" title="${esc(g.note || "")}">`
+      + `${g.ours} of our pages vs ${g.theirs} of theirs${ratio >= 2 ? ` &middot; 1:${ratio}` : ""}</span>`;
+  }
+
   // ---------- slope chart ----------
   // Left column = our rank on this leg, right column = the board's rank on its column, over the
   // engines shown. Ranks are within this set, never the board's full table: engines we do not run
@@ -203,6 +216,7 @@ const Analysis = (() => {
         <span class="rho ${p.rho < 0 ? "neg" : ""}">${sgn(p.rho)}</span>
         <div class="an-meta"><b>${esc(p.leg)}</b> against <b>${esc(p.board)}</b> &ldquo;${esc(p.task)}&rdquo;
           &middot; ${p.shown.length} of ${p.engines.length} engines shown
+          ${sample(p)}
           ${p.strength === "weak" ? '<span class="chip warn">weak pairing</span>' : ""}
           ${st.focus ? `<button type="button" class="mini" id="an-clear">showing ${esc(st.focus)} &times;</button>` : ""}
           <div class="mut">${esc(p.note)}${p.lowerBetter ? " · lower is better on their column, so their ranks are inverted before comparing" : ""}</div></div>
@@ -216,6 +230,7 @@ const Analysis = (() => {
       </div>
       <div class="an-scroll">${table(p)}</div>
       <p class="an-src">${esc(p.source)}${p.date ? " · " + esc(p.date) : ""}${p.caveat ? " · " + esc(p.caveat) : ""}</p>
+      <p class="an-src"><strong>${esc(D.sampleNote || "")}</strong></p>
       <p class="an-src">Our side: run ${esc(D.run)}, the same per-leg means the Results view shows. Ranks are within the engines on both sides, not the board's full table.</p>
     </div>`;
 
