@@ -1,7 +1,7 @@
 # Scoring design
 
 How each leg is scored, as implemented in `evaluation/` and used for published run
-`20261020T120222Z`. [Results and commands](../README.md) ·
+`20261201T102824Z`. [Results and commands](../README.md) ·
 [Engine versions and pricing](engines-and-pricing.md).
 
 The published rescore retains the original Textract KV adapter. The row-label
@@ -18,8 +18,8 @@ combined score across legs.
 | Text | Did the engine read the words? | Unique reference-token coverage | `evaluation/text_leg.py` |
 | Markdown | Is the page structure right? | `(correct + 0.5 × partial) / elements` | `markdown-structure-v3-spans-reflow` |
 | Tables | Are table cells right? | Value credit / counted reference cells | `gold-table-values-v9-numeric-diagnostics` |
-| Key/value | Did it pull printed fields? | `(correct + blank_ok) / counted fields` | `shared-fields-v9-unreturned-blanks-not-counted` |
-| Schema | Can it fill a given schema? | `(correct + blank_ok) / (fields + extra fields)` | `shared-fields-v1` |
+| Key/value | Did it pull printed fields? | `(correct + blank_ok) / counted fields` | `shared-fields-v11-ambiguous-value-candidates-excluded` |
+| Schema | Can it fill a given schema? | `(correct + blank_ok) / (fields + extra fields)` | `shared-fields-v2-container-keys-excluded` |
 | Geometry | Are the boxes in the right place? | Located reference units / reference units | `geometry-v8` |
 
 **Which engines take part.** `engines.py` declares, per engine and leg, whether
@@ -30,16 +30,16 @@ with an identical prompt and response format share one (DeepSeek-OCR's Markdown,
 tables and geometry share one call). An N/A leg is not a zero. A low score never
 makes an engine ineligible.
 
-Engines with scored pages in the published run:
+Engines with scored pages in the published run (39 engines in all):
 
 | Leg | Engines |
 | --- | --- |
-| Text | 15: every engine in the run except PP-OCRv5 (MinerU pipeline on 17 pages) |
-| Markdown | 12 (MinerU pipeline on 17 pages): Sonnet, DeepSeek-OCR, Docling, Gemini, GLM-OCR, LlamaParse, Marker, MinerU, MinerU pipeline, Mistral OCR 4.1, PaddleOCR-VL, Qwen3-VL |
-| Tables | 12: Sonnet, DeepSeek-OCR, Docling, Gemini, GLM-OCR, LlamaParse, Marker, MinerU, Mistral OCR 4.1, PaddleOCR-VL, Qwen3-VL, Textract structured |
-| Key/value | 5: Textract structured, Sonnet, Gemini, Mistral OCR 4.1, Qwen3-VL |
-| Schema | 7: Sonnet, DeepSeek-OCR, Gemini, GLM-OCR, LlamaParse, Mistral OCR 4.1, Qwen3-VL |
-| Geometry | 15: Sonnet, DeepSeek-OCR, Docling, Gemini, LlamaParse, LlamaParse granular, Marker, MinerU, MinerU pipeline, PP-OCRv5, PaddleOCR-VL, Qwen3-VL, Tesseract, Textract text, Textract structured |
+| Text | 37: every engine except `paddleocr_ppocrv5` and `llamaparse_granular` (geometry-only interfaces); the two geometry-scoped engines score their 17 pages |
+| Markdown | 31: every engine whose conversion emits structure — the line/box engines (apple_vision, rapidocr, tesseract, both textract modes, google_form_parser) have none |
+| Tables | 33: the markdown set plus the table-parsing form APIs (google_form_parser, textract_structured) |
+| Key/value | 19: engines with a JSON prompt interface, plus the form APIs scored from their parsed form fields and table cells (google_form_parser, textract_structured, extend_parse_2_5, nanonets_ocr_3) |
+| Schema | 19: engines that accept a supplied field contract |
+| Geometry | 31: every engine that returns word, line or block boxes |
 
 **Retries.** A call whose reply is empty, a generation loop, or cannot be
 parsed into the leg's format (recorded as `reply_condition`) gets one retry on
@@ -397,7 +397,12 @@ the published evaluator is excluding unreturned blank reference fields in KV.
   as missing unless a labeled pair matches.
 - Value overlap (⑥) means whole-value equality or complete-token containment in
   either direction; numbers must match as whole numbers (`100` never matches
-  inside `1000`) and identifiers keep every digit group in order. Overlap only
+  inside `1000`) and identifiers keep every digit group in order. A numeric
+  reference value never overlaps a returned value holding several numbers
+  (`1` is not found in `1 8.00 8.00`: a mashed row or line does not establish
+  which number answers the field). An expected blank nominates only pairs
+  whose key names the field (its path, leaf or reviewed printed alias) — any
+  other blank value in the output is noise, not a candidate. Overlap only
   nominates candidates; it never earns credit.
 - The value check (`kv_schema_code.value_equal`) compares numbers as numbers
   (currency glyphs and thousands separators do not matter; a malformed amount
@@ -420,11 +425,14 @@ The judge (`evaluation/kv_value_groups.py`, `PROMPT`):
                        ▼
  code checks: chosen outputs were candidates · no output used twice ·
  parts add up exactly to the expected value (one selected output may contain it
- inside a longer value) · identifier parts in order
+ inside a longer value, unless the reference is a number and the longer value
+ holds other numbers) · identifier parts in order
    pass → accepted        fail → rejected (reason kept)
                        │
                        ▼
- stored in the document's rulings file; never asked again
+ stored in the document's rulings file; never asked again. The value check is
+ code, not judgment: a stored acceptance whose values no longer pass the
+ current check keeps its field settled but earns nothing.
 ```
 
 A synonym is kept only when the judge flags it, exactly one output was selected,
@@ -632,7 +640,7 @@ is evaluated with model verdicts: `correct items / checked items`. These
 estimates are separate from text coverage and CER/WER. New verdicts use
 `silver-document-v2-no-substring-2026-10-06`. The published report uses cached
 verdicts that may include substring-matching errors; report generation does not
-refresh them. Judged-text rows exist for 10 engines.
+refresh them. Judged-text rows exist for 32 engines.
 
 ---
 
