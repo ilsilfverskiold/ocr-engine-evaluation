@@ -17,7 +17,8 @@ import unicodedata
 
 from evaluation.kv_schema_code import as_number, is_blank_value, value_equal, is_identifier_key, contextual_value
 from evaluation.shared_fields import match_keys, reference_fields, reference_id, load_synonyms
-from evaluation.kv_value_judge import digest, MODEL, CONTROL_CONFIG, PRICES
+from evaluation.structured_metrics import normalize_label
+from evaluation.kv_value_judge import digest, current_model, CONTROL_CONFIG, PRICES
 
 VERSION = 'kv-context-groups-v2'
 BATCH_SIZE = 24
@@ -79,6 +80,9 @@ def value_tokens(value, key):
     return tokens(value)
 
 
+_NUMERIC = re.compile(r'[+-]?\d+(?:[.,]\d+)*')
+
+
 def relation(expected, value, key):
     if is_blank_value(expected) or is_blank_value(value):
         return 'complete' if is_blank_value(expected) and is_blank_value(value) else None
@@ -89,6 +93,15 @@ def relation(expected, value, key):
     if not is_identifier_key([key]) and as_number(expected) is not None and as_number(value) is not None:
         return None
     want, have = value_tokens(expected, key), value_tokens(value, key)
+    if (not is_identifier_key([key]) and as_number(expected) is not None
+            and sum(1 for t in have if _NUMERIC.fullmatch(t)) > 1):
+        # A numeric scalar inside a value holding several numbers ("1" in
+        # "1 8.00 8.00") is a mashed row or line: which number answers the
+        # field cannot be established by containment, and judge acceptances
+        # of such values were the dominant wrong-credit class (781 of 18,212
+        # judge credits, run 20261130). One number with words around it
+        # ("USD 123.45") stays attributable.
+        return None
     if contains(want, have):
         return 'output_fragment'
     if contains(have, want):
@@ -133,9 +146,29 @@ def prepare(gt, pairs, pair_context=None, native_matches=None):
     # output structure, not key/value answers, so that mapping was value-based.
     reviews = [r for r in reviews
                if not r['indices'] or all(pair_eligible(i, pairs, containers, pair_context) for i in r['indices'])]
+    # The value check is code, not judgment: an accepted ruling whose values
+    # no longer pass the current check keeps its field settled (the judge's
+    # key mapping stands) but earns nothing.
+    for r in reviews:
+        if r['indices']:
+            expected = record['fields'].get(r['reference_key'], {}).get('expected')
+            values = [contextual_value(expected, pairs[i][1], pair_context[i] if pair_context else None)
+                      for i in r['indices']]
+            if not complete_coverage(expected, values, r['reference_key']):
+                r['indices'] = []
+                r['revalidation'] = 'accepted values no longer pass the value check'
     completed = {r['reference_key'] for r in reviews}
     approved = [r for r in reviews if r['indices']]
     used = used | {i for r in approved for i in r['indices']}
+    # Labels that name each field: its path, its leaf segment, and its
+    # reviewed printed aliases.
+    gold = gt.metadata.get('structured_gold_reference') or {}
+    field_labels = {}
+    for f in reference_fields(gt):
+        labels = {normalize_label(str(f.path)), normalize_label(str(f.path).split(' — ')[-1])}
+        labels.update(normalize_label(a) for a in
+                      (gold.get('kv_aliases') or {}).get(f.path, {}).get('printed_labels', []))
+        field_labels[f.path] = labels - {''}
     items = []
     for ref in refs:
         if ref['key'] not in eligible or ref['key'] in (native_matches or {}):
@@ -162,6 +195,13 @@ def prepare(gt, pairs, pair_context=None, native_matches=None):
                 continue
             if i in used and i + 1 != repair_id:
                 continue
+            if is_blank_value(ref['value']) and normalize_label(str(key)) not in field_labels.get(ref['key'], set()):
+                # An expected blank is attributable only to a pair whose key
+                # names the field (the prompt already requires "key and owner
+                # match"); any other blank value on the page is noise, and a
+                # looped/truncated output turns it into hundreds of
+                # indistinguishable candidates.
+                continue
             kind = relation(ref['value'], contextual_value(ref['value'], value,
                             pair_context[i] if pair_context else None), ref['key'])
             if kind:
@@ -187,7 +227,7 @@ def prepare(gt, pairs, pair_context=None, native_matches=None):
                 'already_assigned_output_ids': sorted(i + 1 for i in used), 'review_items': batch}
         prompt = PROMPT + json.dumps(data, ensure_ascii=False)
         request = {'version': VERSION, 'reference_id': reference_id(gt), 'context_id': context_id,
-                   'model': MODEL, 'config': dict(CONTROL_CONFIG), 'prompt': prompt,
+                   'model': current_model(), 'config': dict(CONTROL_CONFIG), 'prompt': prompt,
                    'response_schema': schema, **data}
         request['id'] = digest(request)
         request['planning_reserve_usd'] = ((len((prompt + json.dumps(schema)).encode()) + 2048)
@@ -210,7 +250,7 @@ def validate(request, reply):
             raise ValueError('Invalid value-group verdict')
         ids = row['output_ids']
         allowed = {p['output_id'] for p in item['candidates']}
-        if is_identifier_key([item['reference_key']]):
+        if is_identifier_key([item['reference_key']]) and not is_blank_value(item['expected']):
             # Older requests incorrectly treated split identifiers as amounts.
             # Recompute this deterministic guard; the saved model must still
             # explicitly approve the exact component IDs and their identity.

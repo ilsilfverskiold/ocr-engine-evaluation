@@ -115,6 +115,32 @@ class RulingsTest(unittest.TestCase):
         self.assertNotIn("Account", maps)  # the label alone no longer decides
         self.assertEqual(maps[rulings.pair_identity("Account", "09/18/2015")], "Date of issue")
 
+    def test_numeric_reference_inside_a_multi_number_value_is_ambiguous(self):
+        # "2,00" sits inside a mashed row dump: which number answers Qty is
+        # not established by containment, so it is no candidate and a single
+        # selection of it never passes the coverage check.
+        self.assertIsNone(groups.relation("2,00", "2,00 444,60 889,20", "Item 1 — Qty"))
+        self.assertFalse(groups.complete_coverage("2,00", ["2,00 444,60 889,20"], "Item 1 — Qty"))
+        # One number with words around it stays attributable.
+        self.assertEqual(groups.relation("444,60", "USD 444,60", "Item 1 — Net price"),
+                         "reference_inside_output")
+
+    def test_accepted_ruling_failing_the_current_value_check_is_demoted(self):
+        # A stored acceptance of a mashed multi-number value: the field stays
+        # settled (no re-ask), but the credit falls with the tightened check.
+        output = [("Row dump", "2,00 444,60 889,20"), ("Client Name", "Castro PLC")]
+        record = rulings._read(self.gt)
+        context_id = groups._context_id(self.gt, output)
+        record["fields"]["Item 1 — Qty"] = {
+            "expected": "2,00", "synonyms": [], "output_rulings": [{
+                "engine": "engine_a", "output": context_id, "verdict": "accepted",
+                "looked_at": [{"output_id": 1, "key": "Row dump", "value": "2,00 444,60 889,20"}],
+                "reason": "legacy containment acceptance", "request_id": "r0"}]}
+        rulings._save(self.gt, record)
+        res = groups.resolve(self.gt, output, use_judge=False)
+        self.assertNotIn("Item 1 — Qty", res.pending)
+        self.assertEqual(verdicts(self.gt, output, res)["Item 1 — Qty"].verdict, "missing")
+
 
 class ContainerKeysTest(unittest.TestCase):
     """A key that tags swathes of one output is structure, not a printed label."""
@@ -211,6 +237,41 @@ class ContainerKeysTest(unittest.TestCase):
         self.assertTrue(res.errors or not res.pending or
                         verdicts(self.gt, dump, res)["Seller — IBAN"].verdict != "correct")
         self.assertNotEqual(verdicts(self.gt, dump, res)["Seller — IBAN"].verdict, "correct")
+
+
+class BlankCandidateTest(unittest.TestCase):
+    """An expected blank is attributable only to a pair whose key names the
+    field; any other blank value in the output is noise, not a candidate."""
+
+    TAX = ROOT / "documents/medium/tax_form/tax_003.png"
+
+    def setUp(self):
+        self.gt = GroundTruthLoader().load(self.TAX)
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = patch.object(rulings, "CACHE_ROOT", Path(self.tmp.name))
+        self.root.start()
+        os.environ.pop("GOOGLE_API_KEY", None)
+
+    def tearDown(self):
+        self.root.stop()
+        self.tmp.cleanup()
+
+    def test_anonymous_blank_values_are_not_candidates(self):
+        blank_fields = [f.path for f in reference_fields(self.gt) if f.value in (None, "")]
+        self.assertTrue(blank_fields)
+        output = [("Unrelated label", ""), ("Another line", "-")]
+        res = groups.resolve(self.gt, output, use_judge=False)
+        self.assertEqual([p for p in res.pending if p in blank_fields], [])
+
+    def test_key_named_blank_is_still_reviewed(self):
+        # "First name" names the four dependent-row fields without deciding
+        # which row: still a judge item, unlike an anonymous blank.
+        rows = [f.path for f in reference_fields(self.gt)
+                if f.path.endswith("First name") and f.value in (None, "")]
+        self.assertTrue(rows)
+        output = [("First name", ""), ("Unrelated label", "")]
+        res = groups.resolve(self.gt, output, use_judge=False)
+        self.assertTrue(set(rows) & set(res.pending))
 
 
 class CommittedRulingsTest(unittest.TestCase):

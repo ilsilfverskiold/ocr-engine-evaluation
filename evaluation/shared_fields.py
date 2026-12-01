@@ -17,7 +17,7 @@ from evaluation.kv_schema_code import FieldVerdict, is_blank_value, value_equal
 from evaluation.structured_metrics import normalize_label, walk_fields
 
 VERSION = "shared-fields-v2-container-keys-excluded"
-KV_VERSION = "shared-fields-v10-container-keys-excluded"
+KV_VERSION = "shared-fields-v11-ambiguous-value-candidates-excluded"
 CACHE_ROOT = Path(__file__).resolve().parents[1] / "results" / "kv_synonyms"
 
 
