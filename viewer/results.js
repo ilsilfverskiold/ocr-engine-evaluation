@@ -270,8 +270,23 @@ const Results = (() => {
     for (const c of cols) if (c.fmt && c.higher != null) { const vs = rows.map(r => r[c.key]).filter(isNum); if (vs.length) best[c.key] = c.higher ? Math.max(...vs) : Math.min(...vs); }
     const h = hiddenOf(name, cols), allCols = cols;
     cols = cols.filter(c => c.key === "engine" || !h?.cols.has(c.key));
+    // Minimum-score row filter, aimed at one score column: the column it was
+    // set on (the sorted column if that is a score, else the table's first
+    // score column). Display-only like Show / hide: ranks and bold still
+    // count every engine, and rows with no value in the aimed column stay.
+    const scoreCols = allCols.filter(c => c.fmt && c.higher === true && c.tint);
+    const mm = minScore.get(name);
+    const aimCol = (mm && allCols.find(c => c.key === mm.key)) || scoreCols.find(c => c.key === sc?.key) || scoreCols[0];
+    const minVal = mm && mm.value !== "" && isNum(+mm.value) ? +mm.value : null;
+    let drawn = ordered.filter(r => !h?.engines.has(r.engine));
+    const minHidden = minVal == null || !aimCol ? 0 : drawn.filter(r => isNum(r[aimCol.key]) && r[aimCol.key] < minVal).length;
+    if (minHidden) drawn = drawn.filter(r => !(isNum(r[aimCol.key]) && r[aimCol.key] < minVal));
+    const minrow = withChooser && aimCol ? `<div class="minrow">Minimum ${esc(aimCol.label)} ↑ <input type="number" data-min="${esc(name)}" data-key="${esc(aimCol.key)}" min="0" max="1" step="0.05" value="${mm ? esc(mm.value) : ""}" placeholder="–">`
+      + (minVal != null ? `<span class="muted">${minHidden} engine row${minHidden === 1 ? "" : "s"} with ${esc(aimCol.label)} below ${esc(mm.value)} hidden; rows without a value stay</span><button type="button" class="mini" data-minclear="${esc(name)}">clear</button>`
+                        : `<span class="muted">hides rows whose ${esc(aimCol.label)} is below the value${scoreCols.length > 1 ? " — sorting another score column aims it there" : ""}</span>`)
+      + `</div>` : "";
     const head = cols.map(c => `<th data-key="${c.key}" class="${c.fmt ? "sortable" : ""} ${sc?.key === c.key ? "sorted" : ""} ${c.cls || ""}" title="${esc(c.title || "")}">${esc(c.label)}${c.higher === true ? " ↑" : c.higher === false ? " ↓" : ""}${sc?.key === c.key ? (dir === "asc" ? " ▲" : " ▼") : ""}</th>`).join("");
-    const body = ordered.filter(r => !h?.engines.has(r.engine)).map(r => `<tr data-e="${esc(r.engine)}">` + cols.map(c => {
+    const body = drawn.map(r => `<tr data-e="${esc(r.engine)}">` + cols.map(c => {
       if (c.key === "rank") return `<td data-v="${ranks[r.engine]}" class="muted">${ranks[r.engine]}</td>`;
       if (c.key === "engine") return `<td data-v="${esc(r.engine)}" class="eng-cell">${esc(r.engine)}</td>`;
       const v = r[c.key], text = (c.fmt ? c.fmt(v) : esc(v ?? "—")) + (c.note ? c.note(r) : "");
@@ -281,12 +296,15 @@ const Results = (() => {
       return `<td data-v="${v == null ? "" : v}" class="${c.tint ? tint(v) : ""} ${isBest ? "best" : ""} ${c.cls || ""}">${isBest ? `<b>${text}</b>` : text}${suffix}</td>`;
     }).join("") + "</tr>").join("");
     const top = groups ? `<tr class="grp">${groups.map(g => `<th colspan="${g.span}" class="${g.label ? "gs" : ""}">${esc(g.label)}</th>`).join("")}</tr>` : "";
-    return `${withChooser ? chooser(name, allCols, rows, pickCols, extra) : ""}<div class="twrap"><table class="v r${groups ? " grouped" : ""}" data-table="${esc(name)}"><thead>${top}<tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+    return `${withChooser ? chooser(name, allCols, rows, pickCols, extra) : ""}${minrow}<div class="twrap"><table class="v r${groups ? " grouped" : ""}" data-table="${esc(name)}"><thead>${top}<tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
   }
 
   // Show / hide per table, for screenshots. Hidden columns and engines are only not drawn: ranks and bold still count
   // every engine in the selection. Kept per table for the session.
   const hidden = new Map();
+  // Minimum-score filter per table: {key: aimed column, value: the typed minimum}. Kept per table for the session,
+  // like Show / hide; never set under ?sweep, so the audit still reads every row.
+  const minScore = new Map();
   // Columns a leg table starts with unticked; the reader ticks them back in under Show / hide. Not under ?sweep, so
   // the audit (checks/verify_results.py) still reads every column.
   const START_HIDDEN = ["nofail", "pages", "errors", "m:numeric_accuracy", "m:numeric_found_rate", "m:cell_precision", "m:cell_recall"];
@@ -764,7 +782,9 @@ const Results = (() => {
       rf.etype !== "all" && picked && `engine type: ${picked[1]}`,
       rf.capture !== "all" && (rf.capture === "captured" ? "photo/scan pages" : "digital pages"),
       rf.year !== "all" && `released ${rf.year}+`].filter(Boolean);
-    el("doc-tabs").innerHTML = `<details class="panel filters" data-k="filterpanel"${active.length ? " open" : ""}>
+    el("doc-tabs").innerHTML = "";   // shared with the document view; the filters live in the slot above the table
+    const slot = el("filters-slot") || el("doc-tabs");
+    slot.innerHTML = `<details class="panel filters" data-k="filterpanel"${active.length ? " open" : ""}>
       <summary>Filters${active.length ? " · " + esc(active.join(" · ")) : ""} <span class="muted">${rows.length} rows · ${stems.size} page${stems.size === 1 ? "" : "s"} · ${eng.size} engine${eng.size === 1 ? "" : "s"} · run ${esc(D.baseline)} (loaded when this tab opened; reload for a newer run)</span></summary>
       <div class="filter-controls">`
       + sel("Tier", [["all", "all tiers"], ...TIERS.map(t => [t, t])], "difficulty tier")
@@ -776,7 +796,7 @@ const Results = (() => {
           `engines whose recorded release (released= in engines.py) is in or after the chosen year; the ${noYear} engine(s) without a recorded release are excluded while this filter is active`, "year") : "")
       + `${picked ? `<span class="sc muted">${esc(picked[1])}: ${esc(picked[2])}</span>` : ""}</div></details>`;
     el("leg-tabs").querySelectorAll(".tab").forEach(n => n.onclick = () => update({leg: n.dataset.v}));
-    el("doc-tabs").querySelectorAll("select").forEach(s => s.onchange = () => update({[s.dataset.f]: s.value}));
+    slot.querySelectorAll("select").forEach(s => s.onchange = () => update({[s.dataset.f]: s.value}));
   }
   const REPO = "https://github.com/ilsilfverskiold/ocr-engine-evaluation";
   const SCORING = REPO + "/blob/main/public_docs/scoring-design.md";
@@ -873,7 +893,8 @@ const Results = (() => {
     const stripSel = selectHTML("strip", [["score", "score"], ...Object.entries(XM).map(([k, m]) => [k, m.label])], "value")
       + selectHTML("color", [["type", "document type"], ["tier", "tier"], ["engine", "engine"]], "colour")
       + (rf.strip === "score" ? selectHTML("ymin", YMIN, "score axis from") : "");
-    return `<div class="panel"><h3>${LEG_TITLES[L.leg]} — ${L.pages} scored page${L.pages === 1 ? "" : "s"} in this selection</h3>
+    return `<div id="filters-slot"></div>
+      <div class="panel"><h3>${LEG_TITLES[L.leg]} — ${L.pages} scored page${L.pages === 1 ? "" : "s"} in this selection</h3>
         <p class="muted">${esc(METHOD[L.leg])} Click a column to sort; bold marks the best value per column.</p>
         ${L.data.length ? table("leg:" + L.leg, legColumns(L), L.data, {extra: nFail == null ? "" : `<div class="pick" title="${esc(COLUMN_HELP.nofail)}"><span class="lbl">Without OCR fails</span>${selectHTML("fbelow", FAIL_BELOW, "score below")}${selectHTML("fshare", FAIL_SHARE.map(([k, t]) => [k, t]), "for at least")}<span class="muted">of the OCR models that scored the page · ${nFail} page${nFail === 1 ? "" : "s"} left out, listed under Notes</span></div>`}) : '<p class="muted">No engine has a scored or failed row here.</p>'}
         ${L.absent.length ? `<p class="muted">N/A only (not ranked): ${L.absent.map(esc).join(", ")}</p>` : ""}
@@ -1043,7 +1064,8 @@ const Results = (() => {
     const multi = D.legs.map(l => { const sp = scatterPanel(Ls[l], {small: true, id: "scatter-" + l}); charts.push({sel: `#scatter-${l} svg`, pts: sp.pts, leg: l, kind: "scatter"});
       sp.engines.forEach(e => shownEngines.add(e));
       return `<div><h4>${LEG_TITLES[l]} · ${Ls[l].pages} pages</h4>${sp.html}</div>`; }).join("");
-    return `<div class="panel"><h3>At a glance — full scores per leg; bold marks the column's best</h3>
+    return `<div id="filters-slot"></div>
+      <div class="panel"><h3>At a glance — full scores per leg; bold marks the column's best</h3>
         <p class="muted">Each leg is scored on its own pages; no cross-leg blended score. Cost and time are the engine's primary pass; † marks a time taken from a batch that also ran other passes (hover for which). Click a column to sort.</p>
         ${table("glance", cols, data)}</div>
       ${typesPanel(D.legs.map(l => ({label: LEG_TITLES[l], entries: Ls[l].data})), null)}
@@ -1062,10 +1084,10 @@ const Results = (() => {
     hideTip();
     charts.length = 0;
     rememberPanels();
-    filterBar();
     el("engine-head").innerHTML = headHTML();
     const rows = selection();
     el("content").innerHTML = rf.leg === "all" ? overviewView(rows) : legView(rows);
+    filterBar();   // after the content: the filters panel renders into #filters-slot, just above the main table
     restorePanels();
     const c = el("content");
     c.querySelectorAll("th.sortable").forEach(th => th.onclick = () => {
@@ -1089,6 +1111,12 @@ const Results = (() => {
       render();
     });
     c.querySelectorAll("[data-unhide]").forEach(n => n.onclick = () => { hidden.set(n.dataset.unhide, {cols: new Set(), engines: new Set()}); render(); });
+    c.querySelectorAll("input[data-min]").forEach(n => n.onchange = () => {
+      const v = n.value.trim();
+      if (v === "") minScore.delete(n.dataset.min); else minScore.set(n.dataset.min, {key: n.dataset.key, value: v});
+      render();
+    });
+    c.querySelectorAll("[data-minclear]").forEach(n => n.onclick = () => { minScore.delete(n.dataset.minclear); render(); });
     c.querySelectorAll("[data-pick-set]").forEach(n => n.onclick = () => update({[n.dataset.pickSet]: n.dataset.v}));
     wireResize(c);
     c.querySelectorAll("[data-o]").forEach(n => n.onchange = () => update({[n.dataset.o]: n.type === "checkbox" ? (n.checked ? "1" : "0") : n.value}));
