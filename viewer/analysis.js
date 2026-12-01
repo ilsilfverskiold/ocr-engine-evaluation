@@ -59,7 +59,16 @@ const Analysis = (() => {
   const inPairing = e => !!visible()?.shown.some(r => r.e === e);
   const focused = () => st.focus;
   function focus(e) { update({focus: st.focus === e ? null : e}); }
-  function update(patch) { Object.assign(st, patch); location.hash = toHash(); render(); }
+  function update(patch) {
+    Object.assign(st, patch);
+    // A marked engine the new pairing does not contain stops being marked.
+    if (st.focus && !inPairing(st.focus)) st.focus = null;
+    location.hash = toHash();
+    render();
+    // The sidebar shows which engines the current pairing contains and which one is marked, so it
+    // is redrawn with every change, not only when the view is entered.
+    try { renderSidebar(); } catch { /* the engine list needs the run; the boot draws it when ready */ }
+  }
 
   // ---------- slope chart ----------
   // Left column = our rank on this leg, right column = the board's rank on its column, over the
@@ -86,7 +95,7 @@ const Analysis = (() => {
     };
     const ro = re(r => r.os, false), rb = re(r => r.bs, p.lowerBetter);
     const y = r => T + (r - 1) * rowH + rowH / 2;
-    const col = s => (Math.abs(s) <= 1 ? "var(--na)" : s > 0 ? "var(--c0)" : "var(--c7)");
+    const col = s => (Math.abs(s) <= 1 ? "var(--na)" : s > 0 ? "var(--c6)" : "var(--c4)");
 
     const order = rows.slice().sort((a, b) =>
       st.sort === "board" ? rb[a.e] - rb[b.e]
@@ -122,7 +131,11 @@ const Analysis = (() => {
       + `<th class="n">our ${esc(p.leg)}</th><th class="n">their ${esc(p.task)}</th><th class="n">shift</th></tr></thead><tbody>`
       + rows.map(r => {
         const c = Math.abs(r.shift) <= 1 ? "" : r.shift > 0 ? "up" : "down";
-        return `<tr class="${st.focus === r.e ? "on" : ""}"><td>${esc(r.e)}</td><td class="mut">${esc(r.their || "")}${r.gap ? ` <span class="gapnote">${esc(r.gap)}</span>` : ""}</td>`
+        // Both sides are named the same way: our engine key with the version the run pinned,
+        // their board row with the version they ranked.
+        return `<tr data-e="${esc(r.e)}" class="${st.focus === r.e ? "on" : ""}">`
+          + `<td>${esc(r.e)}${r.ours ? `<span class="vn">${esc(r.ours)}</span>` : ""}</td>`
+          + `<td class="mut">${esc(r.their || "")}${r.gap ? `<span class="vn">${esc(r.gap)}</span>` : ""}</td>`
           + `<td><span class="chip ${r.match === "version_gap" ? "gap" : ""}">${esc(r.match.replace("_", " "))}</span></td>`
           + `<td class="n">${f3(r.os)}</td><td class="n">${fb(r.bs)}</td>`
           + `<td class="n sh ${c}">${r.shift > 0 ? "+" : ""}${r.shift}</td></tr>`;
@@ -132,6 +145,15 @@ const Analysis = (() => {
   function render() {
     const p = visible();
     const c = el("content");
+    // The topbar belongs to the other views: the document picker and the leg tabs are axes this
+    // view does not have, and leaving the previous view's tabs there navigates away on a click.
+    // Results clears and repopulates them; this view clears both.
+    // #engine-head too: the other views write their heading block there, and it is not cleared
+    // by writing #content, so it was left standing above this view.
+    for (const id of ["doc-tabs", "leg-tabs", "engine-head"]) {
+      const n = el(id);
+      if (n) n.innerHTML = "";
+    }
     if (!p) { c.innerHTML = '<div class="empty">No analysis data.</div>'; return; }
     const byLeg = {};
     for (const x of D.pairings) (byLeg[x.leg] ||= []).push(x);
@@ -159,8 +181,8 @@ const Analysis = (() => {
       </div>
       <div class="an-scroll">${slope(p)}</div>
       <div class="an-key">
-        <span><i style="background:var(--c0)"></i>we rank it higher</span>
-        <span><i style="background:var(--c7)"></i>they rank it higher</span>
+        <span><i style="background:var(--c6)"></i>we rank it higher</span>
+        <span><i style="background:var(--c4)"></i>they rank it higher</span>
         <span><i style="background:var(--na)"></i>within one rank</span>
         <span><i class="dash"></i>version-gap row</span>
       </div>
