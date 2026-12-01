@@ -941,6 +941,7 @@ function go(patch) {
   return render();
 }
 function render() {
+  el("topbar")?.classList.remove("bare");   // the Analysis view puts it back on
   renderSidebar();
   if (state.view === "results") { Results.render(); return Promise.resolve(); }
   if (state.view === "analysis") { Analysis.render(); return Promise.resolve(); }

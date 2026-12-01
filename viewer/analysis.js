@@ -180,6 +180,7 @@ const Analysis = (() => {
       const n = el(id);
       if (n) n.innerHTML = "";
     }
+    el("topbar")?.classList.add("bare");
     if (!p) { c.innerHTML = '<div class="empty">No analysis data.</div>'; return; }
     const byLeg = {};
     for (const x of D.pairings) (byLeg[x.leg] ||= []).push(x);
