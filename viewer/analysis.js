@@ -107,8 +107,14 @@ const Analysis = (() => {
     const rows = p.shown.slice();
     const n = rows.length;
     if (!n) return '<div class="empty">No engines at this strictness.</div>';
-    const W = 980, rowH = 30, T = 54, B = 30, LP = 250, RP = 250;
-    const H = T + n * rowH + B, xL = LP, xR = W - RP;
+    const rowH = 30, T = 54, B = 30, LP = 250, RP = 250, SPAN = 480;
+    const xL = LP, xR = xL + SPAN;
+    // Each header is anchored to its own label column, never to the canvas edge: end-anchored
+    // headers at the far edge drifted left over the chart when a board name was long. A long
+    // right header widens the canvas instead (the wrapper scrolls).
+    const rightHead = `${p.board} — ${p.task}`;
+    const W = Math.max(xR + RP, xR + 14 + Math.ceil(rightHead.length * 8.2));
+    const H = T + n * rowH + B;
     // Two engines on the same score must not be drawn on the same line. Ranking gives ties the
     // same rank, so rank cannot double as a row position: each engine gets its own slot in the
     // sorted order, and the rank it shows is the competition rank (1, 2, 2, 4), which ties share.
@@ -139,8 +145,8 @@ const Analysis = (() => {
           : L.slot[a.e] - L.slot[b.e]);
 
     let s = `<svg viewBox="0 0 ${W} ${H}" class="slope" role="img" aria-label="Rank shift from our ${esc(p.leg)} leg to ${esc(p.board)} ${esc(p.task)}">`;
-    s += `<text x="${xL}" y="30" class="ax" text-anchor="end">our rank — ${esc(p.leg)}</text>`;
-    s += `<text x="${W - 4}" y="30" class="ax" text-anchor="end">${esc(p.board)} — ${esc(p.task)}</text>`;
+    s += `<text x="${xL - 14}" y="30" class="ax" text-anchor="end">our rank — ${esc(p.leg)}</text>`;
+    s += `<text x="${xR + 14}" y="30" class="ax">${esc(rightHead)}</text>`;
     s += `<line x1="${xL}" y1="${T - 14}" x2="${xL}" y2="${H - B + 6}" class="axl"/>`;
     s += `<line x1="${xR}" y1="${T - 14}" x2="${xR}" y2="${H - B + 6}" class="axl"/>`;
     for (const r of order) {
