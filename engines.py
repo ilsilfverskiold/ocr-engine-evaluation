@@ -569,6 +569,7 @@ ENGINES: dict[str, EngineSpec] = {
     "mathpix": EngineSpec(
         name="mathpix", kind="cloud", engine_type="document_api",
         runner="runners.mathpix_runner:MathpixRunner",
+        default_limits={"requests_per_minute": 200, "basis": "Mathpix default: 200 requests/min per API key for synchronous image requests, self-raisable in the console", "source": "https://mathpix.com/docs/ocr/limits"},
         required_env=("MATHPIX_APP_ID", "MATHPIX_APP_KEY"),
         cost_per_page=0.002,
         cost_notes="$0.002/image, >12 text rows may bill $0.005 (mathpix.com/"
@@ -598,6 +599,7 @@ ENGINES: dict[str, EngineSpec] = {
     "datalab_ocr": EngineSpec(
         name="datalab_ocr", kind="cloud", engine_type="document_api",
         runner="runners.datalab_runner:DatalabRunner",
+        default_limits={"requests_per_minute": 200, "basis": "Datalab default: 200 requests/min and 400 concurrent requests per account", "source": "https://documentation.datalab.to/docs/common/limits"},
         required_env=("DATALAB_API_KEY",),
         cost_per_page=0.01,
         cost_notes="list Convert balanced $4/1K pages, rounded UP per request to "
@@ -796,6 +798,7 @@ ENGINES: dict[str, EngineSpec] = {
         name="paddleocr_vl_1_6", kind="modal", engine_type="ocr_model",
         released="2026-05",  # HF first commit 2026-05-27
         runner="runners.modal_runner:ModalRunner",
+        default_limits=_MODAL_STARTER,
         cost_per_page=0.000440,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal A10 GPU-seconds (fit probe; L40S next). "
                    "Cost/page is comparable to paddleocr_vl (billed per actual "
@@ -824,6 +827,7 @@ ENGINES: dict[str, EngineSpec] = {
         name="opendoc", kind="modal", engine_type="ocr_model",
         released="2026-01",  # ONNX weights HF first commit 2026-01-07
         runner="runners.modal_runner:ModalRunner",
+        default_limits=_MODAL_STARTER,
         cost_per_page=0.001302,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal CPU container (4 cores + 8 GiB) per "
                    "occupied second; an L4 probe is a one-line GPU_TYPE change",
@@ -847,6 +851,7 @@ ENGINES: dict[str, EngineSpec] = {
         name="deepseek_ocr_2", kind="modal", engine_type="ocr_model",
         released="2026-01",  # HF first commit 2026-01-27
         runner="runners.modal_runner:ModalRunner",
+        default_limits=_MODAL_STARTER,
         cost_per_page=0.000451,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal L4 GPU-seconds, 4 active requests",
         modal_app="ocr-bench-deepseek-ocr-2", modal_class="DeepSeekOCR2Inference",
@@ -890,6 +895,7 @@ ENGINES: dict[str, EngineSpec] = {
         name="dots_mocr", kind="modal", engine_type="ocr_model",
         released="2026-03",  # HF first commit 2026-03-19
         runner="runners.modal_runner:ModalRunner",
+        default_limits=_MODAL_STARTER,
         cost_per_page=0.002903,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal L4 GPU-seconds, 4 active requests",
         modal_app="ocr-bench-dots-mocr", modal_class="DotsMOCRInference",
@@ -921,6 +927,7 @@ ENGINES: dict[str, EngineSpec] = {
         name="surya_ocr_2", kind="modal", engine_type="ocr_model",
         released="2026-05",  # HF first commit 2026-05-14
         runner="runners.modal_runner:ModalRunner",
+        default_limits=_MODAL_STARTER,
         cost_per_page=0.001717,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal L4 GPU-seconds; Surya's own client pool "
                    "(SURYA_INFERENCE_PARALLEL=8) feeds vLLM",
@@ -951,6 +958,7 @@ ENGINES: dict[str, EngineSpec] = {
         name="chandra_ocr_2", kind="modal", engine_type="ocr_model",
         released="2026-03",  # HF first commit 2026-03-16
         runner="runners.modal_runner:ModalRunner",
+        default_limits=_MODAL_STARTER,
         cost_per_page=0.004397,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="Modal A10 GPU-seconds at active concurrency 4; "
                    "three-document audit only; larger-corpus cost unmeasured",
@@ -978,6 +986,7 @@ ENGINES: dict[str, EngineSpec] = {
         name="mineru_4_standard", kind="modal", engine_type="ocr_model",
         released="2026-05",  # HF first commit 2026-05-20
         runner="runners.modal_runner:ModalRunner",
+        default_limits=_MODAL_STARTER,
         cost_per_page=0.000368,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal A10 fit probe, whole Standard pipeline "
                    "(Torch small models + vLLM VLM) on one GPU; L40S next",
@@ -1012,6 +1021,7 @@ ENGINES: dict[str, EngineSpec] = {
         name="teleocr", kind="modal", engine_type="ocr_model",
         released="2026-08",  # HF first commit 2026-08-14
         runner="runners.modal_runner:ModalRunner",
+        default_limits=_MODAL_STARTER,
         cost_per_page=0.001387,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal A10 probe (then L4, L40S); one 1.2B VLM "
                    "does both layout and crop recognition",
@@ -1041,6 +1051,7 @@ ENGINES: dict[str, EngineSpec] = {
         name="rapidocr", kind="modal", engine_type="pipeline",
         released="2026-07",  # pinned rapidocr 3.9.2 PyPI 2026-07-21 (PP-OCRv6 small ONNX)
         runner="runners.modal_runner:ModalRunner",
+        default_limits=_MODAL_STARTER,
         cost_per_page=0.000140,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal CPU container (4 cores + 8 GiB) per "
                    "occupied second — not a GPU rate",
@@ -1061,6 +1072,7 @@ ENGINES: dict[str, EngineSpec] = {
         name="ovisocr2", kind="modal", engine_type="ocr_model",
         released="2026-07",  # HF first commit 2026-07-13
         runner="runners.modal_runner:ModalRunner",
+        default_limits=_MODAL_STARTER,
         cost_per_page=0.000513,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal A10 GPU-seconds from one batched "
                    "LLM.generate per call",
@@ -1100,6 +1112,7 @@ ENGINES: dict[str, EngineSpec] = {
         name="lighton_ocr_2", kind="modal", engine_type="ocr_model",
         released="2026-01",  # HF first commit 2026-01-16
         runner="runners.modal_runner:ModalRunner",
+        default_limits=_MODAL_STARTER,
         cost_per_page=0.000522,  # default-pass mean, corpus run 20261130T193241Z
         cost_notes="unmeasured; Modal A10 GPU-seconds, vLLM server, 16 active "
                    "requests",
@@ -1334,6 +1347,7 @@ ENGINES: dict[str, EngineSpec] = {
     "apple_vision": EngineSpec(
         name="apple_vision", kind="local", engine_type="pipeline",
         runner="runners.apple_vision_runner:AppleVisionRunner",
+        default_limits=_LOCAL,
         cost_notes="on-device Apple Vision (Neural Engine), no API charge. "
                    "OPT-IN: it is local inference on this Mac",
         default=False,
