@@ -589,17 +589,18 @@ const Results = (() => {
     const L = small ? 34 : 48, R = 14, T = 10, B = small ? 28 : 38, pw = w - L - R, ph = h - T - B;
     const xv = pts.filter(p => !p.zero).map(p => p.x);
     const xs = !xv.length ? linearScale(0, 1) : log ? logScale(Math.min(...xv), Math.max(...xv)) : linearScale(Math.min(0, ...xv), Math.max(...xv));
-    // ym = a leg metric on the y axis (its own linear scale); null = the leg score on the score scale.
+    // y = the leg score, or a leg metric. Higher-is-better metrics are 0–1 shares, so they use the same
+    // score scale (and the "score axis from" choice); lower-is-better ones can exceed 1 and scale to their data.
     const yv = pts.map(p => p.y);
-    const ys = ym ? linearScale(Math.min(0, ...yv), Math.max(...yv, 0)) : scoreScale(yv);
-    const X = scaler(xs, L, L + pw), Y = v => T + (1 - (v - ys.lo) / ((ym ? ys.hi : 1) - ys.lo || 1)) * ph;
+    const ys = ym && !ym.up ? linearScale(Math.min(0, ...yv), Math.max(...yv, 0)) : scoreScale(yv);
+    const X = scaler(xs, L, L + pw), Y = v => T + (1 - (v - ys.lo) / (ys.hi - ys.lo || 1)) * ph;
     let g = "";
     for (const v of ys.ticks) g += `<line class="grid" x1="${L}" x2="${L + pw}" y1="${Y(v)}" y2="${Y(v)}"/><text class="tick" x="${L - 6}" y="${Y(v) + 3.5}" text-anchor="end">${tickText(v)}</text>`;
     for (const v of xs.ticks) g += `<line class="grid" y1="${T}" y2="${T + ph}" x1="${X(v)}" x2="${X(v)}"/><text class="tick" x="${X(v)}" y="${T + ph + 14}" text-anchor="middle">${tickText(v * (xm.mult || 1))}</text>`;
     for (const v of xs.minor) g += `<line class="grid minor" y1="${T}" y2="${T + ph}" x1="${X(v)}" x2="${X(v)}"/>`;
     g += `<line class="axis" x1="${L}" x2="${L + pw}" y1="${T + ph}" y2="${T + ph}"/><line class="axis" x1="${L}" x2="${L}" y1="${T}" y2="${T + ph}"/>`;
     g += `<text class="tick" x="${L + pw / 2}" y="${h - 4}" text-anchor="middle">${esc(xm.label)}${log ? " (log)" : ""}</text>`;
-    if (!small) g += `<text class="tick" transform="translate(12 ${T + ph / 2}) rotate(-90)" text-anchor="middle">${ym ? esc(ym.label) : `score${ys.lo > 0 ? ` from ${ys.lo}` : ""}`}</text>`;
+    if (!small) g += `<text class="tick" transform="translate(12 ${T + ph / 2}) rotate(-90)" text-anchor="middle">${(ym ? esc(ym.label) : "score") + (ys.score && ys.lo > 0 ? ` from ${ys.lo}` : "")}</text>`;
     const show = labels === "on" || (labels === "auto" && pts.length <= 40 && !small);
     const order = pts.map((p, i) => i).sort((a, b) => pts[b].y - pts[a].y);
     const pos = pts.map(p => { const below = p.y < ys.lo; return {cx: p.zero ? L : X(p.x), cy: below ? T + ph : Y(p.y), below}; });
@@ -627,7 +628,7 @@ const Results = (() => {
         break;
       }
     }
-    return {svg: `<svg class="chart" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img">${g}${leaders}${dotsHTML}${textHTML}</svg>`, lo: ys.lo};
+    return {svg: `<svg class="chart" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img">${g}${leaders}${dotsHTML}${textHTML}</svg>`, lo: ys.lo, score: !!ys.score};
   }
   // One row per engine, one dot per page.
   function stripSVG(rowsE, {xm, log}) {
@@ -719,13 +720,13 @@ const Results = (() => {
     const xm = {...XM[rf.x] || XM.cost, key: rf.x in XM ? rf.x : "cost"}, log = rf.xlog === "1";
     // The y axis is the leg score, or (big chart only) any of the leg's own metrics via the y select.
     const mdef = !small && rf.ym !== "score" ? (METRICS[L.leg] || []).find(([, k]) => k === rf.ym) : null;
-    const ym = mdef ? {label: `${mdef[0]} (${mdef[2] ? "higher" : "lower"} is better)`, key: mdef[1]} : null;
+    const ym = mdef ? {label: `${mdef[0]} (${mdef[2] ? "higher" : "lower"} is better)`, key: mdef[1], up: !!mdef[2]} : null;
     const yOf = r => ym ? r["m:" + ym.key] : r.score;
     const pts = L.data.filter(r => yOf(r) != null && isNum(yOf(r))).map(r => ({engine: r.engine, y: yOf(r), x: r[xm.key], n: r.pages, xn: r[xm.key + "_n"]}));
     for (const p of pts) p.zero = log && p.x === 0;   // unpriced local engine: drawn at the axis start
     const plotted = pts.filter(p => isNum(p.x) && (!log || p.x >= 0)), left = pts.filter(p => !plotted.includes(p));
     const drawn = plotted.length ? scatterSVG(plotted, {xm, log, labels: rf.labels, small, ym, w: small ? 300 : 680, h: small ? 210 : 380}) : null;
-    const below = drawn && !ym ? plotted.filter(p => p.y < drawn.lo) : [];
+    const below = drawn && drawn.score ? plotted.filter(p => p.y < drawn.lo) : [];
     const notes = [];
     if (left.length) notes.push(`Not plotted: ${left.map(p => `${esc(p.engine)} (${p.x == null ? "not recorded" : xm.fmt(p.x)})`).join(", ")}`);
     const zero = plotted.filter(p => p.zero);
@@ -770,9 +771,11 @@ const Results = (() => {
 
   // ---------- views ----------
   const selectHTML = (opt, options, label) => `<label>${esc(label)} <select data-o="${opt}">${options.map(([v, t]) => `<option value="${v}" ${rf[opt] === v ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
-  const xControls = () => selectHTML("x", Object.entries(XM).map(([k, m]) => [k, m.label]), "x")
+  // ymin: the "score axis from" select applies to the score scale, so it is hidden while a
+  // lower-is-better metric (its own linear scale) is on the y axis.
+  const xControls = (ymin = true) => selectHTML("x", Object.entries(XM).map(([k, m]) => [k, m.label]), "x")
     + `<label><input type="checkbox" data-o="xlog" ${rf.xlog === "1" ? "checked" : ""}> log axis</label>`
-    + selectHTML("ymin", YMIN, "score axis from");
+    + (ymin ? selectHTML("ymin", YMIN, "score axis from") : "");
   function filterBar() {
     const rows = selection(), stems = new Set(rows.map(r => r.stem)), eng = new Set(rows.map(r => r.engine_name));
     el("leg-tabs").innerHTML = ["all", ...D.legs].map(l => `<span class="tab ${rf.leg === l ? "active" : ""}" data-f="leg" data-v="${l}">${l === "all" ? "0 All legs" : `${D.legs.indexOf(l) + 1} ${LEG_TITLES[l]}`}</span>`).join("");
@@ -910,7 +913,7 @@ const Results = (() => {
         entries: L.data.map(d => ({engine: d.engine, cost: d.cost, rec: d.rec, score: meanMetric(L.buckets[d.engine].filter(x => x.doc_type === k.type))}))}))], L,
         docKinds.filter(k => pagesOf(k) < 5).map(k => `${k.type} · ${k.tier} (${pagesOf(k)})`))}
       <div class="panel"><h3>${rf.ym !== "score" && (METRICS[L.leg] || []).some(([, k]) => k === rf.ym) ? esc((METRICS[L.leg].find(([, k]) => k === rf.ym))[0]) : "Score"} against ${esc((XM[rf.x] || XM.cost).label)} · one point per engine</h3>
-        <div class="chart-controls">${selectHTML("ym", [["score", "score"], ...(METRICS[L.leg] || []).map(([label, key]) => [key, label])], "y")}${xControls()}${selectHTML("labels", [["auto", "auto"], ["on", "on"], ["off", "off"]], "labels")}</div>${scatterLegend(scatter.engines, "scatter-legend")}${scatter.html}</div>
+        <div class="chart-controls">${selectHTML("ym", [["score", "score"], ...(METRICS[L.leg] || []).map(([label, key]) => [key, label])], "y")}${xControls(rf.ym === "score" || !!((METRICS[L.leg] || []).find(([, k]) => k === rf.ym) || [, , true])[2])}${selectHTML("labels", [["auto", "auto"], ["on", "on"], ["off", "off"]], "labels")}</div>${scatterLegend(scatter.engines, "scatter-legend")}${scatter.html}</div>
       <div class="panel"><h3>Every page · one mark per scored page, ✕ = error</h3>
         <div class="chart-controls">${stripSel}</div>${stripLegend(strip.types, strip.engines)}<div id="strip">${strip.html}</div>
         ${pagesTable(L)}</div>
