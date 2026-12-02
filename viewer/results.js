@@ -36,7 +36,7 @@ const Results = (() => {
     rec: {label: "s/page", title: "recorded seconds per page: steady_latency_seconds, else latency_seconds. For a Modal batch this is the warm batch's seconds divided by its items (throughput basis, startup excluded), not request latency. † = the primary pass shared its batch with other passes, so this share includes their generation time", fmt: v => f(v, 2)},
   };
   const YMIN = [["0", "0 (full axis)"], ["auto", "lowest point"], ["0.5", "0.5"], ["0.8", "0.8"], ["0.9", "0.9"]];
-  const DEFAULTS = {leg: "all", tier: "all", type: "all", etype: "all", capture: "all", year: "all", ym: "score", sort: "score", dir: "desc",
+  const DEFAULTS = {leg: "all", tier: "all", type: "all", etype: "all", capture: "all", year: "all", ym: "score", mainm: "score", sort: "score", dir: "desc",
     x: "cost", xlog: "1", labels: "auto", strip: "score", color: "type", ymin: "0", vol: "1000000", near: "0.1", top: "10", sleg: "all",
     ftypes: "all", fm: "score", flegs: "all", fx: "", fflip: "0", feng: "all", fbelow: "0.5", fshare: "half"};
   // Without OCR fails: page/leg cases where the specialised OCR models (engine_type ocr_model) break while
@@ -253,7 +253,7 @@ const Results = (() => {
   // ---------- tables ----------
   const tint = v => v == null ? "" : v >= .8 ? "ok" : v >= .5 ? "part" : "bad";
   // cols: {key, label, fmt, higher (marks the best and sets the sort direction), tint, countKey, title}
-  function table(name, cols, rows, {groups, pickCols = true, chooser: withChooser = true, extra = ""} = {}) {
+  function table(name, cols, rows, {groups, pickCols = true, chooser: withChooser = true, extra = "", mainPick = ""} = {}) {
     const sortable = cols.filter(c => c.fmt);
     const sc = sortable.find(c => c.key === rf.sort) || sortable[0];
     const dir = sc && sortable.some(c => c.key === rf.sort) ? rf.dir : (sc?.higher === false ? "asc" : "desc");
@@ -298,10 +298,12 @@ const Results = (() => {
       const n = c.countKey ? r[c.countKey] : null, pages = c.countOf ?? r.pages;
       const suffix = c.countKey && n != null && pages != null && n > 0 && n < pages ? ` <span class="muted">(${n})</span>` : "";
       const isBest = isNum(v) && best[c.key] === v;
-      return `<td data-v="${v == null ? "" : v}" class="${c.tint ? tint(v) : ""} ${isBest ? "best" : ""} ${c.cls || ""}">${isBest ? `<b>${text}</b>` : text}${suffix}</td>`;
+      // Tinting follows the column's direction: a lower-is-better column (e.g. CER as the main score) tints low=good.
+      const tv = c.higher === false && v != null ? 1 - Math.min(v, 1) : v;
+      return `<td data-v="${v == null ? "" : v}" class="${c.tint ? tint(tv) : ""} ${isBest ? "best" : ""} ${c.cls || ""}">${isBest ? `<b>${text}</b>` : text}${suffix}</td>`;
     }).join("") + "</tr>").join("");
     const top = groups ? `<tr class="grp">${groups.map(g => `<th colspan="${g.span}" class="${g.label ? "gs" : ""}">${esc(g.label)}</th>`).join("")}</tr>` : "";
-    return `${withChooser ? chooser(name, allCols, rows, pickCols, extra) : ""}${filterRows}<div class="twrap"><table class="v r${groups ? " grouped" : ""}" data-table="${esc(name)}"><thead>${top}<tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+    return `${withChooser ? chooser(name, allCols, rows, pickCols, extra) : ""}${mainPick}${filterRows}<div class="twrap"><table class="v r${groups ? " grouped" : ""}" data-table="${esc(name)}"><thead>${top}<tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
   }
 
   // Show / hide per table, for screenshots. Hidden columns and engines are only not drawn: ranks and bold still count
@@ -365,9 +367,13 @@ const Results = (() => {
     const showNoOut = L.data.some(r => f4(r.noout) !== f4(r.score));
     const metricCol = ([label, key, up]) => ({key: "m:" + key, label, fmt: f4, higher: up, countKey: "mn:" + key, title: `${key}: family-weighted mean over scored pages that record it`});
     const geo = L.leg === "geometry";
+    // Text offers a main-score choice: the picked metric takes the first scored column (ranked, tinted,
+    // sorted first) and Coverage, the leg score, moves to the picked metric's old place. Nothing else moves.
+    const mainM = L.leg === "text" && rf.mainm !== "score" ? METRICS.text.find(([, k]) => k === rf.mainm) : null;
+    const scoreCol = {key: "score", label: geo ? "Word" : mainM ? "Coverage" : "Score", fmt: f4, higher: true, tint: true, title: "Full: mean of the document-family means of page scores; errors and N/A excluded"};
     return [
       {key: "rank", label: "#"}, {key: "engine", label: "Engine"},
-      {key: "score", label: geo ? "Word" : "Score", fmt: f4, higher: true, tint: true, title: "Full: mean of the document-family means of page scores; errors and N/A excluded"},
+      mainM ? {...metricCol(mainM), tint: true, title: `${mainM[1]}: picked under Main score; family-weighted mean over scored pages that record it`} : scoreCol,
       ...(geo ? METRICS.geometry.filter(m => GEO_LEAD.includes(m[1])).map(m => ({...metricCol(m), tint: true})) : []),
       L.leg === "key_value" && L.data.some(r => r.kvout != null) && {key: "kvout", label: "Outside tables", fmt: f4, higher: true, tint: true, countKey: "kvout_n",
         title: "the same score over the fields that are not cells of the page's gold table (the cells the Tables leg scores); family-weighted mean over the pages that have such fields"},
@@ -379,7 +385,7 @@ const Results = (() => {
       {key: "errors", label: "Err", fmt: fi, title: "rows recorded with an error"},
       L.data.some(r => r.unscored) && {key: "unscored", label: "Unscored", fmt: fi, title: "collected replies this run never scored"},
       L.data.some(r => r.pending) && {key: "pending", label: "Pending", fmt: fi, title: "rows awaiting a key review"},
-      ...METRICS[L.leg].filter(m => !(geo && GEO_LEAD.includes(m[1]))).map(metricCol),
+      ...METRICS[L.leg].filter(m => !(geo && GEO_LEAD.includes(m[1]))).map(m => mainM && m[1] === mainM[1] ? scoreCol : metricCol(m)),
       {key: "cost", label: XM.cost.label, fmt: XM.cost.fmt, higher: false, countKey: "cost_n", title: XM.cost.title},
       {key: "rec", label: XM.rec.label, fmt: XM.rec.fmt, higher: false, countKey: "rec_n", title: XM.rec.title},
     ].filter(Boolean);
@@ -903,10 +909,16 @@ const Results = (() => {
     const stripSel = selectHTML("strip", [["score", "score"], ...Object.entries(XM).map(([k, m]) => [k, m.label])], "value")
       + selectHTML("color", [["type", "document type"], ["tier", "tier"], ["engine", "engine"]], "colour")
       + (rf.strip === "score" ? selectHTML("ymin", YMIN, "score axis from") : "");
+    // Text only: pick which number is the main column. Coverage (the leg score) and the picked metric swap places.
+    const mainOpts = [["score", "Coverage"], ...METRICS.text.map(([label, key]) => [key, label])];
+    const mainPick = L.leg !== "text" ? "" : `<details class="colpick mainscore" data-k="mainscore:leg:text">
+      <summary>Main score · ${esc((mainOpts.find(([v]) => v === rf.mainm) || mainOpts[0])[1])}</summary>
+      <div class="pick"><span class="lbl">Main column</span>${mainOpts.map(([v, t]) => `<label class="chk mainopt"><input type="radio" name="mainm" data-mainm value="${v}" ${rf.mainm === v ? "checked" : ""}> ${esc(t)}</label>`).join("")}</div>
+      <p class="muted">The picked number becomes the first scored column — ranked, coloured and sorted first — and Coverage moves to its old place. Tiers, Without low, the charts and the by-type panels keep the leg score, Coverage.</p></details>`;
     return `<div id="filters-slot"></div>
       <div class="panel"><h3>${LEG_TITLES[L.leg]} — ${L.pages} scored page${L.pages === 1 ? "" : "s"} in this selection</h3>
         <p class="muted">${esc(METHOD[L.leg])} Click a column to sort; bold marks the best value per column.</p>
-        ${L.data.length ? table("leg:" + L.leg, legColumns(L), L.data, {extra: nFail == null ? "" : `<div class="pick" title="${esc(COLUMN_HELP.nofail)}"><span class="lbl">Without OCR fails</span>${selectHTML("fbelow", FAIL_BELOW, "score below")}${selectHTML("fshare", FAIL_SHARE.map(([k, t]) => [k, t]), "for at least")}<span class="muted">of the OCR models that scored the page · ${nFail} page${nFail === 1 ? "" : "s"} left out, listed under Notes</span></div>`}) : '<p class="muted">No engine has a scored or failed row here.</p>'}
+        ${L.data.length ? table("leg:" + L.leg, legColumns(L), L.data, {mainPick, extra: nFail == null ? "" : `<div class="pick" title="${esc(COLUMN_HELP.nofail)}"><span class="lbl">Without OCR fails</span>${selectHTML("fbelow", FAIL_BELOW, "score below")}${selectHTML("fshare", FAIL_SHARE.map(([k, t]) => [k, t]), "for at least")}<span class="muted">of the OCR models that scored the page · ${nFail} page${nFail === 1 ? "" : "s"} left out, listed under Notes</span></div>`}) : '<p class="muted">No engine has a scored or failed row here.</p>'}
         ${L.absent.length ? `<p class="muted">N/A only (not ranked): ${L.absent.map(esc).join(", ")}</p>` : ""}
         ${L.data.length ? columnHelp(L) : ""}</div>
       ${typesPanel([{label: "all document types", entries: L.data}, ...docKinds.filter(k => pagesOf(k) >= 5).map(k => ({label: `${k.type} · ${k.tier}`,
@@ -1137,6 +1149,10 @@ const Results = (() => {
       n.oninput = () => { clearTimeout(rowfTimer); rowfTimer = setTimeout(() => applyRowf(n), 450); };
     });
     c.querySelectorAll("[data-rowfclear]").forEach(n => n.onclick = () => { rowFilters.delete(n.dataset.rowfclear); render(); });
+    c.querySelectorAll("input[data-mainm]").forEach(n => n.onchange = () => {
+      const up = n.value === "score" || !!(METRICS.text.find(([, k]) => k === n.value) || [])[2];
+      update({mainm: n.value, sort: n.value === "score" ? "score" : "m:" + n.value, dir: up ? "desc" : "asc"});
+    });
     c.querySelectorAll("[data-pick-set]").forEach(n => n.onclick = () => update({[n.dataset.pickSet]: n.dataset.v}));
     wireResize(c);
     c.querySelectorAll("[data-o]").forEach(n => n.onchange = () => update({[n.dataset.o]: n.type === "checkbox" ? (n.checked ? "1" : "0") : n.value}));
@@ -1205,6 +1221,7 @@ const Results = (() => {
     if (rf.capture !== "all" && !["captured", "digital"].includes(rf.capture)) rf.capture = "all";
     if (rf.year !== "all" && !/^\d{4}$/.test(rf.year)) rf.year = "all";
     if (rf.ym !== "score" && !Object.values(METRICS).flat().some(m => m[1] === rf.ym)) rf.ym = "score";
+    if (rf.mainm !== "score" && !METRICS.text.some(m => m[1] === rf.mainm)) rf.mainm = "score";
   }
   // Machine-readable copy of what is on screen, for checks/verify_results.py.
   function dump() {
