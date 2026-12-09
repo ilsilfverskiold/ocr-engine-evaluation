@@ -223,8 +223,9 @@ const Results = (() => {
 
   // Marks are fixed for the session whatever the filter shows. Document types: hue by tier, one of four validated
   // shades within the tier, a circle for the first four types of the tier (alphabetical) and a square after.
-  // Engines: one hue and one shape per engine type (ENGINE_TYPES order), so a chart reads by kind of engine;
-  // labels, legend and tooltip say which engine a mark is.
+  // Engines: one colour and one shape per engine type (ENGINE_TYPES order), so a chart reads by kind of engine;
+  // labels, legend and tooltip say which engine a mark is. The colours are the viewer's own design colours
+  // (.et-0 … .et-3 in viewer.css): yellow circle, pink square, violet triangle, cyan diamond.
   const SHAPES = ["circle", "square", "triangle", "diamond"];
   let TYPE_MARKS = {}, ENGINE_MARKS = {};
   function init() {
@@ -239,7 +240,7 @@ const Results = (() => {
       TYPE_MARKS[t.type] = {tier, cls: `t-${tier}-${i % 4 + 1}`, shape: i >= 4 ? "square" : "circle"});
     ENGINE_MARKS = {};
     engines.forEach(e => { const i = ENGINE_TYPES.findIndex(t => t[0] === D.engineTypes[e]);
-      ENGINE_MARKS[e] = i < 0 ? {cls: "pub", shape: "circle"} : {cls: "e-" + i, shape: SHAPES[i]}; });
+      ENGINE_MARKS[e] = i < 0 ? {cls: "pub", shape: "circle"} : {cls: "et-" + i, shape: SHAPES[i]}; });
   }
 
   // ---------- sidebar dots: each engine's standing under the current filter ----------

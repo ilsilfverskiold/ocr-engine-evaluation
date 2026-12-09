@@ -220,8 +220,8 @@ ul.notes code { font: 11px var(--mono); }
 
 /* ---------- Results view (results.js): series colours ---------- */
 /* The hues are viewer/viewer.css's validated sets, unchanged: tiers green / violet / magenta, four shades of the tier's
-   hue per document type, and eight categorical engine hues combined with four shapes. Only the marks' outline,
-   axes and type follow the theme. */
+   hue per document type. Engine types take the viewer's own four design colours (yellow, pink, violet, cyan), each
+   with its own shape. Only the marks' outline, axes and type follow the theme. */
 :root { --series-pub: #2a78d6; --axis: var(--edge);
   --tier-easy: #008300; --tier-medium: #4a3aa7; --tier-hard: #e87ba4;
   --easy-1: #91c18d; --easy-2: #59a254; --easy-3: #008300; --easy-4: #005700;
@@ -239,8 +239,9 @@ ul.notes code { font: 11px var(--mono); }
 .t-easy-1 { color: var(--easy-1); } .t-easy-2 { color: var(--easy-2); } .t-easy-3 { color: var(--easy-3); } .t-easy-4 { color: var(--easy-4); }
 .t-medium-1 { color: var(--medium-1); } .t-medium-2 { color: var(--medium-2); } .t-medium-3 { color: var(--medium-3); } .t-medium-4 { color: var(--medium-4); }
 .t-hard-1 { color: var(--hard-1); } .t-hard-2 { color: var(--hard-2); } .t-hard-3 { color: var(--hard-3); } .t-hard-4 { color: var(--hard-4); }
-.e-0 { color: var(--c0); } .e-1 { color: var(--c1); } .e-2 { color: var(--c2); } .e-3 { color: var(--c3); }
-.e-4 { color: var(--c4); } .e-5 { color: var(--c5); } .e-6 { color: var(--c6); } .e-7 { color: var(--c7); }
+:root { --et-0: #fdc800; --et-1: #ff8fc2; --et-2: #432dd7; --et-3: #c9f3ff; }
+:root[data-theme="dark"] { --et-1: #ff7ab6; --et-2: #b3a6ff; }
+.et-0 { color: var(--et-0); } .et-1 { color: var(--et-1); } .et-2 { color: var(--et-2); } .et-3 { color: var(--et-3); }
 
 /* legends */
 .legend { display: flex; gap: 8px 14px; flex-wrap: wrap; align-items: center; font-size: 13px; color: var(--muted); margin: 4px 0 10px; }
@@ -271,6 +272,9 @@ svg.chart .lbl { fill: var(--ink); font: 600 11px var(--font); }
 svg.chart .pt .hit { fill: transparent; cursor: pointer; }
 svg.chart .pt .dot { fill: currentColor; stroke: var(--edge); stroke-width: 1.5; }
 svg.chart .pt.below .dot, svg.chart .pt.zero .dot { fill: var(--panel); stroke: currentColor; stroke-width: 2; }
+/* The yellow and the cyan would vanish as a bare outline on the panel, so an engine-type mark that is off the
+   scale keeps the ink edge, dashed, over a light wash of its colour. */
+svg.chart .pt[class*=" et-"].below .dot, svg.chart .pt[class*=" et-"].zero .dot { fill: color-mix(in srgb, currentColor 40%, var(--panel)); stroke: var(--edge); stroke-width: 1.5; stroke-dasharray: 2.5 2; }
 svg.chart .pt:hover .dot, svg.chart .pt:focus .dot { transform: scale(1.45); transform-box: fill-box; transform-origin: center; }
 svg.chart .pt:focus { outline: none; }
 svg.chart.emph .pt:not(.on) .dot, svg.chart.emph .pt:not(.on) .x { opacity: .12; }
