@@ -78,8 +78,9 @@ format, provider reply, cost and latency, with these gaps:
 
 **What it measures.** Whether the engine read the words on the page.
 
-**Pages and engines.** 82 pages with usable text references; 15 engines (MinerU
-pipeline on 17 pages).
+**Pages and engines.** 82 pages with usable text references; 37 engines (MinerU
+pipeline on 17 pages; GPT-6 Luna scored on 79, three calls failed). 35 are read
+from their default output; Marker and Qwen3-VL answer through a text pass.
 The 11 pages without a reliable text reference are covered by the separate
 judged-text estimate at the end of this document.
 
@@ -115,11 +116,11 @@ reference ───┘   Unicode NFKC, lowercase, whitespace collapsed
 **What it measures.** Whether the page's structure (headings, lists, tables,
 key/value lines, paragraphs) is rendered correctly.
 
-**Pages and engines.** 92 pages with shared structural catalogues; 12 engines (11
-on all 92 pages, MinerU pipeline on 17). Docling, LlamaParse, MinerU, MinerU
-pipeline, Mistral OCR 4.1 and PaddleOCR-VL answer natively; Sonnet, Gemini,
-GLM-OCR, DeepSeek-OCR and Qwen3-VL through a Markdown request; Marker through its
-converter setting.
+**Pages and engines.** 92 pages with shared structural catalogues; 31 engines
+(MinerU pipeline on 17 pages; GPT-6 Luna scored on 91, one call failed). 23
+answer natively from their default conversion; Sonnet, Gemini, GPT-6 Luna,
+GLM-OCR, DeepSeek-OCR, DeepSeek-OCR 2 and Qwen3-VL through a Markdown request;
+Marker through its converter setting.
 
 **How each engine's answer is read.** A Markdown rendering the engine stored
 (`structured_output.markdown`) if present; otherwise the call's `raw_text` when
@@ -186,10 +187,11 @@ Structural rules:
 **What it measures.** Whether table cell values are returned under the right
 rows and columns.
 
-**Pages and engines.** 42 pages with human-reviewed gold tables; 12 engines.
-Sonnet, Gemini, GLM-OCR and Marker answer a dedicated table request; DeepSeek-OCR
-and Qwen3-VL answer it in a call shared with other legs; the others use their
-default conversion.
+**Pages and engines.** 42 pages with human-reviewed gold tables; 33 engines
+(MinerU pipeline on 13 pages). Sonnet, Gemini, GPT-6 Luna, GLM-OCR and Marker
+answer a dedicated table request; DeepSeek-OCR, DeepSeek-OCR 2 and Qwen3-VL
+answer it in a call shared with other legs; the other 25 use their default
+conversion or parsed tables.
 
 **How each engine's answer is read** (`evaluation/table_leg.py`,
 `evaluation/table_extractor.py`):
@@ -317,10 +319,10 @@ are kept. This applies to every engine and never mixes cells from the two.
 **What it measures.** Whether the engine pulled the printed fields off the page
 as label/value pairs.
 
-**Pages and engines.** 65 pages with accepted structured references. Five
-engines in the published run: Textract structured (native) and Sonnet, Gemini,
-Mistral OCR 4.1, Qwen3-VL (prompted). GLM-OCR and DeepSeek-OCR declare a key/value prompt in
-`engines.py` but the published run has no key/value call for them.
+**Pages and engines.** 65 pages with accepted structured references; 19
+engines in the published run. Textract structured, Google Form Parser and
+Extend are scored from their default call; the other 16 answer a dedicated
+key/value request.
 
 **Which fields are scored.** The answer key is the accepted structured reference
 (`documents/structured_references/gold/<page>.json`, `true_json`), minus its
@@ -495,9 +497,9 @@ A changed reference invalidates the file. Rulings never cross documents.
 
 **What it measures.** Whether the engine can fill a JSON schema it is given.
 
-**Pages and engines.** 65 pages; seven engines (Sonnet, DeepSeek-OCR, Gemini,
-GLM-OCR, LlamaParse, Mistral OCR 4.1, Qwen3-VL). Textract FORMS has no
-supplied-schema interface and does not take part.
+**Pages and engines.** 65 pages; 19 engines, each through a schema request
+(DeepSeek-OCR scored on 64, one call failed). Textract FORMS and Google Form
+Parser have no supplied-schema interface and do not take part.
 
 **Which fields are scored.** The same accepted structured references as
 key/value, but a different selection: `documents/schema_sample.json` requests
@@ -563,8 +565,10 @@ returned keys ──► exact literal key match (no synonyms, no judge) ──�
 **What it measures.** Whether the engine's text boxes are in the right place.
 
 **Pages and engines.** 17 pages with box references: SROIE lines, FUNSD and
-SynFinTabs words; 15 engine configurations (Docling and LlamaParse element/item
-boxes and the `llamaparse_granular` word/line configuration added 2026-10-20).
+SynFinTabs words; 31 engine configurations (Marker scored on 9 pages, eight
+calls failed). 21 return boxes with their default output and 10 answer a
+geometry request; `llamaparse_granular` is LlamaParse's word/line box option,
+measured as its own configuration.
 
 **How each engine's answer is read.** Each adapter delivers boxes from the
 engine's stored output. Layout-only engines (MinerU, PaddleOCR-VL, DeepSeek-OCR)
