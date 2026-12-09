@@ -935,11 +935,12 @@ function go(patch) {
   const avail = availableDocs(state.engine);
   if (avail.length && !avail.includes(state.doc)) state.doc = avail[0];
   if (state.vs === state.engine || !engines.includes(state.vs)) state.vs = null;
-  location.hash = state.view === "results" ? Results.toHash()
-    : state.view === "analysis" ? Analysis.toHash()
-      : [state.engine, state.doc, state.leg, state.howOpen ? "how" : "view", ...(state.vs ? ["vs=" + state.vs] : [])].join("/");
+  location.hash = hashOf();
   return render();
 }
+const hashOf = () => state.view === "results" ? Results.toHash()
+  : state.view === "analysis" ? Analysis.toHash()
+    : [state.engine, state.doc, state.leg, state.howOpen ? "how" : "view", ...(state.vs ? ["vs=" + state.vs] : [])].join("/");
 function render() {
   el("topbar")?.classList.remove("bare");   // the Analysis view puts it back on
   renderSidebar();
@@ -953,12 +954,23 @@ function fromHash() {
   if (parts[0] === "results") { state.view = "results"; Results.fromHash(parts.slice(1)); return; }
   if (parts[0] === "analysis") { state.view = "analysis"; Analysis.fromHash(parts.slice(1)); return; }
   const [e, d, l, how, vs] = parts;
+  state.view = "page";
   state.howOpen = how === "how";
   state.vs = vs?.startsWith("vs=") && engines.includes(vs.slice(3)) && vs.slice(3) !== e ? vs.slice(3) : null;
   if (engines.includes(e)) state.engine = e;
   if (docs.includes(d)) state.doc = d;
   if (D.legs.includes(l)) state.leg = l;
 }
+// Back and Forward change the address without going through go(); follow it. An address this
+// page wrote itself already matches the state and is left alone.
+window.addEventListener("hashchange", () => {
+  if (!docs.length || decodeURIComponent(location.hash.slice(1)) === hashOf()) return;
+  fromHash();
+  if (location.hash.length <= 1) { state.view = "results"; Results.fromHash([]); }   // the address the viewer opens on
+  const avail = availableDocs(state.engine);
+  if (avail.length && !avail.includes(state.doc)) state.doc = avail[0];
+  render();
+});
 document.addEventListener("keydown", ev => {
   if (!docs.length || ["INPUT", "TEXTAREA", "SELECT"].includes(ev.target.tagName)) return;
   if (state.view === "results" && /^[0-6]$/.test(ev.key)) { Results.update({leg: ev.key === "0" ? "all" : D.legs[+ev.key - 1] || "all"}); ev.preventDefault(); return; }

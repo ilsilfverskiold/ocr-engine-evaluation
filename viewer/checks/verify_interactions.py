@@ -38,8 +38,7 @@ window.yTicks = () => [...document.querySelectorAll("#scatter svg text.tick")].f
 window.yCaption = () => [...document.querySelectorAll("#scatter svg text.tick")].map(t => t.textContent).find(t => /score|better/.test(t)) || "";
 window.broken = () => { const t = document.getElementById("content").textContent;
   return ["undefined", "NaN", "[object Object]"].filter(b => t.includes(b)); };
-// The viewer routes through go()/clicks only (no hashchange listener), so scenarios navigate
-// by clicking the leg tabs, as a reader does.
+// Scenarios navigate by clicking the leg tabs, as a reader does.
 window.toLeg = async l => { if (!document.querySelector("#leg-tabs .tab")) { go({view: "results"}); await sleep(200); }
   document.querySelector(`#leg-tabs .tab[data-v='${l}']`)?.click(); await sleep(400); };
 """
@@ -242,6 +241,28 @@ SCENARIOS = [
       p.push(...broken().map(b => "page view broken text: " + b));
       go({view: "results"}); await sleep(400);   // the sidebar's Results entry calls the same route
       if (!rows("leg:text").length) p.push("results view did not come back");
+      return p;
+    """),
+
+    # 2026-12-09: Back changed the address and left the view where it was.
+    ("browser Back and Forward follow the address", """
+      await toLeg("text"); await toLeg("tables");
+      const p = [];
+      if (!rows("leg:tables").length) return ["tables leg did not open"];
+      history.back(); await sleep(600);
+      if (!rows("leg:text").length || rows("leg:tables").length) p.push(`Back left the view on ${location.hash}`);
+      history.forward(); await sleep(600);
+      if (!rows("leg:tables").length) p.push(`Forward left the view on ${location.hash}`);
+      await toLeg("text");
+      document.querySelector("details[data-k='pages']").open = true;
+      const tr = document.querySelector("table[data-table^='pages:'] tr[data-e]");
+      tr.click(); await sleep(500);
+      history.back(); await sleep(600);
+      if (!rows("leg:text").length) p.push("Back from the page view did not return to Results");
+      history.forward(); await sleep(800);
+      if (rows("leg:text").length || !document.getElementById("content").textContent.includes(tr.dataset.e)) p.push("Forward did not reopen the page view");
+      go({view: "results"}); await sleep(400);
+      p.push(...broken().map(b => "broken text: " + b));
       return p;
     """),
 ]
