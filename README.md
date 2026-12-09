@@ -414,7 +414,7 @@ their generation time.
 | `textract_structured` | 6.86 sec | 1 hr 54 min | 7 days 22 hr | 79 days 9 hr | 10 requests/s, about 68 at once | 1 day 3 hr |
 | `google_form_parser` | 8.07 sec | 2 hr 14 min | 9 days 8 hr | 93 days 10 hr | 120 requests/min, about 16 at once (estimate) | 5 days 18 hr |
 | `llamaparse_granular` | 8.59 sec | 2 hr 23 min | 9 days 22 hr | 99 days 9 hr | 5 jobs at once | 19 days 21 hr |
-| `gpt_6_luna_low` | 8.72 sec | 2 hr 25 min | 10 days 2 hr | 100 days 21 hr | 5000 requests/min, about 726 at once (estimate) | 3 hr 20 min |
+| `gpt_6_luna_low` | 8.72 sec | 2 hr 25 min | 10 days 2 hr | 100 days 21 hr | 5000 requests/min, about 726 at once | 3 hr 20 min |
 | `dots_mocr` | 9.49 sec | 2 hr 38 min | 10 days 23 hr | 109 days 19 hr | 10 GPUs at once | 10 days 23 hr |
 | `claude_sonnet_4_6` | 18.50 sec | 5 hr 8 min | 21 days 9 hr | 214 days 3 hr | 1000 requests/min, about 308 at once | 16 hr 40 min |
 | `opendoc` | 18.56 sec | 5 hr 9 min | 21 days 11 hr | 214 days 20 hr | 10 GPUs at once | 21 days 11 hr |
