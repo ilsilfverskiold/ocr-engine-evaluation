@@ -7,20 +7,42 @@ Configuration and cost assumptions for the benchmark results in the
 
 | Engine ID | Recorded model/version | Configuration |
 | --- | --- | --- |
+| `apple_vision` | `VNRecognizeTextRequest` revision 3, accurate level, `en-US`, language correction on; macOS 15.6.0 (24G84) | On-device Apple Vision, local; text and word geometry only |
+| `chandra_ocr_2` | `datalab-to/chandra-ocr-2@af93b47dba1b`; `chandra-ocr==0.2.0`; `vllm==0.17.0` | Modal A100-80GB; `ocr_layout` conversion through the package's inference manager; direct constrained requests for key_value and schema |
 | `claude_sonnet_4_6` | `claude-sonnet-4-6` | Anthropic API; default text transcription; dedicated Markdown/tables/schema/KV and pixel-frame geometry |
 | `deepseek_ocr` | `deepseek-ai/DeepSeek-OCR` (v1); source pin `9f30c71f441d` | vLLM, Modal A100-80GB |
+| `deepseek_ocr_2` | `deepseek-ai/DeepSeek-OCR-2@aaa02f381194`; `vllm==0.21.0` | Modal A10; 1024 px base view plus up to six 768 px crops |
 | `docling` | `docling==2.118.1` (recorded in every reply; local re-conversion 2026-10-17) | Standard pipeline: Heron layout + TableFormer Accurate + RapidOCR/PP-OCRv6 |
+| `dots_mocr` | `dots-studio/dots.mocr@e539fbb52280`; `vllm==0.21.0` | Modal A10 |
+| `extend_parse_2_5` | `parse_performance@2.5.0`; schema through `extraction_performance@4.11.0`; API version `2026-02-09` (saved with every call) | Extend hosted Parse/Extract APIs |
 | `gemini_flash` | `gemini-3.1-flash-lite` | Google API; dedicated Markdown/table, schema/KV and geometry passes |
 | `glm_ocr` | `zai-org/GLM-OCR`; source pin `ca5d8b3e287e` | vLLM, Modal A10 |
+| `google_form_parser` | `pretrained-form-parser-v2.0-2022-11-10` (processor version saved with every call) | Google Document AI Form Parser, `us` location; one call feeds text, tables, key_value and geometry; no supplied-schema interface |
+| `gpt_6_luna_low` | `gpt-6-luna`, reasoning effort low; no dated snapshot exists, the returned model id is saved with each call | OpenAI API; default text transcription; dedicated Markdown/tables/schema/KV and geometry passes |
+| `indra_ocr` | `datalab-to/indra-ocr@b49cce01a91d`; `indra-ocr==1.2.0`; `onnxruntime==1.31.1` | Modal CPU container (4 cores, 8 GiB), 4 threads |
+| `lighton_ocr_2` | `lightonai/LightOnOCR-2-1B@c97bd377f044`; `vllm==0.22.1` | Modal A10; image-only request |
+| `lighton_ocr_3_0_8b` | `lightonai/LightOnOCR-3-0.8B@36d863692532`; `vllm==0.30.0` | Modal A10; thinking off |
+| `lighton_ocr_3_4b` | `lightonai/LightOnOCR-3-4B@b71010f095dc`; `vllm==0.30.0` | Modal A100-80GB; thinking off |
 | `llamaparse` | v1 Balanced / Parse with LLM, August 10 run (dated release unconfirmed); schema `openai-gpt-4-1` | Hosted Parse/Extract APIs; recovered client packages `llama-cloud-services==0.6.94`, `llama-cloud==0.1.46` |
 | `llamaparse_granular` | LlamaParse `latest`, `output_options.granular_bboxes=[word, line]`, cost_effective tier, run 2026-10-20 (17 pages, 8.6 s/page) | Hosted Parse API; geometry only |
 | `marker` | `marker-pdf==1.8.2` | Modal A100-80GB; 11 conversion workers; separate OCR geometry pass |
 | `mineru` | `MinerU2.5-2509-1.2B`; source pin `1aa090b41282` | vLLM native batch, Modal A100-80GB |
+| `mineru_4_standard` | `opendatalab/MinerU2.5-Pro-2605-1.2B@bff20d4ae2bf`; `mineru==4.0.10`, Standard tier; small models `opendatalab/MinerU-4_models_torch@2b3afb86f4d2`; `vllm==0.21.0` | Modal A10; native async batch |
 | `mineru_pipeline` | `mineru[pipeline]==2.5.4`; Torch `2.6.0+cu124`; weights `ed6b654c018d` | DocLayout-YOLO + PP-OCR + UniMERNet/table models, Modal T4; geometry only |
 | `mistral_ocr_4_1` | `mistral-ocr-4-1` pinned for key_value and schema (replies record it); conversion `mistral-ocr-latest`, 4.1 by dated alias resolution | Mistral OCR/Annotations API |
+| `nanonets_ocr_3` | `nanonets-ocr-3`, unpinned; the API returns no version | Nanonets hosted API; conversion, key_value and schema as separate requests |
+| `nuextract3` | `numind/NuExtract3@c99dc8f5641b`; `vllm==0.21.0`; `numind==0.4.5` | Modal L40S; thinking off, temperature 0 |
+| `ocria_nano_1` | `llamaindex/OCRia-nano-1@v1.0.0` (`11f092be2428`); `liteparse==2.21.4` | Modal CPU container (4 cores, 8 GiB), 4 workers |
+| `opendoc` | `topdu/unirec_0_1b_onnx@e8f55f72013d` + `topdu/PP_DoclayoutV2_onnx@4de0e57bf2a3`; `openocr-python==0.1.5`; `onnxruntime==1.24.1` | Modal CPU container (4 cores, 8 GiB), FP32 |
+| `ovisocr2` | `ATH-MaaS/OvisOCR2@1fc9221b7823`; `vllm==0.22.1` | Modal A10; offline batched generation, thinking off, temperature 0 |
+| `ovisocr3` | `ATH-MaaS/OvisOCR3@5b252386ba61`; `vllm==0.22.1` | Modal A10; offline batched generation, thinking off, temperature 0 |
 | `paddleocr_ppocrv5` | PP-OCRv5 server det `ca867c89` / rec `b26c3587`; PaddleOCR `3.7.0`; Paddle GPU `3.2.1` | Modal A10; geometry only |
 | `paddleocr_vl` | `PaddleOCR-VL@7fa00a8c55b7`, pipeline v1 | Layout + vLLM recognition, Modal A100-80GB |
+| `paddleocr_vl_1_6` | `PaddlePaddle/PaddleOCR-VL-1.6@c5630abae1d9`, pipeline v1.6; layout `PP-DocLayoutV3@241f8bdfc77a`; `paddleocr==3.7.0`, `paddlex==3.7.2`, `vllm==0.21.0` | Layout + vLLM recognition, Modal A10 |
 | `qwen3_vl` | `Qwen/Qwen3-VL-8B-Instruct`; source pin `0c351dd01ed8` | vLLM, Modal A100-80GB |
+| `rapidocr` | `rapidocr==3.9.2`; PP-OCRv6 small det `090f04abcd9d` / rec `6f327246b503`, mobile cls `e47acedf6632`; `onnxruntime==1.30.0` | Modal CPU container (4 cores, 8 GiB); text and word geometry only |
+| `surya_ocr_2` | `datalab-to/surya-ocr-2@3b3d4cdf88d6`; `surya-ocr==0.22.1`; `vllm==0.20.1` | Modal A10; full-page `RecognitionPredictor` for conversion, prompt override for key_value and schema |
+| `teleocr` | `XingChen-AGI/TeleOCR@e92585356c0d`; pipeline code `TeleOCR@1e71f4fe792d`; `vllm==0.11.0` | Modal A10; one model for layout detection and crop recognition |
 | `tesseract` | `5.5.2` | Local CPU |
 | `textract_structured` | `AnalyzeDocumentModelVersion: 1.0` | AWS FORMS/TABLES; provider-reported version; no supplied-schema interface |
 | `textract_text` | `DetectDocumentTextModelVersion: 1.0` | AWS text/word detection; provider-reported version |
@@ -66,6 +88,12 @@ Configuration and cost assumptions for the benchmark results in the
   and every reply echoes it.
 - **Tesseract:** 5.5.2 is the binary; the `eng` traineddata variant is not
   recorded.
+- **Engines added after 2026-10-13:** every Modal call saves the pinned
+  Hugging Face commit and the package versions in its model string, as listed
+  above. Extend and Google Form Parser save their service versions with every
+  call. `gpt-6-luna` has no dated snapshot and `nanonets-ocr-3` returns no
+  version, so those two are identified by model name and collection date
+  (2026-11-30) only.
 
 Sonnet and Gemini use separate dedicated requests for Markdown (92 pages each)
 and tables (42 pages each). Exact prompts and provider settings are saved with
@@ -74,9 +102,11 @@ environment, so installation alone does not reproduce the listed versions.
 
 ## Pricing audit
 
-Rates checked October 13, 2026. These are usage estimates, not reconciled invoices.
-All 2,740 successful published inference records match the applicable token,
-page or GPU-time formula; failed calls are excluded from the comparison.
+Rates checked October 13, 2026; rates for the engines added later checked
+November 29–30, 2026. These are usage estimates, not reconciled invoices.
+All 7,001 successful inference records of the published run
+`20261201T102824Z` match the applicable token, page or GPU-time formula
+(rechecked 2026-12-09); its 10 failed calls are excluded from the comparison.
 
 | Service | Rate used | Source |
 | --- | --- | --- |
@@ -88,8 +118,13 @@ page or GPU-time formula; failed calls are excluded from the comparison.
 | LlamaExtract v1 Multimodal | 20 credits = $0.025/page; cached extract-only can be 14 credits = $0.0175; `cite_sources` lists no extra credits | [LlamaIndex](https://developers.llamaindex.ai/llamaparse/general/pricing/) |
 | Textract text | $0.0015/page for the first million monthly pages | [AWS](https://aws.amazon.com/textract/pricing/) |
 | Textract TABLES + FORMS | $0.015 + $0.05 = $0.065/page for the first million; OCR included | [AWS](https://aws.amazon.com/textract/pricing/) |
-| Modal A100-80GB / A10 / T4 | $0.000694 / $0.000306 / $0.000164 per GPU-second | [Modal](https://modal.com/pricing) |
-| Local Docling / Tesseract | Unpriced; machine and electricity costs not measured | Local execution |
+| GPT-6 Luna | $0.10 / million input tokens + $0.50 / million output tokens including reasoning (Standard, up to 272K context) | [OpenAI](https://developers.openai.com/api/docs/pricing) |
+| Extend Parse 2.5 | $0.01/page for `parse_performance` 2.5.0; schema extraction $0.04/page (3 credits plus its own parse) | [Extend](https://docs.extend.ai) (how credits work) |
+| Google Form Parser | $30 / 1,000 pages for the first million monthly pages; one call covers text, tables, key_value and geometry | [Google](https://cloud.google.com/document-ai/pricing) |
+| Nanonets OCR 3 | $0.01/page per request (1 credit/page, $1 = 100 credits) | List rate as published on the vendor's Docstrange pricing page on 2026-11-29; the API returns no per-request charge |
+| Modal A100-80GB / L40S / A10 / T4 | $0.000694 / $0.000542 / $0.000306 / $0.000164 per GPU-second | [Modal](https://modal.com/pricing) |
+| Modal CPU container (4 cores, 8 GiB) | $0.00007016 per second: 4 × $0.0000131 per core-second + 8 × $0.00000222 per GiB-second | [Modal](https://modal.com/pricing) |
+| Local Docling / Tesseract / Apple Vision | Unpriced; machine and electricity costs not measured | Local execution |
 
 API costs use saved tokens or the selected service's page rate. Textract rates
 are verified for US East; the calls do not record region, so the estimate must
@@ -104,7 +139,9 @@ configuration. Count unique inference passes, not score rows: shared conversion
 costs once, while separate Markdown/table/schema/KV/geometry requests cost extra.
 Evaluation judges are separate from production OCR cost.
 
-Modal uses processing-only batch seconds divided by attempted pages.
+Modal uses processing-only batch seconds divided by attempted pages. The four
+CPU-container engines (`indra_ocr`, `ocria_nano_1`, `opendoc`, `rapidocr`) are
+priced at the requested CPU and memory rate, not a GPU rate.
 **Startup/shutdown is excluded from the per-page multiplier.** For a complete
 hosting estimate, add actual session overhead once per container session plus
 CPU/RAM charges. Those resources were not measured, so GPU costs are not a full
@@ -133,7 +170,8 @@ one day and hours above it.
 Hosted APIs and Modal accept many pages at once, up to an account limit. The
 README's parallel column and the viewer's best-per-leg panel use each
 provider's default limit for a standard paid account with no increase
-requested, declared as `default_limits` in `engines.py` (checked 2026-11-02):
+requested, declared as `default_limits` in `engines.py` (checked 2026-11-02; engines
+added later checked 2026-11-29 to 2026-12-02):
 
 | Engine | Default limit | Basis |
 | --- | --- | --- |
@@ -141,10 +179,14 @@ requested, declared as `default_limits` in `engines.py` (checked 2026-11-02):
 | `textract_structured` | 10 requests per second | AWS default quota for AnalyzeDocument, US East (N. Virginia). [Quotas](https://docs.aws.amazon.com/general/latest/gr/textract.html) |
 | `claude_sonnet_4_6` | 1,000 requests, 2M input tokens and 400k output tokens per minute | Anthropic Start tier, Sonnet 4.x. [Rate limits](https://platform.claude.com/docs/en/api/rate-limits) |
 | `llamaparse`, `llamaparse_granular` | 5 parse and 5 extract jobs at once | LlamaCloud Starter plan. [Pricing](https://www.llamaindex.ai/pricing) |
-| Modal engines | 10 GPUs at once, one per container | Modal Starter plan. [Pricing](https://modal.com/pricing) |
+| `gpt_6_luna_low` | 5,000 requests and 2M tokens (input and output combined) per minute | OpenAI Build tier, Standard. [Model page](https://developers.openai.com/api/docs/models/gpt-6-luna) |
+| `extend_parse_2_5` | 80 files per minute; 60 documents in flight | Extend Pay As You Go. [Rate limits](https://docs.extend.ai/general/rate-limits) |
+| Modal engines | 10 GPUs at once, one per container; the four CPU-container engines are projected at the same 10 containers | Modal Starter plan. [Pricing](https://modal.com/pricing) |
+| `google_form_parser` | Estimate: 120 requests per minute | Document AI shows each project's online-processing quota only in the console; 120 per minute is the commonly documented default. [Quotas](https://cloud.google.com/document-ai/quotas) |
+| `nanonets_ocr_3` | Estimate: 4 jobs at once | No paid-tier limit is published; the vendor's own [benchmark harness](https://github.com/NanoNets/idp-leaderboard-benchmarks) runs 4 workers |
 | `gemini_flash` | Estimate: 4,000 requests and 4M input tokens per minute, 150,000 requests per day | Google shows each project's limits only in [AI Studio](https://ai.google.dev/gemini-api/docs/rate-limits). Tier 1 values for Gemini 3.1 Flash-Lite from an undated [third-party table](https://www.scriptbyai.com/gemini-api-rate-limits/); Tier 1 needs only a linked billing account |
 | `mistral_ocr_4_1` | Estimate: 1 request per second | Mistral publishes no default; accounts start on the lowest limits and prepaying credits does not raise them ([help center](https://help.mistral.ai/en/articles/698531-why-am-i-hitting-api-rate-limits-and-how-do-i-increase-them)). A third-party guide reports 5 requests per second, which would cut its time to a fifth |
-| `tesseract`, `docling` | Your CPU cores | Local; not estimated |
+| `tesseract`, `docling`, `apple_vision` | Your CPU cores | Local; not estimated |
 
 Pages per second is the tightest of these: the request rate; each
 token-per-minute limit divided by the engine's mean tokens per page for that
@@ -164,11 +206,17 @@ estimates in particular can be well off.
 - Ramp-up, retries and Modal container startup are excluded.
 ## New Modal engine audit — 2026-10-18
 
+This section and the three after it record the three-page integration audits
+of 2026-10-18, made before these engines ran on the full corpus. They describe
+the integrations as they were then; the published results are in the
+[README](../README.md). The audit run folders, audit data files and the audit
+viewer named below were working material and are not part of this repository.
+
 Three existing pages were used for each new Modal engine: `sroie_001` (receipt),
 `fintab_000` (financial table), and `funsd_003` (form). Every advertised leg was
 requested. Baseline engines and Mistral were excluded. Full prompts, raw replies,
 parsed views, errors, and timing remain in `results/ocr_outputs/<run>/`.
-The [audit data](../results/engine_expansion_modal_audit.json) identifies the selected
+The audit data (`results/engine_expansion_modal_audit.json`) identifies the selected
 run and call file for every result, including unsuccessful earlier attempts.
 
 These are small integration samples, not general throughput or quality estimates.
@@ -244,7 +292,7 @@ these tests establishes failure detection, not model accuracy.
 
 ### Inspecting and checking the saved attempts
 
-The [local viewer](../later_article/viewer/index.html) includes collected responses
+The audit viewer included collected responses
 as well as scored results. Choose an engine, page and leg, then use **Saved
 attempt** to compare calls. Prompts, requested constraints, actual generation
 metadata, raw replies and parsed scorer inputs remain inspectable. Missing or
@@ -391,7 +439,7 @@ This checks the integration path, not numerical equivalence of every GPU kernel.
 Nine requests were sent in **one batch**, on the same three images, to the
 existing deployed v2 app. No baseline inference was rerun. Batch GPU time was
 7.50 seconds, excluding cold startup. The requests and full app replies are in
-[`results/deepseek_diagnostic/20261018T094010Z/`](../results/deepseek_diagnostic/20261018T094010Z/).
+`results/deepseek_diagnostic/20261018T094010Z/`.
 
 - **Six full extraction prompts without JSON enforcement:** all emitted EOS as
   their first output token, yielding empty answers. The images and prompt token
@@ -404,8 +452,8 @@ existing deployed v2 app. No baseline inference was rerun. Batch GPU time was
   the form's PRE-SELL narrative is correct. Expected values were read only
   after inference and were not included in requests.
 
-The [diagnostic audit](../results/deepseek_diagnostic/20261018T094010Z/diagnostic_audit.json)
-records each verdict. The [native comparison](../results/deepseek_diagnostic/20261018T094010Z/native_comparison.json)
+The diagnostic audit (`diagnostic_audit.json` in that folder)
+records each verdict. The native comparison (`native_comparison.json`)
 contains scorer details and hashes of the original call files. These diagnostic
 variants do not replace benchmark attempts or reduce the standard schema.
 
@@ -516,8 +564,8 @@ Apple's correction-off text coverage was receipt 80.6% versus 81.5% with correct
 
 ### Evidence, regression checks and remaining uncertainty
 
-- [Complete experiment plans, raw replies, scores and reproduction scripts](../results/expansion_diagnostic/20261018T095432Z/); [machine-readable audit](../results/engine_expansion_modal_audit.json).
-- [Viewer](../later_article/viewer/index.html): select an engine and page, then expand **Failure and efficiency audit · controlled experiments**. Original benchmark attempts remain separately selectable.
+- Complete experiment plans, raw replies, scores and reproduction scripts: `results/expansion_diagnostic/20261018T095432Z/`; machine-readable audit: `results/engine_expansion_modal_audit.json`.
+- Audit viewer: select an engine and page, then expand **Failure and efficiency audit · controlled experiments**. Original benchmark attempts remain separately selectable.
 - Offline regression tests cover failed-call accounting, actual resource overrides, nonfinite measurements, raw-response preservation, historical latency exclusion and provider per-page cost units, in addition to prior engine/JSON/schema contract tests.
 - The saved-output acceptance gate still fails incorrect, truncated, malformed, or unscored/pending outputs. It does not turn OCR-specialized checkpoints into dependable extractors. Exact accuracy and cost per accepted result require representative references and a declared acceptance policy.
 - No model weights, image resolution, or native task were silently changed to improve benchmark scores. No judge calls or new unkeyed API calls were made.
