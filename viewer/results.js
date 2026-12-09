@@ -223,8 +223,8 @@ const Results = (() => {
 
   // Marks are fixed for the session whatever the filter shows. Document types: hue by tier, one of four validated
   // shades within the tier, a circle for the first four types of the tier (alphabetical) and a square after.
-  // Engines: the eight categorical hues in their fixed order × four shapes, in sidebar order, so up to 32 engines
-  // keep distinct marks; labels, legend and tooltip carry identity as well.
+  // Engines: one hue and one shape per engine type (ENGINE_TYPES order), so a chart reads by kind of engine;
+  // labels, legend and tooltip say which engine a mark is.
   const SHAPES = ["circle", "square", "triangle", "diamond"];
   let TYPE_MARKS = {}, ENGINE_MARKS = {};
   function init() {
@@ -238,7 +238,8 @@ const Results = (() => {
     for (const tier of TIERS) docTypes().filter(t => t.tier === tier).forEach((t, i) =>
       TYPE_MARKS[t.type] = {tier, cls: `t-${tier}-${i % 4 + 1}`, shape: i >= 4 ? "square" : "circle"});
     ENGINE_MARKS = {};
-    engines.forEach((e, i) => ENGINE_MARKS[e] = {cls: "e-" + (i % 8), shape: SHAPES[Math.floor(i / 8) % 4]});
+    engines.forEach(e => { const i = ENGINE_TYPES.findIndex(t => t[0] === D.engineTypes[e]);
+      ENGINE_MARKS[e] = i < 0 ? {cls: "pub", shape: "circle"} : {cls: "e-" + i, shape: SHAPES[i]}; });
   }
 
   // ---------- sidebar dots: each engine's standing under the current filter ----------
@@ -663,9 +664,13 @@ const Results = (() => {
   }
   const legendHTML = items => `<div class="legend">${items.map(([cls, label, shape]) => `<span><i class="sw ${cls} ${shape || ""}"></i>${esc(label)}</span>`).join("")}</div>`;
   const entry = (key, value, m, label) => `<span class="lg" data-h="${esc(value)}" tabindex="0"><i class="sw ${m.cls} ${m.shape}"></i>${esc(label)}</span>`;
-  // Legends whose entries are highlighters (hover lights the matching marks up, click pins): engines, or document
-  // types grouped by tier.
-  const engineLegend = (list, id, hint) => `<div class="legend types" id="${id}" data-key="engine">${list.map(e => entry("engine", e, ENGINE_MARKS[e] || {cls: "pub", shape: "circle"}, e)).join("")}<span class="muted">${esc(hint)}</span></div>`;
+  // Legends whose entries are highlighters (hover lights the matching marks up, click pins): engines grouped by
+  // engine type, or document types grouped by tier.
+  function engineLegend(list, id, hint) {
+    const groups = [...ENGINE_TYPES, [undefined, "No type recorded", ""]].map(([k, label, what]) => { const es = list.filter(e => (ENGINE_TYPES.some(t => t[0] === D.engineTypes[e]) ? D.engineTypes[e] : undefined) === k);
+      return es.length ? `<span class="tiergrp"><b title="${esc(what)}">${esc(label)}</b> ${es.map(e => entry("engine", e, ENGINE_MARKS[e] || {cls: "pub", shape: "circle"}, e)).join("")}</span>` : ""; }).join("");
+    return `<div class="legend types" id="${id}" data-key="engine">${groups}<span class="muted">${esc(hint)}</span></div>`;
+  }
   function typeLegend(typesShown, id) {
     const groups = TIERS.map(tier => { const types = docTypes().filter(t => t.tier === tier && typesShown.has(t.type));
       return types.length ? `<span class="tiergrp"><b>${tier}</b> ${types.map(t => entry("type", t.type, TYPE_MARKS[t.type], t.type)).join("")}</span>` : ""; }).join("");
@@ -907,7 +912,7 @@ const Results = (() => {
     const scatter = scatterPanel(L, {id: "scatter"}), strip = stripPanel(L);
     charts.push({sel: "#scatter svg", pts: scatter.pts, leg: L.leg, kind: "scatter"}, {sel: "#strip svg", rowsE: strip.rowsE, xm: strip.xm, leg: L.leg, kind: "strip"});
     const stripSel = selectHTML("strip", [["score", "score"], ...Object.entries(XM).map(([k, m]) => [k, m.label])], "value")
-      + selectHTML("color", [["type", "document type"], ["tier", "tier"], ["engine", "engine"]], "colour")
+      + selectHTML("color", [["type", "document type"], ["tier", "tier"], ["engine", "engine type"]], "colour")
       + (rf.strip === "score" ? selectHTML("ymin", YMIN, "score axis from") : "");
     // Text only: pick which number is the main column. Coverage (the leg score) and the picked metric swap places.
     const mainOpts = [["score", "Coverage"], ...METRICS.text.map(([label, key]) => [key, label])];
