@@ -4,6 +4,11 @@
 // and the boards' own published tables. Nothing is recomputed in the browser. Our side is the same
 // per-leg mean the Results view shows; their side is the board column named on each row.
 //
+// Our side defaults to the leg score. Each pairing also carries the leg's other metrics (the ones
+// the Results view lists: CER, WER, Word F1 ... for text), as the same mean over the same pages,
+// with the rank correlation of each against the board column. "Our metric" swaps the left column
+// to one of them.
+//
 // A pairing is one of our legs against one board column, over the engines that appear on both
 // sides. Each engine row carries how closely the two versions match:
 //   same model / same model family  — the version we run is the version they ranked
@@ -11,13 +16,14 @@
 // Rows whose system identity is unresolved are not in the file at all.
 const Analysis = (() => {
   let D = null;                       // {run, generated, pairings[]}
-  const st = {pair: null, sort: "our", gaps: true, focus: null};
+  const st = {pair: null, metric: "score", sort: "our", gaps: true, focus: null};
 
   const el = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
   const f3 = v => (v == null ? "—" : Number(v).toFixed(3));
   // Board columns are on their own scales: edit distances run 0–1, pass rates 0–100.
   const fb = v => (v == null ? "—" : Math.abs(v) < 1.001 ? Number(v).toFixed(3) : Number(v).toFixed(1));
+  const f4 = v => (v == null ? "—" : Number(v).toFixed(4));
   const sgn = v => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(2);
 
   let loading = null;
@@ -35,22 +41,34 @@ const Analysis = (() => {
     return D;
   }
 
+  // The metric our side is ranked by: null for the leg score, else the pairing's entry for it
+  // ({k, label, lower, n, rho}). A metric the pairing's leg does not have falls back to the score.
+  const metricOf = p => (st.metric === "score" ? null : (p.metrics || []).find(m => m.k === st.metric) || null);
   const visible = () => {
     const p = D.pairings.find(x => x.id === st.pair) || D.pairings[0];
     if (!p) return null;
-    const engines = st.gaps ? p.engines : p.engines.filter(e => e.match !== "version_gap");
-    return {...p, shown: engines};
+    const metric = metricOf(p);
+    // ov = our value on the chosen metric. An engine with no value for it is not ranked.
+    const all = p.engines.map(e => ({...e, ov: metric ? e.m?.[metric.k] : e.os})).filter(e => e.ov != null);
+    const engines = st.gaps ? all : all.filter(e => e.match !== "version_gap");
+    return {...p, metric, shown: engines, unranked: p.engines.length - all.length};
   };
 
+  // The metric and the marked engine are both optional; the metric is written as m:<key> so the
+  // two cannot be confused, and the marked engine stays last.
   function toHash() {
-    return ["analysis", st.pair, st.sort, st.gaps ? "gaps" : "nogaps", ...(st.focus ? [st.focus] : [])].join("/");
+    return ["analysis", st.pair, st.sort, st.gaps ? "gaps" : "nogaps",
+      ...(st.metric !== "score" ? ["m:" + st.metric] : []), ...(st.focus ? [st.focus] : [])].join("/");
   }
   function fromHash(parts) {
-    const [pair, sort, gaps, focus] = parts;
+    const [pair, sort, gaps, ...rest] = parts;
     if (pair && D?.pairings.some(p => p.id === pair)) st.pair = pair;
     if (["our", "board", "shift"].includes(sort)) st.sort = sort;
     if (gaps === "gaps" || gaps === "nogaps") st.gaps = gaps === "gaps";
-    st.focus = focus || null;
+    const m = rest.find(x => x.startsWith("m:"));
+    st.metric = m ? m.slice(2) : "score";
+    if (!metricOf(D?.pairings.find(p => p.id === st.pair) || {})) st.metric = "score";
+    st.focus = rest.find(x => !x.startsWith("m:")) || null;
   }
 
   // The sidebar stays the engine list in every view. In this one, picking an engine marks it in the
@@ -77,6 +95,8 @@ const Analysis = (() => {
   function focus(e) { update({focus: st.focus === e ? null : e}); }
   function update(patch) {
     Object.assign(st, patch);
+    // The metric is kept from one pairing to the next while the new pairing's leg has it.
+    if (!metricOf(D.pairings.find(x => x.id === st.pair) || {})) st.metric = "score";
     // A marked engine the new pairing does not contain stops being marked.
     if (st.focus && !inPairing(st.focus)) st.focus = null;
     location.hash = toHash();
@@ -133,19 +153,21 @@ const Analysis = (() => {
       }
       return {slot, rank};
     };
-    const L = ladder(r => r.os, false), R = ladder(r => r.bs, p.lowerBetter);
+    const L = ladder(r => r.ov, !!p.metric?.lower), R = ladder(r => r.bs, p.lowerBetter);
+    const fo = p.metric ? f4 : f3, ours = p.leg + (p.metric ? " " + p.metric.label : "");
     const ro = L.rank, rb = R.rank;                       // shown, ties shared
     const y = slot => T + slot * rowH + rowH / 2;         // position, always distinct
     const col = s => (Math.abs(s) <= 1 ? "var(--na)" : s > 0 ? "var(--c6)" : "var(--c4)");
     shiftOf = e => rb[e] - ro[e];
+    slotOf = {our: L.slot, board: R.slot};
 
     const order = rows.slice().sort((a, b) =>
       st.sort === "board" ? R.slot[a.e] - R.slot[b.e]
         : st.sort === "shift" ? shiftOf(a.e) - shiftOf(b.e)
           : L.slot[a.e] - L.slot[b.e]);
 
-    let s = `<svg viewBox="0 0 ${W} ${H}" class="slope" role="img" aria-label="Rank shift from our ${esc(p.leg)} leg to ${esc(p.board)} ${esc(p.task)}">`;
-    s += `<text x="${xL - 14}" y="30" class="ax" text-anchor="end">our rank — ${esc(p.leg)}</text>`;
+    let s = `<svg viewBox="0 0 ${W} ${H}" class="slope" role="img" aria-label="Rank shift from our ${esc(ours)} to ${esc(p.board)} ${esc(p.task)}">`;
+    s += `<text x="${xL - 14}" y="30" class="ax" text-anchor="end">our rank — ${esc(ours)}</text>`;
     s += `<text x="${xR + 14}" y="30" class="ax">${esc(rightHead)}</text>`;
     s += `<line x1="${xL}" y1="${T - 14}" x2="${xL}" y2="${H - B + 6}" class="axl"/>`;
     s += `<line x1="${xR}" y1="${T - 14}" x2="${xR}" y2="${H - B + 6}" class="axl"/>`;
@@ -156,10 +178,10 @@ const Analysis = (() => {
       const on = st.focus === r.e ? " on" : "";
       s += `<line class="sl${dim}${on}" x1="${xL}" y1="${y1}" x2="${xR}" y2="${y2}" stroke="${c}" stroke-width="${on ? 5 : 3}"`
         + `${gap ? ' stroke-dasharray="7 5"' : ""} stroke-linecap="round"><title>${esc(r.e)}`
-        + ` — ours ${f3(r.os)} (rank ${ro[r.e]}), theirs ${fb(r.bs)} (rank ${rb[r.e]})`
+        + ` — ours ${fo(r.ov)} (rank ${ro[r.e]}), theirs ${fb(r.bs)} (rank ${rb[r.e]})`
         + `${r.gap ? " — " + esc(r.gap) : ""}</title></line>`;
       s += `<circle cx="${xL}" cy="${y1}" r="5" fill="${c}" class="pt${dim}"/><circle cx="${xR}" cy="${y2}" r="5" fill="${c}" class="pt${dim}"/>`;
-      s += `<text x="${xL - 14}" y="${y1 + 4}" class="lab${dim}${on}" text-anchor="end"><tspan class="rk">${ro[r.e]}.</tspan> ${esc(r.e)} <tspan class="num">${f3(r.os)}</tspan></text>`;
+      s += `<text x="${xL - 14}" y="${y1 + 4}" class="lab${dim}${on}" text-anchor="end"><tspan class="rk">${ro[r.e]}.</tspan> ${esc(r.e)} <tspan class="num">${fo(r.ov)}</tspan></text>`;
       s += `<text x="${xR + 14}" y="${y2 + 4}" class="lab${dim}${on}"><tspan class="rk">${rb[r.e]}.</tspan> ${esc(r.e)} <tspan class="num">${fb(r.bs)}</tspan></text>`;
     }
     s += `</svg>`;
@@ -167,12 +189,13 @@ const Analysis = (() => {
   }
 
   let shiftOf = e => 0;   // set by slope() so the table shows the ranks the chart drew
+  let slotOf = {our: {}, board: {}};   // and lists its rows in the order the chart drew them
 
   function table(p) {
     const rows = p.shown.slice().sort((a, b) =>
-      st.sort === "board" ? a.brank - b.brank : st.sort === "shift" ? shiftOf(a.e) - shiftOf(b.e) : a.orank - b.orank);
+      st.sort === "board" ? slotOf.board[a.e] - slotOf.board[b.e] : st.sort === "shift" ? shiftOf(a.e) - shiftOf(b.e) : slotOf.our[a.e] - slotOf.our[b.e]);
     return `<table class="an"><thead><tr><th>engine</th><th>their row</th><th>version match</th>`
-      + `<th class="n">our ${esc(p.leg)}</th><th class="n">their ${esc(p.task)}</th><th class="n">shift</th></tr></thead><tbody>`
+      + `<th class="n">our ${esc(p.leg)}${p.metric ? " " + esc(p.metric.label) : ""}</th><th class="n">their ${esc(p.task)}</th><th class="n">shift</th></tr></thead><tbody>`
       + rows.map(r => {
         const sh = shiftOf(r.e);
         const c = Math.abs(sh) <= 1 ? "" : sh > 0 ? "up" : "down";
@@ -182,7 +205,7 @@ const Analysis = (() => {
           + `<td>${esc(r.e)}${r.ours ? `<span class="vn">${esc(r.ours)}</span>` : ""}</td>`
           + `<td class="mut">${esc(r.their || "")}${r.gap ? `<span class="vn">${esc(r.gap)}</span>` : ""}</td>`
           + `<td><span class="chip ${r.match === "version_gap" ? "gap" : ""}">${esc(r.match.replace("_", " "))}</span></td>`
-          + `<td class="n">${f3(r.os)}</td><td class="n">${fb(r.bs)}</td>`
+          + `<td class="n">${(p.metric ? f4 : f3)(r.ov)}</td><td class="n">${fb(r.bs)}</td>`
           + `<td class="n sh ${c}">${sh > 0 ? "+" : ""}${sh}</td></tr>`;
       }).join("") + `</tbody></table>`;
   }
@@ -203,15 +226,24 @@ const Analysis = (() => {
     if (!p) { c.innerHTML = '<div class="empty">No analysis data.</div>'; return; }
     const byLeg = {};
     for (const x of D.pairings) (byLeg[x.leg] ||= []).push(x);
+    // The coefficient for the metric in use: the pairing's own for the leg score, the metric's
+    // entry otherwise. It is null when fewer than three engines have the metric or all tie.
+    const stat = x => metricOf(x) || x;
+    const rho = v => (v == null ? "—" : sgn(v));
     const opts = Object.entries(byLeg).map(([leg, xs]) =>
       `<optgroup label="${esc(leg)}">` + xs.map(x =>
-        `<option value="${esc(x.id)}" ${x.id === p.id ? "selected" : ""}>${esc(x.board)} · ${esc(x.task)} (n=${x.n}, rho ${sgn(x.rho)})</option>`).join("") + `</optgroup>`).join("");
+        `<option value="${esc(x.id)}" ${x.id === p.id ? "selected" : ""}>${esc(x.board)} · ${esc(x.task)} (n=${stat(x).n}, rho ${rho(stat(x).rho)})</option>`).join("") + `</optgroup>`).join("");
+    const arrow = m => (m.lower ? " ↓" : " ↑");
+    const mopts = `<option value="score" ${p.metric ? "" : "selected"}>score</option>` + (p.metrics || []).map(m =>
+      `<option value="${esc(m.k)}" ${p.metric?.k === m.k ? "selected" : ""}>${esc(m.label)}${arrow(m)}</option>`).join("");
+    const cur = stat(p);
     const nGap = p.engines.filter(e => e.match === "version_gap").length;
     const chart = slope(p);        // also sets shiftOf, which the table reads
 
     c.innerHTML = `<div class="an-wrap">
       <div class="an-bar">
         <label class="fld">Pairing <select id="an-pair">${opts}</select></label>
+        <label class="fld" title="what our side is ranked by: the ${esc(p.leg)} leg score, or one of the leg's other metrics as the Results view lists them (↓ lower is better, ↑ higher is better)">Our metric <select id="an-metric">${mopts}</select></label>
         <label class="fld">Order by <select id="an-sort">
           <option value="our" ${st.sort === "our" ? "selected" : ""}>our rank</option>
           <option value="board" ${st.sort === "board" ? "selected" : ""}>their rank</option>
@@ -219,13 +251,13 @@ const Analysis = (() => {
         ${nGap ? `<label class="chk"><input type="checkbox" id="an-gaps" ${st.gaps ? "checked" : ""}> include ${nGap} version-gap row${nGap === 1 ? "" : "s"}</label>` : ""}
       </div>
       <div class="an-head">
-        <span class="rho ${p.rho < 0 ? "neg" : ""}">${sgn(p.rho)}</span>
-        <div class="an-meta"><b>${esc(p.leg)}</b> against <b>${esc(p.board)}</b> &ldquo;${esc(p.task)}&rdquo;
-          &middot; ${p.shown.length} of ${p.engines.length} engines shown
+        <span class="rho ${cur.rho < 0 ? "neg" : ""}">${rho(cur.rho)}</span>
+        <div class="an-meta"><b>${esc(p.leg)}${p.metric ? " " + esc(p.metric.label) : ""}</b> against <b>${esc(p.board)}</b> &ldquo;${esc(p.task)}&rdquo;
+          &middot; ${p.shown.length} of ${p.engines.length} engines shown${p.unranked ? ` &middot; ${p.unranked} have no ${esc(p.metric.label)}` : ""}
           ${sample(p)}
           ${p.strength === "weak" ? '<span class="chip warn">weak pairing</span>' : ""}
           ${st.focus ? `<button type="button" class="mini" id="an-clear">showing ${esc(st.focus)} &times;</button>` : ""}
-          <div class="mut">${esc(p.note)}${p.lowerBetter ? " · lower is better on their column, so their ranks are inverted before comparing" : ""}</div></div>
+          <div class="mut">${esc(p.note)}${p.metric?.lower ? ` · lower is better on our ${esc(p.metric.label)}, so our rank 1 is the lowest` : ""}${p.lowerBetter ? " · lower is better on their column, so their ranks are inverted before comparing" : ""}</div></div>
       </div>
       <div class="an-scroll">${chart}</div>
       <div class="an-key">
@@ -241,6 +273,7 @@ const Analysis = (() => {
     </div>`;
 
     el("an-pair").onchange = e => update({pair: e.target.value});
+    el("an-metric").onchange = e => update({metric: e.target.value});
     el("an-sort").onchange = e => update({sort: e.target.value});
     const g = el("an-gaps");
     if (g) g.onchange = e => update({gaps: e.target.checked});
