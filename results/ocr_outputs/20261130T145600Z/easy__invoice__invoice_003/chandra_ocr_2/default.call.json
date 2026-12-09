@@ -1,0 +1,450 @@
+{
+ "engine": "chandra_ocr_2",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/easy/invoice/invoice_003.png",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "OCR this image to HTML, arranged as layout blocks.  Each layout block should be a div with the data-bbox attribute representing the bounding box of the block in x0 y0 x1 y1 format.  Bboxes are normalized 0-1000. The data-label attribute is the label for the block.\n\nUse the following labels:\n- Caption\n- Footnote\n- Equation-Block\n- List-Group\n- Page-Header\n- Page-Footer\n- Image\n- Section-Header\n- Table\n- Text\n- Complex-Block\n- Code-Block\n- Form\n- Table-Of-Contents\n- Figure\n- Chemical-Block\n- Diagram\n- Bibliography\n- Blank-Page\n\nOnly use these tags ['math', 'br', 'i', 'b', 'u', 'del', 'sup', 'sub', 'table', 'tr', 'td', 'p', 'th', 'div', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'ul', 'ol', 'li', 'input', 'a', 'span', 'img', 'hr', 'tbody', 'small', 'caption', 'strong', 'thead', 'big', 'code', 'chem'], and these attributes ['class', 'colspan', 'rowspan', 'display', 'checked', 'type', 'border', 'value', 'style', 'href', 'alt', 'align', 'data-bbox', 'data-label'].\n\nGuidelines:\n* Inline math: Surround math with <math>...</math> tags. Math expressions should be rendered in KaTeX-compatible LaTeX. Use display for block math.\n* Tables: Use colspan and rowspan attributes to match table structure.\n* Formatting: Maintain consistent formatting with the image, including spacing, indentation, subscripts/superscripts, and special characters.\n* Images: Include a description of any images in the alt attribute of an <img> tag. Do not fill out the src property. Describe in detail inside the div tag. Also convert charts to high fidelity data, and convert diagrams to mermaid.\n* Forms: Mark checkboxes and radio buttons properly.\n* Text: join lines together properly into paragraphs using <p>...</p> tags.  Use <br> tags for line breaks within paragraphs, but only when absolutely necessary to maintain meaning.\n* Chemistry: Use <chem>...</chem> tags for chemical formulas with reactive SMILES.\n* Lists: Preserve indents and proper list markers.\n* Use the simplest possible HTML structure that accurately represents the content of the block.\n* Make sure the text is accurate and easy for a human to read and interpret.  Reading order should be correct and natural.",
+ "sent": {
+  "source": "app built-in default prompt (ocr_layout (chandra OCR_LAYOUT_PROMPT))",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "datalab-to/chandra-ocr-2@af93b47dba1b chandra-ocr==0.2.0 InferenceManager(vllm) ocr_layout headers_footers=True, vllm==0.17.0 bf16 ctx=18000 max_tokens=12384 workers=24",
+ "latency_seconds": 1641.4948963329662,
+ "cost_per_page": 0.0038782705443273957,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "**Invoice no: 26343874**\n\nDate of issue:\n\n07/17/2013\n\n**Seller:**\n\nSmith Ltd  \n290 Jodi Gardens  \nCharlesview, TN 10958\n\nTax Id: 916-97-6743  \nIBAN: GB78TZMX55978564099007\n\n**Client:**\n\nHerring-Floyd  \n8113 Hansen Cliff Apt. 826  \nPort Alice, ID 99663\n\nTax Id: 913-80-4636\n\n**ITEMS**\n\n<table border=\"1\"><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb, Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>\n\n**SUMMARY**\n\n<table border=\"1\"><thead><tr><th></th><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td></td><td>10%</td><td>3 172,99</td><td>317,30</td><td>3 490,29</td></tr><tr><td><b>Total</b></td><td></td><td><b>$ 3 172,99</b></td><td><b>$ 317,30</b></td><td><b>$ 3 490,29</b></td></tr></tbody></table>",
+ "structured_output": {
+  "html": "<p><b>Invoice no: 26343874</b></p><p>Date of issue:</p><p>07/17/2013</p><p><b>Seller:</b></p><p>Smith Ltd<br/>290 Jodi Gardens<br/>Charlesview, TN 10958</p><p>Tax Id: 916-97-6743<br/>IBAN: GB78TZMX55978564099007</p><p><b>Client:</b></p><p>Herring-Floyd<br/>8113 Hansen Cliff Apt. 826<br/>Port Alice, ID 99663</p><p>Tax Id: 913-80-4636</p><p><b>ITEMS</b></p><table border=\"1\"><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb, Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table><p><b>SUMMARY</b></p><table border=\"1\"><thead><tr><th></th><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td></td><td>10%</td><td>3 172,99</td><td>317,30</td><td>3 490,29</td></tr><tr><td><b>Total</b></td><td></td><td><b>$ 3 172,99</b></td><td><b>$ 317,30</b></td><td><b>$ 3 490,29</b></td></tr></tbody></table>",
+  "layout_blocks": [
+   {
+    "label": "Text",
+    "order": 0,
+    "bbox": [
+     0.07577589681580008,
+     0.027936145952109463,
+     0.32567513099556633,
+     0.04475484606613455
+    ],
+    "bbox_px": [
+     188,
+     98,
+     808,
+     157
+    ],
+    "content": "<p><b>Invoice no: 26343874</b></p>"
+   },
+   {
+    "label": "Text",
+    "order": 1,
+    "bbox": [
+     0.07577589681580008,
+     0.05786773090079818,
+     0.20999596936719064,
+     0.07383124287343215
+    ],
+    "bbox_px": [
+     188,
+     203,
+     521,
+     259
+    ],
+    "content": "<p>Date of issue:</p>"
+   },
+   {
+    "label": "Text",
+    "order": 2,
+    "bbox": [
+     0.47762998790810157,
+     0.05786773090079818,
+     0.5929060862555421,
+     0.07383124287343215
+    ],
+    "bbox_px": [
+     1185,
+     203,
+     1471,
+     259
+    ],
+    "content": "<p>07/17/2013</p>"
+   },
+   {
+    "label": "Section-Header",
+    "order": 3,
+    "bbox": [
+     0.07577589681580008,
+     0.1878563283922463,
+     0.15598548972188633,
+     0.20496009122006842
+    ],
+    "bbox_px": [
+     188,
+     659,
+     387,
+     719
+    ],
+    "content": "<p><b>Seller:</b></p>"
+   },
+   {
+    "label": "Text",
+    "order": 4,
+    "bbox": [
+     0.08061265618702136,
+     0.21493728620296465,
+     0.2809351068117695,
+     0.26083238312428736
+    ],
+    "bbox_px": [
+     200,
+     754,
+     697,
+     915
+    ],
+    "content": "<p>Smith Ltd<br/>290 Jodi Gardens<br/>Charlesview, TN 10958</p>"
+   },
+   {
+    "label": "Text",
+    "order": 5,
+    "bbox": [
+     0.08061265618702136,
+     0.2748004561003421,
+     0.3808948004836759,
+     0.30587229190421894
+    ],
+    "bbox_px": [
+     200,
+     964,
+     945,
+     1073
+    ],
+    "content": "<p>Tax Id: 916-97-6743<br/>IBAN: GB78TZMX55978564099007</p>"
+   },
+   {
+    "label": "Section-Header",
+    "order": 6,
+    "bbox": [
+     0.49294639258363565,
+     0.1878563283922463,
+     0.5739621120515921,
+     0.20496009122006842
+    ],
+    "bbox_px": [
+     1223,
+     659,
+     1424,
+     719
+    ],
+    "content": "<p><b>Client:</b></p>"
+   },
+   {
+    "label": "Text",
+    "order": 7,
+    "bbox": [
+     0.4977831519548569,
+     0.21493728620296465,
+     0.7327690447400241,
+     0.26083238312428736
+    ],
+    "bbox_px": [
+     1235,
+     754,
+     1818,
+     915
+    ],
+    "content": "<p>Herring-Floyd<br/>8113 Hansen Cliff Apt. 826<br/>Port Alice, ID 99663</p>"
+   },
+   {
+    "label": "Text",
+    "order": 8,
+    "bbox": [
+     0.4977831519548569,
+     0.2748004561003421,
+     0.6767432486900443,
+     0.2899087799315849
+    ],
+    "bbox_px": [
+     1235,
+     964,
+     1679,
+     1017
+    ],
+    "content": "<p>Tax Id: 913-80-4636</p>"
+   },
+   {
+    "label": "Section-Header",
+    "order": 9,
+    "bbox": [
+     0.07577589681580008,
+     0.3218358038768529,
+     0.15195485691253527,
+     0.338939566704675
+    ],
+    "bbox_px": [
+     188,
+     1129,
+     377,
+     1189
+    ],
+    "content": "<p><b>ITEMS</b></p>"
+   },
+   {
+    "label": "Table",
+    "order": 10,
+    "bbox": [
+     0.07779121322047561,
+     0.3517673888255416,
+     0.9197904070939138,
+     0.6228620296465223
+    ],
+    "bbox_px": [
+     193,
+     1234,
+     2282,
+     2185
+    ],
+    "content": "<table border=\"1\"><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb, Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+   },
+   {
+    "label": "Section-Header",
+    "order": 11,
+    "bbox": [
+     0.07577589681580008,
+     0.6439566704675028,
+     0.19991938734381298,
+     0.6599201824401368
+    ],
+    "bbox_px": [
+     188,
+     2259,
+     496,
+     2315
+    ],
+    "content": "<p><b>SUMMARY</b></p>"
+   },
+   {
+    "label": "Table",
+    "order": 12,
+    "bbox": [
+     0.07779121322047561,
+     0.6718928164196123,
+     0.9197904070939138,
+     0.75
+    ],
+    "bbox_px": [
+     193,
+     2357,
+     2282,
+     2631
+    ],
+    "content": "<table border=\"1\"><thead><tr><th></th><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td></td><td>10%</td><td>3 172,99</td><td>317,30</td><td>3 490,29</td></tr><tr><td><b>Total</b></td><td></td><td><b>$ 3 172,99</b></td><td><b>$ 317,30</b></td><td><b>$ 3 490,29</b></td></tr></tbody></table>"
+   }
+  ],
+  "raw_model_output": "<div data-bbox=\"76 28 326 45\" data-label=\"Text\"><p><b>Invoice no: 26343874</b></p></div><div data-bbox=\"76 58 210 74\" data-label=\"Text\"><p>Date of issue:</p></div><div data-bbox=\"478 58 593 74\" data-label=\"Text\"><p>07/17/2013</p></div><div data-bbox=\"76 188 156 205\" data-label=\"Section-Header\"><p><b>Seller:</b></p></div><div data-bbox=\"81 215 281 261\" data-label=\"Text\"><p>Smith Ltd<br/>290 Jodi Gardens<br/>Charlesview, TN 10958</p></div><div data-bbox=\"81 275 381 306\" data-label=\"Text\"><p>Tax Id: 916-97-6743<br/>IBAN: GB78TZMX55978564099007</p></div><div data-bbox=\"493 188 574 205\" data-label=\"Section-Header\"><p><b>Client:</b></p></div><div data-bbox=\"498 215 733 261\" data-label=\"Text\"><p>Herring-Floyd<br/>8113 Hansen Cliff Apt. 826<br/>Port Alice, ID 99663</p></div><div data-bbox=\"498 275 677 290\" data-label=\"Text\"><p>Tax Id: 913-80-4636</p></div><div data-bbox=\"76 322 152 339\" data-label=\"Section-Header\"><p><b>ITEMS</b></p></div><div data-bbox=\"78 352 920 623\" data-label=\"Table\"><table border=\"1\"><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb, Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table></div><div data-bbox=\"76 644 200 660\" data-label=\"Section-Header\"><p><b>SUMMARY</b></p></div><div data-bbox=\"78 672 920 750\" data-label=\"Table\"><table border=\"1\"><thead><tr><th></th><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td></td><td>10%</td><td>3 172,99</td><td>317,30</td><td>3 490,29</td></tr><tr><td><b>Total</b></td><td></td><td><b>$ 3 172,99</b></td><td><b>$ 317,30</b></td><td><b>$ 3 490,29</b></td></tr></tbody></table></div>",
+  "generation": {
+   "finish_reason": null,
+   "finish_reason_note": "not exposed by chandra generate_vllm",
+   "completion_tokens": 1258,
+   "max_tokens": 12384,
+   "max_model_len": 18000,
+   "visual_tokens_estimate": 6138,
+   "effective_cap_estimate": 11862,
+   "possible_truncation": false,
+   "error": false,
+   "client_retry_policy": "chandra generate_vllm: up to MAX_VLLM_RETRIES=6 retries on error or detected repetition; retry temperature min(0.2*(n+1), 0.8), top_p 0.95"
+  },
+  "preprocessing": {
+   "exif_transpose": true,
+   "chandra_load_image": "short side upsampled to 1536 px when either side < 1536",
+   "original_size": [
+    2481,
+    3508
+   ],
+   "loaded_size": [
+    2481,
+    3508
+   ],
+   "client_resize": "chandra scale_to_fit (<=6,291,456 px, 28 px grid); bboxes are 0-1000 page-relative, mapped by chandra parse_layout to loaded-image pixels"
+  },
+  "render_options": {
+   "include_headers_footers": true,
+   "include_images": true
+  },
+  "tables": [
+   {
+    "html": "<table border=\"1\"><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787</td><td>5,00</td><td>each</td><td>249,00</td><td>1 245,00</td><td>10%</td><td>1 369,50</td></tr><tr><td>2.</td><td>Cables 500gb, Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller</td><td>5,00</td><td>each</td><td>100,00</td><td>500,00</td><td>10%</td><td>550,00</td></tr><tr><td>3.</td><td>PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested</td><td>4,00</td><td>each</td><td>252,00</td><td>1 008,00</td><td>10%</td><td>1 108,80</td></tr><tr><td>4.</td><td>Nintendo Game Boy Micro Console - Black (OXYSFBB)</td><td>2,00</td><td>each</td><td>130,00</td><td>260,00</td><td>10%</td><td>286,00</td></tr><tr><td>5.</td><td>Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT</td><td>1,00</td><td>each</td><td>159,99</td><td>159,99</td><td>10%</td><td>175,99</td></tr></tbody></table>"
+   },
+   {
+    "html": "<table border=\"1\"><thead><tr><th></th><th>VAT [%]</th><th>Net worth</th><th>VAT</th><th>Gross worth</th></tr></thead><tbody><tr><td></td><td>10%</td><td>3 172,99</td><td>317,30</td><td>3 490,29</td></tr><tr><td><b>Total</b></td><td></td><td><b>$ 3 172,99</b></td><td><b>$ 317,30</b></td><td><b>$ 3 490,29</b></td></tr></tbody></table>"
+   }
+  ],
+  "text_regions": [
+   {
+    "text": "Invoice no: 26343874",
+    "bbox": [
+     0.07577589681580008,
+     0.027936145952109463,
+     0.32567513099556633,
+     0.04475484606613455
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Date of issue:",
+    "bbox": [
+     0.07577589681580008,
+     0.05786773090079818,
+     0.20999596936719064,
+     0.07383124287343215
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "07/17/2013",
+    "bbox": [
+     0.47762998790810157,
+     0.05786773090079818,
+     0.5929060862555421,
+     0.07383124287343215
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Seller:",
+    "bbox": [
+     0.07577589681580008,
+     0.1878563283922463,
+     0.15598548972188633,
+     0.20496009122006842
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "Smith Ltd 290 Jodi Gardens Charlesview, TN 10958",
+    "bbox": [
+     0.08061265618702136,
+     0.21493728620296465,
+     0.2809351068117695,
+     0.26083238312428736
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Tax Id: 916-97-6743 IBAN: GB78TZMX55978564099007",
+    "bbox": [
+     0.08061265618702136,
+     0.2748004561003421,
+     0.3808948004836759,
+     0.30587229190421894
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Client:",
+    "bbox": [
+     0.49294639258363565,
+     0.1878563283922463,
+     0.5739621120515921,
+     0.20496009122006842
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "Herring-Floyd 8113 Hansen Cliff Apt. 826 Port Alice, ID 99663",
+    "bbox": [
+     0.4977831519548569,
+     0.21493728620296465,
+     0.7327690447400241,
+     0.26083238312428736
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Tax Id: 913-80-4636",
+    "bbox": [
+     0.4977831519548569,
+     0.2748004561003421,
+     0.6767432486900443,
+     0.2899087799315849
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "ITEMS",
+    "bbox": [
+     0.07577589681580008,
+     0.3218358038768529,
+     0.15195485691253527,
+     0.338939566704675
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "No. Description Qty UM Net price Net worth VAT [%] Gross worth 1. Microsoft Xbox One X 1TB 4k Ultra HD Console black controller works great 1787 5,00 each 249,00 1 245,00 10% 1 369,50 2. Cables 500gb, Sony PlayStation 4 PS4 CUH 1215A Jet Black Console w/ Controller 5,00 each 100,00 500,00 10% 550,00 3. PS2 Slim Console System SCPH-77000 PINK Playstation 2 Tested 4,00 each 252,00 1 008,00 10% 1 108,80 4. Nintendo Game Boy Micro Console - Black (OXYSFBB) 2,00 each 130,00 260,00 10% 286,00 5. Nintendo GameCube System Console Bundle Mario Sunshine + Genuine controller LOT 1,00 each 159,99 159,99 10% 175,99",
+    "bbox": [
+     0.07779121322047561,
+     0.3517673888255416,
+     0.9197904070939138,
+     0.6228620296465223
+    ],
+    "label": "Table"
+   },
+   {
+    "text": "SUMMARY",
+    "bbox": [
+     0.07577589681580008,
+     0.6439566704675028,
+     0.19991938734381298,
+     0.6599201824401368
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "VAT [%] Net worth VAT Gross worth 10% 3 172,99 317,30 3 490,29 Total $ 3 172,99 $ 317,30 $ 3 490,29",
+    "bbox": [
+     0.07779121322047561,
+     0.6718928164196123,
+     0.9197904070939138,
+     0.75
+    ],
+    "label": "Table"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy"
+ },
+ "metadata": {
+  "gpu_type": "A100-80GB",
+  "gpu_seconds": 5.588286086927083,
+  "startup_gpu_seconds": 305.99894271899996,
+  "is_cold_start": true,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 1641.4948963329662,
+  "warm_batch_wall_seconds": 536.475464345,
+  "item_execution_seconds": null,
+  "effective_compute_seconds_per_item": 5.588286086927083,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "7362ad524cbd4f45beeaff17087143d4",
+  "batch_gpu_seconds": 536.475464345,
+  "batch_size": 96,
+  "batch_unique_documents": 93,
+  "batch_distinct_prompts": 2,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 5.588286086927083,
+  "gpu_rate_usd_per_second": 0.000694
+ },
+ "raw_response": {
+  "prompt_label": "ocr_layout (chandra OCR_LAYOUT_PROMPT)"
+ }
+}

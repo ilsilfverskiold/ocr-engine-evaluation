@@ -1,0 +1,360 @@
+{
+ "engine": "ovisocr3",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/easy/receipt/sroie_003.jpg",
+ "pass_name": "schema",
+ "legs_fed": [
+  "schema"
+ ],
+ "prompt_sent": "Extract the information from the image using exactly this JSON schema:\n{\n  \"Business name\": \"\",\n  \"Company registration number\": \"\",\n  \"Address\": \"\",\n  \"Tel\": \"\",\n  \"Document title\": \"\",\n  \"GST ID No.\": \"\",\n  \"Date\": \"\",\n  \"Time\": \"\",\n  \"Cashier\": \"\",\n  \"No\": \"\",\n  \"Item 1 — Qty\": \"\",\n  \"Item 1 — Price\": \"\",\n  \"Item 1 — Amt.\": \"\",\n  \"Total Qty\": \"\",\n  \"TOTAL AMOUNT\": \"\",\n  \"CASH\": \"\",\n  \"CHANGE\": \"\",\n  \"Included In Total\": \"\",\n  \"Footer\": \"\"\n}\nKeep the values exactly as shown and use empty strings for missing values. Output JSON only.",
+ "sent": {
+  "source": "task prompt",
+  "constraint": "JSON schema passed to the app as response_format",
+  "schema_separately": true
+ },
+ "response_format": "json",
+ "json_schema_sent": true,
+ "json_schema": {
+  "type": "object",
+  "properties": {
+   "Business name": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Company registration number": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Address": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Tel": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Document title": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "GST ID No.": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Date": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Time": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Cashier": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "No": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Item 1 — Qty": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Item 1 — Price": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Item 1 — Amt.": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Total Qty": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "TOTAL AMOUNT": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "CASH": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "CHANGE": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Included In Total": {
+    "type": [
+     "string",
+     "null"
+    ]
+   },
+   "Footer": {
+    "type": [
+     "string",
+     "null"
+    ]
+   }
+  },
+  "required": [
+   "Business name",
+   "Company registration number",
+   "Address",
+   "Tel",
+   "Document title",
+   "GST ID No.",
+   "Date",
+   "Time",
+   "Cashier",
+   "No",
+   "Item 1 — Qty",
+   "Item 1 — Price",
+   "Item 1 — Amt.",
+   "Total Qty",
+   "TOTAL AMOUNT",
+   "CASH",
+   "CHANGE",
+   "Included In Total",
+   "Footer"
+  ],
+  "additionalProperties": false
+ },
+ "model_version": "ATH-MaaS/OvisOCR3@5b252386ba61 vllm==0.22.1 offline LLM.generate bf16 gdn_prefill=triton thinking=off T=0.0 max_tokens=16384 pixels=200704-8294400 max_model_len=26624",
+ "latency_seconds": 143.86153575009666,
+ "cost_per_page": 0.0017762200117934998,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "{\"Business name\": \"SWC ENTERPRISE SDN BHD\", \"Company registration number\": \"(1125830-V)\", \"Address\": \"NO. 5-7, JALAN MAHAGONI 7/1, SEKYSEN 4, BANDAR UTAMA, 44300 BATANG KALI, SELANGOR.\", \"Tel\": \"03-6057 1377\", \"Document title\": \"TAX INVOICE\", \"GST ID No.\": \"002017808384\", \"Date\": \"08/01/2018\", \"Time\": \"11:07:06\", \"Cashier\": \"123\", \"No\": \"0100080332\", \"Item 1 — Qty\": \"1\", \"Item 1 — Price\": \"8.00\", \"Item 1 — Amt.\": \"8.00\", \"Total Qty\": \"1\", \"TOTAL AMOUNT\": \"8.00\", \"CASH\": \"10.00\", \"CHANGE\": \"2.00\", \"Included In Total\": \"0.45\", \"Footer\": \"Thank You ! Please Come Again ! Goods Sold Only Exchangable Within 3 Days !\"}",
+ "structured_output": {
+  "generation": {
+   "finish_reason": "stop",
+   "stop_reason": null,
+   "prompt_tokens": 766,
+   "completion_tokens": 288,
+   "max_tokens": 16384,
+   "max_model_len": 26624,
+   "temperature": 0.0
+  },
+  "preprocessing": {
+   "exif_transpose": true,
+   "color": "RGB",
+   "input_size": [
+    584,
+    1024
+   ],
+   "processor_min_pixels": 200704,
+   "processor_max_pixels": 8294400,
+   "note": "no app-side resize; the model processor's smart_resize applies the card's pixel bounds"
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "extraction",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "Business name": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Company registration number": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Address": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Tel": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Document title": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "GST ID No.": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Date": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Time": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Cashier": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "No": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Item 1 — Qty": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Item 1 — Price": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Item 1 — Amt.": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Total Qty": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "TOTAL AMOUNT": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "CASH": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "CHANGE": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Included In Total": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "Footer": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "required": [
+      "Business name",
+      "Company registration number",
+      "Address",
+      "Tel",
+      "Document title",
+      "GST ID No.",
+      "Date",
+      "Time",
+      "Cashier",
+      "No",
+      "Item 1 — Qty",
+      "Item 1 — Price",
+      "Item 1 — Amt.",
+      "Total Qty",
+      "TOTAL AMOUNT",
+      "CASH",
+      "CHANGE",
+      "Included In Total",
+      "Footer"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "response_format_applied": true,
+  "json_disable_any_whitespace": true
+ },
+ "metadata": {
+  "gpu_type": "A10",
+  "gpu_seconds": 5.804640561416666,
+  "startup_gpu_seconds": 0.0,
+  "is_cold_start": false,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 143.86153575009666,
+  "warm_batch_wall_seconds": 139.311373474,
+  "item_execution_seconds": null,
+  "effective_compute_seconds_per_item": 5.804640561416666,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "8d86d748cb394726b50314b7601e4515",
+  "batch_gpu_seconds": 139.311373474,
+  "batch_size": 24,
+  "batch_unique_documents": 24,
+  "batch_distinct_prompts": 11,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 5.804640561416666,
+  "gpu_rate_usd_per_second": 0.000306
+ },
+ "raw_response": {
+  "gpu_type": "A10"
+ }
+}

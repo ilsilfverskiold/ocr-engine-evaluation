@@ -1,0 +1,405 @@
+{
+ "engine": "chandra_ocr_2",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/hard/legal/legal_002.png",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "OCR this image to HTML, arranged as layout blocks.  Each layout block should be a div with the data-bbox attribute representing the bounding box of the block in x0 y0 x1 y1 format.  Bboxes are normalized 0-1000. The data-label attribute is the label for the block.\n\nUse the following labels:\n- Caption\n- Footnote\n- Equation-Block\n- List-Group\n- Page-Header\n- Page-Footer\n- Image\n- Section-Header\n- Table\n- Text\n- Complex-Block\n- Code-Block\n- Form\n- Table-Of-Contents\n- Figure\n- Chemical-Block\n- Diagram\n- Bibliography\n- Blank-Page\n\nOnly use these tags ['math', 'br', 'i', 'b', 'u', 'del', 'sup', 'sub', 'table', 'tr', 'td', 'p', 'th', 'div', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'ul', 'ol', 'li', 'input', 'a', 'span', 'img', 'hr', 'tbody', 'small', 'caption', 'strong', 'thead', 'big', 'code', 'chem'], and these attributes ['class', 'colspan', 'rowspan', 'display', 'checked', 'type', 'border', 'value', 'style', 'href', 'alt', 'align', 'data-bbox', 'data-label'].\n\nGuidelines:\n* Inline math: Surround math with <math>...</math> tags. Math expressions should be rendered in KaTeX-compatible LaTeX. Use display for block math.\n* Tables: Use colspan and rowspan attributes to match table structure.\n* Formatting: Maintain consistent formatting with the image, including spacing, indentation, subscripts/superscripts, and special characters.\n* Images: Include a description of any images in the alt attribute of an <img> tag. Do not fill out the src property. Describe in detail inside the div tag. Also convert charts to high fidelity data, and convert diagrams to mermaid.\n* Forms: Mark checkboxes and radio buttons properly.\n* Text: join lines together properly into paragraphs using <p>...</p> tags.  Use <br> tags for line breaks within paragraphs, but only when absolutely necessary to maintain meaning.\n* Chemistry: Use <chem>...</chem> tags for chemical formulas with reactive SMILES.\n* Lists: Preserve indents and proper list markers.\n* Use the simplest possible HTML structure that accurately represents the content of the block.\n* Make sure the text is accurate and easy for a human to read and interpret.  Reading order should be correct and natural.",
+ "sent": {
+  "source": "app built-in default prompt (ocr_layout (chandra OCR_LAYOUT_PROMPT))",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "datalab-to/chandra-ocr-2@af93b47dba1b chandra-ocr==0.2.0 InferenceManager(vllm) ocr_layout headers_footers=True, vllm==0.17.0 bf16 ctx=18000 max_tokens=12384 workers=24",
+ "latency_seconds": 1641.4948963329662,
+ "cost_per_page": 0.0038782705443273957,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "WILLIAM D. HASSETT, JR.  \nSTATLER BELTON BUILDING  \n107 DELAWARE AVENUE  \nBUFFALO NEW YORK 14202  \n(716) 856-5000 (716) 856-1080\n\nBuffalo  \nH/W\n\nJuly 27, 1976\n\nMs. Norma Parish  \nThe Tobacco Institute, Inc.  \n1776 K Street, N.W.  \nWashington, D.C. 20006\n\nDear Norma:\n\nMr. Hassett is out of town (and I assume Mr. Dwyer might be traveling, too).\n\nI just talked with Mr. Jack Lewis of our area Grocery Manufacturers Representatives. They would definitely be interested in hearing Mr. Dwyer but they do not meet in the summer months. Should another visit in the September through May period be scheduled, by all means contact Mr. Lewis. The group consists of several tobacco products people and interested general membership and they would welcome a presentation by the Tobacco Institute.\n\nVery truly yours,\n\nSecretary to Mr. Hassett\n\ncc: Mr. Hassett\n\nTINY 0017324",
+ "structured_output": {
+  "html": "<p>WILLIAM D. HASSETT, JR.<br/>STATLER BELTON BUILDING<br/>107 DELAWARE AVENUE<br/>BUFFALO NEW YORK 14202<br/>(716) 856-5000 (716) 856-1080</p><p>Buffalo<br/>H/W</p><p>July 27, 1976</p><p>Ms. Norma Parish<br/>The Tobacco Institute, Inc.<br/>1776 K Street, N.W.<br/>Washington, D.C. 20006</p><p>Dear Norma:</p><p>Mr. Hassett is out of town (and I assume Mr. Dwyer might be traveling, too).</p><p>I just talked with Mr. Jack Lewis of our area Grocery Manufacturers Representatives. They would definitely be interested in hearing Mr. Dwyer but they do not meet in the summer months. Should another visit in the September through May period be scheduled, by all means contact Mr. Lewis. The group consists of several tobacco products people and interested general membership and they would welcome a presentation by the Tobacco Institute.</p><p>Very truly yours,</p><p></p><p>Secretary to Mr. Hassett</p><p>cc: Mr. Hassett</p><p>TINY 0017324</p>",
+  "layout_blocks": [
+   {
+    "label": "Text",
+    "order": 0,
+    "bbox": [
+     0.3639322916666667,
+     0.0764915859255482,
+     0.5625,
+     0.14686384497705252
+    ],
+    "bbox_px": [
+     559,
+     150,
+     864,
+     288
+    ],
+    "content": "<p>WILLIAM D. HASSETT, JR.<br/>STATLER BELTON BUILDING<br/>107 DELAWARE AVENUE<br/>BUFFALO NEW YORK 14202<br/>(716) 856-5000 (716) 856-1080</p>"
+   },
+   {
+    "label": "Text",
+    "order": 1,
+    "bbox": [
+     0.6647135416666666,
+     0.06680265170831208,
+     0.7903645833333334,
+     0.12493625701172871
+    ],
+    "bbox_px": [
+     1021,
+     131,
+     1214,
+     245
+    ],
+    "content": "<p>Buffalo<br/>H/W</p>"
+   },
+   {
+    "label": "Text",
+    "order": 2,
+    "bbox": [
+     0.380859375,
+     0.17899031106578275,
+     0.5123697916666666,
+     0.19479857215706273
+    ],
+    "bbox_px": [
+     585,
+     351,
+     787,
+     382
+    ],
+    "content": "<p>July 27, 1976</p>"
+   },
+   {
+    "label": "Text",
+    "order": 3,
+    "bbox": [
+     0.208984375,
+     0.25497195308516063,
+     0.470703125,
+     0.31361550229474755
+    ],
+    "bbox_px": [
+     321,
+     500,
+     723,
+     615
+    ],
+    "content": "<p>Ms. Norma Parish<br/>The Tobacco Institute, Inc.<br/>1776 K Street, N.W.<br/>Washington, D.C. 20006</p>"
+   },
+   {
+    "label": "Text",
+    "order": 4,
+    "bbox": [
+     0.208984375,
+     0.32789393166751657,
+     0.318359375,
+     0.34166241713411527
+    ],
+    "bbox_px": [
+     321,
+     643,
+     489,
+     670
+    ],
+    "content": "<p>Dear Norma:</p>"
+   },
+   {
+    "label": "Text",
+    "order": 5,
+    "bbox": [
+     0.208984375,
+     0.35594084650688423,
+     0.6334635416666666,
+     0.38653748087710355
+    ],
+    "bbox_px": [
+     321,
+     698,
+     973,
+     758
+    ],
+    "content": "<p>Mr. Hassett is out of town (and I assume Mr. Dwyer might be traveling, too).</p>"
+   },
+   {
+    "label": "Text",
+    "order": 6,
+    "bbox": [
+     0.208984375,
+     0.3997960224375319,
+     0.6725260416666666,
+     0.5486996430392657
+    ],
+    "bbox_px": [
+     321,
+     784,
+     1033,
+     1076
+    ],
+    "content": "<p>I just talked with Mr. Jack Lewis of our area Grocery Manufacturers Representatives. They would definitely be interested in hearing Mr. Dwyer but they do not meet in the summer months. Should another visit in the September through May period be scheduled, by all means contact Mr. Lewis. The group consists of several tobacco products people and interested general membership and they would welcome a presentation by the Tobacco Institute.</p>"
+   },
+   {
+    "label": "Text",
+    "order": 7,
+    "bbox": [
+     0.380859375,
+     0.5639979602243753,
+     0.5475260416666666,
+     0.5787863335033147
+    ],
+    "bbox_px": [
+     585,
+     1106,
+     841,
+     1135
+    ],
+    "content": "<p>Very truly yours,</p>"
+   },
+   {
+    "label": "Text",
+    "order": 8,
+    "bbox": [
+     0.3984375,
+     0.5894951555328913,
+     0.5729166666666666,
+     0.6165221825599184
+    ],
+    "bbox_px": [
+     612,
+     1156,
+     880,
+     1209
+    ],
+    "content": "<img alt=\"Handwritten signature of Diane\"/>"
+   },
+   {
+    "label": "Caption",
+    "order": 9,
+    "bbox": [
+     0.380859375,
+     0.6236613972463029,
+     0.6139322916666666,
+     0.6379398266190719
+    ],
+    "bbox_px": [
+     585,
+     1223,
+     943,
+     1251
+    ],
+    "content": "<p>Secretary to Mr. Hassett</p>"
+   },
+   {
+    "label": "Text",
+    "order": 10,
+    "bbox": [
+     0.208984375,
+     0.6838347781744009,
+     0.3665364583333333,
+     0.6955634880163182
+    ],
+    "bbox_px": [
+     321,
+     1341,
+     563,
+     1364
+    ],
+    "content": "<p>cc: Mr. Hassett</p>"
+   },
+   {
+    "label": "Page-Footer",
+    "order": 11,
+    "bbox": [
+     0.7845052083333334,
+     0.8995410504844467,
+     0.892578125,
+     0.9138194798572157
+    ],
+    "bbox_px": [
+     1205,
+     1764,
+     1371,
+     1792
+    ],
+    "content": "<p>TINY 0017324</p>"
+   }
+  ],
+  "raw_model_output": "<div data-bbox=\"364 77 563 147\" data-label=\"Text\"><p>WILLIAM D. HASSETT, JR.<br/>STATLER BELTON BUILDING<br/>107 DELAWARE AVENUE<br/>BUFFALO NEW YORK 14202<br/>(716) 856-5000 (716) 856-1080</p></div><div data-bbox=\"665 67 791 125\" data-label=\"Text\"><p>Buffalo<br/>H/W</p></div><div data-bbox=\"381 179 513 195\" data-label=\"Text\"><p>July 27, 1976</p></div><div data-bbox=\"209 255 471 314\" data-label=\"Text\"><p>Ms. Norma Parish<br/>The Tobacco Institute, Inc.<br/>1776 K Street, N.W.<br/>Washington, D.C. 20006</p></div><div data-bbox=\"209 328 319 342\" data-label=\"Text\"><p>Dear Norma:</p></div><div data-bbox=\"209 356 634 387\" data-label=\"Text\"><p>Mr. Hassett is out of town (and I assume Mr. Dwyer might be traveling, too).</p></div><div data-bbox=\"209 400 673 549\" data-label=\"Text\"><p>I just talked with Mr. Jack Lewis of our area Grocery Manufacturers Representatives. They would definitely be interested in hearing Mr. Dwyer but they do not meet in the summer months. Should another visit in the September through May period be scheduled, by all means contact Mr. Lewis. The group consists of several tobacco products people and interested general membership and they would welcome a presentation by the Tobacco Institute.</p></div><div data-bbox=\"381 564 548 579\" data-label=\"Text\"><p>Very truly yours,</p></div><div data-bbox=\"399 590 573 617\" data-label=\"Text\"><img alt=\"Handwritten signature of Diane\" data-bbox=\"399 590 573 617\"/></div><div data-bbox=\"381 624 614 638\" data-label=\"Caption\"><p>Secretary to Mr. Hassett</p></div><div data-bbox=\"209 684 367 696\" data-label=\"Text\"><p>cc: Mr. Hassett</p></div><div data-bbox=\"785 900 893 914\" data-label=\"Page-Footer\"><p>TINY 0017324</p></div>",
+  "generation": {
+   "finish_reason": null,
+   "finish_reason_note": "not exposed by chandra generate_vllm",
+   "completion_tokens": 672,
+   "max_tokens": 12384,
+   "max_model_len": 18000,
+   "visual_tokens_estimate": 2928,
+   "effective_cap_estimate": 12384,
+   "possible_truncation": false,
+   "error": false,
+   "client_retry_policy": "chandra generate_vllm: up to MAX_VLLM_RETRIES=6 retries on error or detected repetition; retry temperature min(0.2*(n+1), 0.8), top_p 0.95"
+  },
+  "preprocessing": {
+   "exif_transpose": true,
+   "chandra_load_image": "short side upsampled to 1536 px when either side < 1536",
+   "original_size": [
+    783,
+    1000
+   ],
+   "loaded_size": [
+    1536,
+    1961
+   ],
+   "client_resize": "chandra scale_to_fit (<=6,291,456 px, 28 px grid); bboxes are 0-1000 page-relative, mapped by chandra parse_layout to loaded-image pixels"
+  },
+  "render_options": {
+   "include_headers_footers": true,
+   "include_images": true
+  },
+  "text_regions": [
+   {
+    "text": "WILLIAM D. HASSETT, JR. STATLER BELTON BUILDING 107 DELAWARE AVENUE BUFFALO NEW YORK 14202 (716) 856-5000 (716) 856-1080",
+    "bbox": [
+     0.3639322916666667,
+     0.0764915859255482,
+     0.5625,
+     0.14686384497705252
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Buffalo H/W",
+    "bbox": [
+     0.6647135416666666,
+     0.06680265170831208,
+     0.7903645833333334,
+     0.12493625701172871
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "July 27, 1976",
+    "bbox": [
+     0.380859375,
+     0.17899031106578275,
+     0.5123697916666666,
+     0.19479857215706273
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Ms. Norma Parish The Tobacco Institute, Inc. 1776 K Street, N.W. Washington, D.C. 20006",
+    "bbox": [
+     0.208984375,
+     0.25497195308516063,
+     0.470703125,
+     0.31361550229474755
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Dear Norma:",
+    "bbox": [
+     0.208984375,
+     0.32789393166751657,
+     0.318359375,
+     0.34166241713411527
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Mr. Hassett is out of town (and I assume Mr. Dwyer might be traveling, too).",
+    "bbox": [
+     0.208984375,
+     0.35594084650688423,
+     0.6334635416666666,
+     0.38653748087710355
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "I just talked with Mr. Jack Lewis of our area Grocery Manufacturers Representatives. They would definitely be interested in hearing Mr. Dwyer but they do not meet in the summer months. Should another visit in the September through May period be scheduled, by all means contact Mr. Lewis. The group consists of several tobacco products people and interested general membership and they would welcome a presentation by the Tobacco Institute.",
+    "bbox": [
+     0.208984375,
+     0.3997960224375319,
+     0.6725260416666666,
+     0.5486996430392657
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Very truly yours,",
+    "bbox": [
+     0.380859375,
+     0.5639979602243753,
+     0.5475260416666666,
+     0.5787863335033147
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Secretary to Mr. Hassett",
+    "bbox": [
+     0.380859375,
+     0.6236613972463029,
+     0.6139322916666666,
+     0.6379398266190719
+    ],
+    "label": "Caption"
+   },
+   {
+    "text": "cc: Mr. Hassett",
+    "bbox": [
+     0.208984375,
+     0.6838347781744009,
+     0.3665364583333333,
+     0.6955634880163182
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "TINY 0017324",
+    "bbox": [
+     0.7845052083333334,
+     0.8995410504844467,
+     0.892578125,
+     0.9138194798572157
+    ],
+    "label": "Page-Footer"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy"
+ },
+ "metadata": {
+  "gpu_type": "A100-80GB",
+  "gpu_seconds": 5.588286086927083,
+  "startup_gpu_seconds": 305.99894271899996,
+  "is_cold_start": true,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 1641.4948963329662,
+  "warm_batch_wall_seconds": 536.475464345,
+  "item_execution_seconds": null,
+  "effective_compute_seconds_per_item": 5.588286086927083,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "7362ad524cbd4f45beeaff17087143d4",
+  "batch_gpu_seconds": 536.475464345,
+  "batch_size": 96,
+  "batch_unique_documents": 93,
+  "batch_distinct_prompts": 2,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 5.588286086927083,
+  "gpu_rate_usd_per_second": 0.000694
+ },
+ "raw_response": {
+  "prompt_label": "ocr_layout (chandra OCR_LAYOUT_PROMPT)"
+ }
+}

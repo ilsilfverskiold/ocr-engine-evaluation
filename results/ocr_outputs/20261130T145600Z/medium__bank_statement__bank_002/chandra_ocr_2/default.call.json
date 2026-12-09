@@ -1,0 +1,696 @@
+{
+ "engine": "chandra_ocr_2",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/medium/bank_statement/bank_002.png",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "OCR this image to HTML, arranged as layout blocks.  Each layout block should be a div with the data-bbox attribute representing the bounding box of the block in x0 y0 x1 y1 format.  Bboxes are normalized 0-1000. The data-label attribute is the label for the block.\n\nUse the following labels:\n- Caption\n- Footnote\n- Equation-Block\n- List-Group\n- Page-Header\n- Page-Footer\n- Image\n- Section-Header\n- Table\n- Text\n- Complex-Block\n- Code-Block\n- Form\n- Table-Of-Contents\n- Figure\n- Chemical-Block\n- Diagram\n- Bibliography\n- Blank-Page\n\nOnly use these tags ['math', 'br', 'i', 'b', 'u', 'del', 'sup', 'sub', 'table', 'tr', 'td', 'p', 'th', 'div', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'ul', 'ol', 'li', 'input', 'a', 'span', 'img', 'hr', 'tbody', 'small', 'caption', 'strong', 'thead', 'big', 'code', 'chem'], and these attributes ['class', 'colspan', 'rowspan', 'display', 'checked', 'type', 'border', 'value', 'style', 'href', 'alt', 'align', 'data-bbox', 'data-label'].\n\nGuidelines:\n* Inline math: Surround math with <math>...</math> tags. Math expressions should be rendered in KaTeX-compatible LaTeX. Use display for block math.\n* Tables: Use colspan and rowspan attributes to match table structure.\n* Formatting: Maintain consistent formatting with the image, including spacing, indentation, subscripts/superscripts, and special characters.\n* Images: Include a description of any images in the alt attribute of an <img> tag. Do not fill out the src property. Describe in detail inside the div tag. Also convert charts to high fidelity data, and convert diagrams to mermaid.\n* Forms: Mark checkboxes and radio buttons properly.\n* Text: join lines together properly into paragraphs using <p>...</p> tags.  Use <br> tags for line breaks within paragraphs, but only when absolutely necessary to maintain meaning.\n* Chemistry: Use <chem>...</chem> tags for chemical formulas with reactive SMILES.\n* Lists: Preserve indents and proper list markers.\n* Use the simplest possible HTML structure that accurately represents the content of the block.\n* Make sure the text is accurate and easy for a human to read and interpret.  Reading order should be correct and natural.",
+ "sent": {
+  "source": "app built-in default prompt (ocr_layout (chandra OCR_LAYOUT_PROMPT))",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "datalab-to/chandra-ocr-2@af93b47dba1b chandra-ocr==0.2.0 InferenceManager(vllm) ocr_layout headers_footers=True, vllm==0.17.0 bf16 ctx=18000 max_tokens=12384 workers=24",
+ "latency_seconds": 1641.4948963329662,
+ "cost_per_page": 0.0038782705443273957,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "# Ameriprise Financial\n\n## Brokerage Account Statement\n\n### Period Overview\n\n<table>\n<thead>\n<tr>\n<th></th>\n<th style=\"text-align: right;\">This Period</th>\n<th style=\"text-align: right;\">YTD</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><b>BEGINNING BALANCE</b></td>\n<td style=\"text-align: right;\"><b>$333,984.00</b></td>\n<td style=\"text-align: right;\"><b>$417,390.00</b></td>\n</tr>\n<tr>\n<td>Performance Fees</td>\n<td style=\"text-align: right;\">-$44,186.57</td>\n<td style=\"text-align: right;\">-$51,065.10</td>\n</tr>\n<tr>\n<td>Unrealized Capital Gains</td>\n<td style=\"text-align: right;\">$5,180.37</td>\n<td style=\"text-align: right;\">$107,527.40</td>\n</tr>\n<tr>\n<td>Total Portfolio Performance</td>\n<td style=\"text-align: right;\">$0.00</td>\n<td style=\"text-align: right;\">-$212,041.40</td>\n</tr>\n<tr>\n<td>Reinvested Dividends</td>\n<td style=\"text-align: right;\">$0.00</td>\n<td style=\"text-align: right;\">$55,968.00</td>\n</tr>\n<tr>\n<td>Strategic Rebalancing</td>\n<td style=\"text-align: right;\">$926.29</td>\n<td style=\"text-align: right;\">$20,993.63</td>\n</tr>\n<tr>\n<td>Distributions</td>\n<td style=\"text-align: right;\">$0.00</td>\n<td style=\"text-align: right;\">-$19,454.85</td>\n</tr>\n<tr>\n<td>Automatic Transfers In</td>\n<td style=\"text-align: right;\">$45,983.90</td>\n<td style=\"text-align: right;\">$72,674.00</td>\n</tr>\n<tr>\n<td>Other Expenditures (Gains)</td>\n<td style=\"text-align: right;\">-$30,448.23</td>\n<td style=\"text-align: right;\">-$42,531.10</td>\n</tr>\n<tr>\n<td><b>ENDING VALUE</b></td>\n<td style=\"text-align: right;\"><b>$311,439.76</b></td>\n<td style=\"text-align: right;\"><b>$349,460.58</b></td>\n</tr>\n</tbody>\n</table>\n\n<sup>1</sup> Net Change in Portfolio is the difference between the ending account value and beginning account value after activity.\n\n### Your Account Information\n\n#### BENEFICIARY DESIGNATIONS\n\nPrincipal beneficiary for inheritance:\n\nIndividual\n\nSecondary individual or entity to receive assets:\n\nIndividual\n\n### Daily Balances\n\n<table>\n<thead>\n<tr>\n<th><u>Date</u></th>\n<th><u>Amount</u></th>\n<th><u>Date</u></th>\n<th><u>Amount</u></th>\n<th><u>Date</u></th>\n<th><u>Amount</u></th>\n<th><u>Date</u></th>\n<th><u>Amount</u></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>2023-12-30</td>\n<td>$311,712.00</td>\n<td>2023-12-22</td>\n<td>$311,768.00</td>\n<td>2023-12-14</td>\n<td>$316,580.00</td>\n<td>2023-12-06</td>\n<td>$317,107.00</td>\n</tr>\n<tr>\n<td>2023-12-29</td>\n<td>$311,936.00</td>\n<td>2023-12-21</td>\n<td>$311,991.00</td>\n<td>2023-12-13</td>\n<td>$316,568.00</td>\n<td>2023-12-05</td>\n<td>$317,100.00</td>\n</tr>\n<tr>\n<td>2023-12-28</td>\n<td>$312,039.00</td>\n<td>2023-12-20</td>\n<td>$312,275.00</td>\n<td>2023-12-12</td>\n<td>$316,597.00</td>\n<td>2023-12-02</td>\n<td>$317,355.00</td>\n</tr>\n<tr>\n<td>2023-12-27</td>\n<td>$312,183.00</td>\n<td>2023-12-19</td>\n<td>$312,337.00</td>\n<td>2023-12-09</td>\n<td>$316,881.00</td>\n<td>2023-12-01</td>\n<td>$317,141.00</td>\n</tr>\n<tr>\n<td>2023-12-26</td>\n<td>$312,024.00</td>\n<td>2023-12-16</td>\n<td>$314,447.00</td>\n<td>2023-12-08</td>\n<td>$317,010.00</td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2023-12-23</td>\n<td>$311,938.00</td>\n<td>2023-12-15</td>\n<td>$314,887.00</td>\n<td>2023-12-07</td>\n<td>$317,085.00</td>\n<td></td>\n<td></td>\n</tr>\n</tbody>\n</table>\n\n### Getting in Touch\n\nYour Financial Consultant: Dr. Stephen Russel\n\nID: Xbr0ssu4v\n\n3778 Prudence Loaf York Tennessee, 81399\n\n#### Contact Information\n\nBusiness: (119) 544-7071\n\n<table>\n<thead>\n<tr>\n<th>Fund Name</th>\n<th>Symbol</th>\n<th>EOD Price</th>\n<th>Price Change in Period (YTD)</th>\n<th>One Day Change</th>\n<th>Classification</th>\n<th>Avg. Daily Volume</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Vanguard FTSE Emerging Markets ETF</td>\n<td>VWO</td>\n<td>44.11</td>\n<td>0.1076</td>\n<td>-0.0088</td>\n<td>Equity</td>\n<td>8214263</td>\n</tr>\n<tr>\n<td>iShares Core MSCI EAFE ETF</td>\n<td>IEFA</td>\n<td>70.32</td>\n<td>0.0332</td>\n<td>-0.0066</td>\n<td>Equity</td>\n<td>8199248</td>\n</tr>\n</tbody>\n</table>\n\nTwelve month(s) ending 10/31/2017\n\n15 / 31",
+ "structured_output": {
+  "html": "\n<h1>Ameriprise Financial</h1>\n\n<h2>Brokerage Account Statement</h2>\n\n<h3>Period Overview</h3>\n\n<table>\n<thead>\n<tr>\n<th></th>\n<th style=\"text-align: right;\">This Period</th>\n<th style=\"text-align: right;\">YTD</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><b>BEGINNING BALANCE</b></td>\n<td style=\"text-align: right;\"><b>$333,984.00</b></td>\n<td style=\"text-align: right;\"><b>$417,390.00</b></td>\n</tr>\n<tr>\n<td>Performance Fees</td>\n<td style=\"text-align: right;\">-$44,186.57</td>\n<td style=\"text-align: right;\">-$51,065.10</td>\n</tr>\n<tr>\n<td>Unrealized Capital Gains</td>\n<td style=\"text-align: right;\">$5,180.37</td>\n<td style=\"text-align: right;\">$107,527.40</td>\n</tr>\n<tr>\n<td>Total Portfolio Performance</td>\n<td style=\"text-align: right;\">$0.00</td>\n<td style=\"text-align: right;\">-$212,041.40</td>\n</tr>\n<tr>\n<td>Reinvested Dividends</td>\n<td style=\"text-align: right;\">$0.00</td>\n<td style=\"text-align: right;\">$55,968.00</td>\n</tr>\n<tr>\n<td>Strategic Rebalancing</td>\n<td style=\"text-align: right;\">$926.29</td>\n<td style=\"text-align: right;\">$20,993.63</td>\n</tr>\n<tr>\n<td>Distributions</td>\n<td style=\"text-align: right;\">$0.00</td>\n<td style=\"text-align: right;\">-$19,454.85</td>\n</tr>\n<tr>\n<td>Automatic Transfers In</td>\n<td style=\"text-align: right;\">$45,983.90</td>\n<td style=\"text-align: right;\">$72,674.00</td>\n</tr>\n<tr>\n<td>Other Expenditures (Gains)</td>\n<td style=\"text-align: right;\">-$30,448.23</td>\n<td style=\"text-align: right;\">-$42,531.10</td>\n</tr>\n<tr>\n<td><b>ENDING VALUE</b></td>\n<td style=\"text-align: right;\"><b>$311,439.76</b></td>\n<td style=\"text-align: right;\"><b>$349,460.58</b></td>\n</tr>\n</tbody>\n</table>\n\n<p><sup>1</sup> Net Change in Portfolio is the difference between the ending account value and beginning account value after activity.</p>\n\n<h3>Your Account Information</h3>\n\n<h4>BENEFICIARY DESIGNATIONS</h4>\n\n<p>Principal beneficiary for inheritance:</p>\n\n<p>Individual</p>\n\n<p>Secondary individual or entity to receive assets:</p>\n\n<p>Individual</p>\n\n<h3>Daily Balances</h3>\n\n<table>\n<thead>\n<tr>\n<th><u>Date</u></th>\n<th><u>Amount</u></th>\n<th><u>Date</u></th>\n<th><u>Amount</u></th>\n<th><u>Date</u></th>\n<th><u>Amount</u></th>\n<th><u>Date</u></th>\n<th><u>Amount</u></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>2023-12-30</td>\n<td>$311,712.00</td>\n<td>2023-12-22</td>\n<td>$311,768.00</td>\n<td>2023-12-14</td>\n<td>$316,580.00</td>\n<td>2023-12-06</td>\n<td>$317,107.00</td>\n</tr>\n<tr>\n<td>2023-12-29</td>\n<td>$311,936.00</td>\n<td>2023-12-21</td>\n<td>$311,991.00</td>\n<td>2023-12-13</td>\n<td>$316,568.00</td>\n<td>2023-12-05</td>\n<td>$317,100.00</td>\n</tr>\n<tr>\n<td>2023-12-28</td>\n<td>$312,039.00</td>\n<td>2023-12-20</td>\n<td>$312,275.00</td>\n<td>2023-12-12</td>\n<td>$316,597.00</td>\n<td>2023-12-02</td>\n<td>$317,355.00</td>\n</tr>\n<tr>\n<td>2023-12-27</td>\n<td>$312,183.00</td>\n<td>2023-12-19</td>\n<td>$312,337.00</td>\n<td>2023-12-09</td>\n<td>$316,881.00</td>\n<td>2023-12-01</td>\n<td>$317,141.00</td>\n</tr>\n<tr>\n<td>2023-12-26</td>\n<td>$312,024.00</td>\n<td>2023-12-16</td>\n<td>$314,447.00</td>\n<td>2023-12-08</td>\n<td>$317,010.00</td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2023-12-23</td>\n<td>$311,938.00</td>\n<td>2023-12-15</td>\n<td>$314,887.00</td>\n<td>2023-12-07</td>\n<td>$317,085.00</td>\n<td></td>\n<td></td>\n</tr>\n</tbody>\n</table>\n\n<h3>Getting in Touch</h3>\n\n<p>Your Financial Consultant: Dr. Stephen Russel</p>\n\n<p>ID: Xbr0ssu4v</p>\n\n<p>3778 Prudence Loaf York Tennessee, 81399</p>\n\n<h4>Contact Information</h4>\n\n<p>Business: (119) 544-7071</p>\n\n<table>\n<thead>\n<tr>\n<th>Fund Name</th>\n<th>Symbol</th>\n<th>EOD Price</th>\n<th>Price Change in Period (YTD)</th>\n<th>One Day Change</th>\n<th>Classification</th>\n<th>Avg. Daily Volume</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Vanguard FTSE Emerging Markets ETF</td>\n<td>VWO</td>\n<td>44.11</td>\n<td>0.1076</td>\n<td>-0.0088</td>\n<td>Equity</td>\n<td>8214263</td>\n</tr>\n<tr>\n<td>iShares Core MSCI EAFE ETF</td>\n<td>IEFA</td>\n<td>70.32</td>\n<td>0.0332</td>\n<td>-0.0066</td>\n<td>Equity</td>\n<td>8199248</td>\n</tr>\n</tbody>\n</table>\n\n<p>Twelve month(s) ending 10/31/2017</p>\n\n<p>15 / 31</p>\n",
+  "layout_blocks": [
+   {
+    "label": "Section-Header",
+    "order": 0,
+    "bbox": [
+     0.06657546739626083,
+     0.06391270459859703,
+     0.2708618331053352,
+     0.08690568978955573
+    ],
+    "bbox_px": [
+     146,
+     164,
+     594,
+     223
+    ],
+    "content": "\n<h1>Ameriprise Financial</h1>\n"
+   },
+   {
+    "label": "Section-Header",
+    "order": 1,
+    "bbox": [
+     0.06657546739626083,
+     0.09781761496492596,
+     0.28271773825809393,
+     0.11574434918160562
+    ],
+    "bbox_px": [
+     146,
+     251,
+     620,
+     297
+    ],
+    "content": "\n<h2>Brokerage Account Statement</h2>\n"
+   },
+   {
+    "label": "Section-Header",
+    "order": 2,
+    "bbox": [
+     0.024623803009575923,
+     0.16562743569758379,
+     0.1486548107615139,
+     0.18277474668745128
+    ],
+    "bbox_px": [
+     54,
+     425,
+     326,
+     469
+    ],
+    "content": "\n<h3>Period Overview</h3>\n"
+   },
+   {
+    "label": "Table",
+    "order": 3,
+    "bbox": [
+     0.024623803009575923,
+     0.18784099766173032,
+     0.97765617875057,
+     0.36477007014809043
+    ],
+    "bbox_px": [
+     54,
+     482,
+     2144,
+     936
+    ],
+    "content": "\n<table>\n<thead>\n<tr>\n<th></th>\n<th style=\"text-align: right;\">This Period</th>\n<th style=\"text-align: right;\">YTD</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><b>BEGINNING BALANCE</b></td>\n<td style=\"text-align: right;\"><b>$333,984.00</b></td>\n<td style=\"text-align: right;\"><b>$417,390.00</b></td>\n</tr>\n<tr>\n<td>Performance Fees</td>\n<td style=\"text-align: right;\">-$44,186.57</td>\n<td style=\"text-align: right;\">-$51,065.10</td>\n</tr>\n<tr>\n<td>Unrealized Capital Gains</td>\n<td style=\"text-align: right;\">$5,180.37</td>\n<td style=\"text-align: right;\">$107,527.40</td>\n</tr>\n<tr>\n<td>Total Portfolio Performance</td>\n<td style=\"text-align: right;\">$0.00</td>\n<td style=\"text-align: right;\">-$212,041.40</td>\n</tr>\n<tr>\n<td>Reinvested Dividends</td>\n<td style=\"text-align: right;\">$0.00</td>\n<td style=\"text-align: right;\">$55,968.00</td>\n</tr>\n<tr>\n<td>Strategic Rebalancing</td>\n<td style=\"text-align: right;\">$926.29</td>\n<td style=\"text-align: right;\">$20,993.63</td>\n</tr>\n<tr>\n<td>Distributions</td>\n<td style=\"text-align: right;\">$0.00</td>\n<td style=\"text-align: right;\">-$19,454.85</td>\n</tr>\n<tr>\n<td>Automatic Transfers In</td>\n<td style=\"text-align: right;\">$45,983.90</td>\n<td style=\"text-align: right;\">$72,674.00</td>\n</tr>\n<tr>\n<td>Other Expenditures (Gains)</td>\n<td style=\"text-align: right;\">-$30,448.23</td>\n<td style=\"text-align: right;\">-$42,531.10</td>\n</tr>\n<tr>\n<td><b>ENDING VALUE</b></td>\n<td style=\"text-align: right;\"><b>$311,439.76</b></td>\n<td style=\"text-align: right;\"><b>$349,460.58</b></td>\n</tr>\n</tbody>\n</table>\n"
+   },
+   {
+    "label": "Text",
+    "order": 4,
+    "bbox": [
+     0.022799817601459188,
+     0.37490257209664846,
+     0.5485636114911081,
+     0.38893219017926733
+    ],
+    "bbox_px": [
+     50,
+     962,
+     1203,
+     998
+    ],
+    "content": "\n<p><sup>1</sup> Net Change in Portfolio is the difference between the ending account value and beginning account value after activity.</p>\n"
+   },
+   {
+    "label": "Section-Header",
+    "order": 5,
+    "bbox": [
+     0.026903784769721842,
+     0.4107560405300078,
+     0.21796625626994984,
+     0.4279033515198753
+    ],
+    "bbox_px": [
+     59,
+     1054,
+     478,
+     1098
+    ],
+    "content": "\n<h3>Your Account Information</h3>\n"
+   },
+   {
+    "label": "Section-Header",
+    "order": 6,
+    "bbox": [
+     0.022799817601459188,
+     0.4388152766952455,
+     0.24259005927952576,
+     0.45479345284489475
+    ],
+    "bbox_px": [
+     50,
+     1126,
+     532,
+     1167
+    ],
+    "content": "\n<h4>BENEFICIARY DESIGNATIONS</h4>\n"
+   },
+   {
+    "label": "Text",
+    "order": 7,
+    "bbox": [
+     0.022799817601459188,
+     0.4637568199532346,
+     0.24259005927952576,
+     0.4797349961028839
+    ],
+    "bbox_px": [
+     50,
+     1190,
+     532,
+     1231
+    ],
+    "content": "\n<p>Principal beneficiary for inheritance:</p>\n"
+   },
+   {
+    "label": "Text",
+    "order": 8,
+    "bbox": [
+     0.8978568171454628,
+     0.4579111457521434,
+     0.9785681714546284,
+     0.47077162899454406
+    ],
+    "bbox_px": [
+     1969,
+     1175,
+     2146,
+     1208
+    ],
+    "content": "\n<p>Individual</p>\n"
+   },
+   {
+    "label": "Text",
+    "order": 9,
+    "bbox": [
+     0.022799817601459188,
+     0.4859703819173811,
+     0.3068855449156407,
+     0.5019485580670304
+    ],
+    "bbox_px": [
+     50,
+     1247,
+     673,
+     1288
+    ],
+    "content": "\n<p>Secondary individual or entity to receive assets:</p>\n"
+   },
+   {
+    "label": "Text",
+    "order": 10,
+    "bbox": [
+     0.8978568171454628,
+     0.4789555728760717,
+     0.9785681714546284,
+     0.4929851909586906
+    ],
+    "bbox_px": [
+     1969,
+     1229,
+     2146,
+     1265
+    ],
+    "content": "\n<p>Individual</p>\n"
+   },
+   {
+    "label": "Section-Header",
+    "order": 11,
+    "bbox": [
+     0.026903784769721842,
+     0.5288386593920499,
+     0.13862289101687186,
+     0.5459859703819174
+    ],
+    "bbox_px": [
+     59,
+     1357,
+     304,
+     1401
+    ],
+    "content": "\n<h3>Daily Balances</h3>\n"
+   },
+   {
+    "label": "Table",
+    "order": 12,
+    "bbox": [
+     0.026903784769721842,
+     0.5557287607170693,
+     0.9357045143638851,
+     0.690958690568979
+    ],
+    "bbox_px": [
+     59,
+     1426,
+     2052,
+     1773
+    ],
+    "content": "\n<table>\n<thead>\n<tr>\n<th><u>Date</u></th>\n<th><u>Amount</u></th>\n<th><u>Date</u></th>\n<th><u>Amount</u></th>\n<th><u>Date</u></th>\n<th><u>Amount</u></th>\n<th><u>Date</u></th>\n<th><u>Amount</u></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>2023-12-30</td>\n<td>$311,712.00</td>\n<td>2023-12-22</td>\n<td>$311,768.00</td>\n<td>2023-12-14</td>\n<td>$316,580.00</td>\n<td>2023-12-06</td>\n<td>$317,107.00</td>\n</tr>\n<tr>\n<td>2023-12-29</td>\n<td>$311,936.00</td>\n<td>2023-12-21</td>\n<td>$311,991.00</td>\n<td>2023-12-13</td>\n<td>$316,568.00</td>\n<td>2023-12-05</td>\n<td>$317,100.00</td>\n</tr>\n<tr>\n<td>2023-12-28</td>\n<td>$312,039.00</td>\n<td>2023-12-20</td>\n<td>$312,275.00</td>\n<td>2023-12-12</td>\n<td>$316,597.00</td>\n<td>2023-12-02</td>\n<td>$317,355.00</td>\n</tr>\n<tr>\n<td>2023-12-27</td>\n<td>$312,183.00</td>\n<td>2023-12-19</td>\n<td>$312,337.00</td>\n<td>2023-12-09</td>\n<td>$316,881.00</td>\n<td>2023-12-01</td>\n<td>$317,141.00</td>\n</tr>\n<tr>\n<td>2023-12-26</td>\n<td>$312,024.00</td>\n<td>2023-12-16</td>\n<td>$314,447.00</td>\n<td>2023-12-08</td>\n<td>$317,010.00</td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2023-12-23</td>\n<td>$311,938.00</td>\n<td>2023-12-15</td>\n<td>$314,887.00</td>\n<td>2023-12-07</td>\n<td>$317,085.00</td>\n<td></td>\n<td></td>\n</tr>\n</tbody>\n</table>\n"
+   },
+   {
+    "label": "Section-Header",
+    "order": 13,
+    "bbox": [
+     0.030551755585955312,
+     0.7178487918939984,
+     0.15367077063383494,
+     0.734996102883866
+    ],
+    "bbox_px": [
+     67,
+     1842,
+     337,
+     1886
+    ],
+    "content": "\n<h3>Getting in Touch</h3>\n"
+   },
+   {
+    "label": "Text",
+    "order": 14,
+    "bbox": [
+     0.024623803009575923,
+     0.7509742790335152,
+     0.32193342453260376,
+     0.7669524551831645
+    ],
+    "bbox_px": [
+     54,
+     1927,
+     706,
+     1968
+    ],
+    "content": "\n<p>Your Financial Consultant: Dr. Stephen Russel</p>\n"
+   },
+   {
+    "label": "Text",
+    "order": 15,
+    "bbox": [
+     0.024623803009575923,
+     0.769680436477007,
+     0.11855905152758778,
+     0.7848791893998441
+    ],
+    "bbox_px": [
+     54,
+     1975,
+     260,
+     2014
+    ],
+    "content": "\n<p>ID: Xbr0ssu4v</p>\n"
+   },
+   {
+    "label": "Text",
+    "order": 16,
+    "bbox": [
+     0.024623803009575923,
+     0.7899454403741232,
+     0.2868217054263566,
+     0.8047544816835541
+    ],
+    "bbox_px": [
+     54,
+     2027,
+     629,
+     2065
+    ],
+    "content": "\n<p>3778 Prudence Loaf York Tennessee, 81399</p>\n"
+   },
+   {
+    "label": "Section-Header",
+    "order": 17,
+    "bbox": [
+     0.8125854993160054,
+     0.7466874512860483,
+     0.9607843137254902,
+     0.7618862042088854
+    ],
+    "bbox_px": [
+     1782,
+     1916,
+     2107,
+     1955
+    ],
+    "content": "\n<h4>Contact Information</h4>\n"
+   },
+   {
+    "label": "Text",
+    "order": 18,
+    "bbox": [
+     0.8125854993160054,
+     0.764614185502728,
+     0.9808481532147743,
+     0.7798129384255651
+    ],
+    "bbox_px": [
+     1782,
+     1962,
+     2151,
+     2001
+    ],
+    "content": "\n<p>Business: (119) 544-7071</p>\n"
+   },
+   {
+    "label": "Table",
+    "order": 19,
+    "bbox": [
+     0.026903784769721842,
+     0.8238503507404521,
+     0.97765617875057,
+     0.8939984411535464
+    ],
+    "bbox_px": [
+     59,
+     2114,
+     2144,
+     2294
+    ],
+    "content": "\n<table>\n<thead>\n<tr>\n<th>Fund Name</th>\n<th>Symbol</th>\n<th>EOD Price</th>\n<th>Price Change in Period (YTD)</th>\n<th>One Day Change</th>\n<th>Classification</th>\n<th>Avg. Daily Volume</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Vanguard FTSE Emerging Markets ETF</td>\n<td>VWO</td>\n<td>44.11</td>\n<td>0.1076</td>\n<td>-0.0088</td>\n<td>Equity</td>\n<td>8214263</td>\n</tr>\n<tr>\n<td>iShares Core MSCI EAFE ETF</td>\n<td>IEFA</td>\n<td>70.32</td>\n<td>0.0332</td>\n<td>-0.0066</td>\n<td>Equity</td>\n<td>8199248</td>\n</tr>\n</tbody>\n</table>\n"
+   },
+   {
+    "label": "Text",
+    "order": 20,
+    "bbox": [
+     0.6967624259005928,
+     0.9056897895557288,
+     0.9616963064295485,
+     0.9247856586126266
+    ],
+    "bbox_px": [
+     1528,
+     2324,
+     2109,
+     2373
+    ],
+    "content": "\n<p>Twelve month(s) ending 10/31/2017</p>\n"
+   },
+   {
+    "label": "Page-Footer",
+    "order": 21,
+    "bbox": [
+     0.036935704514363885,
+     0.9469992205767732,
+     0.0816233470132239,
+     0.9637568199532346
+    ],
+    "bbox_px": [
+     81,
+     2430,
+     179,
+     2473
+    ],
+    "content": "\n<p>15 / 31</p>\n"
+   }
+  ],
+  "raw_model_output": "<div data-bbox=\"67 64 271 87\" data-label=\"Section-Header\">\n<h1>Ameriprise Financial</h1>\n</div>\n<div data-bbox=\"67 98 283 116\" data-label=\"Section-Header\">\n<h2>Brokerage Account Statement</h2>\n</div>\n<div data-bbox=\"25 166 149 183\" data-label=\"Section-Header\">\n<h3>Period Overview</h3>\n</div>\n<div data-bbox=\"25 188 978 365\" data-label=\"Table\">\n<table>\n<thead>\n<tr>\n<th></th>\n<th style=\"text-align: right;\">This Period</th>\n<th style=\"text-align: right;\">YTD</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><b>BEGINNING BALANCE</b></td>\n<td style=\"text-align: right;\"><b>$333,984.00</b></td>\n<td style=\"text-align: right;\"><b>$417,390.00</b></td>\n</tr>\n<tr>\n<td>Performance Fees</td>\n<td style=\"text-align: right;\">-$44,186.57</td>\n<td style=\"text-align: right;\">-$51,065.10</td>\n</tr>\n<tr>\n<td>Unrealized Capital Gains</td>\n<td style=\"text-align: right;\">$5,180.37</td>\n<td style=\"text-align: right;\">$107,527.40</td>\n</tr>\n<tr>\n<td>Total Portfolio Performance</td>\n<td style=\"text-align: right;\">$0.00</td>\n<td style=\"text-align: right;\">-$212,041.40</td>\n</tr>\n<tr>\n<td>Reinvested Dividends</td>\n<td style=\"text-align: right;\">$0.00</td>\n<td style=\"text-align: right;\">$55,968.00</td>\n</tr>\n<tr>\n<td>Strategic Rebalancing</td>\n<td style=\"text-align: right;\">$926.29</td>\n<td style=\"text-align: right;\">$20,993.63</td>\n</tr>\n<tr>\n<td>Distributions</td>\n<td style=\"text-align: right;\">$0.00</td>\n<td style=\"text-align: right;\">-$19,454.85</td>\n</tr>\n<tr>\n<td>Automatic Transfers In</td>\n<td style=\"text-align: right;\">$45,983.90</td>\n<td style=\"text-align: right;\">$72,674.00</td>\n</tr>\n<tr>\n<td>Other Expenditures (Gains)</td>\n<td style=\"text-align: right;\">-$30,448.23</td>\n<td style=\"text-align: right;\">-$42,531.10</td>\n</tr>\n<tr>\n<td><b>ENDING VALUE</b></td>\n<td style=\"text-align: right;\"><b>$311,439.76</b></td>\n<td style=\"text-align: right;\"><b>$349,460.58</b></td>\n</tr>\n</tbody>\n</table>\n</div>\n<div data-bbox=\"23 375 549 389\" data-label=\"Text\">\n<p><sup>1</sup> Net Change in Portfolio is the difference between the ending account value and beginning account value after activity.</p>\n</div>\n<div data-bbox=\"27 411 218 428\" data-label=\"Section-Header\">\n<h3>Your Account Information</h3>\n</div>\n<div data-bbox=\"23 439 243 455\" data-label=\"Section-Header\">\n<h4>BENEFICIARY DESIGNATIONS</h4>\n</div>\n<div data-bbox=\"23 464 243 480\" data-label=\"Text\">\n<p>Principal beneficiary for inheritance:</p>\n</div>\n<div data-bbox=\"898 458 979 471\" data-label=\"Text\">\n<p>Individual</p>\n</div>\n<div data-bbox=\"23 486 307 502\" data-label=\"Text\">\n<p>Secondary individual or entity to receive assets:</p>\n</div>\n<div data-bbox=\"898 479 979 493\" data-label=\"Text\">\n<p>Individual</p>\n</div>\n<div data-bbox=\"27 529 139 546\" data-label=\"Section-Header\">\n<h3>Daily Balances</h3>\n</div>\n<div data-bbox=\"27 556 936 691\" data-label=\"Table\">\n<table>\n<thead>\n<tr>\n<th><u>Date</u></th>\n<th><u>Amount</u></th>\n<th><u>Date</u></th>\n<th><u>Amount</u></th>\n<th><u>Date</u></th>\n<th><u>Amount</u></th>\n<th><u>Date</u></th>\n<th><u>Amount</u></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>2023-12-30</td>\n<td>$311,712.00</td>\n<td>2023-12-22</td>\n<td>$311,768.00</td>\n<td>2023-12-14</td>\n<td>$316,580.00</td>\n<td>2023-12-06</td>\n<td>$317,107.00</td>\n</tr>\n<tr>\n<td>2023-12-29</td>\n<td>$311,936.00</td>\n<td>2023-12-21</td>\n<td>$311,991.00</td>\n<td>2023-12-13</td>\n<td>$316,568.00</td>\n<td>2023-12-05</td>\n<td>$317,100.00</td>\n</tr>\n<tr>\n<td>2023-12-28</td>\n<td>$312,039.00</td>\n<td>2023-12-20</td>\n<td>$312,275.00</td>\n<td>2023-12-12</td>\n<td>$316,597.00</td>\n<td>2023-12-02</td>\n<td>$317,355.00</td>\n</tr>\n<tr>\n<td>2023-12-27</td>\n<td>$312,183.00</td>\n<td>2023-12-19</td>\n<td>$312,337.00</td>\n<td>2023-12-09</td>\n<td>$316,881.00</td>\n<td>2023-12-01</td>\n<td>$317,141.00</td>\n</tr>\n<tr>\n<td>2023-12-26</td>\n<td>$312,024.00</td>\n<td>2023-12-16</td>\n<td>$314,447.00</td>\n<td>2023-12-08</td>\n<td>$317,010.00</td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2023-12-23</td>\n<td>$311,938.00</td>\n<td>2023-12-15</td>\n<td>$314,887.00</td>\n<td>2023-12-07</td>\n<td>$317,085.00</td>\n<td></td>\n<td></td>\n</tr>\n</tbody>\n</table>\n</div>\n<div data-bbox=\"31 718 154 735\" data-label=\"Section-Header\">\n<h3>Getting in Touch</h3>\n</div>\n<div data-bbox=\"25 751 322 767\" data-label=\"Text\">\n<p>Your Financial Consultant: Dr. Stephen Russel</p>\n</div>\n<div data-bbox=\"25 770 119 785\" data-label=\"Text\">\n<p>ID: Xbr0ssu4v</p>\n</div>\n<div data-bbox=\"25 790 287 805\" data-label=\"Text\">\n<p>3778 Prudence Loaf York Tennessee, 81399</p>\n</div>\n<div data-bbox=\"813 747 961 762\" data-label=\"Section-Header\">\n<h4>Contact Information</h4>\n</div>\n<div data-bbox=\"813 765 981 780\" data-label=\"Text\">\n<p>Business: (119) 544-7071</p>\n</div>\n<div data-bbox=\"27 824 978 894\" data-label=\"Table\">\n<table>\n<thead>\n<tr>\n<th>Fund Name</th>\n<th>Symbol</th>\n<th>EOD Price</th>\n<th>Price Change in Period (YTD)</th>\n<th>One Day Change</th>\n<th>Classification</th>\n<th>Avg. Daily Volume</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Vanguard FTSE Emerging Markets ETF</td>\n<td>VWO</td>\n<td>44.11</td>\n<td>0.1076</td>\n<td>-0.0088</td>\n<td>Equity</td>\n<td>8214263</td>\n</tr>\n<tr>\n<td>iShares Core MSCI EAFE ETF</td>\n<td>IEFA</td>\n<td>70.32</td>\n<td>0.0332</td>\n<td>-0.0066</td>\n<td>Equity</td>\n<td>8199248</td>\n</tr>\n</tbody>\n</table>\n</div>\n<div data-bbox=\"697 906 962 925\" data-label=\"Text\">\n<p>Twelve month(s) ending 10/31/2017</p>\n</div>\n<div data-bbox=\"37 947 82 964\" data-label=\"Page-Footer\">\n<p>15 / 31</p>\n</div>",
+  "generation": {
+   "finish_reason": null,
+   "finish_reason_note": "not exposed by chandra generate_vllm",
+   "completion_tokens": 2754,
+   "max_tokens": 12384,
+   "max_model_len": 18000,
+   "visual_tokens_estimate": 5440,
+   "effective_cap_estimate": 12384,
+   "possible_truncation": false,
+   "error": false,
+   "client_retry_policy": "chandra generate_vllm: up to MAX_VLLM_RETRIES=6 retries on error or detected repetition; retry temperature min(0.2*(n+1), 0.8), top_p 0.95"
+  },
+  "preprocessing": {
+   "exif_transpose": true,
+   "chandra_load_image": "short side upsampled to 1536 px when either side < 1536",
+   "original_size": [
+    2193,
+    2566
+   ],
+   "loaded_size": [
+    2193,
+    2566
+   ],
+   "client_resize": "chandra scale_to_fit (<=6,291,456 px, 28 px grid); bboxes are 0-1000 page-relative, mapped by chandra parse_layout to loaded-image pixels"
+  },
+  "render_options": {
+   "include_headers_footers": true,
+   "include_images": true
+  },
+  "tables": [
+   {
+    "html": "<table>\n<thead>\n<tr>\n<th></th>\n<th style=\"text-align: right;\">This Period</th>\n<th style=\"text-align: right;\">YTD</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><b>BEGINNING BALANCE</b></td>\n<td style=\"text-align: right;\"><b>$333,984.00</b></td>\n<td style=\"text-align: right;\"><b>$417,390.00</b></td>\n</tr>\n<tr>\n<td>Performance Fees</td>\n<td style=\"text-align: right;\">-$44,186.57</td>\n<td style=\"text-align: right;\">-$51,065.10</td>\n</tr>\n<tr>\n<td>Unrealized Capital Gains</td>\n<td style=\"text-align: right;\">$5,180.37</td>\n<td style=\"text-align: right;\">$107,527.40</td>\n</tr>\n<tr>\n<td>Total Portfolio Performance</td>\n<td style=\"text-align: right;\">$0.00</td>\n<td style=\"text-align: right;\">-$212,041.40</td>\n</tr>\n<tr>\n<td>Reinvested Dividends</td>\n<td style=\"text-align: right;\">$0.00</td>\n<td style=\"text-align: right;\">$55,968.00</td>\n</tr>\n<tr>\n<td>Strategic Rebalancing</td>\n<td style=\"text-align: right;\">$926.29</td>\n<td style=\"text-align: right;\">$20,993.63</td>\n</tr>\n<tr>\n<td>Distributions</td>\n<td style=\"text-align: right;\">$0.00</td>\n<td style=\"text-align: right;\">-$19,454.85</td>\n</tr>\n<tr>\n<td>Automatic Transfers In</td>\n<td style=\"text-align: right;\">$45,983.90</td>\n<td style=\"text-align: right;\">$72,674.00</td>\n</tr>\n<tr>\n<td>Other Expenditures (Gains)</td>\n<td style=\"text-align: right;\">-$30,448.23</td>\n<td style=\"text-align: right;\">-$42,531.10</td>\n</tr>\n<tr>\n<td><b>ENDING VALUE</b></td>\n<td style=\"text-align: right;\"><b>$311,439.76</b></td>\n<td style=\"text-align: right;\"><b>$349,460.58</b></td>\n</tr>\n</tbody>\n</table>"
+   },
+   {
+    "html": "<table>\n<thead>\n<tr>\n<th><u>Date</u></th>\n<th><u>Amount</u></th>\n<th><u>Date</u></th>\n<th><u>Amount</u></th>\n<th><u>Date</u></th>\n<th><u>Amount</u></th>\n<th><u>Date</u></th>\n<th><u>Amount</u></th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>2023-12-30</td>\n<td>$311,712.00</td>\n<td>2023-12-22</td>\n<td>$311,768.00</td>\n<td>2023-12-14</td>\n<td>$316,580.00</td>\n<td>2023-12-06</td>\n<td>$317,107.00</td>\n</tr>\n<tr>\n<td>2023-12-29</td>\n<td>$311,936.00</td>\n<td>2023-12-21</td>\n<td>$311,991.00</td>\n<td>2023-12-13</td>\n<td>$316,568.00</td>\n<td>2023-12-05</td>\n<td>$317,100.00</td>\n</tr>\n<tr>\n<td>2023-12-28</td>\n<td>$312,039.00</td>\n<td>2023-12-20</td>\n<td>$312,275.00</td>\n<td>2023-12-12</td>\n<td>$316,597.00</td>\n<td>2023-12-02</td>\n<td>$317,355.00</td>\n</tr>\n<tr>\n<td>2023-12-27</td>\n<td>$312,183.00</td>\n<td>2023-12-19</td>\n<td>$312,337.00</td>\n<td>2023-12-09</td>\n<td>$316,881.00</td>\n<td>2023-12-01</td>\n<td>$317,141.00</td>\n</tr>\n<tr>\n<td>2023-12-26</td>\n<td>$312,024.00</td>\n<td>2023-12-16</td>\n<td>$314,447.00</td>\n<td>2023-12-08</td>\n<td>$317,010.00</td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>2023-12-23</td>\n<td>$311,938.00</td>\n<td>2023-12-15</td>\n<td>$314,887.00</td>\n<td>2023-12-07</td>\n<td>$317,085.00</td>\n<td></td>\n<td></td>\n</tr>\n</tbody>\n</table>"
+   },
+   {
+    "html": "<table>\n<thead>\n<tr>\n<th>Fund Name</th>\n<th>Symbol</th>\n<th>EOD Price</th>\n<th>Price Change in Period (YTD)</th>\n<th>One Day Change</th>\n<th>Classification</th>\n<th>Avg. Daily Volume</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Vanguard FTSE Emerging Markets ETF</td>\n<td>VWO</td>\n<td>44.11</td>\n<td>0.1076</td>\n<td>-0.0088</td>\n<td>Equity</td>\n<td>8214263</td>\n</tr>\n<tr>\n<td>iShares Core MSCI EAFE ETF</td>\n<td>IEFA</td>\n<td>70.32</td>\n<td>0.0332</td>\n<td>-0.0066</td>\n<td>Equity</td>\n<td>8199248</td>\n</tr>\n</tbody>\n</table>"
+   }
+  ],
+  "text_regions": [
+   {
+    "text": "Ameriprise Financial",
+    "bbox": [
+     0.06657546739626083,
+     0.06391270459859703,
+     0.2708618331053352,
+     0.08690568978955573
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "Brokerage Account Statement",
+    "bbox": [
+     0.06657546739626083,
+     0.09781761496492596,
+     0.28271773825809393,
+     0.11574434918160562
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "Period Overview",
+    "bbox": [
+     0.024623803009575923,
+     0.16562743569758379,
+     0.1486548107615139,
+     0.18277474668745128
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "This Period YTD BEGINNING BALANCE $333,984.00 $417,390.00 Performance Fees -$44,186.57 -$51,065.10 Unrealized Capital Gains $5,180.37 $107,527.40 Total Portfolio Performance $0.00 -$212,041.40 Reinvested Dividends $0.00 $55,968.00 Strategic Rebalancing $926.29 $20,993.63 Distributions $0.00 -$19,454.85 Automatic Transfers In $45,983.90 $72,674.00 Other Expenditures (Gains) -$30,448.23 -$42,531.10 ENDING VALUE $311,439.76 $349,460.58",
+    "bbox": [
+     0.024623803009575923,
+     0.18784099766173032,
+     0.97765617875057,
+     0.36477007014809043
+    ],
+    "label": "Table"
+   },
+   {
+    "text": "1 Net Change in Portfolio is the difference between the ending account value and beginning account value after activity.",
+    "bbox": [
+     0.022799817601459188,
+     0.37490257209664846,
+     0.5485636114911081,
+     0.38893219017926733
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Your Account Information",
+    "bbox": [
+     0.026903784769721842,
+     0.4107560405300078,
+     0.21796625626994984,
+     0.4279033515198753
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "BENEFICIARY DESIGNATIONS",
+    "bbox": [
+     0.022799817601459188,
+     0.4388152766952455,
+     0.24259005927952576,
+     0.45479345284489475
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "Principal beneficiary for inheritance:",
+    "bbox": [
+     0.022799817601459188,
+     0.4637568199532346,
+     0.24259005927952576,
+     0.4797349961028839
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Individual",
+    "bbox": [
+     0.8978568171454628,
+     0.4579111457521434,
+     0.9785681714546284,
+     0.47077162899454406
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Secondary individual or entity to receive assets:",
+    "bbox": [
+     0.022799817601459188,
+     0.4859703819173811,
+     0.3068855449156407,
+     0.5019485580670304
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Individual",
+    "bbox": [
+     0.8978568171454628,
+     0.4789555728760717,
+     0.9785681714546284,
+     0.4929851909586906
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Daily Balances",
+    "bbox": [
+     0.026903784769721842,
+     0.5288386593920499,
+     0.13862289101687186,
+     0.5459859703819174
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "Date Amount Date Amount Date Amount Date Amount 2023-12-30 $311,712.00 2023-12-22 $311,768.00 2023-12-14 $316,580.00 2023-12-06 $317,107.00 2023-12-29 $311,936.00 2023-12-21 $311,991.00 2023-12-13 $316,568.00 2023-12-05 $317,100.00 2023-12-28 $312,039.00 2023-12-20 $312,275.00 2023-12-12 $316,597.00 2023-12-02 $317,355.00 2023-12-27 $312,183.00 2023-12-19 $312,337.00 2023-12-09 $316,881.00 2023-12-01 $317,141.00 2023-12-26 $312,024.00 2023-12-16 $314,447.00 2023-12-08 $317,010.00 2023-12-23 $311,938.00 2023-12-15 $314,887.00 2023-12-07 $317,085.00",
+    "bbox": [
+     0.026903784769721842,
+     0.5557287607170693,
+     0.9357045143638851,
+     0.690958690568979
+    ],
+    "label": "Table"
+   },
+   {
+    "text": "Getting in Touch",
+    "bbox": [
+     0.030551755585955312,
+     0.7178487918939984,
+     0.15367077063383494,
+     0.734996102883866
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "Your Financial Consultant: Dr. Stephen Russel",
+    "bbox": [
+     0.024623803009575923,
+     0.7509742790335152,
+     0.32193342453260376,
+     0.7669524551831645
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "ID: Xbr0ssu4v",
+    "bbox": [
+     0.024623803009575923,
+     0.769680436477007,
+     0.11855905152758778,
+     0.7848791893998441
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "3778 Prudence Loaf York Tennessee, 81399",
+    "bbox": [
+     0.024623803009575923,
+     0.7899454403741232,
+     0.2868217054263566,
+     0.8047544816835541
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Contact Information",
+    "bbox": [
+     0.8125854993160054,
+     0.7466874512860483,
+     0.9607843137254902,
+     0.7618862042088854
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "Business: (119) 544-7071",
+    "bbox": [
+     0.8125854993160054,
+     0.764614185502728,
+     0.9808481532147743,
+     0.7798129384255651
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "Fund Name Symbol EOD Price Price Change in Period (YTD) One Day Change Classification Avg. Daily Volume Vanguard FTSE Emerging Markets ETF VWO 44.11 0.1076 -0.0088 Equity 8214263 iShares Core MSCI EAFE ETF IEFA 70.32 0.0332 -0.0066 Equity 8199248",
+    "bbox": [
+     0.026903784769721842,
+     0.8238503507404521,
+     0.97765617875057,
+     0.8939984411535464
+    ],
+    "label": "Table"
+   },
+   {
+    "text": "Twelve month(s) ending 10/31/2017",
+    "bbox": [
+     0.6967624259005928,
+     0.9056897895557288,
+     0.9616963064295485,
+     0.9247856586126266
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "15 / 31",
+    "bbox": [
+     0.036935704514363885,
+     0.9469992205767732,
+     0.0816233470132239,
+     0.9637568199532346
+    ],
+    "label": "Page-Footer"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy"
+ },
+ "metadata": {
+  "gpu_type": "A100-80GB",
+  "gpu_seconds": 5.588286086927083,
+  "startup_gpu_seconds": 305.99894271899996,
+  "is_cold_start": true,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 1641.4948963329662,
+  "warm_batch_wall_seconds": 536.475464345,
+  "item_execution_seconds": null,
+  "effective_compute_seconds_per_item": 5.588286086927083,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "7362ad524cbd4f45beeaff17087143d4",
+  "batch_gpu_seconds": 536.475464345,
+  "batch_size": 96,
+  "batch_unique_documents": 93,
+  "batch_distinct_prompts": 2,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 5.588286086927083,
+  "gpu_rate_usd_per_second": 0.000694
+ },
+ "raw_response": {
+  "prompt_label": "ocr_layout (chandra OCR_LAYOUT_PROMPT)"
+ }
+}

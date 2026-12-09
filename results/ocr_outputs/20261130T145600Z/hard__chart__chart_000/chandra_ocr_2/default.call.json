@@ -1,0 +1,180 @@
+{
+ "engine": "chandra_ocr_2",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/hard/chart/chart_000.png",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "OCR this image to HTML, arranged as layout blocks.  Each layout block should be a div with the data-bbox attribute representing the bounding box of the block in x0 y0 x1 y1 format.  Bboxes are normalized 0-1000. The data-label attribute is the label for the block.\n\nUse the following labels:\n- Caption\n- Footnote\n- Equation-Block\n- List-Group\n- Page-Header\n- Page-Footer\n- Image\n- Section-Header\n- Table\n- Text\n- Complex-Block\n- Code-Block\n- Form\n- Table-Of-Contents\n- Figure\n- Chemical-Block\n- Diagram\n- Bibliography\n- Blank-Page\n\nOnly use these tags ['math', 'br', 'i', 'b', 'u', 'del', 'sup', 'sub', 'table', 'tr', 'td', 'p', 'th', 'div', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'ul', 'ol', 'li', 'input', 'a', 'span', 'img', 'hr', 'tbody', 'small', 'caption', 'strong', 'thead', 'big', 'code', 'chem'], and these attributes ['class', 'colspan', 'rowspan', 'display', 'checked', 'type', 'border', 'value', 'style', 'href', 'alt', 'align', 'data-bbox', 'data-label'].\n\nGuidelines:\n* Inline math: Surround math with <math>...</math> tags. Math expressions should be rendered in KaTeX-compatible LaTeX. Use display for block math.\n* Tables: Use colspan and rowspan attributes to match table structure.\n* Formatting: Maintain consistent formatting with the image, including spacing, indentation, subscripts/superscripts, and special characters.\n* Images: Include a description of any images in the alt attribute of an <img> tag. Do not fill out the src property. Describe in detail inside the div tag. Also convert charts to high fidelity data, and convert diagrams to mermaid.\n* Forms: Mark checkboxes and radio buttons properly.\n* Text: join lines together properly into paragraphs using <p>...</p> tags.  Use <br> tags for line breaks within paragraphs, but only when absolutely necessary to maintain meaning.\n* Chemistry: Use <chem>...</chem> tags for chemical formulas with reactive SMILES.\n* Lists: Preserve indents and proper list markers.\n* Use the simplest possible HTML structure that accurately represents the content of the block.\n* Make sure the text is accurate and easy for a human to read and interpret.  Reading order should be correct and natural.",
+ "sent": {
+  "source": "app built-in default prompt (ocr_layout (chandra OCR_LAYOUT_PROMPT))",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "datalab-to/chandra-ocr-2@af93b47dba1b chandra-ocr==0.2.0 InferenceManager(vllm) ocr_layout headers_footers=True, vllm==0.17.0 bf16 ctx=18000 max_tokens=12384 workers=24",
+ "latency_seconds": 1641.4948963329662,
+ "cost_per_page": 0.0038782705443273957,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "# Global Metal Prices (USD/ton, 2015–2020)\n\n![Line chart showing Global Metal Prices (USD/ton) for Copper and Steel from 2015 to 2020. The chart shows a general upward trend for both metals, with a notable dip in 2016 and 2019.](2fd906dbe48b1b8c4291b934fa3eb60b_2_img.webp)\n\nThe chart displays the price trends for Copper and Steel from 2015 to 2020. The Y-axis represents the price in USD/ton, ranging from 0 to 2,500. The X-axis represents the years. Copper prices (dark green line) start at 2,000 in 2015, dip to 1,800 in 2016, rise to 2,400 in 2018, dip to 2,300 in 2019, and end at 2,500 in 2020. Steel prices (light blue line) start at 1,800 in 2015, dip to 1,600 in 2016, rise to 2,200 in 2018, dip to 2,000 in 2019, and end at 2,300 in 2020.\n\n<table border=\"1\"><thead><tr><th>Year</th><th>Copper (USD/ton)</th><th>Steel (USD/ton)</th></tr></thead><tbody><tr><td>2015</td><td>2000</td><td>1800</td></tr><tr><td>2016</td><td>1800</td><td>1600</td></tr><tr><td>2017</td><td>2100</td><td>1900</td></tr><tr><td>2018</td><td>2400</td><td>2200</td></tr><tr><td>2019</td><td>2300</td><td>2000</td></tr><tr><td>2020</td><td>2500</td><td>2300</td></tr></tbody></table>\n\n**Source: World Bank, London Metal Exchange**",
+ "structured_output": {
+  "html": "<h1>Global Metal Prices (USD/ton, 2015–2020)</h1><img alt=\"Line chart showing Global Metal Prices (USD/ton) for Copper and Steel from 2015 to 2020. The chart shows a general upward trend for both metals, with a notable dip in 2016 and 2019.\" src=\"2fd906dbe48b1b8c4291b934fa3eb60b_2_img.webp\"/><p>The chart displays the price trends for Copper and Steel from 2015 to 2020. The Y-axis represents the price in USD/ton, ranging from 0 to 2,500. The X-axis represents the years. Copper prices (dark green line) start at 2,000 in 2015, dip to 1,800 in 2016, rise to 2,400 in 2018, dip to 2,300 in 2019, and end at 2,500 in 2020. Steel prices (light blue line) start at 1,800 in 2015, dip to 1,600 in 2016, rise to 2,200 in 2018, dip to 2,000 in 2019, and end at 2,300 in 2020.</p><table border=\"1\"><thead><tr><th>Year</th><th>Copper (USD/ton)</th><th>Steel (USD/ton)</th></tr></thead><tbody><tr><td>2015</td><td>2000</td><td>1800</td></tr><tr><td>2016</td><td>1800</td><td>1600</td></tr><tr><td>2017</td><td>2100</td><td>1900</td></tr><tr><td>2018</td><td>2400</td><td>2200</td></tr><tr><td>2019</td><td>2300</td><td>2000</td></tr><tr><td>2020</td><td>2500</td><td>2300</td></tr></tbody></table><p><b>Source: World Bank, London Metal Exchange</b></p>",
+  "layout_blocks": [
+   {
+    "label": "Section-Header",
+    "order": 0,
+    "bbox": [
+     0.0628358825961141,
+     0.041666666666666664,
+     0.7738735014468788,
+     0.103515625
+    ],
+    "bbox_px": [
+     152,
+     64,
+     1872,
+     159
+    ],
+    "content": "<h1>Global Metal Prices (USD/ton, 2015–2020)</h1>"
+   },
+   {
+    "label": "Figure",
+    "order": 1,
+    "bbox": [
+     0.11368334022323275,
+     0.12565104166666666,
+     0.87474162877222,
+     0.810546875
+    ],
+    "bbox_px": [
+     275,
+     193,
+     2116,
+     1245
+    ],
+    "content": "<img alt=\"Line chart showing Global Metal Prices (USD/ton) for Copper and Steel from 2015 to 2020. The chart shows a general upward trend for both metals, with a notable dip in 2016 and 2019.\"/><p>The chart displays the price trends for Copper and Steel from 2015 to 2020. The Y-axis represents the price in USD/ton, ranging from 0 to 2,500. The X-axis represents the years. Copper prices (dark green line) start at 2,000 in 2015, dip to 1,800 in 2016, rise to 2,400 in 2018, dip to 2,300 in 2019, and end at 2,500 in 2020. Steel prices (light blue line) start at 1,800 in 2015, dip to 1,600 in 2016, rise to 2,200 in 2018, dip to 2,000 in 2019, and end at 2,300 in 2020.</p><table border=\"1\"><thead><tr><th>Year</th><th>Copper (USD/ton)</th><th>Steel (USD/ton)</th></tr></thead><tbody><tr><td>2015</td><td>2000</td><td>1800</td></tr><tr><td>2016</td><td>1800</td><td>1600</td></tr><tr><td>2017</td><td>2100</td><td>1900</td></tr><tr><td>2018</td><td>2400</td><td>2200</td></tr><tr><td>2019</td><td>2300</td><td>2000</td></tr><tr><td>2020</td><td>2500</td><td>2300</td></tr></tbody></table>"
+   },
+   {
+    "label": "Text",
+    "order": 2,
+    "bbox": [
+     0.0628358825961141,
+     0.89453125,
+     0.6957420421661844,
+     0.9498697916666666
+    ],
+    "bbox_px": [
+     152,
+     1374,
+     1683,
+     1459
+    ],
+    "content": "<p><b>Source: World Bank, London Metal Exchange</b></p>"
+   }
+  ],
+  "raw_model_output": "<div data-bbox=\"63 42 774 104\" data-label=\"Section-Header\"><h1>Global Metal Prices (USD/ton, 2015–2020)</h1></div><div data-bbox=\"114 126 875 811\" data-label=\"Figure\"><img alt=\"Line chart showing Global Metal Prices (USD/ton) for Copper and Steel from 2015 to 2020. The chart shows a general upward trend for both metals, with a notable dip in 2016 and 2019.\"/><p>The chart displays the price trends for Copper and Steel from 2015 to 2020. The Y-axis represents the price in USD/ton, ranging from 0 to 2,500. The X-axis represents the years. Copper prices (dark green line) start at 2,000 in 2015, dip to 1,800 in 2016, rise to 2,400 in 2018, dip to 2,300 in 2019, and end at 2,500 in 2020. Steel prices (light blue line) start at 1,800 in 2015, dip to 1,600 in 2016, rise to 2,200 in 2018, dip to 2,000 in 2019, and end at 2,300 in 2020.</p><table border=\"1\"><thead><tr><th>Year</th><th>Copper (USD/ton)</th><th>Steel (USD/ton)</th></tr></thead><tbody><tr><td>2015</td><td>2000</td><td>1800</td></tr><tr><td>2016</td><td>1800</td><td>1600</td></tr><tr><td>2017</td><td>2100</td><td>1900</td></tr><tr><td>2018</td><td>2400</td><td>2200</td></tr><tr><td>2019</td><td>2300</td><td>2000</td></tr><tr><td>2020</td><td>2500</td><td>2300</td></tr></tbody></table></div><div data-bbox=\"63 895 696 950\" data-label=\"Text\"><p><b>Source: World Bank, London Metal Exchange</b></p></div>",
+  "generation": {
+   "finish_reason": null,
+   "finish_reason_note": "not exposed by chandra generate_vllm",
+   "completion_tokens": 639,
+   "max_tokens": 12384,
+   "max_model_len": 18000,
+   "visual_tokens_estimate": 3600,
+   "effective_cap_estimate": 12384,
+   "possible_truncation": false,
+   "error": false,
+   "client_retry_policy": "chandra generate_vllm: up to MAX_VLLM_RETRIES=6 retries on error or detected repetition; retry temperature min(0.2*(n+1), 0.8), top_p 0.95"
+  },
+  "preprocessing": {
+   "exif_transpose": true,
+   "chandra_load_image": "short side upsampled to 1536 px when either side < 1536",
+   "original_size": [
+    950,
+    603
+   ],
+   "loaded_size": [
+    2419,
+    1536
+   ],
+   "client_resize": "chandra scale_to_fit (<=6,291,456 px, 28 px grid); bboxes are 0-1000 page-relative, mapped by chandra parse_layout to loaded-image pixels"
+  },
+  "render_options": {
+   "include_headers_footers": true,
+   "include_images": true
+  },
+  "tables": [
+   {
+    "html": "<table border=\"1\"><thead><tr><th>Year</th><th>Copper (USD/ton)</th><th>Steel (USD/ton)</th></tr></thead><tbody><tr><td>2015</td><td>2000</td><td>1800</td></tr><tr><td>2016</td><td>1800</td><td>1600</td></tr><tr><td>2017</td><td>2100</td><td>1900</td></tr><tr><td>2018</td><td>2400</td><td>2200</td></tr><tr><td>2019</td><td>2300</td><td>2000</td></tr><tr><td>2020</td><td>2500</td><td>2300</td></tr></tbody></table>"
+   }
+  ],
+  "text_regions": [
+   {
+    "text": "Global Metal Prices (USD/ton, 2015–2020)",
+    "bbox": [
+     0.0628358825961141,
+     0.041666666666666664,
+     0.7738735014468788,
+     0.103515625
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "Source: World Bank, London Metal Exchange",
+    "bbox": [
+     0.0628358825961141,
+     0.89453125,
+     0.6957420421661844,
+     0.9498697916666666
+    ],
+    "label": "Text"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy",
+  "image_blocks": [
+   {
+    "label": "Figure",
+    "bbox": [
+     0.11368334022323275,
+     0.12565104166666666,
+     0.87474162877222,
+     0.810546875
+    ],
+    "content": "<img alt=\"Line chart showing Global Metal Prices (USD/ton) for Copper and Steel from 2015 to 2020. The chart shows a general upward trend for both metals, with a notable dip in 2016 and 2019.\"/><p>The chart displays the price trends for Copper and Steel from 2015 to 2020. The Y-axis represents the price in USD/ton, ranging from 0 to 2,500. The X-axis represents the years. Copper prices (dark green line) start at 2,000 in 2015, dip to 1,800 in 2016, rise to 2,400 in 2018, dip to 2,300 in 2019, and end at 2,500 in 2020. Steel prices (light blue line) start at 1,800 in 2015, dip to 1,600 in 2016, rise to 2,200 in 2018, dip to 2,000 in 2019, and end at 2,300 in 2020.</p><table border=\"1\"><thead><tr><th>Year</th><th>Copper (USD/ton)</th><th>Steel (USD/ton)</th></tr></thead><tbody><tr><td>2015</td><td>2000</td><td>1800</td></tr><tr><td>2016</td><td>1800</td><td>1600</td></tr><tr><td>2017</td><td>2100</td><td>1900</td></tr><tr><td>2018</td><td>2400</td><td>2200</td></tr><tr><td>2019</td><td>2300</td><td>2000</td></tr><tr><td>2020</td><td>2500</td><td>2300</td></tr></tbody></table>",
+    "text": "The chart displays the price trends for Copper and Steel from 2015 to 2020. The Y-axis represents the price in USD/ton, ranging from 0 to 2,500. The X-axis represents the years. Copper prices (dark green line) start at 2,000 in 2015, dip to 1,800 in 2016, rise to 2,400 in 2018, dip to 2,300 in 2019, and end at 2,500 in 2020. Steel prices (light blue line) start at 1,800 in 2015, dip to 1,600 in 2016, rise to 2,200 in 2018, dip to 2,000 in 2019, and end at 2,300 in 2020. Year Copper (USD/ton) Steel (USD/ton) 2015 2000 1800 2016 1800 1600 2017 2100 1900 2018 2400 2200 2019 2300 2000 2020 2500 2300"
+   }
+  ]
+ },
+ "metadata": {
+  "gpu_type": "A100-80GB",
+  "gpu_seconds": 5.588286086927083,
+  "startup_gpu_seconds": 305.99894271899996,
+  "is_cold_start": true,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 1641.4948963329662,
+  "warm_batch_wall_seconds": 536.475464345,
+  "item_execution_seconds": null,
+  "effective_compute_seconds_per_item": 5.588286086927083,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "7362ad524cbd4f45beeaff17087143d4",
+  "batch_gpu_seconds": 536.475464345,
+  "batch_size": 96,
+  "batch_unique_documents": 93,
+  "batch_distinct_prompts": 2,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 5.588286086927083,
+  "gpu_rate_usd_per_second": 0.000694
+ },
+ "raw_response": {
+  "prompt_label": "ocr_layout (chandra OCR_LAYOUT_PROMPT)"
+ }
+}

@@ -1,0 +1,180 @@
+{
+ "engine": "chandra_ocr_2",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/hard/chart/chart_001.png",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "OCR this image to HTML, arranged as layout blocks.  Each layout block should be a div with the data-bbox attribute representing the bounding box of the block in x0 y0 x1 y1 format.  Bboxes are normalized 0-1000. The data-label attribute is the label for the block.\n\nUse the following labels:\n- Caption\n- Footnote\n- Equation-Block\n- List-Group\n- Page-Header\n- Page-Footer\n- Image\n- Section-Header\n- Table\n- Text\n- Complex-Block\n- Code-Block\n- Form\n- Table-Of-Contents\n- Figure\n- Chemical-Block\n- Diagram\n- Bibliography\n- Blank-Page\n\nOnly use these tags ['math', 'br', 'i', 'b', 'u', 'del', 'sup', 'sub', 'table', 'tr', 'td', 'p', 'th', 'div', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'ul', 'ol', 'li', 'input', 'a', 'span', 'img', 'hr', 'tbody', 'small', 'caption', 'strong', 'thead', 'big', 'code', 'chem'], and these attributes ['class', 'colspan', 'rowspan', 'display', 'checked', 'type', 'border', 'value', 'style', 'href', 'alt', 'align', 'data-bbox', 'data-label'].\n\nGuidelines:\n* Inline math: Surround math with <math>...</math> tags. Math expressions should be rendered in KaTeX-compatible LaTeX. Use display for block math.\n* Tables: Use colspan and rowspan attributes to match table structure.\n* Formatting: Maintain consistent formatting with the image, including spacing, indentation, subscripts/superscripts, and special characters.\n* Images: Include a description of any images in the alt attribute of an <img> tag. Do not fill out the src property. Describe in detail inside the div tag. Also convert charts to high fidelity data, and convert diagrams to mermaid.\n* Forms: Mark checkboxes and radio buttons properly.\n* Text: join lines together properly into paragraphs using <p>...</p> tags.  Use <br> tags for line breaks within paragraphs, but only when absolutely necessary to maintain meaning.\n* Chemistry: Use <chem>...</chem> tags for chemical formulas with reactive SMILES.\n* Lists: Preserve indents and proper list markers.\n* Use the simplest possible HTML structure that accurately represents the content of the block.\n* Make sure the text is accurate and easy for a human to read and interpret.  Reading order should be correct and natural.",
+ "sent": {
+  "source": "app built-in default prompt (ocr_layout (chandra OCR_LAYOUT_PROMPT))",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "datalab-to/chandra-ocr-2@af93b47dba1b chandra-ocr==0.2.0 InferenceManager(vllm) ocr_layout headers_footers=True, vllm==0.17.0 bf16 ctx=18000 max_tokens=12384 workers=24",
+ "latency_seconds": 1641.4948963329662,
+ "cost_per_page": 0.0038782705443273957,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "## 2022 Education Industry Investment Analysis (Millions)\n\n---\n\n![Stacked bar chart showing 2022 Education Industry Investment Analysis (Millions) across five categories: Preschool Education, K-12 Education, Higher Education, Online Education, and Vocational Training. The chart displays investment for January, February, and March.](215f49459278f555181117f9bb295d8e_2_img.webp)\n\nA stacked bar chart titled '2022 Education Industry Investment Analysis (Millions)'. The y-axis represents investment in millions, ranging from 0 to 120 in increments of 20. The x-axis lists five education categories: Preschool Education, K-12 Education, Higher Education, Online Education, and Vocational Training. Each bar is divided into three segments representing the months: January (dark brown), February (purple), and March (green). The values for each segment are labeled within the bars.\n\n<table border=\"1\"><thead><tr><th>Category</th><th>January</th><th>February</th><th>March</th></tr></thead><tbody><tr><td>Preschool Education</td><td>45.1</td><td>32.7</td><td>9.8</td></tr><tr><td>K-12 Education</td><td>52.6</td><td>38.4</td><td>14.2</td></tr><tr><td>Higher Education</td><td>57.8</td><td>41.5</td><td>12.9</td></tr><tr><td>Online Education</td><td>48.5</td><td>33.9</td><td>10.5</td></tr><tr><td>Vocational Training</td><td>53.2</td><td>43.2</td><td>11.7</td></tr></tbody></table>\n\n---\n\nSource: Education Investment Report",
+ "structured_output": {
+  "html": "<h2>2022 Education Industry Investment Analysis (Millions)</h2><hr/><img alt=\"Stacked bar chart showing 2022 Education Industry Investment Analysis (Millions) across five categories: Preschool Education, K-12 Education, Higher Education, Online Education, and Vocational Training. The chart displays investment for January, February, and March.\" src=\"215f49459278f555181117f9bb295d8e_2_img.webp\"/><p>A stacked bar chart titled '2022 Education Industry Investment Analysis (Millions)'. The y-axis represents investment in millions, ranging from 0 to 120 in increments of 20. The x-axis lists five education categories: Preschool Education, K-12 Education, Higher Education, Online Education, and Vocational Training. Each bar is divided into three segments representing the months: January (dark brown), February (purple), and March (green). The values for each segment are labeled within the bars.</p><table border=\"1\"><thead><tr><th>Category</th><th>January</th><th>February</th><th>March</th></tr></thead><tbody><tr><td>Preschool Education</td><td>45.1</td><td>32.7</td><td>9.8</td></tr><tr><td>K-12 Education</td><td>52.6</td><td>38.4</td><td>14.2</td></tr><tr><td>Higher Education</td><td>57.8</td><td>41.5</td><td>12.9</td></tr><tr><td>Online Education</td><td>48.5</td><td>33.9</td><td>10.5</td></tr><tr><td>Vocational Training</td><td>53.2</td><td>43.2</td><td>11.7</td></tr></tbody></table><hr/><p>Source: Education Investment Report</p>",
+  "layout_blocks": [
+   {
+    "label": "Section-Header",
+    "order": 0,
+    "bbox": [
+     0.05976095617529881,
+     0.14453125,
+     0.8939243027888446,
+     0.25
+    ],
+    "bbox_px": [
+     120,
+     222,
+     1795,
+     384
+    ],
+    "content": "<h2>2022 Education Industry Investment Analysis (Millions)</h2><hr/>"
+   },
+   {
+    "label": "Figure",
+    "order": 1,
+    "bbox": [
+     0.10557768924302789,
+     0.314453125,
+     0.8067729083665338,
+     0.8463541666666666
+    ],
+    "bbox_px": [
+     212,
+     483,
+     1620,
+     1300
+    ],
+    "content": "<img alt=\"Stacked bar chart showing 2022 Education Industry Investment Analysis (Millions) across five categories: Preschool Education, K-12 Education, Higher Education, Online Education, and Vocational Training. The chart displays investment for January, February, and March.\"/><p>A stacked bar chart titled '2022 Education Industry Investment Analysis (Millions)'. The y-axis represents investment in millions, ranging from 0 to 120 in increments of 20. The x-axis lists five education categories: Preschool Education, K-12 Education, Higher Education, Online Education, and Vocational Training. Each bar is divided into three segments representing the months: January (dark brown), February (purple), and March (green). The values for each segment are labeled within the bars.</p><table border=\"1\"><thead><tr><th>Category</th><th>January</th><th>February</th><th>March</th></tr></thead><tbody><tr><td>Preschool Education</td><td>45.1</td><td>32.7</td><td>9.8</td></tr><tr><td>K-12 Education</td><td>52.6</td><td>38.4</td><td>14.2</td></tr><tr><td>Higher Education</td><td>57.8</td><td>41.5</td><td>12.9</td></tr><tr><td>Online Education</td><td>48.5</td><td>33.9</td><td>10.5</td></tr><tr><td>Vocational Training</td><td>53.2</td><td>43.2</td><td>11.7</td></tr></tbody></table>"
+   },
+   {
+    "label": "Text",
+    "order": 2,
+    "bbox": [
+     0.053784860557768925,
+     0.8587239583333334,
+     0.549800796812749,
+     0.9036458333333334
+    ],
+    "bbox_px": [
+     108,
+     1319,
+     1104,
+     1388
+    ],
+    "content": "<hr/><p>Source: Education Investment Report</p>"
+   }
+  ],
+  "raw_model_output": "<div data-bbox=\"60 145 894 250\" data-label=\"Section-Header\"><h2>2022 Education Industry Investment Analysis (Millions)</h2><hr/></div><div data-bbox=\"106 315 807 847\" data-label=\"Figure\"><img alt=\"Stacked bar chart showing 2022 Education Industry Investment Analysis (Millions) across five categories: Preschool Education, K-12 Education, Higher Education, Online Education, and Vocational Training. The chart displays investment for January, February, and March.\"/><p>A stacked bar chart titled '2022 Education Industry Investment Analysis (Millions)'. The y-axis represents investment in millions, ranging from 0 to 120 in increments of 20. The x-axis lists five education categories: Preschool Education, K-12 Education, Higher Education, Online Education, and Vocational Training. Each bar is divided into three segments representing the months: January (dark brown), February (purple), and March (green). The values for each segment are labeled within the bars.</p><table border=\"1\"><thead><tr><th>Category</th><th>January</th><th>February</th><th>March</th></tr></thead><tbody><tr><td>Preschool Education</td><td>45.1</td><td>32.7</td><td>9.8</td></tr><tr><td>K-12 Education</td><td>52.6</td><td>38.4</td><td>14.2</td></tr><tr><td>Higher Education</td><td>57.8</td><td>41.5</td><td>12.9</td></tr><tr><td>Online Education</td><td>48.5</td><td>33.9</td><td>10.5</td></tr><tr><td>Vocational Training</td><td>53.2</td><td>43.2</td><td>11.7</td></tr></tbody></table></div><div data-bbox=\"54 859 550 904\" data-label=\"Text\"><hr/><p>Source: Education Investment Report</p></div>",
+  "generation": {
+   "finish_reason": null,
+   "finish_reason_note": "not exposed by chandra generate_vllm",
+   "completion_tokens": 523,
+   "max_tokens": 12384,
+   "max_model_len": 18000,
+   "visual_tokens_estimate": 3024,
+   "effective_cap_estimate": 12384,
+   "possible_truncation": false,
+   "error": false,
+   "client_retry_policy": "chandra generate_vllm: up to MAX_VLLM_RETRIES=6 retries on error or detected repetition; retry temperature min(0.2*(n+1), 0.8), top_p 0.95"
+  },
+  "preprocessing": {
+   "exif_transpose": true,
+   "chandra_load_image": "short side upsampled to 1536 px when either side < 1536",
+   "original_size": [
+    838,
+    641
+   ],
+   "loaded_size": [
+    2008,
+    1536
+   ],
+   "client_resize": "chandra scale_to_fit (<=6,291,456 px, 28 px grid); bboxes are 0-1000 page-relative, mapped by chandra parse_layout to loaded-image pixels"
+  },
+  "render_options": {
+   "include_headers_footers": true,
+   "include_images": true
+  },
+  "tables": [
+   {
+    "html": "<table border=\"1\"><thead><tr><th>Category</th><th>January</th><th>February</th><th>March</th></tr></thead><tbody><tr><td>Preschool Education</td><td>45.1</td><td>32.7</td><td>9.8</td></tr><tr><td>K-12 Education</td><td>52.6</td><td>38.4</td><td>14.2</td></tr><tr><td>Higher Education</td><td>57.8</td><td>41.5</td><td>12.9</td></tr><tr><td>Online Education</td><td>48.5</td><td>33.9</td><td>10.5</td></tr><tr><td>Vocational Training</td><td>53.2</td><td>43.2</td><td>11.7</td></tr></tbody></table>"
+   }
+  ],
+  "text_regions": [
+   {
+    "text": "2022 Education Industry Investment Analysis (Millions)",
+    "bbox": [
+     0.05976095617529881,
+     0.14453125,
+     0.8939243027888446,
+     0.25
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "Source: Education Investment Report",
+    "bbox": [
+     0.053784860557768925,
+     0.8587239583333334,
+     0.549800796812749,
+     0.9036458333333334
+    ],
+    "label": "Text"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy",
+  "image_blocks": [
+   {
+    "label": "Figure",
+    "bbox": [
+     0.10557768924302789,
+     0.314453125,
+     0.8067729083665338,
+     0.8463541666666666
+    ],
+    "content": "<img alt=\"Stacked bar chart showing 2022 Education Industry Investment Analysis (Millions) across five categories: Preschool Education, K-12 Education, Higher Education, Online Education, and Vocational Training. The chart displays investment for January, February, and March.\"/><p>A stacked bar chart titled '2022 Education Industry Investment Analysis (Millions)'. The y-axis represents investment in millions, ranging from 0 to 120 in increments of 20. The x-axis lists five education categories: Preschool Education, K-12 Education, Higher Education, Online Education, and Vocational Training. Each bar is divided into three segments representing the months: January (dark brown), February (purple), and March (green). The values for each segment are labeled within the bars.</p><table border=\"1\"><thead><tr><th>Category</th><th>January</th><th>February</th><th>March</th></tr></thead><tbody><tr><td>Preschool Education</td><td>45.1</td><td>32.7</td><td>9.8</td></tr><tr><td>K-12 Education</td><td>52.6</td><td>38.4</td><td>14.2</td></tr><tr><td>Higher Education</td><td>57.8</td><td>41.5</td><td>12.9</td></tr><tr><td>Online Education</td><td>48.5</td><td>33.9</td><td>10.5</td></tr><tr><td>Vocational Training</td><td>53.2</td><td>43.2</td><td>11.7</td></tr></tbody></table>",
+    "text": "A stacked bar chart titled '2022 Education Industry Investment Analysis (Millions)'. The y-axis represents investment in millions, ranging from 0 to 120 in increments of 20. The x-axis lists five education categories: Preschool Education, K-12 Education, Higher Education, Online Education, and Vocational Training. Each bar is divided into three segments representing the months: January (dark brown), February (purple), and March (green). The values for each segment are labeled within the bars. Category January February March Preschool Education 45.1 32.7 9.8 K-12 Education 52.6 38.4 14.2 Higher Education 57.8 41.5 12.9 Online Education 48.5 33.9 10.5 Vocational Training 53.2 43.2 11.7"
+   }
+  ]
+ },
+ "metadata": {
+  "gpu_type": "A100-80GB",
+  "gpu_seconds": 5.588286086927083,
+  "startup_gpu_seconds": 305.99894271899996,
+  "is_cold_start": true,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 1641.4948963329662,
+  "warm_batch_wall_seconds": 536.475464345,
+  "item_execution_seconds": null,
+  "effective_compute_seconds_per_item": 5.588286086927083,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "7362ad524cbd4f45beeaff17087143d4",
+  "batch_gpu_seconds": 536.475464345,
+  "batch_size": 96,
+  "batch_unique_documents": 93,
+  "batch_distinct_prompts": 2,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 5.588286086927083,
+  "gpu_rate_usd_per_second": 0.000694
+ },
+ "raw_response": {
+  "prompt_label": "ocr_layout (chandra OCR_LAYOUT_PROMPT)"
+ }
+}

@@ -1,0 +1,199 @@
+{
+ "engine": "chandra_ocr_2",
+ "document": "/Users/idasilfverskiold/tech-projects/ocr-test/ocr-benchmark-engine-expansion/documents/hard/form/funsd_005.png",
+ "pass_name": "default",
+ "legs_fed": [
+  "text",
+  "markdown",
+  "tables",
+  "geometry"
+ ],
+ "prompt_sent": "OCR this image to HTML, arranged as layout blocks.  Each layout block should be a div with the data-bbox attribute representing the bounding box of the block in x0 y0 x1 y1 format.  Bboxes are normalized 0-1000. The data-label attribute is the label for the block.\n\nUse the following labels:\n- Caption\n- Footnote\n- Equation-Block\n- List-Group\n- Page-Header\n- Page-Footer\n- Image\n- Section-Header\n- Table\n- Text\n- Complex-Block\n- Code-Block\n- Form\n- Table-Of-Contents\n- Figure\n- Chemical-Block\n- Diagram\n- Bibliography\n- Blank-Page\n\nOnly use these tags ['math', 'br', 'i', 'b', 'u', 'del', 'sup', 'sub', 'table', 'tr', 'td', 'p', 'th', 'div', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'ul', 'ol', 'li', 'input', 'a', 'span', 'img', 'hr', 'tbody', 'small', 'caption', 'strong', 'thead', 'big', 'code', 'chem'], and these attributes ['class', 'colspan', 'rowspan', 'display', 'checked', 'type', 'border', 'value', 'style', 'href', 'alt', 'align', 'data-bbox', 'data-label'].\n\nGuidelines:\n* Inline math: Surround math with <math>...</math> tags. Math expressions should be rendered in KaTeX-compatible LaTeX. Use display for block math.\n* Tables: Use colspan and rowspan attributes to match table structure.\n* Formatting: Maintain consistent formatting with the image, including spacing, indentation, subscripts/superscripts, and special characters.\n* Images: Include a description of any images in the alt attribute of an <img> tag. Do not fill out the src property. Describe in detail inside the div tag. Also convert charts to high fidelity data, and convert diagrams to mermaid.\n* Forms: Mark checkboxes and radio buttons properly.\n* Text: join lines together properly into paragraphs using <p>...</p> tags.  Use <br> tags for line breaks within paragraphs, but only when absolutely necessary to maintain meaning.\n* Chemistry: Use <chem>...</chem> tags for chemical formulas with reactive SMILES.\n* Lists: Preserve indents and proper list markers.\n* Use the simplest possible HTML structure that accurately represents the content of the block.\n* Make sure the text is accurate and easy for a human to read and interpret.  Reading order should be correct and natural.",
+ "sent": {
+  "source": "app built-in default prompt (ocr_layout (chandra OCR_LAYOUT_PROMPT))",
+  "constraint": "free text",
+  "schema_separately": false
+ },
+ "response_format": null,
+ "json_schema_sent": false,
+ "json_schema": null,
+ "model_version": "datalab-to/chandra-ocr-2@af93b47dba1b chandra-ocr==0.2.0 InferenceManager(vllm) ocr_layout headers_footers=True, vllm==0.17.0 bf16 ctx=18000 max_tokens=12384 workers=24",
+ "latency_seconds": 1641.4948963329662,
+ "cost_per_page": 0.0038782705443273957,
+ "page_count": 1,
+ "error": null,
+ "raw_text": "CASE FORM\n\nCASE NAME: Donald D. Sellers and Robin J. Sellers v. Raybestos-Manhattan, et al.\n\nCOURT: San Francisco Superior Court - No. 996382\n\nLORILLARD  \nENTITIES: Lorillard Tobacco Company\n\nDATE FILED:\n\nDATE SERVED: August 3, 1998\n\nCASE TYPE: Asbestos\n\nPLAINTIFF'S  \nCOUNSEL: Wartnick, Chaber, Harowitz, Smith & Tigerman  \nStephen M. Tigerman  \n101 California Street, Suite 2200  \nSan Francisco, California 94111  \n415/986-5566\n\nLORILLARD  \nCOUNSEL:\n\nJUDGE:\n\nTRIAL DATE:\n\n94625115\n\n82504862",
+ "structured_output": {
+  "html": "<p>CASE FORM</p><p>CASE NAME: Donald D. Sellers and Robin J. Sellers v. Raybestos-Manhattan, et al.</p><p>COURT: San Francisco Superior Court - No. 996382</p><p>LORILLARD<br/>ENTITIES: Lorillard Tobacco Company</p><p>DATE FILED:</p><p>DATE SERVED: August 3, 1998</p><p>CASE TYPE: Asbestos</p><p>PLAINTIFF'S<br/>COUNSEL: Wartnick, Chaber, Harowitz, Smith &amp; Tigerman<br/>Stephen M. Tigerman<br/>101 California Street, Suite 2200<br/>San Francisco, California 94111<br/>415/986-5566</p><p>LORILLARD<br/>COUNSEL:</p><p>JUDGE:</p><p>TRIAL DATE:</p><p>94625115</p><p>82504862</p>",
+  "layout_blocks": [
+   {
+    "label": "Section-Header",
+    "order": 0,
+    "bbox": [
+     0.439453125,
+     0.14187530682376043,
+     0.5384114583333334,
+     0.15365733922434954
+    ],
+    "bbox_px": [
+     675,
+     289,
+     827,
+     313
+    ],
+    "content": "<p>CASE FORM</p>"
+   },
+   {
+    "label": "Text",
+    "order": 1,
+    "bbox": [
+     0.146484375,
+     0.16887579774177713,
+     0.7884114583333334,
+     0.5238095238095238
+    ],
+    "bbox_px": [
+     225,
+     344,
+     1211,
+     1067
+    ],
+    "content": "<p>CASE NAME: Donald D. Sellers and Robin J. Sellers v. Raybestos-Manhattan, et al.</p><p>COURT: San Francisco Superior Court - No. 996382</p><p>LORILLARD<br/>ENTITIES: Lorillard Tobacco Company</p><p>DATE FILED:</p><p>DATE SERVED: August 3, 1998</p><p>CASE TYPE: Asbestos</p><p>PLAINTIFF'S<br/>COUNSEL: Wartnick, Chaber, Harowitz, Smith &amp; Tigerman<br/>Stephen M. Tigerman<br/>101 California Street, Suite 2200<br/>San Francisco, California 94111<br/>415/986-5566</p><p>LORILLARD<br/>COUNSEL:</p><p>JUDGE:</p><p>TRIAL DATE:</p>"
+   },
+   {
+    "label": "Text",
+    "order": 2,
+    "bbox": [
+     0.8424479166666666,
+     0.7766323024054983,
+     0.8678385416666666,
+     0.8605792832596957
+    ],
+    "bbox_px": [
+     1294,
+     1582,
+     1333,
+     1753
+    ],
+    "content": "<p>94625115</p>"
+   },
+   {
+    "label": "Text",
+    "order": 3,
+    "bbox": [
+     0.775390625,
+     0.7859597447226313,
+     0.806640625,
+     0.8905252822778595
+    ],
+    "bbox_px": [
+     1191,
+     1601,
+     1239,
+     1814
+    ],
+    "content": "<p>82504862</p>"
+   }
+  ],
+  "raw_model_output": "<div data-bbox=\"440 142 539 154\" data-label=\"Section-Header\"><p>CASE FORM</p></div><div data-bbox=\"147 169 789 524\" data-label=\"Text\"><p>CASE NAME: Donald D. Sellers and Robin J. Sellers v. Raybestos-Manhattan, et al.</p><p>COURT: San Francisco Superior Court - No. 996382</p><p>LORILLARD<br/>ENTITIES: Lorillard Tobacco Company</p><p>DATE FILED:</p><p>DATE SERVED: August 3, 1998</p><p>CASE TYPE: Asbestos</p><p>PLAINTIFF'S<br/>COUNSEL: Wartnick, Chaber, Harowitz, Smith &amp; Tigerman<br/>Stephen M. Tigerman<br/>101 California Street, Suite 2200<br/>San Francisco, California 94111<br/>415/986-5566</p><p>LORILLARD<br/>COUNSEL:</p><p>JUDGE:</p><p>TRIAL DATE:</p></div><div data-bbox=\"843 777 868 861\" data-label=\"Text\"><p>94625115</p></div><div data-bbox=\"776 786 807 891\" data-label=\"Text\"><p>82504862</p></div>",
+  "generation": {
+   "finish_reason": null,
+   "finish_reason_note": "not exposed by chandra generate_vllm",
+   "completion_tokens": 355,
+   "max_tokens": 12384,
+   "max_model_len": 18000,
+   "visual_tokens_estimate": 3072,
+   "effective_cap_estimate": 12384,
+   "possible_truncation": false,
+   "error": false,
+   "client_retry_policy": "chandra generate_vllm: up to MAX_VLLM_RETRIES=6 retries on error or detected repetition; retry temperature min(0.2*(n+1), 0.8), top_p 0.95"
+  },
+  "preprocessing": {
+   "exif_transpose": true,
+   "chandra_load_image": "short side upsampled to 1536 px when either side < 1536",
+   "original_size": [
+    754,
+    1000
+   ],
+   "loaded_size": [
+    1536,
+    2037
+   ],
+   "client_resize": "chandra scale_to_fit (<=6,291,456 px, 28 px grid); bboxes are 0-1000 page-relative, mapped by chandra parse_layout to loaded-image pixels"
+  },
+  "render_options": {
+   "include_headers_footers": true,
+   "include_images": true
+  },
+  "text_regions": [
+   {
+    "text": "CASE FORM",
+    "bbox": [
+     0.439453125,
+     0.14187530682376043,
+     0.5384114583333334,
+     0.15365733922434954
+    ],
+    "label": "Section-Header"
+   },
+   {
+    "text": "CASE NAME: Donald D. Sellers and Robin J. Sellers v. Raybestos-Manhattan, et al. COURT: San Francisco Superior Court - No. 996382 LORILLARD ENTITIES: Lorillard Tobacco Company DATE FILED: DATE SERVED: August 3, 1998 CASE TYPE: Asbestos PLAINTIFF'S COUNSEL: Wartnick, Chaber, Harowitz, Smith & Tigerman Stephen M. Tigerman 101 California Street, Suite 2200 San Francisco, California 94111 415/986-5566 LORILLARD COUNSEL: JUDGE: TRIAL DATE:",
+    "bbox": [
+     0.146484375,
+     0.16887579774177713,
+     0.7884114583333334,
+     0.5238095238095238
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "94625115",
+    "bbox": [
+     0.8424479166666666,
+     0.7766323024054983,
+     0.8678385416666666,
+     0.8605792832596957
+    ],
+    "label": "Text"
+   },
+   {
+    "text": "82504862",
+    "bbox": [
+     0.775390625,
+     0.7859597447226313,
+     0.806640625,
+     0.8905252822778595
+    ],
+    "label": "Text"
+   }
+  ],
+  "geometry_granularity": "block",
+  "geometry_coordinates": "normalized_xyxy"
+ },
+ "metadata": {
+  "gpu_type": "A100-80GB",
+  "gpu_seconds": 5.588286086927083,
+  "startup_gpu_seconds": 305.99894271899996,
+  "is_cold_start": true,
+  "startup_excluded": true,
+  "latency_kind": "client_batch_completion",
+  "client_wall_seconds": 1641.4948963329662,
+  "warm_batch_wall_seconds": 536.475464345,
+  "item_execution_seconds": null,
+  "effective_compute_seconds_per_item": 5.588286086927083,
+  "cost_scope": "gpu_only_inference",
+  "billing_status": "estimate_excludes_startup_idle_and_unmetered_resources",
+  "measurement_scope": "modal_batch",
+  "batch_id": "7362ad524cbd4f45beeaff17087143d4",
+  "batch_gpu_seconds": 536.475464345,
+  "batch_size": 96,
+  "batch_unique_documents": 93,
+  "batch_distinct_prompts": 2,
+  "cost_allocation": "equal_share_of_batch_items",
+  "effective_gpu_seconds_per_document": 5.588286086927083,
+  "gpu_rate_usd_per_second": 0.000694
+ },
+ "raw_response": {
+  "prompt_label": "ocr_layout (chandra OCR_LAYOUT_PROMPT)"
+ }
+}
