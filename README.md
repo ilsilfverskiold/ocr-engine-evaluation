@@ -30,10 +30,11 @@ first.
 - 22 rows are errors, kept visible and in no average: marker on 5 pages
   (a pipeline TypeError) plus 3 pages where its OCR pass returned nothing;
   gpt_6_luna_low on 4 synthetic tax forms (the provider's content filter,
-  not recovered by a retry); and recorded geometry refusals where an engine
-  read a page rotated and declined to return boxes in the turned frame
-  (indra_ocr 4, opendoc 3, surya_ocr_2 2); deepseek_ocr failed one schema
-  call. Every key/value row is settled: no page is pending a judge ruling.
+  not recovered by a retry); indra_ocr on 4 rotated pages (it read them
+  turned and declined to return boxes in the turned frame); opendoc on 3
+  pages and surya_ocr_2 on 2 where the geometry pass returned no boxes;
+  deepseek_ocr failed one schema call. Every key/value row is settled: no
+  page is pending a judge ruling.
 - paddleocr_ppocrv5 and mineru_pipeline run only the 17 geometry-reference
   pages by design (`doc_scope` in `engines.py`); their rows are not ranked
   against full-corpus scores.
